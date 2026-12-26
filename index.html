@@ -1403,7 +1403,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v8</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v9</span>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -3138,7 +3138,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   let pendingCamOpen = false;
   let audioCtx = null;
   let analyser = null;
-  let meterRaf = null;
+  let stopMeter = null;
   let recTimer = null;
   let recStartMs = 0;
   let recognition = null;
@@ -3173,6 +3173,24 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   ];
   const AUDIO_MIMES = ["audio/mp4;codecs=mp4a.40.2", "audio/mp4", "audio/webm;codecs=opus"];
 
+  // Browsers slow page timers to one tick a second as soon as the tab is covered, minimised or in the background,
+  // which froze recorded pictures. Timers inside a worker keep their speed, so recording work is clocked from there.
+  function steadyTimer(fn, ms) {
+    let worker = null, plain = null, url = null;
+    const usePlain = () => { if (!plain) plain = setInterval(fn, ms); };
+    try {
+      url = URL.createObjectURL(new Blob([`setInterval(() => postMessage(0), ${ms});`], { type: "text/javascript" }));
+      worker = new Worker(url);
+      worker.onmessage = fn;
+      worker.onerror = usePlain;
+    } catch (e) { usePlain(); }
+    return () => {
+      if (worker) worker.terminate();
+      if (plain) clearInterval(plain);
+      if (url) URL.revokeObjectURL(url);
+    };
+  }
+
   // Draws camera + captions onto a canvas and exposes that canvas as a video track.
   function createCaptionBurner(videoEl, camTrack, textNow) {
     const set = camTrack && camTrack.getSettings ? camTrack.getSettings() : {};
@@ -3192,7 +3210,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     let changedAt = 0;
 
     const maxLines = textNow ? 4 : 2; // an edited line may be longer than two rows
+    let lastDraw = 0, longestStall = 0, mutedAt = 0;
+    const onMute = () => { mutedAt = Date.now(); };
+    const onUnmute = () => { if (mutedAt) longestStall = Math.max(longestStall, Date.now() - mutedAt); mutedAt = 0; };
+    if (camTrack && camTrack.addEventListener) { camTrack.addEventListener("mute", onMute); camTrack.addEventListener("unmute", onUnmute); }
     const draw = () => {
+      const now = Date.now();
+      if (lastDraw) longestStall = Math.max(longestStall, now - lastDraw);
+      lastDraw = now;
       if (textNow) setText(textNow());
       if (videoEl.readyState >= 2 && videoEl.videoWidth) {
         // cover-fit, so rotating a phone mid-take does not stretch the face
@@ -3232,14 +3257,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
     draw();
     const track = canvas.captureStream(30).getVideoTracks()[0];
-    const timer = setInterval(draw, 1000 / 30);
+    const stopTimer = steadyTimer(draw, 1000 / 30);
 
     return {
       track,
       canvas,
       setText,
+      stalledMs() { return Math.max(longestStall, mutedAt ? Date.now() - mutedAt : 0); },
       stop() {
-        clearInterval(timer);
+        if (camTrack && camTrack.removeEventListener) { onUnmute(); camTrack.removeEventListener("mute", onMute); camTrack.removeEventListener("unmute", onUnmute); }
+        stopTimer();
         track.stop();
       }
     };
@@ -3794,6 +3821,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           if (takeId !== currentTake) return; // cleared or re-recorded while the file was being prepared
           if (isVideoMode) {
             showVideoResult(blob, finalType, "speaking-practice-video");
+            if (burner && burner.stalledMs() > 1500) {
+              $("recStatusMsg").textContent = `อัดเสร็จแล้ว แต่ภาพค้างช่วงหนึ่งราว ${Math.round(burner.stalledMs() / 1000)} วินาที (เช่น ล็อกหน้าจอ สลับแอป หรือกล้องถูกแอปอื่นใช้) — ควรดูย้อนหลังก่อนส่ง`;
+            }
           } else {
             if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
             audioBlobUrl = URL.createObjectURL(blob);
@@ -3822,7 +3852,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       src.connect(analyser);
       const data = new Uint8Array(analyser.frequencyBinCount);
       const tickMeter = () => {
-        if (!isRecording || !analyser) return;
+        if (!isRecording || !analyser) { if (stopMeter) { stopMeter(); stopMeter = null; } return; }
         analyser.getByteTimeDomainData(data);
         let sum = 0;
         for (let i = 0; i < data.length; i++) {
@@ -3846,11 +3876,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
             silenceStartMs = null;
           }
         }
-        meterRaf = requestAnimationFrame(tickMeter);
       };
       isRecording = true;
       recStartMs = Date.now();
-      tickMeter();
+      stopMeter = steadyTimer(tickMeter, 50);
     } catch (e) {
       isRecording = true;
       recStartMs = Date.now();
@@ -3927,7 +3956,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const wasVideo = recordingWithVideo;
 
     clearInterval(recTimer);
-    cancelAnimationFrame(meterRaf);
+    if (stopMeter) { stopMeter(); stopMeter = null; }
     $("micMeter").style.width = "0%";
     $("btnRecStop").disabled = true;
     $("recClock").textContent = formatTime(elapsedSec);
@@ -4159,6 +4188,36 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     return words;
   }
 
+  // Finds a phrase of 1-10 words said four or more times in a row: people do not talk like that, a stuck model does
+  function findLoop(words) {
+    const w = words.map(x => tokenize(x.text).join(" "));
+    for (let i = 0; i < w.length; i++) {
+      for (let n = 1; n <= 10; n++) {
+        let times = 1;
+        while (i + (times + 1) * n <= w.length && w.slice(i, i + n).join(" ") === w.slice(i + times * n, i + (times + 1) * n).join(" ")) times++;
+        if (times >= 4) return { at: i, n, times };
+      }
+    }
+    return null;
+  }
+
+  function dropLoops(words) {
+    const out = words.slice();
+    for (let loop = findLoop(out); loop; loop = findLoop(out)) out.splice(loop.at + loop.n, loop.n * (loop.times - 1));
+    return out;
+  }
+
+  // Quietest spot in the middle of a stretch, used to split it when the model gets stuck
+  function middleCut(rms, from, to) {
+    let best = (from + to) >> 1, low = Infinity;
+    for (let i = from + Math.floor((to - from) * 0.3); i < from + (to - from) * 0.7; i++) {
+      let s = 0;
+      for (let k = Math.max(from, i - 8); k <= Math.min(to - 1, i + 8); k++) s += rms[k];
+      if (s < low) { low = s; best = i; }
+    }
+    return best;
+  }
+
   function buildCues(words, maxChars) {
     const cues = [];
     let cur = null;
@@ -4274,17 +4333,23 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (!live()) return;
 
       const cuts = cutPoints(rms);
+      const hear = async (from, to, depth) => {
+        if (!rms.subarray(from, to).some(x => x > 0.004)) return []; // silence makes the model invent words
+        const part = audio.slice(from * 320, to >= rms.length ? audio.length : to * 320);
+        const length = part.length / 16000;
+        let chunks;
+        try { chunks = await asrWorker.call({ type: "run", audio: part }, [part.buffer]); } catch (e) { if (live()) console.error(e); throw new Error("ASR"); }
+        const got = chunksToWords(chunks, from / 50, length);
+        if (!findLoop(got)) return got;
+        if (depth > 1 || length < 6 || !live()) return dropLoops(got);
+        const mid = middleCut(rms, from, to); // a fresh start on a shorter piece usually gets it unstuck
+        return (await hear(from, mid, depth + 1)).concat(await hear(mid, to, depth + 1));
+      };
       let words = [];
       for (let i = 0; i + 1 < cuts.length; i++) {
         uploadStatus(`กำลังถอดเสียงพูด... ช่วงที่ ${i + 1} จาก ${cuts.length - 1}`, 40 + (i / (cuts.length - 1)) * 58);
-        if (!rms.subarray(cuts[i], cuts[i + 1]).some(x => x > 0.004)) continue; // silence makes the model invent words
-        const from = cuts[i] * 320, to = i + 2 === cuts.length ? audio.length : cuts[i + 1] * 320;
-        const part = audio.slice(from, to);
-        const length = part.length / 16000;
-        let chunks;
-        try { chunks = await asrWorker.call({ type: "run", audio: part }, [part.buffer]); } catch (e) { if (!live()) return; console.error(e); throw new Error("ASR"); }
+        words = words.concat(await hear(cuts[i], cuts[i + 1], 0));
         if (!live()) return;
-        words = words.concat(chunksToWords(chunks, from / 16000, length));
       }
       stopAsrWorker(); // frees memory before the video is built; the download stays cached
       if (!words.some(w => /[a-z0-9]/i.test(w.text))) throw new Error("SILENT");
