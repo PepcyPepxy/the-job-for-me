@@ -1181,6 +1181,10 @@
     background: rgba(15, 23, 42, 0.8); color: #fff; padding: 5px 10px; text-align: center;
     font-weight: 600; font-size: 0.95rem; line-height: 1.4; pointer-events: none;
   }
+  .cue-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .flow-heard-box { border: 1px solid #BFDBFE; background: var(--primary-soft); color: #1E3A8A; border-radius: 14px; padding: 12px 15px; font-size: 0.88rem; margin-bottom: 14px; }
+  .flow-heard-box ul { margin: 6px 0; padding-left: 18px; }
+  .flow-heard-box li { margin-bottom: 5px; }
   .cue-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
   .cue-row { display: flex; gap: 8px; align-items: flex-start; }
   .cue-row button { flex-shrink: 0; padding: 8px 9px; }
@@ -1403,7 +1407,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v9</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v10</span>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -1704,7 +1708,7 @@
             <video id="camPreviewVideo" class="mirrored" autoplay playsinline muted></video>
             <div class="cam-badge" id="camRecBadge"><span class="cam-dot"></span><span id="camRecBadgeText">PREVIEW</span></div>
             <div class="cam-caption" id="camLiveCaption">
-              <div class="cam-caption-label">คำบรรยาย real-time · ฝังลงในวิดีโอที่ดาวน์โหลด</div>
+              <div class="cam-caption-label">คำบรรยาย real-time · แก้ได้หลังพูดเสร็จ</div>
               <div class="cam-caption-text en placeholder" id="camLiveCaptionText">กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...</div>
             </div>
           </div>
@@ -1713,7 +1717,10 @@
           <div class="upload-panel" id="uploadPanel" style="display:none;">
             <div class="upload-head">
               <span id="uploadFileName"></span>
-              <button type="button" class="btn btn-sm" id="btnCloseUpload">✕ ปิด</button>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <a class="btn btn-sm" id="btnDownloadClean" href="#" style="display:none;">⬇ ต้นฉบับ (ไม่มี captions)</a>
+                <button type="button" class="btn btn-sm" id="btnCloseUpload">✕ ปิด</button>
+              </div>
             </div>
             <div class="upload-stage" id="uploadStage">
               <video id="uploadPreviewVideo" controls playsinline preload="auto"></video>
@@ -1723,7 +1730,14 @@
             <div class="status-note" id="uploadStatus" role="status"></div>
             <div id="uploadCueBox" style="display:none;margin-top:10px;">
               <strong style="font-size:0.84rem;">Captions (แก้ได้ก่อนสร้างวิดีโอ · เว้นว่างเพื่อไม่ให้แสดง)</strong>
+              <div class="cue-tools">
+                <button type="button" class="btn btn-sm" id="btnAddCue">＋ เพิ่มบรรทัดตรงที่เล่นอยู่</button>
+                <button type="button" class="btn btn-sm" id="btnCueEarlier" title="ให้ captions ทุกบรรทัดขึ้นเร็วขึ้น">◀ เร็วขึ้น 0.2 วิ</button>
+                <button type="button" class="btn btn-sm" id="btnCueLater" title="ให้ captions ทุกบรรทัดขึ้นช้าลง">ช้าลง 0.2 วิ ▶</button>
+                <button type="button" class="btn btn-sm" id="btnRetranscribe" title="ใช้ตัวถอดเสียงในเครื่อง ครั้งแรกดาวน์โหลดราว 100 MB">✨ ถอดเสียงใหม่ให้ตรงจังหวะ</button>
+              </div>
               <div class="cue-list" id="uploadCueList"></div>
+              <button type="button" class="btn" id="btnReanalyze" style="width:100%;margin-bottom:8px;">🔍 วิเคราะห์ซ้ำจาก captions ที่แก้</button>
               <button type="button" class="btn btn-primary" id="btnRenderUpload" style="width:100%;">🎬 สร้างวิดีโอ MP4 พร้อม captions</button>
             </div>
           </div>
@@ -1758,9 +1772,13 @@
           <div style="margin-top:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <label style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);">ข้อความที่ถอดได้ (แก้ไขหรือวางเองเพื่อวิเคราะห์ซ้ำได้):</label>
-              <button class="btn btn-sm" id="btnAnalyzeManual">🔍 วิเคราะห์ข้อความนี้</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                <button class="btn btn-sm" id="btnUseAsCaptions" style="display:none;">↥ ใช้เป็น captions</button>
+                <button class="btn btn-sm" id="btnAnalyzeManual">🔍 วิเคราะห์ซ้ำ</button>
+              </div>
             </div>
             <textarea class="studio-ta en" id="transcriptBox" style="min-height:105px;" placeholder="ข้อความภาษาอังกฤษจากการพูดจะปรากฏที่นี่ (หรือลองวางข้อความเองได้ถ้าไม่ได้เปิดไมค์)"></textarea>
+            <div id="transcriptHint" style="font-size:0.78rem;color:var(--ink-muted);margin-top:4px;"></div>
           </div>
         </div>
 
@@ -1896,6 +1914,7 @@
             <div class="good"><strong>👍 จุดที่ดี</strong><ul id="flowGood"></ul></div>
             <div class="fix"><strong>🔧 จุดที่ควรเพิ่มหรือปรับ</strong><ul id="flowFix"></ul></div>
           </div>
+          <div class="flow-heard-box" id="flowHeard" style="display:none;"></div>
           <div class="seg-bar" id="flowViewSeg">
             <button type="button" data-flow-view="structure">โครงสร้างที่พูด</button>
             <button type="button" data-flow-view="compare">เทียบกับบททีละคำ</button>
@@ -3192,7 +3211,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   // Draws camera + captions onto a canvas and exposes that canvas as a video track.
-  function createCaptionBurner(videoEl, camTrack, textNow) {
+  function createCaptionBurner(videoEl, camTrack, textNow, title) {
     const set = camTrack && camTrack.getSettings ? camTrack.getSettings() : {};
     const srcW = videoEl.videoWidth || set.width || 1280;
     const srcH = videoEl.videoHeight || set.height || 720;
@@ -3224,8 +3243,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         const k = Math.max(W / videoEl.videoWidth, H / videoEl.videoHeight);
         const w = videoEl.videoWidth * k, h = videoEl.videoHeight * k;
         ctx.drawImage(videoEl, (W - w) / 2, (H - h) / 2, w, h);
+      } else if (title !== undefined) { // sound-only take: a plain card
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#93C5FD";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `700 ${Math.round(fontPx * 1.5)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText(title, W / 2, H * 0.42, W * 0.86);
       }
-      if (!lines.length || (!textNow && Date.now() - changedAt > 5000)) return;
+      if (!lines.length || !textNow) return; // while filming the picture stays clean; captions are added after editing
       ctx.font = font;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -3730,7 +3757,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   // recorder and a second speech recogniser on top of the first, which mixes two takes into one file.
   async function beginRecording() {
     if (startPending || isRecording || finishTake || uploadBusy) return;
-    if (askForJob()) return;
+    if (askForJob() || !okToDropClip()) return;
     if (uploadUrl) closeUpload();
     startPending = true;
     $("btnUploadVideo").disabled = true;
@@ -3753,6 +3780,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     hideFlow();
     jobLocked = false;
     finalTranscriptParts = [];
+    liveSeen = [];
+    heardText = null;
+    takeStartedAt = performance.now();
     pauseCount = 0;
     silenceStartMs = null;
     recognitionFatalError = false;
@@ -3792,7 +3822,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     let burner = null;
     const takeId = ++currentTake;
     try {
-      // Video mode records a canvas (camera image + captions), so the captions are part of the picture itself
+      // Video mode records a clean canvas copy of the camera. Captions are burned in afterwards, once they are corrected.
       if (isVideoMode) burner = createCaptionBurner($("camPreviewVideo"), liveVideoTrack);
       const recordStream = isVideoMode
         ? new MediaStream([burner.track, ...micStream.getAudioTracks()])
@@ -3800,7 +3830,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       const mimeType = isVideoMode
         ? pickSupportedMime(VIDEO_MIMES)
         : pickSupportedMime(AUDIO_MIMES);
-      const recOpts = isVideoMode ? { videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 } : {};
+      const recOpts = isVideoMode ? { videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 } : {};
       if (mimeType) recOpts.mimeType = mimeType;
       const rec = new MediaRecorder(recordStream, recOpts);
       mediaRecorder = rec;
@@ -3813,18 +3843,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         if (micStream === activeStream) micStream = null;
         const shouldDiscard = discardNextStop;
         discardNextStop = false;
-        if (!shouldDiscard && chunksRef.length > 0) {
-          const fallbackType = isVideoMode ? "video/webm" : "audio/webm";
-          const finalType = rec.mimeType || mimeType || fallbackType;
+        let opened = false;
+        try {
+          if (shouldDiscard || !chunksRef.length) return;
+          const finalType = rec.mimeType || mimeType || (isVideoMode ? "video/webm" : "audio/webm");
           let blob = new Blob(chunksRef, { type: finalType });
           if (finalType.toLowerCase().includes("mp4")) blob = await toStandardMp4(blob);
           if (takeId !== currentTake) return; // cleared or re-recorded while the file was being prepared
-          if (isVideoMode) {
-            showVideoResult(blob, finalType, "speaking-practice-video");
-            if (burner && burner.stalledMs() > 1500) {
-              $("recStatusMsg").textContent = `อัดเสร็จแล้ว แต่ภาพค้างช่วงหนึ่งราว ${Math.round(burner.stalledMs() / 1000)} วินาที (เช่น ล็อกหน้าจอ สลับแอป หรือกล้องถูกแอปอื่นใช้) — ควรดูย้อนหลังก่อนส่ง`;
-            }
-          } else {
+          if (!isVideoMode) {
             if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
             audioBlobUrl = URL.createObjectURL(blob);
             $("recAudioPlayer").src = audioBlobUrl;
@@ -3832,11 +3858,15 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
             $("btnDownloadAudio").href = audioBlobUrl;
             $("btnDownloadAudio").download = `speaking-practice-${Date.now()}.${ext}`;
             $("audioPlaybackWrap").style.display = "";
-            $("videoPlaybackWrap").style.display = "none";
           }
+          opened = true;
+          await openTake(blob, finalType, !isVideoMode, burner ? burner.stalledMs() : 0);
+        } finally {
+          if (!opened && takeId === currentTake) setUploadBusy(false);
         }
       };
       rec.start(250);
+      takeStartedAt = performance.now();
     } catch (e) {
       mediaRecorder = null;
       if (burner) { burner.stop(); burner = null; }
@@ -3904,11 +3934,17 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           let interim = "";
           for (let i = event.resultIndex; i < event.results.length; i++) {
             const res = event.results[i];
-            if (res.isFinal) finalTranscriptParts.push(res[0].transcript.trim());
+            if (res.isFinal) {
+              // Android sends the same sentence again, a little longer each time: keep only the longest
+              const part = res[0].transcript.trim(), last = finalTranscriptParts[finalTranscriptParts.length - 1];
+              if (last && part.toLowerCase().startsWith(last.toLowerCase())) finalTranscriptParts[finalTranscriptParts.length - 1] = part;
+              else finalTranscriptParts.push(part);
+            }
             else interim += res[0].transcript;
           }
           const combined = [...finalTranscriptParts, interim.trim()].filter(Boolean).join(" ");
           $("transcriptBox").value = combined;
+          noteLiveWords(combined);
           if (isVideoMode) {
             const shown = burner ? burner.setText(combined) : combined;
             updateCamCaption(shown, "กำลังฟัง... เริ่มพูดภาษาอังกฤษได้เลย");
@@ -3964,6 +4000,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
     const closeTake = () => {
       const wasDiscarded = discardNextStop;
+      heardText = wasDiscarded ? null : $("transcriptBox").value.trim();
+      const filePending = !wasDiscarded && mediaRecorder && mediaRecorder.state !== "inactive";
       if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
       if (mediaRecorder && mediaRecorder.state !== "inactive") {
         try { mediaRecorder.stop(); } catch (e) { discardNextStop = false; }
@@ -3975,14 +4013,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         }
       }
       if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; analyser = null; }
-      $("btnRecStart").disabled = false;
-      $("btnToggleCam").disabled = false;
-      $("btnUploadVideo").disabled = false;
+      setUploadBusy(Boolean(filePending)); // the editor unlocks everything once the clip is open
 
       if (!wasDiscarded) {
         $("recStatusMsg").textContent = wasVideo
-          ? `อัดวิดีโอเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์ เล่นย้อนหลัง หรือกดดาวน์โหลดวิดีโอด้านล่าง`
-          : `อัดเสียงเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์และฟังเสียงของคุณย้อนหลังด้านล่าง`;
+          ? `อัดวิดีโอเสร็จแล้ว (${formatTime(elapsedSec)}) — แก้ captions ด้านบน แล้วกดสร้างวิดีโอ MP4 · ผลวิเคราะห์อยู่ด้านล่าง`
+          : `อัดเสียงเสร็จแล้ว (${formatTime(elapsedSec)}) — แก้ข้อความใน captions แล้ววิเคราะห์ซ้ำได้ · ผลวิเคราะห์อยู่ด้านล่าง`;
         const takeId = currentTake;
         setTimeout(() => { if (takeId === currentTake) runAnalysis(elapsedSec, state.lastPauseCount); }, 350);
       }
@@ -3990,8 +4026,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
     // Speech recognition runs about a second behind the voice. In video mode keep filming until the
     // last words have arrived, otherwise the closing sentence would have no caption in the file.
-    if (wasVideo && recognition && !recognitionFatalError && !discardNextStop) {
-      $("recStatusMsg").textContent = "กำลังเก็บคำบรรยายช่วงท้ายและสร้างไฟล์วิดีโอ...";
+    if (recognition && !recognitionFatalError && !discardNextStop) {
+      $("recStatusMsg").textContent = "กำลังเก็บคำพูดช่วงท้าย...";
       let timer = null;
       finishTake = (delayMs) => {
         clearTimeout(timer);
@@ -4026,7 +4062,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("btnRecStart").disabled = on;
     $("btnToggleCam").disabled = on;
     $("btnUploadVideo").disabled = on;
-    $("btnRenderUpload").disabled = on;
+    ["btnRenderUpload", "btnAddCue", "btnCueEarlier", "btnCueLater", "btnRetranscribe", "btnReanalyze", "btnUseAsCaptions"].forEach(id => { $(id).disabled = on; });
     $("uploadCueList").querySelectorAll("textarea").forEach(t => { t.disabled = on; });
   }
 
@@ -4051,10 +4087,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (uploadUrl) { URL.revokeObjectURL(uploadUrl); uploadUrl = null; }
     uploadCues = [];
     uploadAudio = null;
+    clip = null;
+    $("btnDownloadClean").style.display = "none";
     $("uploadCueList").innerHTML = "";
     $("uploadCueBox").style.display = "none";
     $("uploadPanel").style.display = "none";
     if (uploadBusy) setUploadBusy(false);
+    captionHint();
   }
 
   async function decodeTo16k(file) {
@@ -4221,12 +4260,22 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   function buildCues(words, maxChars) {
     const cues = [];
     let cur = null;
-    words.forEach(w => {
+    const bare = !words.some(w => /[.?!]$/.test(w.text));
+    const signal = /^(?:next(?! (?:ten|10|few|years?|decade))|so|but|then|finally|because|however|first|thank you|in fact|for example|for instance|they (?:will|often|are|play)|their|that means|one \w+)\b/i;
+    const starts = (i) => i < words.length && signal.test(`${words[i].text} ${words[i + 1] ? words[i + 1].text : ""}`);
+    let owed = false; // a pause was seen, but the sentence still had a word or two to go
+    words.forEach((w, i) => {
+      if (bare && cur && w.start - cur.end > 0.9 && !starts(i) && (starts(i + 1) || starts(i + 2)) && cur.text.length + 1 + w.text.length <= maxChars) {
+        owed = true;
+        cur.text += " " + w.text;
+        return;
+      }
       const breakHere = cur && (
         cur.text.length + 1 + w.text.length > maxChars ||
         w.start - cur.end > 0.9 ||
+        (bare && (cur.text.length > 24 || owed) && starts(i)) ||
         (/[.?!]$/.test(cur.text) && cur.text.length > 6));
-      if (!cur || breakHere) { cur = { text: w.text, start: w.start, end: w.end }; cues.push(cur); }
+      if (!cur || breakHere) { owed = false; cur = { text: w.text, start: w.start, end: w.end }; cues.push(cur); }
       else { cur.text += " " + w.text; cur.end = Math.max(cur.end, w.end); }
     });
     cues.forEach((c, i) => {
@@ -4247,7 +4296,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       </div>`).join("");
     $("uploadCueList").querySelectorAll("[data-cue-text]").forEach(t => t.addEventListener("input", () => {
       uploadCues[Number(t.dataset.cueText)].text = t.value.replace(/\s+/g, " ").trim();
-      showUploadCaption();
+      captionsChanged();
     }));
     $("uploadCueList").querySelectorAll("[data-cue-seek]").forEach(b => b.addEventListener("click", () => {
       if (uploadBusy) return;
@@ -4281,6 +4330,264 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     ASR: "ถอดเสียงไม่สำเร็จ — ลองปิดแอปหรือแท็บอื่นเพื่อเพิ่มหน่วยความจำ แล้วเลือกไฟล์ใหม่อีกครั้ง"
   };
 
+  // ===== ONE CAPTION EDITOR FOR EVERY CLIP (recorded here or uploaded) =====
+  let clip = null;        // { file, kind: "take" | "upload", audioOnly, saved, dirty }
+  let heardText = null;   // what the recogniser heard, kept untouched so later corrections can be compared with it
+  let liveSeen = [];      // when each word of the running transcript first appeared, in seconds from the start
+  let takeStartedAt = 0;
+
+  const plainWords = (text) => text.split(/\s+/).filter(Boolean);
+  const captionText = () => uploadCues.map(c => c.text).filter(Boolean).join(" ");
+  const sameWords = (a, b) => tokenize(a).join(" ") === tokenize(b).join(" ");
+  const captionsEdited = () => Boolean(clip && heardText !== null && uploadCues.length && !sameWords(captionText(), heardText));
+
+  // The text everything is judged on: corrected captions first, because that is what the video shows
+  function spokenText() {
+    return (captionsEdited() ? captionText() : $("transcriptBox").value).trim();
+  }
+
+  function hasUnsavedClip() {
+    return Boolean(clip && ((clip.kind === "take" && !clip.audioOnly && !clip.saved) || clip.dirty));
+  }
+  function okToDropClip() {
+    return !hasUnsavedClip() || confirm("วิดีโอหรือ captions รอบนี้ยังไม่ได้ดาวน์โหลด ถ้าทำต่อจะหายไป ต้องการทำต่อไหมครับ?");
+  }
+  window.addEventListener("beforeunload", (e) => { if (hasUnsavedClip() || isRecording) { e.preventDefault(); e.returnValue = ""; } });
+
+  function noteLiveWords(text) {
+    const now = (performance.now() - takeStartedAt) / 1000;
+    const n = plainWords(text).length;
+    while (liveSeen.length < n) liveSeen.push(now);
+  }
+
+  // Live captions arrive late and in bursts. Spread each burst over the time it was spoken in, take off the delay
+  // of this very take (first sound against first word), then line sentence starts up with the voice.
+  function timeLiveWords(text, rms, duration) {
+    const list = plainWords(text);
+    if (!list.length) return [];
+    const onsets = [];
+    if (rms) {
+      const sorted = Float32Array.from(rms).sort();
+      const level = Math.max(0.004, sorted[Math.floor(sorted.length * 0.9)] * 0.18);
+      for (let i = 0, quiet = 99; i < rms.length; i++) {
+        if (rms[i] < level) { quiet++; continue; }
+        if (quiet >= 12 && rms.subarray(i, i + 8).filter(x => x >= level).length >= 6) onsets.push(i / 50);
+        quiet = 0;
+      }
+    }
+    const seen = list.map((_, i) => liveSeen[i] === undefined ? duration : liveSeen[i]);
+    const first = onsets.filter(t => t < seen[0]).pop();
+    const lag = first === undefined ? 0.7 : Math.min(1.4, Math.max(0.3, seen[0] - first - 0.15));
+    const words = [];
+    let prev = 0;
+    for (let i = 0; i < list.length;) {
+      let j = i;
+      while (j < list.length && seen[j] - seen[i] < 0.05) j++;
+      const stop = Math.min(duration, Math.max(prev + 0.05 * (j - i), seen[i] - lag + 0.3));
+      const start = Math.max(prev, stop - 0.36 * (j - i));
+      for (let k = i; k < j; k++) {
+        const a = start + (stop - start) * (k - i) / (j - i), b = start + (stop - start) * (k - i + 1) / (j - i);
+        words.push({ text: list[k], start: a, end: b });
+      }
+      prev = stop;
+      i = j;
+    }
+    words.onsets = onsets;
+    return words;
+  }
+
+  function snapCues(cues, onsets) {
+    cues.forEach((c, i) => {
+      const near = onsets.reduce((b, t) => Math.abs(t - c.start) < Math.abs(b - c.start) ? t : b, Infinity);
+      const floor = i ? cues[i - 1].start + 0.4 : 0;
+      if (Math.abs(near - c.start) <= 0.6 && near >= floor && near < c.end - 0.3) {
+        if (i && cues[i - 1].end > near - 0.3) cues[i - 1].end = near;
+        c.start = near;
+      }
+    });
+    return cues;
+  }
+
+  const cueWidth = () => { const v = $("uploadPreviewVideo"); return v.videoHeight > v.videoWidth ? 46 : 72; };
+
+  function showCues() {
+    renderCueEditor();
+    $("uploadCueBox").style.display = "";
+    showUploadCaption();
+    captionHint();
+  }
+
+  // Opens a finished recording in the same editor an uploaded clip gets
+  async function openTake(file, type, audioOnly, stalledMs) {
+    closeUpload();
+    const token = uploadToken;
+    const live = () => token === uploadToken;
+    clip = { file, kind: "take", audioOnly, saved: false, dirty: false };
+    const ext = type.toLowerCase().includes("mp4") ? (audioOnly ? "m4a" : "mp4") : "webm";
+    uploadName = "speaking-practice";
+    $("uploadFileName").textContent = `${audioOnly ? "เสียง" : "วิดีโอ"}ที่เพิ่งอัด · ${formatBytes(file.size)}`;
+    $("uploadPanel").style.display = "";
+    $("uploadStage").style.display = "";
+    $("videoPlaybackWrap").style.display = "none";
+    setUploadBusy(true);
+    uploadStatus("กำลังเตรียม captions...", 60);
+    const v = $("uploadPreviewVideo");
+    v.style.height = audioOnly ? "170px" : "";
+    uploadUrl = URL.createObjectURL(file);
+    v.src = uploadUrl;
+    $("btnDownloadClean").href = uploadUrl;
+    $("btnDownloadClean").download = `speaking-practice-original-${Date.now()}.${ext}`;
+    $("btnDownloadClean").style.display = "";
+    let rms = null, duration = state.lastRecordingSec;
+    try {
+      await waitVideoInfo(v);
+      if (!live()) return;
+      uploadAudio = await decodeTo16k(file);
+      rms = loudness(uploadAudio);
+      duration = uploadAudio.length / 16000;
+    } catch (e) { console.error(e); }
+    if (!live()) return;
+    const words = timeLiveWords(heardText || "", rms, duration);
+    uploadCues = words.length ? snapCues(buildCues(words, cueWidth()), words.onsets) : [];
+    showCues();
+    setUploadBusy(false);
+    uploadStatus(stalledMs > 1500
+      ? `อัดเสร็จแล้ว แต่ภาพค้างช่วงหนึ่งราว ${Math.round(stalledMs / 1000)} วินาที (เช่น ล็อกหน้าจอ สลับแอป หรือกล้องถูกแอปอื่นใช้) — ลองเล่นดูก่อน ถ้าขาดมากควรอัดใหม่`
+      : words.length ? "อัดเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่าง แล้วกด “สร้างวิดีโอ MP4”"
+      : "อัดเสร็จแล้ว แต่ระบบไม่ได้ข้อความจากการพูดสด — กด “✨ ถอดเสียงใหม่” เพื่อสร้าง captions จากคลิปนี้");
+  }
+
+  // The finished video no longer matches once a caption changes, so it must not stay downloadable
+  function captionsChanged() {
+    if (!clip) return;
+    clip.dirty = true;
+    if ($("videoPlaybackWrap").style.display !== "none") {
+      $("videoPlaybackWrap").style.display = "none";
+      uploadStatus("captions เปลี่ยนแล้ว วิดีโอที่สร้างไว้จึงเป็นตัวเก่า — กด “สร้างวิดีโอ MP4” อีกครั้งเพื่อให้ได้ captions ล่าสุด");
+    }
+    showUploadCaption();
+    captionHint();
+  }
+
+  function captionHint() {
+    const open = Boolean(clip && uploadCues.length);
+    const box = $("transcriptBox").value;
+    const differ = open && !sameWords(captionText(), box);
+    $("btnUseAsCaptions").style.display = open && box.trim() && differ ? "" : "none";
+    $("transcriptHint").textContent = !open ? ""
+      : captionsEdited() ? "คุณแก้ captions แล้ว ระบบจะวิเคราะห์จาก captions และเทียบกับข้อความที่ได้ยินตอนพูด"
+      : differ ? "ข้อความนี้ต่างจาก captions ในวิดีโอ กด “ใช้เป็น captions” ถ้าต้องการให้วิดีโอแสดงตามนี้" : "";
+  }
+
+  // Puts edited text into the captions and keeps the timing of every word that is still there
+  function useTextAsCaptions() {
+    const text = $("transcriptBox").value.trim();
+    if (!clip || uploadBusy || !text) return;
+    const old = uploadCues.flatMap(c => {
+      const w = plainWords(c.text);
+      return w.map((t, i) => ({ text: t, start: c.start + (c.end - c.start) * i / w.length, end: c.start + (c.end - c.start) * (i + 1) / w.length }));
+    });
+    const list = plainWords(text).map(t => ({ text: t }));
+    const key = (w) => tokenize(w.text).join(" ");
+    let i = 0, j = 0;
+    lcsDiff(old.map(key), list.map(key)).ops.forEach(o => {
+      if (o.type === "ok") { list[j].start = old[i].start; list[j].end = old[i].end; i++; j++; }
+      else if (o.type === "extra") j++;
+      else i++;
+    });
+    const total = $("uploadPreviewVideo").duration;
+    const last = old.length ? old[old.length - 1].end : isFinite(total) ? total : list.length * 0.4;
+    for (let a = 0; a < list.length; a++) {
+      if (list[a].start !== undefined) continue;
+      let b = a;
+      while (b < list.length && list[b].start === undefined) b++;
+      const from = a ? list[a - 1].end : old.length ? old[0].start : 0;
+      const to = Math.max(from + 0.05 * (b - a), b < list.length ? list[b].start : Math.max(last, from + 0.3 * (b - a)));
+      for (let k = a; k < b; k++) { list[k].start = from + (to - from) * (k - a) / (b - a); list[k].end = from + (to - from) * (k - a + 1) / (b - a); }
+    }
+    uploadCues = buildCues(list, cueWidth());
+    showCues();
+    captionsChanged();
+    runAnalysis();
+    showToast("อัปเดต captions แล้ว");
+  }
+
+  function addCueHere() {
+    if (!clip || uploadBusy) return;
+    const v = $("uploadPreviewVideo");
+    v.pause();
+    let at = v.currentTime;
+    const inside = uploadCues.find(c => at >= c.start && at < c.end);
+    if (inside) { if (at - inside.start > 0.5) inside.end = at; else at = inside.end; }
+    const next = uploadCues.find(c => c.start >= at);
+    const end = Math.min(at + 2.5, next ? next.start : Infinity, isFinite(v.duration) ? v.duration : Infinity);
+    if (end - at < 0.4) { showToast("ตรงนี้ไม่มีช่วงว่าง ให้พิมพ์ต่อในบรรทัดเดิม"); return; }
+    const cue = { text: "", start: at, end };
+    uploadCues.push(cue);
+    uploadCues.sort((a, b) => a.start - b.start);
+    showCues();
+    const box = $("uploadCueList").querySelector(`[data-cue-text="${uploadCues.indexOf(cue)}"]`);
+    if (box) box.focus();
+  }
+
+  function shiftCues(by) {
+    if (!clip || uploadBusy || !uploadCues.length) return;
+    const step = Math.max(by, -uploadCues[0].start);
+    uploadCues.forEach(c => { c.start += step; c.end += step; });
+    showCues();
+    captionsChanged();
+  }
+
+  // What was corrected: pairs of (meant, heard), plus words the recogniser never heard at all
+  function corrections(finalText, heard) {
+    if (!heard || sameWords(finalText, heard)) return null;
+    const want = tokenize(finalText), got = tokenize(heard);
+    const diff = lcsDiff(want, got);
+    if (!want.length || diff.matched / want.length < 0.4) return null; // a different talk, not a correction
+    const pairs = [];
+    let added = 0, run = { meant: [], heard: [] };
+    const flush = () => {
+      if (run.meant.length && run.heard.length) pairs.push({ meant: run.meant.join(" "), heard: run.heard.join(" ") });
+      added += Math.max(0, run.meant.length - run.heard.length);
+      run = { meant: [], heard: [] };
+    };
+    diff.ops.forEach(o => {
+      if (o.type === "ok") flush();
+      else (o.type === "miss" ? run.meant : run.heard).push(o.word);
+    });
+    flush();
+    return { pairs, added, ops: diff.ops, share: added / want.length };
+  }
+
+  function renderCorrections(fixes) {
+    $("flowHeard").style.display = fixes ? "" : "none";
+    if (!fixes) return;
+    const list = fixes.pairs.slice(0, 12);
+    $("flowHeard").innerHTML = `<strong>🗣️ คำที่คุณแก้จากที่ระบบได้ยิน</strong>
+      ${list.length ? `<ul>${list.map((p, i) => `<li><span class="en"><strong>${esc(p.meant)}</strong></span> ← ได้ยินว่า <span class="en">“${esc(p.heard)}”</span> <button type="button" class="speed-pill" data-meant="${i}">🔊 ฟัง</button></li>`).join("")}</ul>
+      <div>ถ้าคำไหนฟังเพี้ยนซ้ำ ๆ ลองฝึกออกเสียงคำนั้น แต่บางคำอาจเป็นระบบฟังผิดเอง</div>` : ""}
+      ${fixes.added > 3 && fixes.share > 0.08 ? `<div style="margin-top:6px;">⚠️ มีราว ${fixes.added} คำที่เพิ่มเข้ามาโดยระบบไม่ได้ยิน ถ้าไม่ได้พูดจริง ไม่ควรใส่ เพราะ captions จะไม่ตรงกับเสียง และผลวิเคราะห์จะดีเกินจริง</div>` : ""}`;
+    $("flowHeard").querySelectorAll("[data-meant]").forEach(b => b.addEventListener("click", () => speakSegments([{ sec: "", text: list[Number(b.dataset.meant)].meant }])));
+  }
+
+  $("btnUseAsCaptions").addEventListener("click", useTextAsCaptions);
+  $("transcriptBox").addEventListener("input", captionHint);
+  $("btnAddCue").addEventListener("click", addCueHere);
+  $("btnCueEarlier").addEventListener("click", () => shiftCues(-0.2));
+  $("btnCueLater").addEventListener("click", () => shiftCues(0.2));
+  $("btnReanalyze").addEventListener("click", () => {
+    if (uploadBusy) return;
+    runAnalysis();
+    showToast("วิเคราะห์จาก captions ล่าสุดแล้ว");
+    if ($("flowCard").style.display !== "none") $("flowCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("btnRetranscribe").addEventListener("click", () => {
+    if (!clip || uploadBusy) return;
+    if (captionsEdited() && !confirm("ถอดเสียงใหม่จะแทนที่ captions ที่แก้ไว้ ต้องการทำต่อไหมครับ?")) return;
+    transcribeClip();
+  });
+  ["btnDownloadVideo", "btnDownloadClean"].forEach(id => $(id).addEventListener("click", () => { if (clip) { clip.saved = true; clip.dirty = false; } }));
+
   async function handleUpload(file) {
     if (isRecording || finishTake || startPending || uploadBusy) return;
     closeUpload();
@@ -4293,8 +4600,6 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (camEnabled) stopCamera(false);
     stopTts();
     currentTake++; // results still arriving from an earlier recording must not overwrite this clip
-    const token = uploadToken;
-    const live = () => token === uploadToken;
     uploadName = (file.name || "video").replace(/\.[^.]+$/, "");
     $("uploadFileName").textContent = `${file.name || "วิดีโอ"} · ${formatBytes(file.size)}`;
     $("uploadPanel").style.display = "";
@@ -4305,15 +4610,27 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("transcriptBox").value = "";
     hideFlow();
     jobLocked = false;
+    heardText = null;
+    clip = { file, kind: "upload", audioOnly: false, saved: true, dirty: false };
+    const v = $("uploadPreviewVideo");
+    v.style.height = "";
+    uploadUrl = URL.createObjectURL(file);
+    v.src = uploadUrl;
+    await transcribeClip();
+  }
+
+  async function transcribeClip() {
+    const token = uploadToken;
+    const live = () => token === uploadToken;
+    const v = $("uploadPreviewVideo");
+    const file = clip.file;
+    v.pause();
     setUploadBusy(true);
-    uploadStatus("กำลังอ่านไฟล์วิดีโอ...", 2);
+    uploadStatus("กำลังอ่านไฟล์...", 2);
     try {
-      const v = $("uploadPreviewVideo");
-      uploadUrl = URL.createObjectURL(file);
-      v.src = uploadUrl;
       await waitVideoInfo(v);
       if (!live()) return;
-      if (!v.videoWidth) throw new Error("VIDEO");
+      if (!v.videoWidth && !clip.audioOnly) throw new Error("VIDEO");
       if (isFinite(v.duration) && v.duration > UPLOAD_MAX_SEC) throw new Error("LONG");
 
       let audio;
@@ -4354,12 +4671,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       stopAsrWorker(); // frees memory before the video is built; the download stays cached
       if (!words.some(w => /[a-z0-9]/i.test(w.text))) throw new Error("SILENT");
 
-      uploadCues = buildCues(words, v.videoHeight > v.videoWidth ? 46 : 72);
-      $("transcriptBox").value = words.map(w => w.text).join(" ");
-      renderCueEditor();
-      $("uploadCueBox").style.display = "";
-      showUploadCaption();
+      const again = uploadCues.length > 0;
+      uploadCues = buildCues(words, cueWidth());
+      heardText = words.map(w => w.text).join(" ");
+      $("transcriptBox").value = heardText;
+      showCues();
       setUploadBusy(false);
+      if (again) captionsChanged();
       uploadStatus("ถอดเสียงเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่างได้ แล้วกด “สร้างวิดีโอ MP4”");
       state.lastRecordingSec = Math.max(1, Math.round(duration));
       state.lastPauseCount = countLongPauses(rms);
@@ -4369,7 +4687,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (!live()) return;
       stopAsrWorker();
       setUploadBusy(false);
-      if (e.message === "VIDEO") $("uploadStage").style.display = "none";
+      if (e.message === "VIDEO") { $("uploadStage").style.display = "none"; clip = null; }
       if (!UPLOAD_ERRORS[e.message]) console.error(e);
       uploadStatus(UPLOAD_ERRORS[e.message] || UPLOAD_ERRORS.ASR);
     }
@@ -4497,12 +4815,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         const now = performance.now();
         if (rec && rec.state === "recording") {
           // compare against the exact frame being drawn where the browser can tell us; currentTime runs slightly ahead of it
-          const shown = v.requestVideoFrameCallback ? shownTime : v.currentTime;
+          const shown = v.requestVideoFrameCallback && v.videoWidth ? shownTime : v.currentTime;
           if (!v.paused && shown > 0.3 && shown !== lastShown && pictureDelays.length < 90) pictureDelays.push((now - startedAt) / 1000 - shown);
           lastShown = shown;
         }
         return cueAt(uploadCues, v.currentTime);
-      });
+      }, clip && clip.audioOnly ? $("practiceJobSelect").selectedIndex > 0 && chosenJob().job ? chosenJob().job.title : chosenJob().otherName || "Speaking practice" : undefined);
       burner.canvas.style.cssText = "width:100%;max-height:460px;object-fit:contain;display:block;";
       preview.style.display = "none";
       $("uploadCaption").style.display = "none";
@@ -4552,6 +4870,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       setUploadBusy(false);
       uploadStatus("สร้างวิดีโอเสร็จแล้ว ✓ ดูและดาวน์โหลดได้ด้านล่าง หากต้องการแก้ captions ให้แก้แล้วกดสร้างใหม่ได้");
       showVideoResult(blob, type, `${uploadName}-captions`);
+      if (clip) { clip.saved = false; clip.dirty = true; } // cleared by the download button
       $("videoPlaybackWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (e) {
       if (aborted) return;
@@ -4563,14 +4882,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
-  $("btnUploadVideo").addEventListener("click", () => { if (!askForJob()) $("uploadInput").click(); });
+  $("btnUploadVideo").addEventListener("click", () => { if (!askForJob() && okToDropClip()) $("uploadInput").click(); });
   $("uploadInput").addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = ""; // lets the same file be chosen again
     if (file) handleUpload(file);
   });
   $("btnRenderUpload").addEventListener("click", renderUpload);
-  $("btnCloseUpload").addEventListener("click", closeUpload);
+  $("btnCloseUpload").addEventListener("click", () => { if (okToDropClip()) closeUpload(); });
   ["timeupdate", "seeked"].forEach(ev => $("uploadPreviewVideo").addEventListener(ev, showUploadCaption));
 
   function tokenize(text) {
@@ -4655,7 +4974,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   function runAnalysis(sec = state.lastRecordingSec, pauses = state.lastPauseCount) {
-    const transcript = $("transcriptBox").value.trim();
+    const transcript = spokenText();
     const hyp = tokenize(transcript);
     matchJobToSpeech(transcript);
     const totalWords = hyp.length;
@@ -4707,7 +5026,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       $("diffBox").innerHTML = ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
     }
     $("diffContainer").style.display = ops ? "" : "none";
-    const review = showFlow({ mode: state.practiceSource, job, otherName, refText, transcript, ops, sec, pauses });
+    const fixes = corrections(transcript, heardText);
+    // Without a script, the corrected captions themselves are what the heard words are compared with
+    const ctx = { mode: state.practiceSource, job, otherName, refText, transcript, ops, sec, pauses, fixes };
+    if (!ops && fixes) { ctx.mode = "heard"; ctx.refText = transcript; ctx.ops = fixes.ops; matchNote = `แก้จากที่ระบบได้ยิน ${fixes.pairs.length} จุด`; }
+    const review = showFlow(ctx);
+    captionHint();
     $("kpiCoverage").textContent = review ? `${review.found} / 9` : "—";
     $("kpiCovSub").textContent = review ? matchNote : "ยังไม่มีข้อความที่พูด";
     buildGeneralChecks(lowerTxt, checkItems, job ? job.A : otherName);
@@ -5010,7 +5334,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const found = SLOTS.filter(s => slotGrade(s.key) !== "miss").length;
     const passed = SLOTS.filter(s => slotGrade(s.key) === "pass").length;
 
-    $("flowSub").textContent = "เทียบกับบททีละคำ ใช้ดูว่าตกหล่นตรงไหน ไม่ใช่คะแนน";
+    $("flowSub").textContent = mode === "heard" ? "captions ที่แก้แล้ว เทียบกับที่ระบบได้ยินตอนพูด" : "เทียบกับบททีละคำ ใช้ดูว่าตกหล่นตรงไหน ไม่ใช่คะแนน";
     $("flowMeta").innerHTML = `
       <span class="meta-tag">ส่วนที่พูดถึง <strong>${sections.filter(s => s.ok).length} / 4</strong></span>
       <span class="meta-tag">ช่องที่พบ <strong>${found} / 9</strong>${compare ? ` (ตรงทุกคำ ${passed})` : ""}</span>
@@ -5216,7 +5540,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("flowTitle").textContent = job ? job.title : otherName || "อาชีพอื่น";
     $("flowViewSeg").style.display = canCompare ? "" : "none";
     $("flowViewSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.flowView === flowView));
+    $("flowViewSeg").querySelector('[data-flow-view="compare"]').textContent = ctx.mode === "heard" ? "เทียบกับที่ระบบได้ยิน" : "เทียบกับบททีละคำ";
     renderFeedback(review);
+    renderCorrections(ctx.fixes);
     if (flowView === "compare") renderCompare(ctx.mode, job, ctx.refText, ctx.transcript, ctx.ops, otherName);
     else renderStructure(ctx, review);
     const list = [...$("flowList").querySelectorAll(".explain-item")];
@@ -5282,6 +5608,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     showToast("วิเคราะห์ข้อความเรียบร้อยแล้ว");
   });
   $("btnRecReset").addEventListener("click", () => {
+    if (!okToDropClip()) return;
     if (isRecording || finishTake) discardNextStop = true;
     stopRecording();
     currentTake++; // drop any file still being prepared
@@ -5289,6 +5616,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     state.lastRecordingSec = 0; state.lastPauseCount = 0;
     $("recClock").textContent = "00:00";
     $("transcriptBox").value = "";
+    heardText = null;
+    captionHint();
     updateCamCaption("");
     $("audioPlaybackWrap").style.display = "none";
     $("videoPlaybackWrap").style.display = "none";
