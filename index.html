@@ -1184,6 +1184,12 @@
     background: rgba(15, 23, 42, 0.8); color: #fff; padding: 5px 10px; text-align: center;
     font-weight: 600; font-size: 0.95rem; line-height: 1.4; pointer-events: none;
   }
+  #predictText { line-height: 1.9; }
+  #predictText p { margin: 0 0 10px; }
+  #predictText p:last-child { margin-bottom: 0; }
+  .predict-key { font-size: 0.72rem; letter-spacing: 0.04em; margin-right: 4px; }
+  .predict-key.what { color: var(--sec-what); } .predict-key.how { color: var(--sec-how); }
+  .predict-key.why { color: var(--sec-why); } .predict-key.end { color: var(--sec-end); }
   .coach-row { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 8px; background: #fff; font-size: 0.88rem; }
   .coach-line { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-bottom: 4px; line-height: 1.8; }
   .coach-line > .en { min-width: 0; flex: 1 1 220px; }
@@ -1413,6 +1419,71 @@
     .card { padding: 15px; }
     .cam-preview-wrap video { aspect-ratio: 4 / 3; }
   }
+  /* Folding rubric */
+  .rubric-fold { border: 1px solid var(--line); border-radius: 14px; padding: 0 12px; margin-bottom: 10px; background: var(--surface-soft); }
+  .rubric-fold > summary { cursor: pointer; padding: 13px 2px; font-weight: 700; font-size: 0.92rem; }
+  .rubric-fold > summary span { color: var(--primary-dark); }
+  .rubric-fold .rubric-group { padding: 10px 11px; margin-bottom: 9px; }
+  .rubric-group.is-off { opacity: 0.5; }
+  .off-topic { display: flex; gap: 8px; align-items: center; font-size: 0.84rem; margin: 0 2px 10px; cursor: pointer; min-height: 32px; }
+  .rubric-row { display: flex; gap: 10px; align-items: center; }
+  .rubric-toggle { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 3px 0; cursor: pointer; font: inherit; color: var(--ink); }
+  .rubric-name { display: block; font-weight: 700; font-size: 0.92rem; }
+  .rubric-now { display: block; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.5; margin-top: 2px; }
+  .rubric-step { display: flex; align-items: center; gap: 5px; flex: none; }
+  .rubric-step .rubric-score-badge { min-width: 62px; text-align: center; font-size: 0.86rem; padding: 4px 6px; }
+  .rubric-pm { width: 38px; height: 38px; border-radius: 11px; border: 1.5px solid var(--line-strong); background: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1; cursor: pointer; color: var(--ink); }
+  .rubric-pm:disabled { opacity: 0.35; cursor: default; }
+  .rubric-levels { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; }
+  .rubric-levels .r-opt { flex-direction: row; align-items: baseline; gap: 10px; padding: 9px 11px; font-family: inherit; }
+  .rubric-levels .r-opt .r-pt { min-width: 24px; flex: none; }
+  .rubric-levels .r-opt .r-desc { font-size: 0.82rem; line-height: 1.5; }
+
+  /* Guide */
+  body { padding-bottom: calc(var(--guide-h, 0px) + 14px); }
+  .toast { bottom: calc(var(--guide-h, 0px) + 20px); }
+  .mobile-inspector { bottom: calc(var(--guide-h, 0px) + 10px); }
+  .guide-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; display: flex; justify-content: center; pointer-events: none; padding: 0 8px env(safe-area-inset-bottom, 0px); }
+  .guide-inner { pointer-events: auto; width: 100%; max-width: 760px; background: #fff; border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 34px rgba(15,23,42,0.2); padding: 9px 15px 12px; }
+  .guide-top { display: flex; align-items: center; gap: 4px; }
+  .guide-phases { display: flex; gap: 5px; flex: 1; min-width: 0; flex-wrap: wrap; }
+  .gp { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--ink-muted); white-space: nowrap; }
+  .gp.now { background: var(--primary); color: #fff; }
+  .gp.past { background: var(--ok-soft); color: var(--ok); }
+  .guide-x { background: none; border: 0; font: inherit; font-size: 0.78rem; color: var(--ink-muted); cursor: pointer; padding: 7px 6px; white-space: nowrap; }
+  .guide-title { font-size: 1rem; line-height: 1.45; margin-top: 3px; }
+  .guide-good { color: var(--ok); font-size: 0.84rem; font-weight: 700; margin-right: 4px; }
+  .guide-text { font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft); margin-top: 1px; }
+  .guide-btns { display: flex; gap: 7px; margin-top: 8px; }
+  .guide-btns .btn { min-height: 40px; }
+  .guide-btns .btn-primary { margin-left: auto; }
+  .guide-spot { position: fixed; z-index: 80; pointer-events: none; border: 3px solid var(--primary); border-radius: 15px; box-shadow: 0 0 0 5px rgba(37,99,235,0.18); }
+  .guide-spot.dim { box-shadow: 0 0 0 5px rgba(255,255,255,0.65), 0 0 0 300vmax rgba(15,23,42,0.6); }
+  .guide-tag { position: absolute; left: 10px; bottom: calc(100% + 7px); background: var(--primary); color: #fff; font-weight: 700; font-size: 0.84rem; padding: 4px 12px; border-radius: 999px; white-space: nowrap; display: none; }
+  .guide-spot.dim .guide-tag { display: block; }
+  .guide-spot.tag-below .guide-tag { bottom: auto; top: calc(100% + 7px); }
+  .guide-fab { position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; border: 0; background: #0F172A; color: #fff; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 8px 22px rgba(15,23,42,0.28); }
+  .help-dot { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--primary); background: #fff; color: var(--primary-dark); font-weight: 800; font-size: 0.86rem; cursor: pointer; margin: 0 auto 0 6px; vertical-align: middle; flex: none; padding: 0; font-family: inherit; }
+  #sharedJobPicker h2, #studyJobTitle, #panel-cloze .script-head h3, #panel-exam .exam-grid > .card:first-child h3, #panel-practice .practice-grid h3, #panel-practice .step-label, #jobStep label, #flowTitle, #kpiTime, #rubricHeading { display: inline-block; }
+  .guide-sheet { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .guide-sheet.open { display: flex; }
+  .sheet-box { background: #fff; border-radius: 20px; width: 100%; max-width: 480px; max-height: 88vh; overflow: auto; padding: 22px; font-size: 0.93rem; line-height: 1.65; }
+  .sheet-box h2 { margin: 0 0 8px; font-size: 1.2rem; outline: none; }
+  .sheet-box p { margin: 0 0 9px; }
+  .sheet-box ol { margin: 0 0 11px; padding-left: 22px; }
+  .sheet-note { background: var(--ok-soft); border-radius: 12px; padding: 9px 12px; }
+  .sheet-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .sheet-buttons .btn { justify-content: center; min-height: 46px; white-space: normal; }
+  @media (max-width: 720px) {
+    body.is-typing .guide-bar, body.is-typing .guide-spot { display: none !important; }
+    .guide-inner { padding: 7px 12px 10px; }
+    .guide-text { font-size: 0.84rem; line-height: 1.5; }
+    .gp { font-size: 0.7rem; padding: 2px 6px; }
+    .guide-btns .btn { padding-left: 10px; padding-right: 10px; }
+    .rubric-row { flex-wrap: wrap; gap: 6px; }
+    .rubric-toggle { flex-basis: 100%; }
+    .rubric-pm { width: 44px; height: 44px; }
+  }
 </style>
 </head>
 <body>
@@ -1424,7 +1495,8 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v12</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v15</span>
+        <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -1844,13 +1916,16 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;font-size:1.05rem;">แบบประเมินตนเอง (ตามใบ Rubric 10 คะแนน)</h3>
-            <p style="margin:2px 0 0;font-size:0.79rem;color:var(--ink-muted);">คลิกเลือกคะแนนแต่ละด้านหลังฟังเสียงที่อัดไว้</p>
+            <h3 id="rubricHeading" style="margin:0;font-size:1.05rem;">แบบประเมินตนเอง (ตามใบ Rubric 10 คะแนน)</h3>
+            <p style="margin:2px 0 0;font-size:0.79rem;color:var(--ink-muted);">ฟังเสียงที่อัดไว้ แล้วกดแถบด้านล่างเพื่อเปิดให้คะแนน</p>
           </div>
           <span class="pill-meta pill-course">ฝั่งซ้ายใบให้คะแนน</span>
         </div>
 
-        <div id="rubricMount"></div>
+        <details class="rubric-fold" id="foldRubric">
+          <summary>ให้คะแนน 4 หัวข้อ · <span id="rubricSummary"></span></summary>
+          <div id="rubricMount"></div>
+        </details>
 
         <div style="border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--surface-soft);margin-top:8px;">
           <strong style="font-size:0.85rem;">Quick Check — Time &amp; Delivery (สังเกตเวลาและอาการติดขัด)</strong>
@@ -1907,6 +1982,16 @@
           </div>
           <div id="diffSource" style="font-size:0.8rem;color:var(--ink-soft);margin-bottom:6px;"></div>
           <div class="diff-box" id="diffBox"></div>
+          <div id="predictBox" style="display:none;margin-top:12px;">
+            <strong style="font-size:0.9rem;">🔮 ฉบับคาดการณ์: สิ่งที่คุณน่าจะตั้งใจพูด</strong>
+            <div style="font-size:0.78rem;color:var(--ink-muted);margin:3px 0 6px;">เดาจากเสียงที่ใกล้กันและรูปประโยคของหัวข้อนี้ คำที่ไฮไลต์คือคำที่ระบบเปลี่ยน ส่วนคำที่คุณเลือกใช้เองจะคงไว้</div>
+            <div class="diff-box en" id="predictText"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <button type="button" class="btn btn-sm" id="btnPredictSay">🔊 ฟังทั้งหมด / หยุด</button>
+              <button type="button" class="btn btn-sm" id="btnPredictCopy">คัดลอก</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnPredictUse" style="white-space:normal;">ฉันพูดแบบนี้จริง → ใช้ทั้งหมดเป็น captions</button>
+            </div>
+          </div>
           <details id="coachBox" open style="display:none;margin-top:12px;">
             <summary style="cursor:pointer;font-weight:700;font-size:0.9rem;">📝 ตรวจทีละประโยค <span id="coachCount"></span></summary>
             <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:4px;">ระบบตรวจจุดผิดที่พบบ่อยเท่านั้น อาจพลาดหรือแนะนำผิดได้ คุณเป็นคนตัดสินว่าจะใช้หรือไม่</div>
@@ -1966,6 +2051,12 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="guide-spot" id="guideSpot" style="display:none;" aria-hidden="true"><span class="guide-tag" id="guideTag"></span></div>
+<div class="guide-bar" id="guideBar" style="display:none;" role="region" aria-label="ผู้ช่วยนำทาง"><div class="guide-inner" id="guideInner" aria-live="polite"></div></div>
+<button type="button" class="guide-fab" id="guideFab" style="display:none;">❓ วิธีใช้</button>
+<div class="guide-sheet" id="guideSheet"><div class="sheet-box" id="sheetBox" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h2 id="sheetTitle" tabindex="-1"></h2><div id="sheetBody"></div><div class="sheet-buttons" id="sheetButtons"></div>
+</div></div>
 
 <script>
 (() => {
@@ -2233,37 +2324,127 @@
 
   const RUBRIC_CRITERIA = [
     {
-      id: "fluency", name: "Fluency & Delivery", max: 3,
-      opts: [
-        { pt: 0, desc: "ฟังตามยากมาก หยุดนาน ใช้คำติดปาก/พูดซ้ำบ่อย เชื่อมความไม่ดี" },
-        { pt: 1, desc: "หยุดชะงักบ่อยจากคำติดปาก การหยุด พูดซ้ำ เชื่อมความอ่อน" },
-        { pt: 2, desc: "โดยรวมคล่อง มีติดขัด หยุด หรือเชื่อมความสะดุดเล็กน้อย" },
-        { pt: 3, desc: "คล่อง เป็นลำดับ หยุดเป็นธรรมชาติ พูดซ้ำน้อย ใช้คำเชื่อมดี" }
+      "id": "fluency",
+      "name": "Fluency &amp; Delivery",
+      "max": 3,
+      "opts": [
+        {
+          "pt": 0,
+          "desc": "ฟังตามยากมาก มีคำติดปาก หยุดนาน พูดซ้ำบ่อย และเชื่อมความไม่ดี"
+        },
+        {
+          "pt": 0.5,
+          "desc": "ยังสะดุดมาก แต่เริ่มฟังตามได้เป็นบางช่วง"
+        },
+        {
+          "pt": 1,
+          "desc": "สะดุดบ่อยจากคำติดปาก การหยุด การพูดซ้ำ และเชื่อมความคิดได้อ่อน"
+        },
+        {
+          "pt": 1.5,
+          "desc": "พูดต่อเนื่องได้หลายช่วง แต่ยังสะดุดบ่อยเกินกว่าจะเรียกว่าคล่อง"
+        },
+        {
+          "pt": 2,
+          "desc": "โดยรวมคล่อง มีคำติดปาก หยุด พูดซ้ำ หรือเชื่อมความสะดุดบ้าง"
+        },
+        {
+          "pt": 2.5,
+          "desc": "คล่องเกือบตลอดและเรียงลำดับดี เหลือสะดุดหรือขาดคำเชื่อมเล็กน้อย"
+        },
+        {
+          "pt": 3,
+          "desc": "คล่อง เป็นลำดับ หยุดเป็นธรรมชาติ พูดซ้ำน้อย ใช้คำเชื่อมได้ดี"
+        }
       ]
     },
     {
-      id: "accuracy", name: "Overall Accuracy", max: 3,
-      opts: [
-        { pt: 0, desc: "ผิดบ่อยจนกระทบความเข้าใจมาก (Ex. Yesterday, I will to go...)" },
-        { pt: 1, desc: "ผิดบ่อยแต่ยังเข้าใจได้ (Ex. Yesterday, I go to the hospital.)" },
-        { pt: 2, desc: "ผิดบางจุด กระทบความเข้าใจเล็กน้อย (Ex. I wented to hospital.)" },
-        { pt: 3, desc: "ผิดน้อยมาก ไม่กระทบความเข้าใจ (Ex. Yesterday, I went to hospital.)" }
+      "id": "accuracy",
+      "name": "Overall Accuracy",
+      "max": 3,
+      "opts": [
+        {
+          "pt": 0,
+          "desc": "ผิดบ่อยจนเข้าใจยากมาก เช่น Yesterday, I will to go to the hospital."
+        },
+        {
+          "pt": 0.5,
+          "desc": "ผิดบ่อย แต่พอเดาความหมายได้บางประโยค"
+        },
+        {
+          "pt": 1,
+          "desc": "ผิดบ่อย แต่ยังเข้าใจได้ เช่น Yesterday, I go to the hospital."
+        },
+        {
+          "pt": 1.5,
+          "desc": "ผิดน้อยลง มีหลายประโยคที่ถูก แต่ยังผิดซ้ำในจุดเดิม"
+        },
+        {
+          "pt": 2,
+          "desc": "ผิดบางจุด กระทบความเข้าใจเล็กน้อย เช่น Yesterday, I wented to hospital."
+        },
+        {
+          "pt": 2.5,
+          "desc": "ส่วนใหญ่ถูกต้อง ผิดไม่กี่จุด แต่ยังมากกว่าระดับ 3"
+        },
+        {
+          "pt": 3,
+          "desc": "ผิดน้อยมาก ไม่กระทบความเข้าใจ เช่น Yesterday, I went to hospital."
+        }
       ]
     },
     {
-      id: "pronunciation", name: "Pronunciation", max: 2,
-      opts: [
-        { pt: 0, desc: "ออกเสียงไม่ชัดจนฟังไม่เข้าใจ" },
-        { pt: 1, desc: "ส่วนใหญ่ชัดและเป็นธรรมชาติ มีผิดบางคำ" },
-        { pt: 2, desc: "ออกเสียงชัด เป็นธรรมชาติ เข้าใจได้สม่ำเสมอ" }
+      "id": "pronunciation",
+      "name": "Pronunciation",
+      "max": 2,
+      "opts": [
+        {
+          "pt": 0,
+          "desc": "ออกเสียงไม่ชัด ฟังไม่เข้าใจ"
+        },
+        {
+          "pt": 0.5,
+          "desc": "ฟังออกบางคำหรือบางประโยค แต่ส่วนใหญ่ยังไม่ชัด"
+        },
+        {
+          "pt": 1,
+          "desc": "ส่วนใหญ่ชัดและเป็นธรรมชาติ ออกเสียงผิดบางคำ"
+        },
+        {
+          "pt": 1.5,
+          "desc": "ชัดเกือบตลอด ผิดเพียงไม่กี่คำ แต่ยังไม่สม่ำเสมอ"
+        },
+        {
+          "pt": 2,
+          "desc": "ชัด เป็นธรรมชาติ และเข้าใจได้สม่ำเสมอ"
+        }
       ]
     },
     {
-      id: "content", name: "Content", max: 2,
-      opts: [
-        { pt: 0, desc: "ไม่กล่าวถึงองค์ประกอบที่กำหนดเลย" },
-        { pt: 1, desc: "ครบไม่เกินครึ่ง หรือครบแต่ไม่มีตัวอย่างเจาะจง" },
-        { pt: 2, desc: "ครบ WHAT / HOW / WHY พร้อมตัวอย่างเกี่ยวข้องและเจาะจง" }
+      "id": "content",
+      "name": "Content",
+      "max": 2,
+      "opts": [
+        {
+          "pt": 0,
+          "desc": "ไม่มีองค์ประกอบที่กำหนดเลย"
+        },
+        {
+          "pt": 0.5,
+          "desc": "แตะองค์ประกอบบ้าง แต่ยังไม่ชัดหรือไม่สมบูรณ์"
+        },
+        {
+          "pt": 1,
+          "desc": "มีไม่เกินครึ่งของที่กำหนด หรือ ครบแต่ไม่มีตัวอย่างที่เกี่ยวข้องและเจาะจง"
+        },
+        {
+          "pt": 1.5,
+          "desc": "มีเกินครึ่งแต่ยังไม่ครบ หรือ ครบแล้ว แต่ตัวอย่างยังไม่เจาะจงพอ"
+        },
+        {
+          "pt": 2,
+          "desc": "ครบทุกองค์ประกอบ พร้อมตัวอย่างที่เกี่ยวข้องและเจาะจง"
+        }
       ]
     }
   ];
@@ -2292,7 +2473,8 @@
     practicePeekHidden: false,
     lastRecordingSec: 0,
     lastPauseCount: 0,
-    rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }
+    rubric: { fluency: null, accuracy: null, pronunciation: null, content: null },
+    offTopic: false
   };
 
   // Helpers
@@ -3655,6 +3837,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       }
       $("recStatusMsg").textContent = reason;
       showToast("เปิดกล้องไม่สำเร็จ");
+      permissionHelp("cam", err && err.name);
       return;
     }
 
@@ -3841,6 +4024,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       } catch (err) {
         $("recStatusMsg").textContent = "ไม่สามารถเข้าถึงไมโครโฟนได้ (อาจถูกบล็อกหรือไม่มีไมค์) — กรุณาอนุญาตไมค์ในเบราว์เซอร์ หรือลองวางข้อความในช่องด้านล่างเพื่อวิเคราะห์";
         showToast("เข้าถึงไมโครโฟนไม่สำเร็จ");
+        permissionHelp("mic", err && err.name);
         return;
       }
     } else {
@@ -4305,7 +4489,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         return;
       }
       const breakHere = cur && (
-        cur.text.length + 1 + w.text.length > maxChars ||
+        (cur.text.length + 1 + w.text.length > maxChars && !(cur.text.length < maxChars + 14 && words.slice(i, i + 2).some(x => /[.?!]$/.test(x.text)))) ||
+        (!bare && cur.text.length > 34 && /^(?:in fact|so |but |because |finally|next |to reply|for example)/i.test(`${w.text} ${words[i + 1] ? words[i + 1].text : ""} `)) ||
         w.start - cur.end > 0.9 ||
         (bare && (cur.text.length > 24 || owed) && starts(i)) ||
         (/[.?!]$/.test(cur.text) && cur.text.length > 6));
@@ -5086,6 +5271,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       [/\bmany (information|advice|equipment|knowledge|homework|software|feedback|money|furniture)\b/gi, "a lot of $1", "คำนามนับไม่ได้ ใช้ a lot of"],
       [/\bhuman feeling\b(?!s)/gi, "human feelings", "หมายถึงความรู้สึกหลายอย่าง ใช้ feelings"],
       // --- verbs after to / modals
+      [new RegExp(`\\b(?:do|does|did|be|is|are) (${MODAL})\\b`, "gi"), "$1", "ไม่ใช้ do / is หน้า can / cannot / will"],
       [new RegExp(`\\bto (${MODAL})\\b`, "gi"), "$1", "ไม่ใช้ to หน้า can / cannot / will"],
       [new RegExp(`\\b(${MODAL}) to (?=([a-z]+)\\b)`, "gi"), (m, a, b) => VERBS.has(low(b)) || low(b) === "be" ? `${a} ` : null, "หลัง can / must / will ไม่ต้องมี to"],
       [new RegExp(`\\b(${MODAL})( not| always| also| still| never| often)? ([a-z]+)\\b`, "gi"), (m, a, mid, v) => { const b = !VERBS.has(low(v)) && base(v); return b ? `${a}${mid || ""} ${b}` : null; }, "หลัง will / can / must ใช้กริยารูปเดิม"],
@@ -5146,9 +5332,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     return parts.join("");
   }
 
-  function checkSentence(sentence, job) {
+  function checkSentence(sentence, job, patterns) {
     const notes = [];
-    let text = fixJobName(sentence.trim(), job, notes);
+    let text = sentence.trim();
+    const guess = patterns && predictSentence(text, patterns);
+    if (guess) { text = guess.text; notes.push(...guess.notes); }
+    text = fixJobName(text, job, notes);
     sentenceRules(job).forEach(([rx, to, why, hear]) => {
       text = text.replace(rx, (...a) => {
         const m = a[0];
@@ -5165,19 +5354,24 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   // Live transcripts come without punctuation: cut at signal words, the way the captions do
   function toSentences(text) {
-    const marked = text.match(/[.?!]/) ? splitSentences(text) : null;
-    if (marked && marked.every(s => tokenize(s).length <= 30)) return marked;
+    const flat = text.replace(/\s+/g, " ").trim();
     const signal = /^(?:next(?! (?:ten|10|few|years?|decade))|so|but|then|finally|however|thank you|in fact|for example|for instance|they (?:will|often|are|play|have|can|help)|there will|their|that (?:means?|main)|one (?:\w+ )?reason|because of)\b/i;
-    const words = text.split(/\s+/).filter(Boolean);
+    const hold = /^(?:that|and|or|when|if|because|think|believe|reason|is|so|but|next|then|finally|because of|who|of|to|the)$/i;
+    const punctuated = /[.?!]/.test(flat);
     const out = [];
     let cur = [];
+    const close = () => { if (cur.length) out.push(cur.join(" ")); cur = []; };
+    const words = flat.split(" ").filter(Boolean);
     words.forEach((w, i) => {
+      const last = cur.length ? cur[cur.length - 1].replace(/[,;]$/, "") : "";
+      // written sentences are trusted unless they run on: then only the strongest openers may cut
       const lead = `${w} ${words.slice(i + 1, i + 3).join(" ")}`;
-      if (cur.length >= 4 && signal.test(lead) && !/^(?:that|and|or|when|if|because|think|believe|reason|is|so|but|next|then|finally|because of)$/i.test(cur[cur.length - 1])) { out.push(cur.join(" ")); cur = []; }
+      const opener = punctuated ? /^(?:in fact|finally|next(?! (?:ten|10|few|years?))|thank you|for example|so (?!that\b)|but )/i.test(lead) && cur.length >= 6 : signal.test(lead) && cur.length >= 4;
+      if (opener && !hold.test(last)) close();
       cur.push(w);
-      if (/[.?!]$/.test(w)) { out.push(cur.join(" ")); cur = []; }
+      if (/[.?!]$/.test(w)) close();
     });
-    if (cur.length) out.push(cur.join(" "));
+    close();
     return out;
   }
 
@@ -5186,7 +5380,124 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     let t = s.trim().replace(/\bi('m|'ll|'ve)?\b/g, (m, x) => "I" + (x || ""));
     t = t.replace(/^(first of all|first|next|then|finally|for example|for instance|in fact|however|so)\b,?\s+(?!on\b|that\b)/i, (m, w) => `${w}, `);
     t = t.charAt(0).toUpperCase() + t.slice(1);
+    t = t.replace(/[,;:]+$/, "");
     return /[.?!]$/.test(t) ? t : t + (/^(?:then, )?why\b/i.test(t) ? "?" : ".");
+  }
+
+  // ===== GUESSING THE SENTENCE THAT WAS MEANT =====
+  // A recogniser writes down what it thinks it heard: "customers of it engines". The words are real, so no grammar rule
+  // objects. What gives it away is that the rest of the sentence is a known sentence of this topic. So each sentence is
+  // matched against the topic's sentence patterns; where the match is strong, the odd part is replaced if it SOUNDS like
+  // the pattern's words or is leftover small words. Different ideas in the learner's own words are always kept.
+  const SMALL_WORDS = new Set("a an the to of it is are be do does did what there they their this that and in on for so but will not".split(" "));
+
+  // ordinary words a speaker may pick on purpose; never treated as noise
+  const COMMON_WORDS = new Set(("daily money future past world home online nice free less least most much few some any every each other another first second last next early late soon later now today tomorrow always never sometimes usually really very quite too also just only even maybe " +
+    "health food water music sport game news media internet energy power safety quality price cost profit income stress health skill experience knowledge information advice love trust care respect kindness emotion heart mind body voice face hand eye " +
+    "cheap expensive cheaper faster better best worse safe dangerous healthy strong weak clear dark light warm cold hot long short high low full empty special normal popular modern traditional global international foreign rich poor happy sad tired friendly polite kind careful quick slow perfect wrong correct true false possible impossible necessary personal public private social economic medical legal technical creative hundred thousand twenty thirty five six seven eight nine").split(" "));
+
+  function soundKey(text) {
+    return text.toLowerCase().replace(/[^a-z]/g, "")
+      .replace(/ph/g, "f").replace(/gh/g, "").replace(/ck/g, "k").replace(/x/g, "ks").replace(/c(?=[eiy])/g, "s").replace(/c(?!h)/g, "k")
+      .replace(/z/g, "s").replace(/g(?=[ei])/g, "j").replace(/[aeiouyw]+/g, "a").replace(/(.)\1+/g, "$1");
+  }
+  function soundsLike(a, b) {
+    const sim = (x, y) => x.length || y.length ? 1 - editDistance(x, y) / Math.max(x.length, y.length) : 0;
+    const flat = (t) => t.toLowerCase().replace(/[^a-z]/g, "");
+    return Math.max(sim(flat(a), flat(b)), sim(soundKey(a), soundKey(b)));
+  }
+
+  function topicPatterns(job, otherName) {
+    const src = { A: "\u0001A\u0001" };
+    for (let i = 1; i <= 8; i++) src["s" + i] = `\u0001${i}\u0001`;
+    const text = buildSectionsText(src);
+    return FLOW_SECTIONS.flatMap(s => splitSentences(text[s.key])).map(line => {
+      const words = [];
+      line.split("\u0001").forEach((part, i) => {
+        const slot = i % 2 ? part : null;
+        const value = !slot ? part : job ? slotValue(job, slot) : slot === "A" ? otherName || "" : "";
+        if (!slot && /^\s*,/.test(value) && words.length) words[words.length - 1].comma = true;
+        const raw = plainWords(value).filter(w => /[A-Za-z0-9]/.test(w));
+        const list = raw.map(w => w.replace(/[.,?!]/g, ""));
+        if (slot && !list.length) { if (words.length) words[words.length - 1].gapAfter = true; }
+        list.forEach((w, k) => words.push({ w, slot, comma: raw[k].endsWith(",") }));
+      });
+      return words;
+    });
+  }
+
+  function predictSentence(said, patterns) {
+    const heard = plainWords(said), keys = heard.map(w => tokenize(w).join(" "));
+    if (heard.length < 4) return null;
+    let best = null;
+    patterns.forEach(pattern => {
+      const ops = lcsDiff(pattern.map(p => tokenize(p.w).join(" ")), keys).ops;
+      // group into matched words and runs of difference
+      const runs = [];
+      let i = 0, j = 0, run = null;
+      ops.forEach(o => {
+        if (o.type === "ok") { run = null; runs.push({ ok: true, p: [i++], h: [j++] }); return; }
+        if (!run) { run = { ok: false, p: [], h: [], at: i }; runs.push(run); }
+        if (o.type === "miss") run.p.push(i++); else run.h.push(j++);
+      });
+      let frame = 0, frameHit = 0, exact = 0;
+      pattern.forEach(p => { if (!p.slot) frame++; });
+      runs.forEach(r => {
+        if (r.ok) { exact++; if (!pattern[r.p[0]].slot) frameHit++; return; }
+        r.want = r.p.map(k => pattern[k].w).join(" ");
+        r.got = r.h.map(k => heard[k]).join(" ");
+        r.like = r.p.length && r.h.length ? soundsLike(r.want, r.got) : 0;
+        frameHit += r.p.filter(k => !pattern[k].slot).length * (r.like >= 0.4 ? r.like : 0);
+      });
+      const score = frameHit / frame;
+      const whole = exact / Math.max(pattern.length, heard.length);
+      const rank = score + whole;
+      if (frame >= 4 && score >= 0.6 && exact >= 3 && (!best || rank > best.rank)) best = { runs, pattern, score, whole, rank };
+    });
+    if (!best) return null;
+    const { runs, pattern, score, whole } = best;
+    const strong = Math.max(score, whole) >= 0.7;
+    const out = [], notes = [];
+    const determiner = /^(?:the|this|that|a|an|their|these|those|my|our)$/i;
+    const slotHit = {};
+    pattern.forEach(p => { if (p.slot) (slotHit[p.slot] = slotHit[p.slot] || { all: 0, hit: 0 }).all++; });
+    runs.forEach(r => { if (r.ok && pattern[r.p[0]].slot) slotHit[pattern[r.p[0]].slot].hit++; });
+    // A heard word that is itself a common word of these talks is a choice, not noise, unless it sounds like the pattern's word
+    const chosen = (got, want) => got.some(w => {
+      const x = tokenize(w).join(" ");
+      return !SMALL_WORDS.has(x) && (COMMON_WORDS.has(x) || NOUNS.has(x) || PLURALS.has(x) || VERBS.has(x) || S_TO_BASE.has(x) || new RegExp(`^${DESCRIBERS}$`).test(x))
+        && !want.some(y => soundsLike(x, y) >= 0.6);
+    });
+    const comma = (word, p) => p.comma && !/[.,?!]$/.test(word) ? word + "," : word;
+    runs.forEach(r => {
+      if (r.ok) {
+        const p = pattern[r.p[0]], w = heard[r.h[0]];
+        out.push(comma(r.h[0] > 0 && /^[A-Z][a-z]/.test(w) && /^[a-z]/.test(p.w) ? w.toLowerCase() : w, p));
+        return;
+      }
+      const got = r.h.map(k => heard[k]);
+      const inSlot = r.p.some(k => pattern[k].slot) || (r.at > 0 && pattern[r.at - 1] && pattern[r.at - 1].gapAfter);
+      const allSmall = (list) => list.length > 0 && list.every(w => SMALL_WORDS.has(tokenize(w).join(" ")));
+      let take = false;
+      if (r.p.length && r.h.length) {
+        const want = r.p.map(k => pattern[k].w);
+        const slot = r.p.map(k => pattern[k].slot).find(Boolean);
+        const slotKnown = !slot || slotHit[slot].hit / slotHit[slot].all >= 0.5 || (r.like >= 0.45 && r.p.length === slotHit[slot].all && want.some(w => got.some(g => soundsLike(g, w) >= 0.7)));
+        const swap = got.length === 1 && want.length === 1 && determiner.test(got[0]) && determiner.test(want[0]);
+        take = !swap && slotKnown && !chosen(got, want) && (r.like >= (inSlot ? 0.45 : 0.4) || (strong && !inSlot && allSmall(got)));
+      }
+      else if (r.h.length) take = strong && !inSlot && r.h.length <= 2 && allSmall(got) && r.h[0] > 0;      // stray small word
+      else take = strong && !inSlot && r.p.length <= 2 && allSmall(r.p.map(k => pattern[k].w));                // dropped small word
+      if (!take) { out.push(...got); return; }
+      const want = r.p.map((k, n) => n < r.p.length - 1 ? comma(pattern[k].w, pattern[k]) : pattern[k].w);
+      const tail = (got.length && /[.,?!]+$/.exec(got[got.length - 1]) || [""])[0];
+      if (want.length) want[want.length - 1] = tail ? want[want.length - 1] + tail : comma(want[want.length - 1], pattern[r.p[r.p.length - 1]]); else if (tail && out.length) out[out.length - 1] += tail;
+      if (want.length && got.length && /^[A-Z][a-z]/.test(got[0]) && r.h[0] === 0) want[0] = want[0].charAt(0).toUpperCase() + want[0].slice(1);
+      if (want.length && r.h[0] !== 0 && !/^(?:AI|HR|I)\b/.test(want[0]) && out.length) want[0] = want[0].charAt(0).toLowerCase() + want[0].slice(1);
+      out.push(...want);
+      notes.push({ from: got.join(" ").replace(/[.,?!]+$/, "") || "(ไม่ได้ยิน)", to: want.join(" ").replace(/[.,?!]+$/, "") || "(ตัดออก)", why: "เสียงใกล้กัน และเข้ากับรูปประโยคของหัวข้อนี้", hear: true });
+    });
+    return notes.length ? { text: out.join(" "), notes } : null;
   }
 
   // ===== "WHAT YOU SAID" AGAINST "A CORRECT SENTENCE" =====
@@ -5215,9 +5526,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
-  function coachTalk(transcript, job) {
+  function coachTalk(transcript, job, otherName) {
+    const patterns = topicPatterns(job, otherName);
     return toSentences(transcript).map(said => {
-      const checked = checkSentence(said, job);
+      const checked = checkSentence(said, job, patterns);
       const has = (w) => new RegExp(`(^|[^a-z'])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z']|$)`, "i").test(said);
       const maybe = altSeen.filter(x => has(x.heard) && !has(x.maybe)).slice(0, 4);
       return { said, better: checked.text, notes: checked.notes, maybe };
@@ -5244,7 +5556,38 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (clip && uploadCues.length) useTextAsCaptions(); else { runAnalysis(); showToast("แก้ข้อความแล้ว"); }
   }
 
+  // The whole talk as it was most likely meant, in paragraphs, with every guessed or corrected word marked
+  function renderPrediction(rows) {
+    const box = $("predictBox");
+    const changed = rows ? rows.filter(r => r.notes.length).length : 0;
+    box.style.display = changed ? "" : "none";
+    if (!changed) return;
+    const lines = rows.map(r => coachChoice.get(r.said) === "said" ? tidySentence(r.said) : tidySentence(r.better));
+    const full = lines.join(" ");
+    const parts = splitTalk(full);
+    let at = 0;
+    const groups = { what: [], how: [], why: [], end: [] };
+    rows.forEach((r, i) => {
+      const mid = at + lines[i].length / 2;
+      const part = parts.find(p => mid >= p.from && mid < p.to) || parts[0];
+      groups[part.key].push(coachChoice.get(r.said) === "said" || !r.notes.length ? esc(lines[i]) : markDiff(r.said, lines[i], "tok-ok"));
+      at += lines[i].length + 1;
+    });
+    const paragraphs = FLOW_SECTIONS.filter(s => groups[s.key].length);
+    $("predictText").innerHTML = paragraphs.map(s => `<p><strong class="predict-key ${s.key}">${s.title}</strong> ${groups[s.key].join(" ")}</p>`).join("");
+    const plain = () => parts.filter(p => p.to > p.from).map(p => full.slice(p.from, p.to).trim()).join("\n\n");
+    $("btnPredictSay").onclick = () => state.ttsPlaying ? stopTts() : speakSegments([{ sec: "", text: full }]);
+    $("btnPredictCopy").onclick = () => copyText(plain(), "คัดลอกข้อความแล้ว");
+    $("btnPredictUse").onclick = () => {
+      if (uploadBusy) return;
+      if (!confirm("ใช้เฉพาะเมื่อคุณพูดแบบนี้จริงแต่ระบบฟังผิด ถ้าบางประโยคพูดผิดเอง ให้กด “เก็บไว้ฝึก” ที่ประโยคนั้นก่อน ต้องการใช้ทั้งหมดไหมครับ?")) return;
+      $("transcriptBox").value = full;
+      if (clip && uploadCues.length) useTextAsCaptions(); else { runAnalysis(); showToast("แก้ข้อความแล้ว"); }
+    };
+  }
+
   function renderCoach(rows) {
+    renderPrediction(rows);
     const box = $("coachBox");
     if (!rows || !rows.length) { box.style.display = "none"; return; }
     box.style.display = "";
@@ -5255,11 +5598,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("coachList").innerHTML = open.map((r, i) => `
       <div class="coach-row">
         <div class="coach-line"><span class="coach-tag">ที่ระบบได้ยิน</span><span class="en">${r.notes.length ? markDiff(r.said, r.better, "tok-miss") : esc(r.said)}</span></div>
-        ${r.notes.length ? `<div class="coach-line"><span class="coach-tag good">ประโยคที่แนะนำ</span><span class="en">${markDiff(r.said, pretty(r), "tok-ok")} <button type="button" class="speed-pill" data-coach-say="${i}">🔊 ฟัง</button></span></div>
-        <ul class="coach-why">${r.notes.map(n => `<li><span class="en">${esc(n.from)} → <strong>${esc(n.to)}</strong></span> · ${esc(n.why)}</li>`).join("")}</ul>` : ""}
+        ${r.notes.length ? `<div class="coach-line"><span class="coach-tag good">น่าจะเป็น</span><span class="en">${markDiff(r.said, pretty(r), "tok-ok")} <button type="button" class="speed-pill" data-coach-say="${i}">🔊 ฟัง</button></span></div>
+        <ul class="coach-why">${r.notes.map(n => `<li>${n.hear ? "👂" : "✏️"} <span class="en">${esc(n.from)} → <strong>${esc(n.to)}</strong></span> · ${esc(n.why)}</li>`).join("")}</ul>` : ""}
         ${r.maybe.length ? `<div class="coach-maybe">คำที่เป็นไปได้: ${r.maybe.map((m, k) => `<button type="button" class="speed-pill en" data-coach-maybe="${i}:${k}" title="กดถ้าคุณพูดคำนี้">${esc(m.heard)} → ${esc(m.maybe)}</button>`).join(" ")}</div>` : ""}
         ${r.notes.length ? `<div class="coach-act">
-          <button type="button" class="btn btn-sm" data-coach-fix="${i}">ฉันพูดตามประโยคแนะนำ ระบบฟังผิด → แก้ captions</button>
+          <button type="button" class="btn btn-sm" data-coach-fix="${i}">ฉันพูดแบบนี้จริง ระบบฟังผิด → แก้ captions</button>
           <button type="button" class="btn btn-sm" data-coach-keep="${i}">ฉันพูดผิดเอง → เก็บไว้ฝึก</button>
         </div>` : ""}
       </div>`).join("") + (kept.length ? `
@@ -5280,14 +5623,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   function diffLabels(scripted) {
-    $("diffTitle").textContent = scripted ? "เทียบคำต่อคำกับบท (ไม่จำเป็นต้องตรงทุกคำ)" : "เทียบที่พูดกับประโยคที่แนะนำ";
+    $("diffTitle").textContent = scripted ? "เทียบคำต่อคำกับบท (ไม่จำเป็นต้องตรงทุกคำ)" : "เทียบที่ระบบได้ยินกับสิ่งที่น่าจะตั้งใจพูด";
     $("legendOk").textContent = scripted ? "ตรงบท" : "ใช้ได้แล้ว";
     $("legendMiss").textContent = scripted ? "ตกหล่น" : "ควรแก้";
-    $("legendExtra").textContent = scripted ? "พูดเพิ่ม" : "คำที่แนะนำ";
+    $("legendExtra").textContent = scripted ? "พูดเพิ่ม" : "น่าจะเป็น";
   }
 
   function clearDiff(note) {
-    if ($("coachBox")) $("coachBox").style.display = "none";
+    ["coachBox", "predictBox"].forEach(id => { if ($(id)) $(id).style.display = "none"; });
     $("diffSource").textContent = "";
     $("diffBox").innerHTML = `<span style="color:var(--ink-muted);font-size:0.84rem;font-family:'IBM Plex Sans Thai',sans-serif;">${note || "พูด อัปโหลดวิดีโอ หรือวางข้อความแล้วกดวิเคราะห์ ผลเทียบจะขึ้นที่นี่"}</span>`;
   }
@@ -5340,7 +5683,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const own = state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "";
     const against = own ? { kind: "custom", text: own, name: "บทของคุณเอง" }
       : job && state.practiceSource === "app" ? { kind: "app", text: buildFullText(job), name: `บท ${job.title} ในแอป` } : null;
-    const rows = hyp.length ? coachTalk(transcript, job) : [];
+    const rows = hyp.length ? coachTalk(transcript, job, otherName) : [];
     const better = rows.map(x => x.better).join(" ");
     const issues = rows.filter(x => x.notes.length).length;
     let ops = null, matchNote = "จาก 9 ประเด็นของโครงเรื่อง";
@@ -5895,7 +6238,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   // Open or closed is the learner's choice and is remembered on this device
   const FOLD_KEY = "unit2_speaking_folds_v1";
-  const foldIds = ["foldGood", "foldFix", "foldTables"];
+  const foldIds = ["foldGood", "foldFix", "foldTables", "foldRubric"];
   try {
     const saved = JSON.parse(localStorage.getItem(FOLD_KEY) || "{}");
     foldIds.forEach(id => { if (id in saved) $(id).open = Boolean(saved[id]); });
@@ -5986,44 +6329,73 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   });
 
   // ===== SELF RUBRIC =====
-  function renderRubric() {
-    $("rubricMount").innerHTML = RUBRIC_CRITERIA.map(c => `
-      <div class="rubric-group">
-        <div class="rubric-head">
-          <strong>${c.name} (เต็ม ${c.max})</strong>
-          <span class="rubric-score-badge" id="rb-${c.id}">${state.rubric[c.id] === null ? "-" : state.rubric[c.id]} / ${c.max}</span>
-        </div>
-        <div class="rubric-opts ${c.opts.length === 3 ? "cols-3" : ""}">
-          ${c.opts.map(o => `
-            <button type="button" class="r-opt ${state.rubric[c.id] === o.pt ? "selected" : ""}" data-crit="${c.id}" data-pt="${o.pt}">
-              <span class="r-pt">${o.pt} คะแนน</span>
-              <span class="r-desc">${esc(o.desc)}</span>
-            </button>
-          `).join("")}
-        </div>
-      </div>
-    `).join("");
+  function rubricScored() { return RUBRIC_CRITERIA.filter(c => state.rubric[c.id] !== null).length; }
+  function rubricSum() { return state.offTopic ? 1 : RUBRIC_CRITERIA.reduce((a, c) => a + (state.rubric[c.id] ?? 0), 0); }
+  let rubricOpen = null; // one criterion unfolded at a time
 
-    $("rubricMount").querySelectorAll(".r-opt").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.rubric[btn.dataset.crit] = Number(btn.dataset.pt);
-        renderRubric();
-        updateRubricTotal();
-      });
-    });
+  function renderRubric() {
+    const off = Boolean(state.offTopic);
+    const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.rk : null;
+    $("rubricMount").innerHTML = `<label class="off-topic"><input type="checkbox" id="chkOffTopic" data-rk="off" ${off ? "checked" : ""}> <span>นอกเรื่องแต่พยายามพูด: ได้ 1 จาก 10 คะแนน</span></label>` +
+      RUBRIC_CRITERIA.map(c => {
+        const pt = state.rubric[c.id], open = rubricOpen === c.id && !off;
+        const now = c.opts.find(o => o.pt === pt);
+        return `
+      <div class="rubric-group ${off ? "is-off" : ""}">
+        <div class="rubric-row">
+          <button type="button" class="rubric-toggle" data-rk="t-${c.id}" data-open="${c.id}" aria-expanded="${open}" ${off ? "disabled" : ""}>
+            <span class="rubric-name"><span class="rubric-arrow" aria-hidden="true">${open ? "▾" : "▸"}</span> ${c.name}</span>
+            <span class="rubric-now">${now ? esc(now.desc) : "ยังไม่ให้คะแนน · กดที่นี่เพื่ออ่านเกณฑ์"}</span>
+          </button>
+          <div class="rubric-step">
+            <button type="button" class="rubric-pm" data-rk="m-${c.id}" data-crit="${c.id}" data-by="-0.5" aria-label="ลด 0.5 ${c.name}" ${off || !pt ? "disabled" : ""}>−</button>
+            <span class="rubric-score-badge" id="rb-${c.id}">${pt === null ? "–" : pt} / ${c.max}</span>
+            <button type="button" class="rubric-pm" data-rk="p-${c.id}" data-crit="${c.id}" data-by="0.5" aria-label="เพิ่ม 0.5 ${c.name}" ${off || pt === c.max ? "disabled" : ""}>+</button>
+          </div>
+        </div>
+        ${open ? `<div class="rubric-levels">${c.opts.map(o => `
+          <button type="button" class="r-opt ${pt === o.pt ? "selected" : ""}" aria-pressed="${pt === o.pt}" data-rk="o-${c.id}-${o.pt}" data-crit="${c.id}" data-pt="${o.pt}">
+            <span class="r-pt">${o.pt}</span><span class="r-desc">${esc(o.desc)}</span>
+          </button>`).join("")}</div>` : ""}
+      </div>`;
+      }).join("");
+
+    $("chkOffTopic").addEventListener("change", (e) => { state.offTopic = e.target.checked; renderRubric(); });
+    $("rubricMount").querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => {
+      rubricOpen = rubricOpen === b.dataset.open ? null : b.dataset.open;
+      renderRubric();
+    }));
+    $("rubricMount").querySelectorAll("[data-by]").forEach(b => b.addEventListener("click", () => {
+      const c = RUBRIC_CRITERIA.find(x => x.id === b.dataset.crit);
+      state.rubric[c.id] = Math.max(0, Math.min(c.max, (state.rubric[c.id] ?? 0) + Number(b.dataset.by)));
+      renderRubric();
+    }));
+    $("rubricMount").querySelectorAll(".r-opt").forEach(b => b.addEventListener("click", () => {
+      state.rubric[b.dataset.crit] = Number(b.dataset.pt);
+      renderRubric();
+    }));
+    if (focusKey) {
+      const again = $("rubricMount").querySelector(`[data-rk="${focusKey}"]`);
+      if (again && !again.disabled) again.focus({ preventScroll: true });
+    }
     updateRubricTotal();
   }
 
   function updateRubricTotal() {
-    const vals = RUBRIC_CRITERIA.map(c => state.rubric[c.id] ?? 0);
-    const total = vals.reduce((a, b) => a + b, 0);
-    $("rubricTotal").textContent = total;
-    $("rubricBreakdown").textContent =
-      `Fluency ${state.rubric.fluency ?? "-"}/3 · Accuracy ${state.rubric.accuracy ?? "-"}/3 · Pronun. ${state.rubric.pronunciation ?? "-"}/2 · Content ${state.rubric.content ?? "-"}/2`;
+    const n = rubricScored(), r = state.rubric, max = RUBRIC_CRITERIA.length;
+    const none = !state.offTopic && !n;
+    $("rubricTotal").textContent = none ? "–" : rubricSum();
+    $("rubricSummary").textContent = state.offTopic ? "1 / 10 · นอกเรื่อง" : none ? "ยังไม่ให้คะแนน" : `${rubricSum()} / 10 · ให้แล้ว ${n}/${max} หัวข้อ`;
+    $("rubricBreakdown").textContent = state.offTopic
+      ? "นอกเรื่องแต่พยายามพูด"
+      : `Fluency ${r.fluency ?? "–"}/3 · Accuracy ${r.accuracy ?? "–"}/3 · Pronun. ${r.pronunciation ?? "–"}/2 · Content ${r.content ?? "–"}/2`;
   }
 
   $("btnResetRubric").addEventListener("click", () => {
+    if ((rubricScored() || state.offTopic || $("selfNoteInput").value.trim()) && !confirm("ล้างคะแนนและโน้ตที่กรอกไว้ใช่ไหมครับ? (ประวัติที่บันทึกแล้วไม่หาย)")) return;
     state.rubric = { fluency: null, accuracy: null, pronunciation: null, content: null };
+    state.offTopic = false;
+    rubricOpen = null;
     document.querySelectorAll("[data-qc]").forEach(b => b.checked = false);
     $("selfNoteInput").value = "";
     renderRubric();
@@ -6055,7 +6427,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           <td>${esc(row.time)}</td>
           <td>${esc(row.words)}</td>
           <td>${esc(row.coverage)}</td>
-          <td><strong>${esc(row.score)}/10</strong></td>
+          <td>${row.score === "" ? "ยังไม่ให้" : `<strong>${esc(row.score)}/10</strong>`}</td>
           <td>${esc(row.note || "-")}</td>
         </tr>
       `).join("")}</tbody>
@@ -6063,7 +6435,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   $("btnSaveHistory").addEventListener("click", () => {
-    const total = RUBRIC_CRITERIA.reduce((a, c) => a + (state.rubric[c.id] ?? 0), 0);
+    const n = rubricScored();
+    if (!state.offTopic && n && n < RUBRIC_CRITERIA.length && !confirm(`ให้คะแนนแล้ว ${n} จาก ${RUBRIC_CRITERIA.length} หัวข้อ หัวข้อที่ยังไม่ได้ให้จะนับเป็น 0 บันทึกเลยไหมครับ?`)) return;
+    const total = state.offTopic || n ? rubricSum() : "";
     const picked = chosenJob();
     const jobTitle = picked.job ? picked.job.title : picked.otherName || "ไม่ระบุอาชีพ";
     const label = state.practiceSource === "app"
@@ -6077,12 +6451,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       words: $("kpiWords").textContent,
       coverage: $("kpiCoverage").textContent,
       score: total,
-      note: $("selfNoteInput").value.trim()
+      note: [state.offTopic ? "นอกเรื่องแต่พยายามพูด" : "", $("selfNoteInput").value.trim()].filter(Boolean).join(" · ")
     };
     const list = loadHistory();
     list.push(entry);
     saveHistoryList(list);
     renderHistory();
+    guide.saved++;
     showToast("บันทึกผลการซ้อมลงเครื่องเรียบร้อยแล้ว");
   });
 
@@ -6109,6 +6484,363 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
+  // ===== GUIDE: one next step at a time, on every page =====
+  const GUIDE_KEY = "unit2_speaking_guide_v1";
+  const guide = { mode: "", small: false, seen: {}, at: { study: 0, cloze: 0, exam: 0, practice: 0 }, since: 0, praise: "", dim: false, was: false, drawn: "", tab: "", video: false, panel: false };
+  try { const g = JSON.parse(localStorage.getItem(GUIDE_KEY) || "{}"); guide.mode = g.mode || ""; guide.small = Boolean(g.small); guide.seen = g.seen || {}; } catch (e) {}
+  const guideSave = () => { try { localStorage.setItem(GUIDE_KEY, JSON.stringify({ mode: guide.mode, small: guide.small, seen: guide.seen })); } catch (e) {} };
+  const shown = (el) => Boolean(el && el.getClientRects().length);
+  const inApp = /\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+  const PHASES = ["เตรียม", "พูด", "Captions", "ดูผล"];
+
+  const GUIDE = {
+    study: [
+      { id: "job", at: "#jobsGrid", tag: "แตะอาชีพ 1 อัน", title: "เลือกอาชีพที่อยากฝึก", text: "แตะการ์ดอาชีพได้เลย บทพูดด้านล่างจะเปลี่ยนตาม เปลี่ยนใหม่กี่ครั้งก็ได้", hit: ".job-chip", good: "เลือกแล้ว" },
+      { id: "listen", at: "#btnPlayAll", tag: "กดฟัง", title: "ฟังทั้งบทก่อน 1 รอบ", text: "กด “ฟังทั้งบท” เสียงจะอ่านให้ฟัง เร็วไปเลื่อนแถบความเร็วได้ กดหยุดได้ตลอด", hit: "#btnPlayAll", good: "ดีมาก ฟังไปพร้อมอ่านตามได้เลย" },
+      { id: "slots", at: "#studySections", tag: "แตะคำสี", title: "แตะคำสีในบท", text: "คำสีคือส่วนที่เปลี่ยนตามอาชีพ แตะแล้วจะเห็นว่าช่องนั้นคืออะไร ดูพอแล้วกดถัดไป" },
+      { id: "next", at: '.nav-tab[data-tab="cloze"]', tag: "หน้าถัดไป", title: "พร้อมแล้ว ไปลองจำกัน", text: "หน้าถัดไปจะซ่อนคำสีไว้ให้ลองนึก กลับมาหน้านี้เมื่อไรก็ได้", go: "cloze", nextLabel: "ไปฝึกซ่อนคำตอบ ▶" }
+    ],
+    cloze: [
+      { id: "reveal", at: "#clozeSections", tag: "นึกก่อน แล้วแตะ", title: "นึกคำก่อน แล้วแตะเพื่อดูเฉลย", text: "ลองพูดออกเสียงทั้งประโยค ติดตรงไหนแตะช่องนั้น ไม่มีการหักคะแนน พอแล้วกดถัดไป" },
+      { id: "again", at: "#btnClozeHideAll", tag: "ซ่อนใหม่", title: "ลองใหม่ทั้งบท", text: "กด “ซ่อนคำทั้งหมด” เพื่อเริ่มใหม่ ถ้าอยากดูทุกคำพร้อมกันกด “เฉลยทั้งหมด”", hit: "#btnClozeHideAll", good: "เริ่มรอบใหม่แล้ว" },
+      { id: "template", at: "#panel-cloze .seg-bar", tag: "ดูแบบเปล่า", title: "ดูโครงเปล่าที่ใช้ได้ทุกอาชีพ", text: "กด “ดูเทมเพลตท่องจำเปล่า” จำโครงนี้ชุดเดียว แล้วเปลี่ยนแค่คำสี" },
+      { id: "next", at: '.nav-tab[data-tab="exam"]', tag: "หน้าถัดไป", title: "พร้อมลองแบบห้องสอบไหม", text: "หน้าถัดไปจะสุ่มอาชีพและจับเวลาให้ ยังไม่มีการอัดเสียง ลองได้สบาย ๆ", go: "exam", nextLabel: "ไปพร้อมสอบพูด ▶" }
+    ],
+    exam: [
+      { id: "script", at: "#examScriptToggle", tag: "เลือกได้", title: "จะเปิดบทช่วยไหม", text: "ครั้งแรกเปิดดูบทได้ ถ้าอยากเหมือนสอบจริงปล่อยปิดไว้ แล้วกดถัดไป เวลายังไม่เริ่มนับ", hit: "[data-exam-script]", good: "ตั้งค่าแล้ว" },
+      { id: "draw", at: "#btnDrawTwo", tag: "พร้อมแล้วกดสุ่ม", title: "สุ่มอาชีพ 2 อัน", text: "กดแล้วเวลาเตรียม 30 วินาทีจะเริ่มนับทันที เหมือนวันสอบ ไม่ทันก็กดสุ่มใหม่ได้", done: () => state.examDraw.length > 0 || Boolean(state.examChosenId), good: "ได้มาแล้ว" },
+      { id: "pick", at: "#drawCards", tag: "เลือก 1 อัน", title: "แตะ 1 อาชีพที่มั่นใจกว่า", text: "เวลากำลังเดิน เลือกแล้วนึกตามลำดับ WHAT → HOW → WHY → ENDING เปลี่ยนใจแตะอีกใบได้", quiet: true, ready: () => state.examDraw.length > 0 || Boolean(state.examChosenId), need: "สุ่มแล้วแตะเลือก 1 อาชีพก่อนครับ", done: () => Boolean(state.examChosenId), good: "เลือกแล้ว" },
+      { id: "speak", at: "#btnStartSpeak", tag: "เริ่มพูด", title: () => state.examInterval && state.examPhase === "prep" ? "กำลังเตรียม นึกในใจได้เลย" : "เริ่มพูด 1 นาที", text: "ครบ 30 วินาทีจะมีเสียงเตือน แล้วกด “เริ่มพูด 1 นาที” · อยากเตรียมใหม่กด “เริ่มเตรียม 30 วิ”", quiet: true, done: () => state.examPhase === "speak" && Boolean(state.examInterval), good: "พูดได้เลย" },
+      { id: "stop", at: "#btnStopTimer", tag: "พูดจบแล้วกด", title: () => state.examInterval ? "กำลังจับเวลา พูดได้เลย" : "หยุดเวลาแล้ว", text: "พูดจบแล้วกด “หยุด” แถบด้านล่างบอกว่าสั้นไป พอดี หรือยาวไป เป้าหมายราว 1 นาที", quiet: true, ready: () => state.examPhase === "speak", done: () => state.examPhase === "speak" && !state.examInterval, good: "ทำได้แล้ว 1 รอบ" },
+      { id: "next", at: "#btnGoPracticeFromExam", tag: "ไปอัดเสียง", title: "ไปอัดเสียงและดูผลกัน", text: "ปุ่มนี้จะพาอาชีพที่เลือกไปหน้าซ้อม อยากลองจับเวลาอีกรอบก่อนก็กดเริ่มใหม่ได้", press: "#btnGoPracticeFromExam", nextLabel: "ไปหน้าซ้อมพูด ▶" }
+    ],
+    practice: [
+      { id: "job", ph: 0, at: "#jobStep", tag: "เลือกตรงนี้", title: "เลือกอาชีพที่จะพูด", text: "แตะช่องนี้แล้วเลือกอาชีพ ถ้าไม่มีในรายการเลือก “อาชีพอื่น” แล้วพิมพ์ชื่อเอง", done: () => { const c = chosenJob(); return Boolean(c.job || c.otherName) && document.activeElement !== $("otherJobInput"); }, need: "เลือกอาชีพก่อนครับ", good: "เลือกอาชีพแล้ว" },
+      { id: "mode", ph: 0, at: "#practiceSourceSeg", tag: "แตะ 1 แบบ", title: "จะพูดแบบไหน", text: "ครั้งแรกแนะนำ “ใช้บทในแอป” เพราะมีบทให้อ่าน ทั้งสามแบบได้ผลวิเคราะห์เหมือนกัน", hit: "#practiceSourceSeg button", good: "ได้เลย" },
+      { id: "prep", ph: 0, at: () => ({ app: "#srcAppBox", custom: "#srcCustomBox", free: "#srcFreeBox" })[state.practiceSource], tag: () => state.practiceSource === "custom" ? "วางบทตรงนี้" : "ดูตรงนี้",
+        title: () => ({ app: "อ่านบทรอบหนึ่งก่อน", custom: "วางบทของคุณ", free: "คิดเรื่องที่จะพูด" })[state.practiceSource],
+        text: () => ({ app: "อ่านตาม หรือกด “ฟังต้นแบบ” พร้อมแล้วกดถัดไป ยังไม่มีการอัดเสียง", custom: "แตะช่องแล้ววางหรือพิมพ์บทภาษาอังกฤษ ไม่ใส่ก็พูดได้", free: "นึก 4 อย่าง: ทำอะไร เปลี่ยนไปอย่างไร เพราะอะไร และสรุป พร้อมแล้วกดถัดไป" })[state.practiceSource] },
+      { id: "how", ph: 1, at: () => $("btnToggleCam").parentElement, tag: "เลือก 1 วิธี", title: "อัดวิดีโอ อัดเสียง หรือใช้คลิปที่มี",
+        text: "อยากเห็นตัวเองกด “เปิดกล้อง” แล้วกด “อนุญาต” เมื่อเบราว์เซอร์ถาม · มีคลิปแล้วกด “อัปโหลดวิดีโอ” ต้นฉบับจะไม่ถูกแก้หรือลบ", nextLabel: "อัดแค่เสียง ▶", done: () => camEnabled, good: "กล้องพร้อมแล้ว" },
+      { id: "start", ph: 1, at: "#btnRecStart", tag: "กดเพื่อเริ่ม", title: "พร้อมแล้วกดเริ่มอัด", text: "ถ้าเบราว์เซอร์ถามเรื่องไมโครโฟนให้กด “อนุญาต” พูดผิดไม่เป็นไร แก้คำทีหลังหรืออัดใหม่ได้", need: "กด “เริ่มอัด” หรืออัปโหลดคลิปก่อน แล้วขั้นต่อไปจะเปิดเองครับ" },
+      { id: "speak", ph: 1, auto: true, quiet: true, at: "#btnRecStop", tag: "พูดจบแล้วกด", title: "กำลังอัด พูดได้เลย", text: "พูดจบแล้วกด “หยุดอัด” เป้าหมายราว 1 นาที" },
+      { id: "wait", ph: 1, auto: true, quiet: true, at: "#uploadStatus", tag: "กำลังทำงาน", title: "รอสักครู่ ระบบกำลังเตรียมคำพูด",
+        text: () => clip && clip.kind === "upload" ? "กำลังถอดเสียงจากคลิป ครั้งแรกต้องโหลดตัวช่วยราว 100 MB จึงนานหน่อย เปิดหน้านี้ค้างไว้" : "ใช้เวลาไม่นาน ไม่ต้องกดอะไร" },
+      { id: "captions", ph: 2, at: "#uploadCueBox", tag: "แตะแล้วแก้ได้", title: "อ่าน captions แล้วแก้คำที่ผิด", text: "แตะบรรทัดที่ผิดแล้วพิมพ์แก้ แก้เสร็จกด “วิเคราะห์ซ้ำ” ถ้าถูกหมดแล้วกดถัดไป", ready: () => shown($("uploadCueBox")), good: "คลิปพร้อมแล้ว เก่งมาก" },
+      { id: "render", ph: 2, at: "#btnRenderUpload", tag: "กดสร้างวิดีโอ", ready: () => shown($("uploadCueBox")),
+        title: () => abortRender ? "กำลังสร้างวิดีโอ รอแป๊บนะครับ" : "สร้างวิดีโอพร้อม captions",
+        text: () => abortRender ? "ใช้เวลาประมาณเท่าความยาวคลิป เปิดหน้านี้ค้างไว้จนเสร็จ" : "กดปุ่มนี้แล้วรอประมาณเท่าความยาวคลิป ไม่ต้องการวิดีโอก็กดข้ามไปดูผลได้", nextLabel: "ข้ามไปดูผล ▶" },
+      { id: "download", ph: 2, at: "#videoPlaybackWrap", tag: "กดดาวน์โหลด", title: "ดูวิดีโอ แล้วกดดาวน์โหลด", text: "ไฟล์จะอยู่ในโฟลเดอร์ “ดาวน์โหลด” ของเครื่อง บน iPhone อยู่ในแอป “ไฟล์” ถ้าเห็นคำผิดกลับไปแก้แล้วสร้างใหม่ได้", ready: () => shown($("videoPlaybackWrap")), hit: "#btnDownloadVideo", good: "ดาวน์โหลดแล้ว" },
+      { id: "flow", ph: 3, at: "#flowCard > .card", tag: "ดูตรงนี้", title: "ดูว่าพูดครบโครงสร้างไหม", text: "กด “จุดที่ดี” และ “จุดที่ควรเพิ่ม” เพื่อเปิดอ่าน เลื่อนลงจะเห็น WHAT → HOW → WHY → ENDING ของคุณ", ready: () => shown($("flowCard")) },
+      { id: "diff", ph: 3, at: "#diffContainer", tag: "เทียบคำ", title: "ดูว่าคำไหนควรแก้", text: "ระบบเทียบสิ่งที่คุณพูดกับประโยคที่น่าจะถูก เป็นคำแนะนำ อาจผิดได้ คุณเลือกเองว่าจะใช้หรือไม่", ready: () => shown($("flowCard")) },
+      { id: "score", ph: 3, at: "#foldRubric", tag: "ให้คะแนนตัวเอง", title: "ให้คะแนนตัวเอง 4 หัวข้อ", text: "กดชื่อหัวข้อเพื่ออ่านเกณฑ์ แล้วแตะข้อที่ตรงที่สุด หรือกด + − ทีละ 0.5 ครบแล้วกดถัดไป" },
+      { id: "save", ph: 3, at: "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผลรอบนี้", text: "เก็บไว้ในเครื่องนี้ ไว้ดูว่ารอบหน้าดีขึ้นแค่ไหน อยากส่งอาจารย์กด “ส่งออก CSV” ได้", done: () => guide.saved > guide.savedAt },
+      { id: "end", ph: 3, at: "#historyWrap", tag: "ผลของคุณ", title: "ครบทุกขั้นแล้ว เก่งมากครับ 🎉", text: "อยากซ้อมอีกรอบกดปุ่มด้านขวา ผลที่บันทึกไว้ไม่หาย", nextLabel: "ซ้อมอีกรอบ ↻", restart: "job" }
+    ]
+  };
+  guide.saved = 0; guide.savedAt = 0;
+
+  // "?" beside each section: [where the button goes, title, what it is, how to use it, what if I get it wrong]
+  const HELP = [
+    ["#sharedJobPicker h2", "เลือกอาชีพ", "15 อาชีพที่ใช้สอบจริง", ["แตะการ์ดอาชีพ 1 อัน", "บทพูดและช่องคำด้านล่างจะเปลี่ยนตาม"], "แตะอาชีพอื่นได้ทันที ไม่มีอะไรหาย"],
+    ["#sharedAudioBar .audio-group", "ฟังเสียงอ่าน", "ให้เครื่องอ่านบทให้ฟัง", ["กด “ฟังทั้งบท”", "เลือกเสียงผู้หญิงหรือผู้ชาย", "เลื่อนแถบความเร็วถ้าเร็วหรือช้าไป"], "กด “หยุด” ได้ตลอด ถ้าไม่ได้ยิน ลองเพิ่มเสียงเครื่อง หรือเลือกเสียงอื่นในรายการ"],
+    ["#studyJobTitle", "บทพูดและคำสี", "บทเต็มของอาชีพที่เลือก คำสีคือส่วนที่เปลี่ยนตามอาชีพ", ["แตะคำสีเพื่อดูว่าช่องนั้นคืออะไร", "กด A− หรือ A+ เพื่อปรับขนาดตัวอักษร"], "แตะคำไหนก็ได้ บทไม่ถูกแก้"],
+    ["#panel-cloze .script-head h3", "ฝึกซ่อนคำตอบ", "ซ่อนคำสีไว้ให้ลองนึก", ["พูดประโยคออกเสียง", "แตะช่องที่นึกไม่ออกเพื่อดูเฉลย", "แตะซ้ำเพื่อซ่อนกลับ"], "ไม่มีคะแนนและไม่มีการหัก ลองกี่รอบก็ได้"],
+    ["#panel-exam .exam-grid > .card:first-child h3", "จำลองห้องสอบ", "สุ่ม 2 อาชีพแล้วเลือก 1 เหมือนวันสอบ", ["กด “สุ่ม 2 อาชีพ” เวลาเตรียม 30 วินาทีจะเริ่มนับทันที", "แตะการ์ดที่จะพูด แล้วนึกในใจ", "กด “เริ่มพูด 1 นาที” แล้วพูด"], "กด “รีเซ็ต” เพื่อเริ่มใหม่ หน้านี้ไม่ได้อัดเสียง"],
+    ["#examSelectedBadge", "นาฬิกาจับเวลา", "เตรียม 30 วินาที แล้วพูดราว 1 นาที", ["กดสุ่มอาชีพ หรือกด “เริ่มเตรียม 30 วิ” เวลาจะเริ่มนับ", "ได้ยินเสียงเตือนแล้วกดเริ่มพูด", "พูดจบกด “หยุด” แล้วดูแถบเวลา"], "กดเริ่มใหม่ได้ตลอด เวลาจะเริ่มนับใหม่"],
+    ["#jobStep label", "เลือกอาชีพที่จะพูด", "บอกระบบว่าคุณพูดเรื่องอะไร จะได้วิเคราะห์ตรงเรื่อง", ["แตะช่องแล้วเลือก 1 อาชีพ", "ไม่มีในรายการให้เลือก “อาชีพอื่น” แล้วพิมพ์ชื่อภาษาอังกฤษ"], "เลือกผิดเปลี่ยนได้ แม้จะพูดเสร็จแล้ว"],
+    ["#panel-practice .step-label", "จะพูดแบบไหน", "สามแบบ ได้ผลวิเคราะห์เหมือนกัน", ["ใช้บทในแอป: มีบทให้อ่าน เหมาะกับครั้งแรก", "ใช้บทของฉันเอง: วางบทที่เขียนไว้", "พูดสด ไม่มีบท: พูดเองทั้งหมด"], "สลับไปมาได้ก่อนเริ่มอัด"],
+    ["#panel-practice .practice-grid h3", "อัดเสียง อัดวิดีโอ หรืออัปโหลด", "เลือกทางใดทางหนึ่ง", ["อัดเสียง: กด “เริ่มอัดเสียง” ได้เลย", "อัดวิดีโอ: กด “เปิดกล้อง” ก่อน แล้วกดเริ่มอัด", "มีคลิปแล้ว: กด “อัปโหลดวิดีโอ” แล้วเลือกไฟล์จากเครื่อง", "เมื่อเบราว์เซอร์ถามเรื่องกล้องหรือไมค์ ให้กด “อนุญาต”"], "ไฟล์วิดีโออยู่ในเครื่องคุณ คลิปต้นฉบับไม่ถูกแก้หรือลบ ส่วนการถอดคำสดใช้บริการของเบราว์เซอร์ อัดไม่ดีกด “ล้างรอบนี้” แล้วอัดใหม่ได้", "mic"],
+    ["#uploadFileName", "แก้ captions และสร้างวิดีโอ", "ข้อความที่จะขึ้นในวิดีโอ แก้ได้ก่อนสร้าง", ["กดเล่นคลิป แล้วอ่านทีละบรรทัด", "แตะบรรทัดที่ผิดแล้วพิมพ์แก้", "กด “วิเคราะห์ซ้ำ” เพื่อให้ผลตรวจตรงกับคำที่แก้", "กด “สร้างวิดีโอ MP4” รอจนเสร็จ แล้วกดดาวน์โหลด"], "แก้ผิดก็พิมพ์ใหม่ได้ คลิปต้นฉบับยังอยู่ ถ้าแก้หลังสร้างวิดีโอแล้ว ให้กดสร้างใหม่อีกครั้ง"],
+    ["#kpiTime", "ตัวเลขผลตรวจ", "เวลา จำนวนคำ การหยุด และประเด็นที่พูดถึง", ["ดูเวลาก่อน เป้าหมายราว 1 นาที", "ดูว่าหยุดนานหรือพูดซ้ำบ่อยไหม"], "เป็นการนับเบื้องต้น ไม่ใช่คะแนนจากอาจารย์"],
+    ["#rubricHeading", "ให้คะแนนตัวเอง", "4 หัวข้อ รวม 10 คะแนน ปรับทีละ 0.5", ["กดแถบนี้เพื่อเปิดหรือพับ", "กดชื่อหัวข้อเพื่ออ่านเกณฑ์", "แตะข้อที่ตรงที่สุด หรือกด + −", "กด “บันทึกลงเครื่อง”"], "เปลี่ยนคะแนนได้ตลอดก่อนบันทึก เครื่องหมาย – แปลว่ายังไม่ได้ให้ ไม่ใช่ 0"],
+    ["#diffTitle", "เทียบคำต่อคำ", "เทียบสิ่งที่พูดกับบท หรือกับประโยคที่น่าจะถูก", ["ดูคำที่ถูกไฮไลต์", "กดฟังประโยคที่แนะนำ แล้วลองพูดตาม", "ถ้าตรงกับที่ตั้งใจพูด กดใช้เป็น captions ได้"], "เป็นคำแนะนำจากกฎในเครื่อง อาจพลาดได้ ไม่ต้องใช้ทุกข้อ"],
+    ["#flowTitle", "โครงสร้างของสิ่งที่พูด", "แยกคำพูดของคุณเป็น WHAT → HOW → WHY → ENDING", ["กด “จุดที่ดี” และ “จุดที่ควรเพิ่ม” เพื่อเปิดอ่าน", "ช่องที่ยังไม่ได้พูดคือสิ่งที่ลองเพิ่มรอบหน้า"], "ถ้าอาชีพที่ใช้เทียบไม่ตรง เปลี่ยนได้ที่มุมขวาบนของการ์ด"]
+  ];
+
+  // --- dialog ---
+  let sheetReturn = null, sheetOnClose = null;
+  function openSheet(title, html, buttons, onClose) {
+    if (!shown($("guideSheet"))) sheetReturn = document.activeElement;
+    sheetOnClose = onClose || null;
+    $("sheetTitle").textContent = title;
+    $("sheetBody").innerHTML = html;
+    $("sheetButtons").innerHTML = "";
+    buttons.forEach(([label, fn, main]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn" + (main ? " btn-primary" : "");
+      b.textContent = label;
+      b.addEventListener("click", () => { closeSheet(); if (fn) fn(); });
+      $("sheetButtons").appendChild(b);
+    });
+    $("guideSheet").classList.add("open");
+    $("sheetBox").scrollTop = 0;
+    $("sheetTitle").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    $("guideSheet").classList.remove("open");
+    sheetOnClose = null;
+    if (sheetReturn && shown(sheetReturn)) sheetReturn.focus({ preventScroll: true });
+  }
+  function dismissSheet() { const f = sheetOnClose; closeSheet(); if (f) f(); }
+  $("guideSheet").addEventListener("click", (e) => { if (e.target === $("guideSheet")) dismissSheet(); });
+  document.addEventListener("keydown", (e) => {
+    if (!shown($("guideSheet"))) { if (e.key === "Escape" && guide.dim) { guide.dim = false; placeSpot(); } return; }
+    if (e.key === "Escape") dismissSheet();
+    if (e.key === "Tab") {
+      const f = [...$("sheetBox").querySelectorAll("button")];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? f.length - 1 + (i < 0 ? 1 : 0) : 1)) % f.length].focus();
+    }
+  });
+
+  function permissionHelp(kind, errName) {
+    const what = kind === "cam" ? "กล้อง" : "ไมโครโฟน";
+    const li = (a) => `<ol>${a.map(x => `<li>${x}</li>`).join("")}</ol>`;
+    const missing = /NotFound|DevicesNotFound/.test(errName || ""), busy = /NotReadable|TrackStart/.test(errName || "");
+    const body = missing
+      ? `<p>เครื่องนี้ยังไม่พบ${what} ลองเสียบหูฟังหรือ${what} แล้วกดใหม่</p>`
+      : busy
+      ? `<p>${what}น่าจะถูกแอปอื่นใช้อยู่ เช่น Zoom หรือ LINE ปิดแอปนั้นแล้วกดใหม่</p>`
+      : `${inApp ? `<p class="sheet-note"><strong>คุณเปิดเว็บนี้ในแอปแชตหรือโซเชียล</strong> ซึ่งมักใช้กล้องและไมค์ไม่ได้ กดเมนู ⋯ แล้วเลือก “เปิดในเบราว์เซอร์” (Chrome หรือ Safari)</p>` : ""}
+        <p><strong>คอมพิวเตอร์ และ Android (Chrome หรือ Edge)</strong></p>${li(["แตะไอคอนด้านซ้ายของที่อยู่เว็บด้านบน", `เปิดสิทธิ์${what}เป็น “อนุญาต”`, "โหลดหน้านี้ใหม่ แล้วลองอีกครั้ง"])}
+        <p><strong>iPhone และ iPad (Safari)</strong></p>${li(["แตะไอคอนเมนูในแถบที่อยู่เว็บ", `เลือก “การตั้งค่าเว็บไซต์” แล้วให้${what}เป็น “อนุญาต”`, "โหลดหน้านี้ใหม่ แล้วลองอีกครั้ง"])}`;
+    openSheet(`ยังใช้${what}ไม่ได้ แก้ได้ครับ`, `<p>คุณไม่ได้ทำอะไรพัง แค่เบราว์เซอร์ยังไม่ได้เปิด${what}ให้เว็บนี้</p>${body}
+      <p class="sheet-note">ระหว่างนี้ถ่ายคลิปด้วยแอปกล้องของเครื่อง แล้วกด “อัปโหลดวิดีโอ” แทนได้</p>`, [["เข้าใจแล้ว", null, true]]);
+  }
+
+  function openWelcome() {
+    const first = !guide.mode;
+    openSheet(first ? "ยินดีต้อนรับครับ 👋" : "อยากให้ช่วยแบบไหน",
+      `<p>เว็บนี้ช่วยให้ฝึกพูดเรื่องอาชีพ 1 นาที มี 4 หน้า ทำตามลำดับหรือเลือกเฉพาะหน้าที่ต้องการก็ได้</p>
+       <ol><li><strong>เรียนรู้</strong> อ่านและฟังบท</li><li><strong>ซ่อนคำตอบ</strong> ลองจำ</li><li><strong>พร้อมสอบพูด</strong> จับเวลา</li><li><strong>ซ้อมพูด</strong> อัดเสียงหรือวิดีโอ แล้วดูผล</li></ol>
+       <p class="sheet-note"><strong>กดผิดไม่เป็นไร</strong> อัดใหม่และแก้ใหม่ได้ ถ้างานจะหาย เว็บจะถามก่อน</p>
+       ${inApp ? `<p class="sheet-note">คุณเปิดเว็บนี้ในแอปแชตหรือโซเชียล ถ้าจะอัดเสียงหรือวิดีโอ แนะนำให้เปิดใน Chrome หรือ Safari</p>` : ""}`,
+      [["พาทำทีละขั้น (แนะนำ)", () => startGuide(true), true], ["ใช้เป็นแล้ว ขอทำเอง", () => stopGuide()]],
+      () => { if (first) stopGuide(); });
+  }
+
+  // --- steps ---
+  const say = (x) => typeof x === "function" ? x() : x;
+  const stepsNow = () => GUIDE[state.tab];
+  const stepNow = () => stepsNow()[guide.at[state.tab]];
+  const targetOf = (s) => { const t = say(s.at); return typeof t === "string" ? document.querySelector(t) : t; };
+
+  function startGuide(fresh) {
+    guide.mode = "on"; guide.small = false;
+    if (fresh) { guide.seen = {}; Object.keys(guide.at).forEach(k => { guide.at[k] = firstOpen(k); }); }
+    guideSave(); guide.tab = "";
+    guideTick();
+  }
+  function stopGuide() { guide.mode = "off"; guide.dim = false; guideSave(); guideTick(); }
+  // Where to begin on a page: after whatever is already done
+  function firstOpen(tab) {
+    if (tab === "practice" && (isRecording || finishTake || uploadBusy)) return guide.at.practice;
+    if (tab === "practice" && uploadUrl) return GUIDE.practice.findIndex(s => s.id === "captions");
+    const i = GUIDE[tab].findIndex(s => !(s.done && s.done()));
+    return Math.max(0, i);
+  }
+
+  function goStep(id, praise) {
+    const list = stepsNow();
+    const i = typeof id === "number" ? id : list.findIndex(s => s.id === id);
+    guide.at[state.tab] = i;
+    guide.since = Date.now();
+    guide.praise = praise || "";
+    enterStep();
+  }
+  function enterStep() {
+    const s = stepNow(), key = `${state.tab}.${s.id}`;
+    guide.since = guide.since || Date.now();
+    guide.was = Boolean(s.done && s.done()); // already finished earlier, so wait for the learner to press next
+    if (s.id === "save") { guide.savedAt = guide.saved; guide.was = false; }
+    guide.dim = false;
+    if (s.quiet) { // the clock is running: bring it into view, but never darken the page
+      const el = targetOf(s), q = shown(el) && el.getBoundingClientRect();
+      if (q && !guide.small && (q.top < 0 || q.bottom > innerHeight - $("guideBar").offsetHeight)) showSpot(false);
+    }
+    else if (!guide.seen[key] && !guide.small) { guide.seen[key] = 1; showSpot(true); }
+    guideSave();
+    drawGuide();
+    placeSpot();
+  }
+  function nextStep() {
+    const list = stepsNow(), s = stepNow();
+    if (s.go) { switchTab(s.go); window.scrollTo({ top: 0 }); guideTick(); return; }
+    if (s.press) { document.querySelector(s.press).click(); guideTick(); return; }
+    if (s.restart) { list.forEach(x => delete guide.seen[`practice.${x.id}`]); goStep(s.restart); showSpot(true); return; }
+    if (s.need && !(s.done && s.done())) { showToast(s.need); showSpot(true); return; }
+    let j = guide.at[state.tab] + 1;
+    while (j < list.length - 1 && (list[j].auto || (list[j].ready && !list[j].ready()))) j++;
+    goStep(j);
+  }
+  function prevStep() {
+    const list = stepsNow();
+    let j = guide.at[state.tab] - 1;
+    while (j > 0 && (list[j].auto || (list[j].ready && !list[j].ready()))) j--;
+    if (j >= 0) goStep(j);
+  }
+
+  function guideTick() {
+    if (guide.mode !== "on") { drawGuide(); placeSpot(); return; }
+    if (guide.tab !== state.tab) { // arriving on a page
+      guide.tab = state.tab;
+      if (guide.at[state.tab] === 0) guide.at[state.tab] = firstOpen(state.tab);
+      if (state.tab === "practice") { guide.video = shown($("videoPlaybackWrap")); guide.panel = shown($("uploadPanel")); }
+      guide.praise = "";
+      guide.since = Date.now();
+      enterStep();
+      return;
+    }
+    const s = stepNow();
+    if (state.tab === "practice") {
+      const busy = Boolean(finishTake || uploadBusy || startPending);
+      const video = shown($("videoPlaybackWrap")), panel = shown($("uploadPanel"));
+      const videoCame = video && !guide.video, videoWent = !video && guide.video, panelWent = !panel && guide.panel;
+      guide.video = video; guide.panel = panel;
+      const before = ["job", "mode", "prep", "how", "start"].includes(s.id);
+      if (isRecording) { if (s.id !== "speak") goStep("speak"); }
+      else if (s.id === "speak") goStep("wait");
+      else if (s.id === "wait") {
+        if (!busy && Date.now() - guide.since > 700) shown($("uploadCueBox")) ? goStep("captions", GUIDE.practice.find(x => x.id === "captions").good) : goStep("how");
+      }
+      else if (uploadBusy && clip && clip.kind === "upload" && !abortRender && (before || !shown($("uploadCueBox")))) goStep("wait");
+      else if (videoCame) goStep("download", "วิดีโอเสร็จแล้ว");
+      else if (panelWent && !busy && ["captions", "render", "download"].includes(s.id)) goStep("how");
+      else if (videoWent && !busy && s.id === "download") goStep("render");
+      else advanceIfDone(s);
+    } else if (state.tab === "exam" && ["pick", "speak"].includes(s.id) && !state.examDraw.length && !state.examChosenId) goStep("draw"); // reset was pressed
+    else advanceIfDone(s);
+    drawGuide();
+    placeSpot();
+  }
+  function advanceIfDone(s) {
+    if (!s.done || guide.was || !s.done()) return;
+    const list = stepsNow();
+    let j = guide.at[state.tab] + 1;
+    while (j < list.length - 1 && list[j].ready && !list[j].ready()) j++;
+    goStep(j, s.good);
+  }
+
+  // Pressing the highlighted thing also counts as doing the step
+  document.addEventListener("click", (e) => {
+    if (guide.mode !== "on" || !(e.target instanceof Element)) return;
+    const s = stepNow(), tab = state.tab;
+    if (s.hit && e.target.closest(s.hit)) setTimeout(() => {
+      if (guide.mode === "on" && state.tab === tab && stepNow() === s) {
+        let j = guide.at[tab] + 1;
+        const list = stepsNow();
+        while (j < list.length - 1 && list[j].ready && !list[j].ready()) j++;
+        goStep(j, s.good);
+      }
+    }, 900);
+    setTimeout(guideTick, 60);
+  }, true); // before the page redraws the thing that was pressed
+  document.addEventListener("pointerdown", (e) => {
+    if (guide.dim && !(e.target instanceof Element && e.target.closest("#guideBar"))) { guide.dim = false; placeSpot(); }
+  });
+
+  // --- drawing ---
+  function drawGuide() {
+    const on = guide.mode === "on";
+    $("guideFab").style.display = guide.mode === "off" ? "" : "none";
+    $("guideBar").style.display = on ? "" : "none";
+    if (on) {
+      const s = stepNow(), list = stepsNow(), i = guide.at[state.tab];
+      const live = state.tab === "practice" && isRecording;
+      const dots = state.tab === "practice"
+        ? PHASES.map((p, k) => `<span class="gp ${k < s.ph ? "past" : k === s.ph ? "now" : ""}">${k < s.ph ? "✓" : k + 1} ${p}</span>`).join("")
+        : `<span class="gp now">ขั้น ${i + 1} จาก ${list.length}</span>`;
+      const locked = Boolean(s.auto || (s.id === "render" && abortRender));
+      const html = `
+        <div class="guide-top"><div class="guide-phases">${dots}</div>
+          <button type="button" class="guide-x" data-g="small" aria-expanded="${!guide.small}">${guide.small ? "▲ เปิด" : "▼ ย่อ"}</button>
+          <button type="button" class="guide-x" data-g="off">ปิดผู้ช่วย</button></div>
+        <div class="guide-title">${guide.praise && !guide.small ? `<span class="guide-good">✓ ${esc(guide.praise)}</span> ` : ""}<strong>${esc(say(s.title))}</strong></div>
+        ${guide.small ? "" : `<div class="guide-text">${esc(say(s.text))}</div>`}
+        ${guide.small || live || locked ? "" : `<div class="guide-btns">
+          <button type="button" class="btn btn-sm" data-g="prev" ${i === 0 ? "disabled" : ""}>◀ ย้อน</button>
+          <button type="button" class="btn btn-sm guide-show" data-g="show">👉 อยู่ตรงไหน</button>
+          <button type="button" class="btn btn-sm btn-primary" data-g="next">${esc(s.nextLabel || "ถัดไป ▶")}</button></div>`}`;
+      if (html !== guide.drawn) {
+        const key = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.g : null;
+        guide.drawn = html;
+        $("guideInner").innerHTML = html;
+        const again = key && $("guideInner").querySelector(`[data-g="${key}"]`);
+        if (again && !again.disabled) again.focus({ preventScroll: true });
+      }
+    }
+    document.documentElement.style.setProperty("--guide-h", `${on ? $("guideBar").offsetHeight : guide.mode === "off" ? 52 : 0}px`);
+  }
+  $("guideInner").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-g]");
+    if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.g === "next") nextStep();
+    if (b.dataset.g === "prev") prevStep();
+    if (b.dataset.g === "show") showSpot(true);
+    if (b.dataset.g === "small") { guide.small = !guide.small; guide.dim = false; guideSave(); drawGuide(); placeSpot(); }
+    if (b.dataset.g === "off") { stopGuide(); showToast("ปิดผู้ช่วยแล้ว เปิดใหม่ได้ที่ “❓ วิธีใช้”"); }
+  });
+  $("guideFab").addEventListener("click", openWelcome);
+  $("btnHowTo").addEventListener("click", openWelcome);
+
+  function showSpot(dim) {
+    const el = targetOf(stepNow());
+    if (!el) return;
+    for (let p = el; p; p = p.parentElement) if (p.tagName === "DETAILS" && p.id !== "coachBox") p.open = true;
+    if (!shown(el)) return;
+    guide.dim = dim;
+    drawGuide();
+    const r = el.getBoundingClientRect(), room = innerHeight - $("guideBar").offsetHeight;
+    const top = r.height > room - 130 ? 100 : Math.max(100, (room - r.height) / 2);
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, r.top + scrollY - top), behavior: smooth ? "smooth" : "auto" });
+    placeSpot();
+  }
+  function placeSpot() {
+    const spot = $("guideSpot"), s = guide.mode === "on" && !guide.small && !shown($("guideSheet")) ? stepNow() : null;
+    const el = s && targetOf(s);
+    if (!shown(el)) { spot.style.display = "none"; return; }
+    const r = el.getBoundingClientRect(), pad = 5;
+    spot.style.display = "";
+    spot.classList.toggle("dim", guide.dim);
+    const left = Math.max(3, r.left - pad), right = Math.min(document.documentElement.clientWidth - 3, r.right + pad);
+    spot.style.left = `${left}px`;
+    spot.style.top = `${r.top - pad}px`;
+    spot.style.width = `${right - left}px`;
+    spot.style.height = `${r.height + pad * 2}px`;
+    $("guideTag").textContent = say(s.tag);
+    spot.classList.toggle("tag-below", r.top < 90 && r.height < innerHeight * 0.5);
+  }
+  let spotFrame = 0;
+  const spotSoon = () => { if (!spotFrame) spotFrame = requestAnimationFrame(() => { spotFrame = 0; placeSpot(); }); };
+  window.addEventListener("scroll", spotSoon, { passive: true });
+  window.addEventListener("resize", () => { drawGuide(); spotSoon(); });
+
+  // On a phone the keyboard needs the room
+  const typing = (el) => el instanceof Element && el.matches("textarea, input[type=text]");
+  document.addEventListener("focusin", (e) => document.body.classList.toggle("is-typing", typing(e.target)));
+  document.addEventListener("focusout", () => document.body.classList.remove("is-typing"));
+
+  HELP.forEach(([sel, title, what, how, safe, extra]) => {
+    const host = document.querySelector(sel);
+    if (!host) { console.error("help", sel); return; }
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "help-dot";
+    b.textContent = "?";
+    b.setAttribute("aria-label", `วิธีใช้: ${title}`);
+    b.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      openSheet(title, `<p>${what}</p><ol>${how.map(h => `<li>${h}</li>`).join("")}</ol><p class="sheet-note"><strong>ถ้ากดผิด:</strong> ${safe}</p>`,
+        extra ? [["เข้าใจแล้ว", null, true], ["กล้องหรือไมค์ใช้ไม่ได้", () => permissionHelp("mic")]] : [["เข้าใจแล้ว", null, true]]);
+    });
+    if (host.classList.contains("audio-group")) host.appendChild(b); else host.insertAdjacentElement("afterend", b);
+  });
+
   // ===== INIT =====
   clearDiff();
   renderJobsGrid();
@@ -6124,6 +6856,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   renderHistory();
   setSpeed(0.88);
   setTimeout(drawConnectors, 120);
+  if (!guide.mode) openWelcome();
+  guideTick();
+  setInterval(guideTick, 400);
 })();
 </script>
 </body>
