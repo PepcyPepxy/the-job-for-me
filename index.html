@@ -1158,7 +1158,10 @@
   .flow-tag.miss { background: var(--miss-soft); color: var(--miss); }
   .flow-heard { font-size: 0.79rem; color: var(--ink-soft); margin-top: 2px; }
   .flow-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-  .flow-review > div { border-radius: 14px; padding: 12px 15px; font-size: 0.88rem; border: 1px solid; }
+  .flow-review { align-items: start; }
+  .flow-review summary, .flow-fold > summary { cursor: pointer; font-weight: 700; }
+  .flow-fold > summary { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 16px; font-size: 0.92rem; box-shadow: var(--shadow-sm); }
+  .flow-review > details { border-radius: 14px; padding: 12px 15px; font-size: 0.88rem; border: 1px solid; }
   .flow-review .good { background: var(--ok-soft); border-color: var(--ok-border); color: #065F46; }
   .flow-review .fix { background: var(--warn-soft); border-color: var(--warn-border); color: #92400E; }
   .flow-review ul { margin: 6px 0 0; padding-left: 18px; }
@@ -1181,6 +1184,15 @@
     background: rgba(15, 23, 42, 0.8); color: #fff; padding: 5px 10px; text-align: center;
     font-weight: 600; font-size: 0.95rem; line-height: 1.4; pointer-events: none;
   }
+  .coach-row { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 8px; background: #fff; font-size: 0.88rem; }
+  .coach-line { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-bottom: 4px; line-height: 1.8; }
+  .coach-line > .en { min-width: 0; flex: 1 1 220px; }
+  .coach-tag { font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); background: var(--surface-soft); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .coach-tag.good { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
+  .coach-why { margin: 2px 0 6px; padding-left: 18px; font-size: 0.82rem; color: var(--ink-soft); }
+  .coach-maybe { font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 6px; }
+  .coach-act { display: flex; flex-wrap: wrap; gap: 6px; }
+  .coach-act .btn { white-space: normal; text-align: left; }
   .cue-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
   .flow-heard-box { border: 1px solid #BFDBFE; background: var(--primary-soft); color: #1E3A8A; border-radius: 14px; padding: 12px 15px; font-size: 0.88rem; margin-bottom: 14px; }
   .flow-heard-box ul { margin: 6px 0; padding-left: 18px; }
@@ -1386,6 +1398,11 @@
     .mobile-inspector.has-active { display: flex; }
   }
 
+  /* Tablets keep the slot table beside the sections */
+  @media (min-width: 721px) and (max-width: 980px) {
+    .flow-stage { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 14px; }
+  }
+
   @media (max-width: 720px) {
     .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); position: static; }
     .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1407,7 +1424,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v10</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v12</span>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -1810,18 +1827,6 @@
 
           <button type="button" class="btn btn-primary" id="btnGoFlow" style="display:none;width:100%;margin-bottom:12px;">🔗 ดูโครงสร้าง จุดดี และจุดที่ควรเพิ่ม</button>
 
-          <div id="diffContainer" style="display:none;margin-bottom:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-              <strong style="font-size:0.86rem;">เทียบคำต่อคำกับบท (ไม่จำเป็นต้องตรงทุกคำ)</strong>
-              <span style="font-size:0.74rem;color:var(--ink-muted);">
-                <span class="tok-ok">ตรงบท</span>
-                <span class="tok-miss">ตกหล่น</span>
-                <span class="tok-extra">พูดเพิ่ม</span>
-              </span>
-            </div>
-            <div class="diff-box" id="diffBox"></div>
-          </div>
-
           <div>
             <strong style="font-size:0.86rem;">เช็กคำเชื่อม / องค์ประกอบสำคัญ</strong>
             <div class="check-list" id="connectorChecks"></div>
@@ -1889,46 +1894,72 @@
           </div>
           <div id="historyWrap" style="font-size:0.82rem;color:var(--ink-muted);">ยังไม่มีประวัติการซ้อมที่บันทึกไว้</div>
         </div>
+
+        <!-- Word-by-word comparison, for every way of speaking and for uploads -->
+        <div id="diffContainer" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <strong style="font-size:0.9rem;" id="diffTitle">เทียบคำต่อคำกับบท (ไม่จำเป็นต้องตรงทุกคำ)</strong>
+            <span style="font-size:0.74rem;color:var(--ink-muted);">
+              <span class="tok-ok" id="legendOk">ตรงบท</span>
+              <span class="tok-miss" id="legendMiss">ตกหล่น</span>
+              <span class="tok-extra" id="legendExtra">พูดเพิ่ม</span>
+            </span>
+          </div>
+          <div id="diffSource" style="font-size:0.8rem;color:var(--ink-soft);margin-bottom:6px;"></div>
+          <div class="diff-box" id="diffBox"></div>
+          <details id="coachBox" open style="display:none;margin-top:12px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:0.9rem;">📝 ตรวจทีละประโยค <span id="coachCount"></span></summary>
+            <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:4px;">ระบบตรวจจุดผิดที่พบบ่อยเท่านั้น อาจพลาดหรือแนะนำผิดได้ คุณเป็นคนตัดสินว่าจะใช้หรือไม่</div>
+            <div id="coachList"></div>
+          </details>
+        </div>
       </div>
     </div>
 
     <!-- What was actually said, in the Learn & Connect layout -->
     <div class="flow-card" id="flowCard" style="display:none;">
-      <div class="connector-stage flow-stage" id="flowStage">
-        <svg class="connector-svg" id="flowSvg" aria-hidden="true"></svg>
-        <div class="card script-card">
-          <div class="script-head">
-            <div class="script-title">
-              <div class="big-icon" id="flowIcon"></div>
-              <div>
-                <h3 id="flowTitle"></h3>
-                <p id="flowSub"></p>
-              </div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="script-head">
+          <div class="script-title">
+            <div class="big-icon" id="flowIcon"></div>
+            <div>
+              <h3 id="flowTitle"></h3>
+              <p id="flowSub"></p>
             </div>
-            <label id="flowJobWrap" style="max-width:100%;font-size:0.8rem;font-weight:700;color:var(--ink-soft);min-width:0;">อาชีพที่ใช้เทียบ
-              <select id="flowJobSelect" class="voice-select" style="display:block;max-width:100%;margin-top:3px;padding:7px 9px;"></select>
-            </label>
           </div>
-          <div class="rule-banner" id="flowNotice" role="status" style="display:none;margin-bottom:12px;"></div>
-          <div class="flow-review">
-            <div class="good"><strong>👍 จุดที่ดี</strong><ul id="flowGood"></ul></div>
-            <div class="fix"><strong>🔧 จุดที่ควรเพิ่มหรือปรับ</strong><ul id="flowFix"></ul></div>
-          </div>
-          <div class="flow-heard-box" id="flowHeard" style="display:none;"></div>
-          <div class="seg-bar" id="flowViewSeg">
-            <button type="button" data-flow-view="structure">โครงสร้างที่พูด</button>
-            <button type="button" data-flow-view="compare">เทียบกับบททีละคำ</button>
-          </div>
-          <div class="meta-row" id="flowMeta" style="align-items:center;"></div>
-          <div id="flowSections"></div>
-          <div class="flow-tips" id="flowTips"></div>
+          <label id="flowJobWrap" style="max-width:100%;font-size:0.8rem;font-weight:700;color:var(--ink-soft);min-width:0;">อาชีพที่ใช้เทียบ
+            <select id="flowJobSelect" class="voice-select" style="display:block;max-width:100%;margin-top:3px;padding:7px 9px;"></select>
+          </label>
         </div>
-        <aside class="card explain-panel">
-          <h4>คุณพูดครบทุกช่องไหม</h4>
-          <p class="explain-hint">คลิกวงกลม <strong>[A], [1–8]</strong> หรือการ์ด เพื่อดูเส้นโยงว่าอยู่ตรงไหนในสิ่งที่พูด</p>
-          <div class="explain-list" id="flowList"></div>
-        </aside>
+        <div class="rule-banner" id="flowNotice" role="status" style="display:none;margin-bottom:12px;"></div>
+        <div class="flow-review">
+          <details class="good" id="foldGood"><summary>👍 จุดที่ดี <span id="flowGoodCount"></span></summary><ul id="flowGood"></ul></details>
+          <details class="fix" id="foldFix"><summary>🔧 จุดที่ควรเพิ่มหรือปรับ <span id="flowFixCount"></span></summary><ul id="flowFix"></ul></details>
+        </div>
+        <div class="flow-heard-box" id="flowHeard" style="display:none;"></div>
+        <div class="flow-tips" id="flowTips" style="margin-top:0;"></div>
       </div>
+
+      <details class="flow-fold" id="foldTables" open>
+        <summary>โครงสร้าง WHAT → HOW → WHY → ENDING และตาราง 9 ช่อง</summary>
+        <div class="seg-bar" id="flowViewSeg" style="margin-top:10px;">
+          <button type="button" data-flow-view="structure">โครงสร้างที่พูด</button>
+          <button type="button" data-flow-view="compare">เทียบกับบททีละคำ</button>
+        </div>
+        <div class="connector-stage flow-stage" id="flowStage">
+          <svg class="connector-svg" id="flowSvg" aria-hidden="true"></svg>
+          <div class="card script-card">
+            <h4 style="margin:0 0 8px;font-size:0.96rem;">สิ่งที่คุณพูด</h4>
+            <div class="meta-row" id="flowMeta" style="align-items:center;"></div>
+            <div id="flowSections"></div>
+          </div>
+          <aside class="card explain-panel">
+            <h4>คุณพูดครบทุกช่องไหม</h4>
+            <p class="explain-hint">คลิกวงกลม <strong>[A], [1–8]</strong> หรือการ์ด เพื่อดูเส้นโยงว่าอยู่ตรงไหนในสิ่งที่พูด</p>
+            <div class="explain-list" id="flowList"></div>
+          </aside>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -3718,7 +3749,6 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("srcAppBox").style.display = src === "app" ? "" : "none";
     $("srcCustomBox").style.display = src === "custom" ? "" : "none";
     $("srcFreeBox").style.display = src === "free" ? "" : "none";
-    $("diffContainer").style.display = src === "free" ? "none" : ($("transcriptBox").value.trim() ? "" : "none");
   }
 
   $("practiceSourceSeg").querySelectorAll("button").forEach(b => b.addEventListener("click", () => setPracticeSource(b.dataset.src)));
@@ -3781,6 +3811,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     jobLocked = false;
     finalTranscriptParts = [];
     liveSeen = [];
+    altSeen = [];
+    coachChoice.clear();
     heardText = null;
     takeStartedAt = performance.now();
     pauseCount = 0;
@@ -3929,12 +3961,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         recognition.lang = $("recLang").value;
         recognition.continuous = true;
         recognition.interimResults = true;
+        recognition.maxAlternatives = 4;
         recognition.onresult = (event) => {
           if (takeId !== currentTake) return;
           let interim = "";
           for (let i = event.resultIndex; i < event.results.length; i++) {
             const res = event.results[i];
             if (res.isFinal) {
+              noteAlternatives(res);
               // Android sends the same sentence again, a little longer each time: keep only the longest
               const part = res[0].transcript.trim(), last = finalTranscriptParts[finalTranscriptParts.length - 1];
               if (last && part.toLowerCase().startsWith(last.toLowerCase())) finalTranscriptParts[finalTranscriptParts.length - 1] = part;
@@ -4611,6 +4645,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     hideFlow();
     jobLocked = false;
     heardText = null;
+    altSeen = [];
+    coachChoice.clear();
     clip = { file, kind: "upload", audioOnly: false, saved: true, dirty: false };
     const v = $("uploadPreviewVideo");
     v.style.height = "";
@@ -4973,6 +5009,289 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
+  // ===== SENTENCE CHECK FOR UNSCRIPTED TALKS =====
+  // Rules for the mistakes learners make most in this task, plus words live recognition often mishears here.
+  // It runs instantly on the device. It proposes, the learner decides; it is not a full grammar checker.
+  const VERB_LIST = ("help work use need want make take give get go know think look find tell ask feel try leave call keep let begin show hear play run move live believe bring write sit stand lose pay meet learn change watch follow stop create speak read spend grow open win offer remember buy wait serve send build stay fall cut reach raise pass sell decide return explain hope develop carry break receive agree support hit produce eat cover catch draw choose teach check answer reply solve fix clean cook care talk understand hate love like save protect improve reduce design test plant drive deliver translate interview advise count train plan join start finish become increase replace handle manage organize prepare communicate welcome visit study share add do have say see come mean seem turn enjoy worry complain order book scan monitor analyze repair control operate treat listen discuss focus apply hire edit record print guide examine calculate transfer shop water").split(" ");
+  const VERBS = new Set(VERB_LIST);
+  // also everyday nouns, so "for help" or "customers calls" is left alone
+  const NOUNISH = new Set("help work use need look call show play run move change stop offer wait return hope support hit cover catch draw check answer reply care talk love like design test plant drive interview count train plan start finish increase welcome visit study share order book scan repair control focus record print guide transfer record feel fix cook cut pay turn say open shop water".split(" "));
+  const PLURAL_ODD = { person: "people", child: "children", man: "men", woman: "women", life: "lives", company: "companies", country: "countries", city: "cities", family: "families", technology: "technologies", hobby: "hobbies", factory: "factories", university: "universities", industry: "industries", activity: "activities", story: "stories", salary: "salaries", delivery: "deliveries", class: "classes", bus: "buses", box: "boxes", business: "businesses", crop: "crops" };
+  const NOUNS = new Set(("agent doctor nurse teacher student farmer driver lawyer accountant designer developer translator journalist engineer worker customer buyer client patient seller shopper reader passenger reporter writer specialist teller associate interpreter educator auditor advisor physician chef cook employee employer boss person child man woman friend " +
+    "job skill task problem question answer app robot machine tool computer drone sensor phone website program system chatbot email message report number record picture design photo poster logo road building plan house bank shop store hospital school office farm company country city family technology factory university industry hotel restaurant airport court firm studio clinic market " +
+    "year month week day hour minute time way thing idea reason example feeling need service product item price order law case fact right rule story lesson class book test result apple crop field plant map box place part change activity business mistake chat call helper assistant").split(" "));
+  const UNCOUNT = { informations: "information", advices: "advice", equipments: "equipment", knowledges: "knowledge", homeworks: "homework", softwares: "software", feedbacks: "feedback", trainings: "training", moneys: "money", staffs: "staff", furnitures: "furniture" };
+  const pluralOf = (n) => PLURAL_ODD[n] || (/(?:s|x|ch|sh)$/.test(n) ? n + "es" : n + "s");
+  const PLURALS = new Map([...NOUNS].map(n => [pluralOf(n), n]));
+  const sForm = (v) => ({ have: "has", do: "does", go: "goes" })[v] || (/(?:s|x|ch|sh|o)$/.test(v) ? v + "es" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ies" : v + "s");
+  const ingForm = (v) => /ie$/.test(v) ? v.slice(0, -2) + "ying" : /[^e]e$/.test(v) ? v.slice(0, -1) + "ing" : /^(?:get|cut|run|sit|win|stop|plan|let|hit|begin)$/.test(v) ? v + v.slice(-1) + "ing" : v + "ing";
+  const S_TO_BASE = new Map(VERB_LIST.map(v => [sForm(v), v]));
+  const ING_TO_BASE = new Map(VERB_LIST.map(v => [ingForm(v), v]));
+  const ED_TO_BASE = new Map(VERB_LIST.map(v => [/e$/.test(v) ? v + "d" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ied" : v + "ed", v]));
+  const MODAL = "(?:will|would|can|could|must|should|may|might|cannot|can't|won't|don't|doesn't|didn't|couldn't|shouldn't)";
+  const DESCRIBERS = "(?:new|smart|modern|good|great|big|small|old|real|simple|basic|different|important|difficult|hard|easy|angry|sick|young|many|human|local|online|large|busy|digital|helpful|useful)";
+  const low = (s) => s.toLowerCase();
+  const likeCase = (from, to) => /^[A-Z][a-z]/.test(from) ? to.charAt(0).toUpperCase() + to.slice(1) : to;
+
+  // "farmers uses drones": a noun-like word is a verb when an object or a particle follows it
+  function takesObject(rest) {
+    const next = low((/^\s+([a-z]+)/i.exec(rest) || [])[1] || "");
+    return /^(?:to|the|a|an|their|people|them|more|with|for|after|at|very)$/.test(next) || new RegExp(`^${DESCRIBERS}$`).test(next) || NOUNS.has(next) || PLURALS.has(next);
+  }
+
+  function editDistance(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      row = next;
+    }
+    return row[b.length];
+  }
+
+  // [pattern, replacement (string or function returning null to skip), reason, "hear" when the recogniser is the likelier culprit]
+  function sentenceRules(job) {
+    const base = (w) => S_TO_BASE.get(low(w)) || ING_TO_BASE.get(low(w)) || ED_TO_BASE.get(low(w));
+    const H = "hear";
+    return [
+      // --- likely misheard
+      [/\ba i\b/gi, "AI", "ระบบน่าจะฟัง AI แยกเป็นสองคำ", H],
+      [/\b(?:that|there|the|they) (?:mean|main) job\b/gi, "their main job", "น่าจะหมายถึง their main job", H],
+      [/\b(simple|basic|easy|daily|hard|difficult) (?:tags?|tax|taxes|tasty|tack|tacks|desks)\b/gi, "$1 tasks", "น่าจะหมายถึง tasks (งาน)", H],
+      [/\bchat ?box(?:es)?\b/gi, "chatbots", "น่าจะหมายถึง chatbots", H],
+      [/\b(buyers?|customers?|people)(?:'s)? (?:had|head|heat|hat) waiting\b/gi, (m, n) => `${/^people$/i.test(n) || /s$/i.test(n) ? n : n + "s"} hate waiting`, "น่าจะหมายถึง hate waiting (ไม่ชอบรอ)", H],
+      [/\bthere will (use|need|have more|get|work|help)\b/gi, "they will $1", "ประธานควรเป็น they", H],
+      // --- set phrases
+      [/\b(talk|talking|speak|speaking) (?:around|on|with about|for about)\b/gi, "$1 about", "พูดเกี่ยวกับ ใช้ talk about"],
+      [/\b(discuss|discussing|explain|explaining) about\b/gi, "$1", "discuss / explain ไม่ต้องตามด้วย about"],
+      [/\b(?:am|are|is) agree\b/gi, "agree", "agree เป็นกริยาแล้ว ไม่ต้องมี am/are"],
+      [/\bcan able to\b/gi, "can", "ใช้ can หรือ be able to อย่างใดอย่างหนึ่ง"],
+      [/\bmore (better|easier|faster|bigger|smaller|cheaper|safer|stronger|quicker|smarter)\b/gi, "$1", "คำขั้นกว่าลงท้าย -er แล้ว ไม่ต้องใส่ more"],
+      [/\b(help|helps|helping|teach|teaches|serve|serves|visit|contact|answer|answers) (?:to|with) (?=(?:people|customers?|patients?|students?|clients?|buyers?|them|us|me|questions?)\b)/gi, "$1 ", "กริยานี้ตามด้วยกรรมได้เลย ไม่ต้องมี to/with"],
+      [/\b(listen|listens|listening) (?=(?:music|people|customers?|patients?|students?|them)\b)/gi, "$1 to ", "listen ต้องมี to"],
+      [/\b(wait|waits|waiting) (?=(?:the |their )?(?:customers?|patients?|buyers?|people|them|answers?)\b)/gi, "$1 for ", "wait ต้องมี for"],
+      [/\bdepends? (?:to|with|in)\b/gi, m => m.replace(/\S+$/, "on"), "depend ใช้คู่กับ on"],
+      [/\binterested (?:on|with|about)\b/gi, "interested in", "interested ใช้คู่กับ in"],
+      [/\b(?:in|at) (?:the )?(nowadays|today)\b/gi, "$1", "ไม่ต้องมี in ข้างหน้า"],
+      [/\bevery days\b/gi, "every day", "every ตามด้วยคำนามเอกพจน์"],
+      [/\beveryday(?=\s*(?:[.,!?]|$|and\b|so\b|but\b|because\b))/gi, "every day", "ถ้าหมายถึง 'ทุกวัน' เขียนแยก every day"],
+      [/\bbecause of (?=(?:they|he|she|it|we|you|i|there)\b)/gi, "because ", "ตามด้วยประโยค ใช้ because (ไม่มี of)"],
+      [/\b(that|this|it) mean\b(?! (?:that )?(?:to|is))/gi, "$1 means", "ประธานเอกพจน์ กริยาเติม -s"],
+      [/\bthere (?:have|has)\b/gi, "there are", "แปลว่า 'มี' ใช้ there is / there are"],
+      [/\bthere is (many|some|a lot of|several|two|three)\b/gi, "there are $1", "สิ่งที่ตามมาเป็นพหูพจน์ ใช้ are"],
+      [/\bmuch ([a-z]+)\b/gi, (m, n) => PLURALS.has(low(n)) ? `many ${n}` : null, "คำนามนับได้ ใช้ many"],
+      [/\ba lot of works\b/gi, "a lot of work", "work (งาน) นับไม่ได้"],
+      [/\b(people)s\b/gi, "$1", "people เป็นพหูพจน์แล้ว"],
+      [/\b(informations|advices|equipments|knowledges|homeworks|softwares|feedbacks|trainings|moneys|staffs|furnitures)\b/gi, m => UNCOUNT[low(m)], "คำนามนับไม่ได้ ไม่เติม -s"],
+      [/\bmany (information|advice|equipment|knowledge|homework|software|feedback|money|furniture)\b/gi, "a lot of $1", "คำนามนับไม่ได้ ใช้ a lot of"],
+      [/\bhuman feeling\b(?!s)/gi, "human feelings", "หมายถึงความรู้สึกหลายอย่าง ใช้ feelings"],
+      // --- verbs after to / modals
+      [new RegExp(`\\bto (${MODAL})\\b`, "gi"), "$1", "ไม่ใช้ to หน้า can / cannot / will"],
+      [new RegExp(`\\b(${MODAL}) to (?=([a-z]+)\\b)`, "gi"), (m, a, b) => VERBS.has(low(b)) || low(b) === "be" ? `${a} ` : null, "หลัง can / must / will ไม่ต้องมี to"],
+      [new RegExp(`\\b(${MODAL})( not| always| also| still| never| often)? ([a-z]+)\\b`, "gi"), (m, a, mid, v) => { const b = !VERBS.has(low(v)) && base(v); return b ? `${a}${mid || ""} ${b}` : null; }, "หลัง will / can / must ใช้กริยารูปเดิม"],
+      [new RegExp(`\\b(${MODAL})( not| always| also)?( very| really| more)? (important|ready|better|difficult|easy|different|busy|happy|useful|helpful|faster|easier)\\b`, "gi"), "$1$2 be$3 $4", "ก่อนคำคุณศัพท์ต้องมี be"],
+      [/\b((?:is|are|want|wants|need|needs|have|has|time|able|ready|like|try|tries|used|learn|learns|start|starts|begin|use [a-z]+|help [a-z]+)) to ([a-z]+)\b/gi, (m, a, v) => { const b = !VERBS.has(low(v)) && (ING_TO_BASE.get(low(v)) || S_TO_BASE.get(low(v))); return b ? `${a} to ${b}` : null; }, "หลัง to ใช้กริยารูปเดิม"],
+      [/\b((?:want|wants|need|needs|ask|asks|allow|allows|help|helps|teach|teaches)(?: [a-z]+){1,3}) to ([a-z]+ing)\b/gi, (m, a, v) => ING_TO_BASE.has(low(v)) ? `${a} to ${ING_TO_BASE.get(low(v))}` : null, "หลัง to ใช้กริยารูปเดิม"],
+      [/\bfor ([a-z]+) (?=(?:the|their|them|a|an|his|her|our|your)\b)/gi, (m, v) => VERBS.has(low(v)) ? `to ${v} ` : null, "บอกจุดประสงค์ ใช้ to + กริยา"],
+      [/\b(want|wants|help|helps) (customer|patient|student|client|buyer|worker|teacher|doctor|farmer) (?=to\b)/gi, (m, a, n) => `${a} ${n}s `, "พูดถึงหลายคน ใช้พหูพจน์ (เติม -s)"],
+      [/\btime for ([a-z]+)\b/gi, (m, v) => VERBS.has(low(v)) ? `time to ${v}` : null, "time ตามด้วย to + กริยา"],
+      [/\bfor (save|solve|make|give|take|create|learn|find|build|write|explain|understand|protect|improve|reduce|teach|buy|sell|get|become|keep|do|fix|reply|communicate|deliver|translate)\b/gi, "to $1", "บอกจุดประสงค์ ใช้ to + กริยา"],
+      // --- number
+      [new RegExp(`\\b(many|several|few|these|those|two|three|four|five|six|seven|eight|nine|ten|twenty|[2-9]|\\d{2,}|all the|a lot of|lots of|one of the|different)( ${DESCRIBERS})? ([a-z]+)\\b`, "gi"),
+        (m, a, mid, n, at, all) => {
+          const next = low((/^\s+([a-z]+)/i.exec(all.slice(at + m.length)) || [])[1] || "");
+          if (!NOUNS.has(low(n)) || low(n) === "time" || PLURALS.has(next)) return null; // "many law firms" is right
+          if (NOUNS.has(next) && !VERBS.has(next)) return null; // the plural belongs on the last noun, handled below
+          return `${a}${mid || ""} ${likeCase(n, pluralOf(low(n)))}`;
+        }, "มีมากกว่าหนึ่ง คำนามต้องเป็นพหูพจน์ (เติม -s)"],
+      [/\b(many|several|few|these|those|two|three|four|five|ten) ([a-z]+) ([a-z]+)\b(?! [a-z]+s\b)/gi, (m, a, x, n) => NOUNS.has(low(x)) && NOUNS.has(low(n)) && !VERBS.has(low(n)) ? `${a} ${x} ${pluralOf(low(n))}` : null, "มีมากกว่าหนึ่ง คำนามต้องเป็นพหูพจน์ (เติม -s)"],
+      [new RegExp(`\\b(an?) ((?:${DESCRIBERS} |[a-z]+ ){0,2})([a-z]+)\\b(?! (?:service|system|app|job|skill|company|shop))`, "gi"),
+        (m, a, mid, n) => PLURALS.has(low(n)) && !/\b(?:lot|few|of|and|to|for|with|that|who|is|are|time)\b/i.test(mid) ? `${mid}${n}` : null, "คำนามพหูพจน์ ไม่ใช้ a / an"],
+      // --- subject and verb
+      [/\b(they|we|you) (is|was|has|does|doesn't|isn't|wasn't|hasn't)\b/gi, (m, s, v) => `${s} ${{ is: "are", was: "were", has: "have", does: "do", "doesn't": "don't", "isn't": "aren't", "wasn't": "weren't", "hasn't": "haven't" }[low(v)]}`, "ประธานพหูพจน์ ใช้ are / have / do"],
+      [/\b(they|we|you|i)( always| often| usually| also| still| sometimes)? ([a-z]+)\b/gi, (m, s, mid, v) => { const b = S_TO_BASE.get(low(v)); return b ? `${s}${mid || ""} ${b}` : null; }, "ประธาน they / we / I กริยาไม่เติม -s"],
+      [new RegExp(`\\b(${[...PLURALS.keys()].join("|")})( who| that)? (is|was|has|does|doesn't|[a-z]+s)\\b`, "gi"), (m, n, rel, v, at, all) => {
+        const verb = low(v);
+        if (/\b(?:of|between|for|with|in|to|one)(?:\s+\S+){0,2}\s*$/i.test(all.slice(0, at)) && !rel) return null; // the real subject is earlier
+        const fixed = { is: "are", was: "were", "doesn't": "don't" }[verb] || (S_TO_BASE.has(verb) && !(NOUNISH.has(S_TO_BASE.get(verb)) && !takesObject(all.slice(at + m.length))) ? S_TO_BASE.get(verb) : null);
+        return fixed ? `${n}${rel || ""} ${fixed}` : null;
+      }, "ประธานพหูพจน์ กริยาไม่เติม -s"],
+      [/\b(he|she|it|this job|technology|everyone|everybody|someone) (don't|have|do|need|want|help|make|take|give|use|like|know|understand|look|work|become|get|go|save|change|mean)\b/gi, (m, s, v, at, all) =>
+        /\b(?:let|make|makes|help|helps|see|does|did|do|will|can|would|should|could|must|to|and|or)\s+$/i.test(all.slice(0, at)) ? null : `${s} ${low(v) === "don't" ? "doesn't" : sForm(low(v))}`, "ประธานเอกพจน์ กริยาเติม -s"],
+      [/\b(an? (?:[a-z]+ )?)([a-z]+) (have|need|want|help|make|use|don't)\b/gi, (m, a, n, v) => NOUNS.has(low(n)) ? `${a}${n} ${low(v) === "don't" ? "doesn't" : sForm(low(v))}` : null, "ประธานเอกพจน์ กริยาเติม -s"],
+      // --- a / an
+      [/\ba (?=(?:AI|apple|app|old|easy|important|idea|answer|email|engineer|accountant|agent|online|office|item|order|example|hour|exam|interview|interpreter|angry|expert|assistant|industry|airport)\b)/gi, "an ", "หน้าเสียงสระ ใช้ an"],
+      [/\ban (?=(?:job|doctor|teacher|farmer|driver|lawyer|bank|robot|machine|computer|person|customer|big|new|good|smart|university|user|useful)\b)/gi, "a ", "หน้าเสียงพยัญชนะ ใช้ a"]
+    ];
+  }
+
+  // "customer service engines" for "customer service agents": same length, one word clearly off
+  function fixJobName(text, job, notes) {
+    if (!job || !job.A.includes(" ")) return text;
+    const want = job.A.split(" ");
+    const parts = text.split(/(\s+)/);
+    const at = parts.map((p, i) => [p, i]).filter(x => x[0].trim());
+    for (let i = 0; i + want.length <= at.length; i++) {
+      const got = at.slice(i, i + want.length).map(x => x[0].replace(/[^A-Za-z']/g, ""));
+      const off = want.map((w, k) => low(got[k]) === low(w) ? 0 : editDistance(low(got[k]), low(w)));
+      const wrong = off.filter(Boolean).length;
+      if (wrong !== 1 || got.join("").length < 6) continue;
+      const k = off.findIndex(Boolean);
+      if (want.length === 2 ? off[k] > 2 : off[k] > 4) continue;
+      if (sameStem(low(got[k]), low(want[k]))) continue; // singular / plural is a grammar matter
+      const word = at[i + k][0];
+      parts[at[i + k][1]] = word.replace(got[k], want[k]);
+      notes.push({ from: got.join(" "), to: want.join(" "), why: "น่าจะหมายถึงชื่ออาชีพที่เลือก", hear: true });
+    }
+    return parts.join("");
+  }
+
+  function checkSentence(sentence, job) {
+    const notes = [];
+    let text = fixJobName(sentence.trim(), job, notes);
+    sentenceRules(job).forEach(([rx, to, why, hear]) => {
+      text = text.replace(rx, (...a) => {
+        const m = a[0];
+        const groups = a.slice(1, a.findIndex((x, i) => i > 0 && typeof x === "number"));
+        const at = a[1 + groups.length];
+        const out = typeof to === "function" ? to(m, ...groups, at, text) : to.replace(/\$(\d)/g, (_, n) => groups[n - 1] || "");
+        if (out === null || out === undefined || low(out) === low(m)) return m;
+        notes.push({ from: m.trim(), to: out.trim(), why, hear: Boolean(hear) });
+        return likeCase(m, out);
+      });
+    });
+    return { text: text.replace(/\s+/g, " ").trim(), notes };
+  }
+
+  // Live transcripts come without punctuation: cut at signal words, the way the captions do
+  function toSentences(text) {
+    const marked = text.match(/[.?!]/) ? splitSentences(text) : null;
+    if (marked && marked.every(s => tokenize(s).length <= 30)) return marked;
+    const signal = /^(?:next(?! (?:ten|10|few|years?|decade))|so|but|then|finally|however|thank you|in fact|for example|for instance|they (?:will|often|are|play|have|can|help)|there will|their|that (?:means?|main)|one (?:\w+ )?reason|because of)\b/i;
+    const words = text.split(/\s+/).filter(Boolean);
+    const out = [];
+    let cur = [];
+    words.forEach((w, i) => {
+      const lead = `${w} ${words.slice(i + 1, i + 3).join(" ")}`;
+      if (cur.length >= 4 && signal.test(lead) && !/^(?:that|and|or|when|if|because|think|believe|reason|is|so|but|next|then|finally|because of)$/i.test(cur[cur.length - 1])) { out.push(cur.join(" ")); cur = []; }
+      cur.push(w);
+      if (/[.?!]$/.test(w)) { out.push(cur.join(" ")); cur = []; }
+    });
+    if (cur.length) out.push(cur.join(" "));
+    return out;
+  }
+
+  // Capital letter, "I", commas after openers, full stop: presentation only, never counted as a mistake
+  function tidySentence(s) {
+    let t = s.trim().replace(/\bi('m|'ll|'ve)?\b/g, (m, x) => "I" + (x || ""));
+    t = t.replace(/^(first of all|first|next|then|finally|for example|for instance|in fact|however|so)\b,?\s+(?!on\b|that\b)/i, (m, w) => `${w}, `);
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    return /[.?!]$/.test(t) ? t : t + (/^(?:then, )?why\b/i.test(t) ? "?" : ".");
+  }
+
+  // ===== "WHAT YOU SAID" AGAINST "A CORRECT SENTENCE" =====
+  let altSeen = [];                 // other wordings the recogniser considered: { heard, maybe }
+  const coachChoice = new Map();    // sentence -> "said": really said that way, kept as practice
+
+  // The recogniser returns several guesses. Keep only the words where a close guess differs.
+  function noteAlternatives(result) {
+    const best = result[0].transcript.trim();
+    for (let i = 1; i < result.length; i++) {
+      const other = result[i].transcript.trim();
+      const a = plainWords(best), b = plainWords(other);
+      if (!a.length || Math.abs(a.length - b.length) > 2) continue;
+      let gone = [], came = [];
+      const flush = () => {
+        if (gone.length && came.length && gone.length <= 3 && came.length <= 3 && altSeen.length < 40) {
+          const pair = { heard: gone.join(" "), maybe: came.join(" ") };
+          if (pair.heard.toLowerCase() !== pair.maybe.toLowerCase() && !altSeen.some(x => x.heard === pair.heard && x.maybe === pair.maybe)) altSeen.push(pair);
+        }
+        gone = []; came = [];
+      };
+      lcsDiff(a.map(x => x.toLowerCase()), b.map(x => x.toLowerCase())).ops.forEach(o => {
+        if (o.type === "ok") flush(); else (o.type === "miss" ? gone : came).push(o.word);
+      });
+      flush();
+    }
+  }
+
+  function coachTalk(transcript, job) {
+    return toSentences(transcript).map(said => {
+      const checked = checkSentence(said, job);
+      const has = (w) => new RegExp(`(^|[^a-z'])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z']|$)`, "i").test(said);
+      const maybe = altSeen.filter(x => has(x.heard) && !has(x.maybe)).slice(0, 4);
+      return { said, better: checked.text, notes: checked.notes, maybe };
+    });
+  }
+
+  const markDiff = (from, to, cls) => {
+    const a = plainWords(from), b = plainWords(to), key = (w) => tokenize(w).join(" ");
+    let i = 0, j = 0;
+    const out = [];
+    lcsDiff(a.map(key), b.map(key)).ops.forEach(o => {
+      if (o.type === "ok") { out.push(esc((cls === "tok-miss" ? a[i] : b[j]))); i++; j++; }
+      else if (o.type === "miss") { if (cls === "tok-miss") out.push(`<span class="${cls}">${esc(a[i])}</span>`); i++; }
+      else { if (cls === "tok-ok") out.push(`<span class="${cls}">${esc(b[j])}</span>`); j++; }
+    });
+    return out.join(" ");
+  };
+
+  function replaceSentence(from, to) {
+    const now = spokenText();
+    const at = now.indexOf(from);
+    if (at < 0) return;
+    $("transcriptBox").value = now.slice(0, at) + to + now.slice(at + from.length);
+    if (clip && uploadCues.length) useTextAsCaptions(); else { runAnalysis(); showToast("แก้ข้อความแล้ว"); }
+  }
+
+  function renderCoach(rows) {
+    const box = $("coachBox");
+    if (!rows || !rows.length) { box.style.display = "none"; return; }
+    box.style.display = "";
+    const open = rows.filter(r => (r.notes.length || r.maybe.length) && coachChoice.get(r.said) !== "said");
+    const kept = rows.filter(r => r.notes.length && coachChoice.get(r.said) === "said");
+    $("coachCount").textContent = open.length ? `(${open.length} ประโยคควรดู)` : "(ไม่พบจุดที่ระบบรู้จัก)";
+    const pretty = (r) => tidySentence(r.better);
+    $("coachList").innerHTML = open.map((r, i) => `
+      <div class="coach-row">
+        <div class="coach-line"><span class="coach-tag">ที่ระบบได้ยิน</span><span class="en">${r.notes.length ? markDiff(r.said, r.better, "tok-miss") : esc(r.said)}</span></div>
+        ${r.notes.length ? `<div class="coach-line"><span class="coach-tag good">ประโยคที่แนะนำ</span><span class="en">${markDiff(r.said, pretty(r), "tok-ok")} <button type="button" class="speed-pill" data-coach-say="${i}">🔊 ฟัง</button></span></div>
+        <ul class="coach-why">${r.notes.map(n => `<li><span class="en">${esc(n.from)} → <strong>${esc(n.to)}</strong></span> · ${esc(n.why)}</li>`).join("")}</ul>` : ""}
+        ${r.maybe.length ? `<div class="coach-maybe">คำที่เป็นไปได้: ${r.maybe.map((m, k) => `<button type="button" class="speed-pill en" data-coach-maybe="${i}:${k}" title="กดถ้าคุณพูดคำนี้">${esc(m.heard)} → ${esc(m.maybe)}</button>`).join(" ")}</div>` : ""}
+        ${r.notes.length ? `<div class="coach-act">
+          <button type="button" class="btn btn-sm" data-coach-fix="${i}">ฉันพูดตามประโยคแนะนำ ระบบฟังผิด → แก้ captions</button>
+          <button type="button" class="btn btn-sm" data-coach-keep="${i}">ฉันพูดผิดเอง → เก็บไว้ฝึก</button>
+        </div>` : ""}
+      </div>`).join("") + (kept.length ? `
+      <div class="coach-row"><strong style="font-size:0.84rem;">📌 ประโยคที่เก็บไว้ฝึก</strong>
+        ${kept.map((r, i) => `<div class="coach-line"><span class="en">${esc(pretty(r))}</span> <button type="button" class="speed-pill" data-kept-say="${i}">🔊 ฟัง</button> <button type="button" class="speed-pill" data-kept-undo="${i}">↺ นำกลับ</button></div>`).join("")}
+      </div>` : "");
+    const on = (name, fn) => $("coachList").querySelectorAll(`[data-${name}]`).forEach(b => b.addEventListener("click", () => fn(b.getAttribute(`data-${name}`))));
+    on("coach-say", i => speakSegments([{ sec: "", text: pretty(open[i]) }]));
+    on("kept-say", i => speakSegments([{ sec: "", text: pretty(kept[i]) }]));
+    on("coach-fix", i => replaceSentence(open[i].said, open[i].better));
+    on("coach-keep", i => { coachChoice.set(open[i].said, "said"); renderCoach(rows); showToast("เก็บไว้ฝึกแล้ว captions ยังตรงกับที่พูดจริง"); });
+    on("kept-undo", i => { coachChoice.delete(kept[i].said); renderCoach(rows); });
+    on("coach-maybe", v => {
+      const [i, k] = v.split(":").map(Number), m = open[i].maybe[k];
+      const rx = new RegExp(`(^|[^A-Za-z'])${m.heard.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[^A-Za-z']|$)`, "i");
+      replaceSentence(open[i].said, open[i].said.replace(rx, (_, a) => a + m.maybe));
+    });
+  }
+
+  function diffLabels(scripted) {
+    $("diffTitle").textContent = scripted ? "เทียบคำต่อคำกับบท (ไม่จำเป็นต้องตรงทุกคำ)" : "เทียบที่พูดกับประโยคที่แนะนำ";
+    $("legendOk").textContent = scripted ? "ตรงบท" : "ใช้ได้แล้ว";
+    $("legendMiss").textContent = scripted ? "ตกหล่น" : "ควรแก้";
+    $("legendExtra").textContent = scripted ? "พูดเพิ่ม" : "คำที่แนะนำ";
+  }
+
+  function clearDiff(note) {
+    if ($("coachBox")) $("coachBox").style.display = "none";
+    $("diffSource").textContent = "";
+    $("diffBox").innerHTML = `<span style="color:var(--ink-muted);font-size:0.84rem;font-family:'IBM Plex Sans Thai',sans-serif;">${note || "พูด อัปโหลดวิดีโอ หรือวางข้อความแล้วกดวิเคราะห์ ผลเทียบจะขึ้นที่นี่"}</span>`;
+  }
+
   function runAnalysis(sec = state.lastRecordingSec, pauses = state.lastPauseCount) {
     const transcript = spokenText();
     const hyp = tokenize(transcript);
@@ -5015,21 +5334,35 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
     // Every source gets the same structure review; a script, when there is one, only adds a word-by-word view
     const { job, otherName } = chosenJob();
-    const refText = state.practiceSource === "app" ? (job ? buildFullText(job) : "")
-      : state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "";
-    const ref = tokenize(refText);
-    let ops = null, matchNote = "จาก 9 ประเด็นของโครงเรื่อง";
-    if (ref.length && hyp.length) {
-      const diff = lcsDiff(ref, hyp);
-      ops = diff.ops;
-      matchNote = `คำตรงกับบท ${Math.round(diff.matched / diff.refLen * 100)}% (ไม่ต้องตรงทุกคำ)`;
-      $("diffBox").innerHTML = ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
-    }
-    $("diffContainer").style.display = ops ? "" : "none";
     const fixes = corrections(transcript, heardText);
-    // Without a script, the corrected captions themselves are what the heard words are compared with
-    const ctx = { mode: state.practiceSource, job, otherName, refText, transcript, ops, sec, pauses, fixes };
-    if (!ops && fixes) { ctx.mode = "heard"; ctx.refText = transcript; ctx.ops = fixes.ops; matchNote = `แก้จากที่ระบบได้ยิน ${fixes.pairs.length} จุด`; }
+    // With a script: compare with that script. Without one there is nothing to be faithful to, so what was said is
+    // compared with a correct way of saying the same thing. An app script is never used for a talk not based on it.
+    const own = state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "";
+    const against = own ? { kind: "custom", text: own, name: "บทของคุณเอง" }
+      : job && state.practiceSource === "app" ? { kind: "app", text: buildFullText(job), name: `บท ${job.title} ในแอป` } : null;
+    const rows = hyp.length ? coachTalk(transcript, job) : [];
+    const better = rows.map(x => x.better).join(" ");
+    const issues = rows.filter(x => x.notes.length).length;
+    let ops = null, matchNote = "จาก 9 ประเด็นของโครงเรื่อง";
+    diffLabels(Boolean(against));
+    if (!hyp.length) clearDiff();
+    else if (against && tokenize(against.text).length) {
+      const diff = lcsDiff(tokenize(against.text), hyp);
+      ops = diff.ops;
+      const pct = Math.round(diff.matched / diff.refLen * 100);
+      $("diffBox").innerHTML = ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
+      $("diffSource").innerHTML = `เทียบกับ: <strong>${esc(against.name)}</strong> · ตรง ${diff.matched} / ${diff.refLen} คำ (${pct}%)`;
+      matchNote = `คำตรงกับบท ${pct}% (ไม่ต้องตรงทุกคำ)`;
+    } else {
+      // here "miss" is a word that was said but should change, "extra" is the suggested word
+      const diff = lcsDiff(hyp, tokenize(better));
+      $("diffBox").innerHTML = diff.ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
+      $("diffSource").textContent = `${state.practiceSource === "custom" ? "ยังไม่ได้วางบท จึงเทียบกับประโยคที่แนะนำแทน · " : ""}${issues ? `มี ${issues} จาก ${rows.length} ประโยคที่น่าจะปรับ` : `ไม่พบจุดที่ระบบรู้จักใน ${rows.length} ประโยค`}`;
+      if (issues) { ops = lcsDiff(tokenize(better), hyp).ops; matchNote = `มี ${issues} ประโยคที่น่าจะปรับ`; }
+    }
+    renderCoach(rows);
+    const ctx = { mode: against ? against.kind : ops ? "suggest" : "free", job, otherName, refText: against ? against.text : better, transcript, ops, sec, pauses, fixes, issues,
+      followsScript: Boolean(against) };
     const review = showFlow(ctx);
     captionHint();
     $("kpiCoverage").textContent = review ? `${review.found} / 9` : "—";
@@ -5334,7 +5667,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const found = SLOTS.filter(s => slotGrade(s.key) !== "miss").length;
     const passed = SLOTS.filter(s => slotGrade(s.key) === "pass").length;
 
-    $("flowSub").textContent = mode === "heard" ? "captions ที่แก้แล้ว เทียบกับที่ระบบได้ยินตอนพูด" : "เทียบกับบททีละคำ ใช้ดูว่าตกหล่นตรงไหน ไม่ใช่คะแนน";
+    $("flowSub").textContent = mode === "suggest" ? "ประโยคที่แนะนำ เทียบกับที่คุณพูดจริง ขีดฆ่าคือคำที่แนะนำแต่ยังไม่ได้พูด" : "เทียบกับบททีละคำ ใช้ดูว่าตกหล่นตรงไหน ไม่ใช่คะแนน";
     $("flowMeta").innerHTML = `
       <span class="meta-tag">ส่วนที่พูดถึง <strong>${sections.filter(s => s.ok).length} / 4</strong></span>
       <span class="meta-tag">ช่องที่พบ <strong>${found} / 9</strong>${compare ? ` (ตรงทุกคำ ${passed})` : ""}</span>
@@ -5402,7 +5735,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const points = {};
     doc.forEach(s => s.pieces.forEach(p => { if (p.slot) (points[p.slot] = points[p.slot] || []).push(p.text.trim()); }));
     // A misheard word can hide a point that was clearly in the learner's script; the word-by-word match recovers it
-    if (ctx.ops) {
+    if (ctx.ops && ctx.followsScript) {
       const aligned = alignSpeech(ctx.ops);
       let next = 0;
       (ctx.mode === "app" ? docFromJob(job) : docFromText(ctx.refText, job, otherName)).forEach(s => s.pieces.forEach(p => {
@@ -5455,6 +5788,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     need(has("7"), "7", "เพิ่มเหตุผลว่าทำไมจึงเกิดการเปลี่ยนแปลง (ส่วน WHY)");
     need(has("8"), "8", "ยกสถานที่จริงที่ใช้เทคโนโลยีแล้ว ช่วยให้เหตุผลหนักแน่นขึ้น");
     if (!closing) fix.push({ text: "เพิ่มประโยคปิดท้าย ให้ผู้ฟังรู้ว่าจบแล้ว", say: `Finally, I think ${job ? job.A : otherName || "this job"} will do best when they use new technology and keep their human skills. Thank you for listening.` });
+    if (ctx.issues) fix.push({ text: `มี ${ctx.issues} ประโยคที่น่าจะปรับไวยากรณ์หรือคำ ดูที่ “📝 ตรวจทีละประโยค” ใต้ประวัติการซ้อม` });
     if (links.length < 4) fix.push({ text: `ใช้คำเชื่อมน้อย (${links.length ? links.join(", ") : "ยังไม่พบ"}) ลองเพิ่ม First, Next, For example, But, Finally` });
     if (sec > 0 && sec <= 55) fix.push({ text: `พูดสั้นไป (${formatTime(sec)}) เติมรายละเอียดให้ใกล้ 1 นาที` });
     if (sec > 75) fix.push({ text: `พูดยาวเกิน 1:15 นาที (${formatTime(sec)}) ลองตัดประโยคที่ซ้ำความ` });
@@ -5498,14 +5832,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       const said = review.points[s.key];
       const grade = !said ? "miss" : s.key === "3" && review.vague ? "part" : "pass";
       const label = { pass: "✓ มีแล้ว", part: "◐ ยังกว้าง", miss: "✕ ควรเพิ่ม" }[grade];
-      const example = refPoints[s.key] || (job ? slotValue(job, s.key) : "");
+      const example = refPoints[s.key] || (job && (ctx.followsScript || !said) ? slotValue(job, s.key) : "");
       return `
       <div class="explain-item s-${s.key}" data-slot="${s.key}">
         <span class="slot-circle">${s.key}</span>
         <div class="explain-body">
           <div class="explain-th">${esc(s.desc)} <span class="flow-tag ${grade}">${label}</span></div>
           ${said ? `<div class="explain-val">คุณพูดว่า: ${esc([...new Set(said.map(x => x.toLowerCase()))].slice(0, 2).join(" / "))}</div>` : ""}
-          ${example ? `<div class="flow-heard">${refPoints[s.key] ? "ในบทของคุณ" : "ตัวอย่างเทียบ"}: <span class="en">${esc(example)}</span></div>` : ""}
+          ${example ? `<div class="flow-heard">${refPoints[s.key] ? "ในบทของคุณ" : ctx.followsScript ? "ตัวอย่างเทียบ" : "ไอเดียที่เพิ่มได้"}: <span class="en">${esc(example)}</span></div>` : ""}
         </div>
       </div>`;
     }).join("");
@@ -5520,6 +5854,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("flowFix").innerHTML = fix.length ? fix.map((f, i) => `<li>${esc(f.text)}${f.say ? `
       <div class="flow-say"><span class="en">${esc(f.say)}</span>${f.say.includes("...") ? "" : ` <button type="button" class="speed-pill" data-flow-say="${i}">🔊 ฟัง</button>`}</div>` : ""}</li>`).join("")
       : "<li>ไม่พบจุดที่ขาดในโครงเรื่อง ลองฟังเสียงตัวเองเพื่อเช็กการออกเสียงและไวยากรณ์ต่อ</li>";
+    $("flowGoodCount").textContent = `(${review.good.length})`;
+    $("flowFixCount").textContent = `(${fix.length})`;
     $("flowFix").querySelectorAll("[data-flow-say]").forEach(b => b.addEventListener("click", () => speakSegments([{ sec: "", text: fix[Number(b.dataset.flowSay)].say }])));
   }
 
@@ -5540,7 +5876,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("flowTitle").textContent = job ? job.title : otherName || "อาชีพอื่น";
     $("flowViewSeg").style.display = canCompare ? "" : "none";
     $("flowViewSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.flowView === flowView));
-    $("flowViewSeg").querySelector('[data-flow-view="compare"]').textContent = ctx.mode === "heard" ? "เทียบกับที่ระบบได้ยิน" : "เทียบกับบททีละคำ";
+    $("flowViewSeg").querySelector('[data-flow-view="compare"]').textContent = ctx.followsScript ? "เทียบกับบททีละคำ" : "เทียบกับประโยคที่แนะนำ";
     renderFeedback(review);
     renderCorrections(ctx.fixes);
     if (flowView === "compare") renderCompare(ctx.mode, job, ctx.refText, ctx.transcript, ctx.ops, otherName);
@@ -5556,6 +5892,18 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     requestAnimationFrame(() => setTimeout(paintFlow, 60));
     return review;
   }
+
+  // Open or closed is the learner's choice and is remembered on this device
+  const FOLD_KEY = "unit2_speaking_folds_v1";
+  const foldIds = ["foldGood", "foldFix", "foldTables"];
+  try {
+    const saved = JSON.parse(localStorage.getItem(FOLD_KEY) || "{}");
+    foldIds.forEach(id => { if (id in saved) $(id).open = Boolean(saved[id]); });
+  } catch (e) {}
+  foldIds.forEach(id => $(id).addEventListener("toggle", () => {
+    paintFlow();
+    try { localStorage.setItem(FOLD_KEY, JSON.stringify(Object.fromEntries(foldIds.map(x => [x, $(x).open])))); } catch (e) {}
+  }));
 
   $("flowViewSeg").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     flowView = b.dataset.flowView;
@@ -5617,13 +5965,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("recClock").textContent = "00:00";
     $("transcriptBox").value = "";
     heardText = null;
+    altSeen = [];
+    coachChoice.clear();
+    diffLabels(true);
     captionHint();
     updateCamCaption("");
     $("audioPlaybackWrap").style.display = "none";
     $("videoPlaybackWrap").style.display = "none";
     if (audioBlobUrl) { URL.revokeObjectURL(audioBlobUrl); audioBlobUrl = null; $("recAudioPlayer").src = ""; }
     if (videoBlobUrl) { URL.revokeObjectURL(videoBlobUrl); videoBlobUrl = null; $("recVideoPlayer").src = ""; }
-    $("diffContainer").style.display = "none";
+    clearDiff();
     $("kpiTime").textContent = "00:00"; $("kpiBracket").textContent = "ยังไม่มีผล";
     $("kpiWords").textContent = "0 คำ"; $("kpiWpm").textContent = "0 คำ/นาที";
     $("kpiPauses").textContent = "0 / 0"; $("kpiFillers").textContent = "คำติดปากที่จับได้: 0";
@@ -5759,6 +6110,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   });
 
   // ===== INIT =====
+  clearDiff();
   renderJobsGrid();
   renderStudy();
   renderCloze();
