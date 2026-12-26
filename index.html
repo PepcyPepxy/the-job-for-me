@@ -1,0 +1,3780 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Speaking Quiz Studio — Student Practice Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F6FB;
+    --surface: #FFFFFF;
+    --surface-soft: #F8FAFC;
+    --line: #E2E8F0;
+    --line-strong: #CBD5E1;
+    --ink: #0F172A;
+    --ink-soft: #475569;
+    --ink-muted: #64748B;
+    --primary: #2563EB;
+    --primary-soft: #EFF6FF;
+    --primary-dark: #1D4ED8;
+    --teal: #0F766E;
+    --teal-soft: #F0FDFA;
+    --ok: #047857;
+    --ok-soft: #ECFDF5;
+    --ok-border: #A7F3D0;
+    --warn: #B45309;
+    --warn-soft: #FFFBEB;
+    --warn-border: #FDE68A;
+    --miss: #BE123C;
+    --miss-soft: #FFF1F2;
+    --miss-border: #FECDD3;
+
+    /* Section colors */
+    --sec-what: #4338CA;
+    --sec-what-bg: #EEF2FF;
+    --sec-what-bd: #C7D2FE;
+    --sec-how: #0F766E;
+    --sec-how-bg: #F0FDFA;
+    --sec-how-bd: #99F6E4;
+    --sec-why: #B45309;
+    --sec-why-bg: #FFFBEB;
+    --sec-why-bd: #FDE68A;
+    --sec-end: #9D174D;
+    --sec-end-bg: #FDF2F8;
+    --sec-end-bd: #FBCFE8;
+
+    /* Slot colors */
+    --slot-A: #1D4ED8; --slot-A-bg: #DBEAFE; --slot-A-bd: #93C5FD;
+    --slot-1: #4338CA; --slot-1-bg: #E0E7FF; --slot-1-bd: #A5B4FC;
+    --slot-2: #6D28D9; --slot-2-bg: #EDE9FE; --slot-2-bd: #C4B5FD;
+    --slot-3: #0F766E; --slot-3-bg: #CCFBF1; --slot-3-bd: #5EEAD4;
+    --slot-4: #0E7490; --slot-4-bg: #CFFAFE; --slot-4-bd: #67E8F9;
+    --slot-5: #047857; --slot-5-bg: #D1FAE5; --slot-5-bd: #6EE7B7;
+    --slot-6: #7E22CE; --slot-6-bg: #F3E8FF; --slot-6-bd: #D8B4FE;
+    --slot-7: #B45309; --slot-7-bg: #FEF3C7; --slot-7-bd: #FCD34D;
+    --slot-8: #C2410C; --slot-8-bg: #FFEDD5; --slot-8-bd: #FDBA74;
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --script-size: 1.09rem;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(37,99,235,0.06), transparent 36%),
+      radial-gradient(circle at 92% 10%, rgba(15,118,110,0.06), transparent 34%);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .en { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif; }
+
+  button, input, select, textarea { font-family: inherit; }
+
+  /* Layout Shell */
+  .app-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+  }
+
+  /* Header */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px 26px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .pill-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  .pill-course {
+    background: var(--sec-what-bg);
+    color: var(--sec-what);
+    border: 1px solid var(--sec-what-bd);
+  }
+
+  .pill-offline {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border: 1px solid var(--ok-border);
+  }
+
+  .pill-exam {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid var(--warn-border);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .hero p {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .mini-stat {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 88px;
+  }
+
+  .mini-stat strong {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .mini-stat span {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Nav Tabs */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 6px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+    position: sticky;
+    top: 10px;
+    z-index: 40;
+  }
+
+  .nav-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 12px;
+    padding: 11px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    transition: all 0.18s ease;
+    text-align: center;
+  }
+
+  .nav-tab:hover { background: var(--surface-soft); color: var(--ink); }
+
+  .nav-tab.active {
+    background: linear-gradient(135deg, #1E40AF, #0F766E);
+    color: #fff;
+    box-shadow: 0 6px 16px -8px rgba(29, 78, 216, 0.55);
+  }
+
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+  }
+
+  .nav-tab.active .tab-num { background: rgba(255,255,255,0.22); }
+
+  /* Card Base */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .panel { display: none; animation: fadeUp 0.22s ease; }
+  .panel.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 8px 14px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) { background: var(--surface-soft); border-color: #94A3B8; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+  .btn-teal {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .btn-teal:hover:not(:disabled) { background: #115E59; border-color: #115E59; }
+
+  .btn-soft-rose {
+    background: var(--miss-soft);
+    border-color: var(--miss-border);
+    color: var(--miss);
+  }
+  .btn-soft-rose:hover:not(:disabled) { background: #FFE4E6; }
+
+  .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+
+  /* Job Picker */
+  .job-picker-card { margin-bottom: 16px; padding: 16px 18px; }
+  .job-picker-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .job-picker-head h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+  .job-picker-head span { font-size: 0.82rem; color: var(--ink-muted); }
+
+  .jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .job-chip {
+    border: 1.5px solid var(--line);
+    background: var(--surface-soft);
+    border-radius: 13px;
+    padding: 9px 10px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.16s ease;
+    position: relative;
+  }
+
+  .job-chip:hover { border-color: #93C5FD; background: #fff; transform: translateY(-1px); }
+
+  .job-chip.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  .job-chip-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .job-chip-text { min-width: 0; }
+  .job-chip-title {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .job-chip-thai {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Audio Player Bar */
+  .audio-bar {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 13px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .audio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .voice-seg {
+    display: inline-flex;
+    background: #E2E8F0;
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .voice-seg button {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .voice-seg button.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .voice-select {
+    max-width: 195px;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    background: #fff;
+  }
+
+  .speed-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .speed-wrap input[type="range"] {
+    width: 82px;
+    accent-color: var(--teal);
+  }
+
+  .speed-pill {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .speed-pill.active {
+    background: var(--teal-soft);
+    border-color: var(--sec-how-bd);
+    color: var(--teal);
+  }
+
+  .tts-status {
+    font-size: 0.77rem;
+    color: var(--teal);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #94A3B8;
+  }
+  .pulse-dot.playing {
+    background: #10B981;
+    animation: pulseRing 1.2s infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  /* Study Connector Stage */
+  .connector-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.92fr);
+    gap: 54px;
+    align-items: start;
+  }
+
+  .connector-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+    overflow: visible;
+  }
+
+  .script-card, .explain-panel { position: relative; z-index: 2; }
+
+  .script-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+
+  .script-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .script-title .big-icon {
+    font-size: 1.7rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-soft);
+    border: 1px solid #BFDBFE;
+  }
+
+  .script-title h3 { margin: 0; font-size: 1.16rem; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .script-title p { margin: 2px 0 0; font-size: 0.82rem; color: var(--ink-muted); }
+
+  .script-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-tag {
+    font-size: 0.77rem;
+    font-weight: 600;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--ink-soft);
+  }
+
+  .meta-tag strong { color: var(--ink); }
+
+  .script-section {
+    border: 1px solid var(--line);
+    border-left-width: 5px;
+    border-radius: 15px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    background: #fff;
+    transition: box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .script-section.what { border-left-color: var(--sec-what); background: linear-gradient(90deg, rgba(238,242,255,0.5), #fff 36%); }
+  .script-section.how  { border-left-color: var(--sec-how);  background: linear-gradient(90deg, rgba(240,253,250,0.55), #fff 36%); }
+  .script-section.why  { border-left-color: var(--sec-why);  background: linear-gradient(90deg, rgba(255,251,235,0.6), #fff 36%); }
+  .script-section.end  { border-left-color: var(--sec-end);  background: linear-gradient(90deg, rgba(253,242,248,0.55), #fff 36%); }
+
+  .script-section.speaking-now {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+  }
+
+  .sec-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .sec-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .what .sec-label { color: var(--sec-what); }
+  .how .sec-label  { color: var(--sec-how); }
+  .why .sec-label  { color: var(--sec-why); }
+  .end .sec-label  { color: var(--sec-end); }
+
+  .sec-sub {
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+  }
+
+  .sec-wc {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+
+  .sec-text {
+    font-size: var(--script-size);
+    line-height: 2.15;
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+  }
+
+  .conn-word {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(15, 23, 42, 0.25);
+  }
+
+  /* Circled Slot Badges */
+  .slot-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 10px 1px 4px;
+    margin: 0 2px;
+    border-radius: 999px;
+    border: 1.5px solid var(--bd);
+    background: var(--bgc);
+    color: var(--fg);
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.55;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    vertical-align: baseline;
+  }
+
+  .slot-pill:hover, .slot-pill.active {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+
+  .slot-pill.dimmed { opacity: 0.5; }
+
+  .slot-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--fg);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Slot Theme Variables */
+  .s-A { --fg: var(--slot-A); --bgc: var(--slot-A-bg); --bd: var(--slot-A-bd); --ring: rgba(29,78,216,0.22); }
+  .s-1 { --fg: var(--slot-1); --bgc: var(--slot-1-bg); --bd: var(--slot-1-bd); --ring: rgba(67,56,202,0.22); }
+  .s-2 { --fg: var(--slot-2); --bgc: var(--slot-2-bg); --bd: var(--slot-2-bd); --ring: rgba(109,40,217,0.22); }
+  .s-3 { --fg: var(--slot-3); --bgc: var(--slot-3-bg); --bd: var(--slot-3-bd); --ring: rgba(15,118,110,0.22); }
+  .s-4 { --fg: var(--slot-4); --bgc: var(--slot-4-bg); --bd: var(--slot-4-bd); --ring: rgba(14,116,144,0.22); }
+  .s-5 { --fg: var(--slot-5); --bgc: var(--slot-5-bg); --bd: var(--slot-5-bd); --ring: rgba(4,120,87,0.22); }
+  .s-6 { --fg: var(--slot-6); --bgc: var(--slot-6-bg); --bd: var(--slot-6-bd); --ring: rgba(126,34,206,0.22); }
+  .s-7 { --fg: var(--slot-7); --bgc: var(--slot-7-bg); --bd: var(--slot-7-bd); --ring: rgba(180,83,9,0.22); }
+  .s-8 { --fg: var(--slot-8); --bgc: var(--slot-8-bg); --bd: var(--slot-8-bd); --ring: rgba(194,65,12,0.22); }
+
+  .pron-tip-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid #BFDBFE;
+    font-size: 0.85rem;
+    color: #1E3A8A;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* Explanation Right Panel */
+  .explain-panel h4 {
+    margin: 0 0 4px;
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .explain-hint {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .explain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .explain-item {
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    padding: 9px 12px;
+    background: #fff;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .explain-item:hover, .explain-item.active {
+    border-color: var(--fg);
+    background: var(--bgc);
+    box-shadow: 0 0 0 3px var(--ring);
+    transform: translateX(-2px);
+  }
+
+  .explain-item.dimmed { opacity: 0.58; }
+
+  .explain-item .slot-circle {
+    width: 26px;
+    height: 26px;
+    font-size: 0.78rem;
+    margin-top: 1px;
+  }
+
+  .explain-body { min-width: 0; flex: 1; }
+  .explain-th {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .explain-val {
+    font-size: 0.8rem;
+    color: var(--fg);
+    font-weight: 600;
+    margin-top: 2px;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+  }
+  .explain-repeat {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.06);
+    color: var(--ink-soft);
+    margin-left: 4px;
+  }
+
+  /* Mobile Inline Inspector */
+  .mobile-inspector {
+    display: none;
+    position: sticky;
+    bottom: 12px;
+    z-index: 35;
+    margin-top: 12px;
+    background: #0F172A;
+    color: #fff;
+    border-radius: 14px;
+    padding: 11px 14px;
+    box-shadow: 0 12px 30px rgba(15,23,42,0.28);
+    font-size: 0.85rem;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Cloze / Blank Practice */
+  .blank-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px 2px 4px;
+    margin: 2px;
+    border-radius: 999px;
+    border: 1.5px dashed var(--bd);
+    background: var(--bgc);
+    color: var(--fg);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .blank-pill:hover { box-shadow: 0 0 0 3px var(--ring); }
+  .blank-pill.revealed {
+    border-style: solid;
+    font-size: inherit;
+    font-weight: 700;
+  }
+  .blank-hint { font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 0.8rem; }
+
+  .template-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    line-height: 2;
+    font-size: 0.98rem;
+  }
+
+  .template-box .th-cue {
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    font-weight: 500;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+  }
+
+  .overview-table-wrap {
+    margin-top: 16px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    background: #fff;
+  }
+  table.data-table th {
+    background: #1E293B;
+    color: #fff;
+    padding: 10px 10px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  table.data-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.data-table tbody tr:nth-child(even) { background: #F8FAFC; }
+  table.data-table tbody tr:hover { background: #EFF6FF; }
+
+  /* Exam Simulator */
+  .exam-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .draw-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .draw-card {
+    border: 2px solid var(--line);
+    background: var(--surface-soft);
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 126px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .draw-card:hover:not(.placeholder) { border-color: var(--primary); background: #fff; transform: translateY(-2px); }
+  .draw-card.chosen {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+  }
+  .draw-card.placeholder { cursor: default; border-style: dashed; color: var(--ink-muted); }
+  .draw-card .dc-icon { font-size: 2rem; }
+  .draw-card .dc-en { font-weight: 800; font-size: 0.98rem; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ink); }
+  .draw-card .dc-th { font-size: 0.8rem; color: var(--ink-muted); }
+
+  .timer-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .timer-ring-wrap {
+    position: relative;
+    width: 158px;
+    height: 158px;
+    margin: 8px auto 12px;
+  }
+  .timer-ring-wrap svg { transform: rotate(-90deg); }
+  .timer-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .timer-digits {
+    font-size: 2.35rem;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .timer-phase {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .bracket-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .bracket-step {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-radius: 9px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink-muted);
+    text-align: center;
+  }
+  .bracket-step.hit-short { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+  .bracket-step.hit-ok    { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+  .bracket-step.hit-long  { background: var(--miss-soft); border-color: var(--miss-border); color: var(--miss); }
+
+  .rule-banner {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    color: #92400E;
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .privacy-banner {
+    background: var(--ok-soft);
+    border: 1px solid var(--ok-border);
+    color: #065F46;
+    border-radius: 14px;
+    padding: 11px 15px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  /* Segmented Control */
+  .seg-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #EEF2F7;
+    padding: 5px;
+    border-radius: 13px;
+    margin-bottom: 14px;
+  }
+  .seg-bar button {
+    flex: 1 1 auto;
+    border: none;
+    background: transparent;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-bar button.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Practice Checker */
+  .practice-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .meter-bar {
+    height: 12px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10B981, #0EA5E9);
+    transition: width 0.08s linear;
+  }
+
+  /* Camera & Live Video Caption */
+  .cam-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 6px;
+  }
+  .cam-mode-badge {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .cam-mode-badge.on {
+    color: var(--ok);
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+  }
+  .btn-cam-active {
+    background: var(--miss-soft);
+    border-color: var(--miss-border);
+    color: var(--miss);
+  }
+  .btn-cam-active:hover:not(:disabled) {
+    background: #FFE4E6;
+    border-color: #FDA4AF;
+  }
+  .cam-preview-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0F172A;
+    border: 1px solid var(--line-strong);
+    margin: 8px 0 10px;
+  }
+  .cam-preview-wrap video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background: #0F172A;
+  }
+  .cam-preview-wrap video.mirrored {
+    transform: scaleX(-1);
+  }
+  .cam-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(4px);
+  }
+  .cam-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #10B981;
+  }
+  .cam-badge.recording {
+    background: rgba(190, 18, 60, 0.88);
+  }
+  .cam-badge.recording .cam-dot {
+    background: #fff;
+    animation: recBlink 1s infinite;
+  }
+  @keyframes recBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .cam-caption {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(15, 23, 42, 0.74);
+    color: #F8FAFC;
+    border-radius: 10px;
+    padding: 8px 11px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .cam-caption-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #93C5FD;
+    margin-bottom: 2px;
+    letter-spacing: 0.02em;
+  }
+  .cam-caption-text {
+    font-size: 0.87rem;
+    line-height: 1.45;
+    max-height: 4.35em;
+    overflow-y: auto;
+    word-break: break-word;
+  }
+  .cam-caption-text.placeholder {
+    color: #CBD5E1;
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    font-size: 0.8rem;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; }
+  .kpi-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .kpi-sub { font-size: 0.75rem; color: var(--ink-soft); margin-top: 2px; }
+
+  textarea.studio-ta {
+    width: 100%;
+    min-height: 120px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    resize: vertical;
+    color: var(--ink);
+    background: #fff;
+  }
+  textarea.studio-ta:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+  .diff-box {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 13px 15px;
+    background: #fff;
+    line-height: 2;
+    font-size: 0.95rem;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+  }
+  .tok-ok { background: #DCFCE7; color: #166534; padding: 1px 4px; border-radius: 5px; }
+  .tok-miss { background: #FFE4E6; color: #9F1239; padding: 1px 4px; border-radius: 5px; text-decoration: line-through; }
+  .tok-extra { background: #FEF3C7; color: #92400E; padding: 1px 4px; border-radius: 5px; }
+
+  .check-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .chk-chip {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+  }
+  .chk-chip.pass {
+    background: var(--ok-soft);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+
+  /* Rubric Self-Check */
+  .rubric-group {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 11px;
+    background: #fff;
+  }
+  .rubric-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+    gap: 8px;
+  }
+  .rubric-head strong { font-size: 0.92rem; }
+  .rubric-score-badge {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .rubric-opts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .rubric-opts.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .r-opt {
+    border: 1.5px solid var(--line);
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 8px 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .r-opt:hover { border-color: #93C5FD; background: #fff; }
+  .r-opt.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+  }
+  .r-opt .r-pt { font-weight: 800; font-size: 0.85rem; color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .r-opt .r-desc { font-size: 0.73rem; color: var(--ink-soft); line-height: 1.38; }
+
+  .qc-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .qc-checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  .total-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(135deg, #0F172A, #1E3A8A);
+    color: #fff;
+    border-radius: 16px;
+    padding: 15px 18px;
+    margin-top: 12px;
+  }
+  .total-score-big {
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1;
+  }
+
+  .status-note {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    border: 1px dashed var(--line-strong);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-top: 8px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0F172A;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 12px 28px rgba(15,23,42,0.28);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.22s ease;
+    z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 1120px) {
+    .jobs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .connector-stage { gap: 36px; }
+  }
+
+  @media (max-width: 980px) {
+    .connector-stage { grid-template-columns: 1fr; gap: 16px; }
+    .connector-svg { display: none !important; }
+    .exam-grid, .practice-grid { grid-template-columns: 1fr; }
+    .mobile-inspector.has-active { display: flex; }
+  }
+
+  @media (max-width: 720px) {
+    .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); position: static; }
+    .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rubric-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rubric-opts.cols-3 { grid-template-columns: 1fr; }
+    .bracket-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { padding: 16px 18px; }
+    .card { padding: 15px; }
+    .cam-preview-wrap video { aspect-ratio: 4 / 3; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div>
+      <div class="hero-badges">
+        <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
+        <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
+        <span class="pill-meta pill-offline">🔒 โหมดซ้อมออฟไลน์ · ไม่ใช้ AI / ไม่เชื่อม Sheet</span>
+      </div>
+      <h1>Unit 2 Speaking Quiz Studio</h1>
+      <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
+    </div>
+    <div class="hero-stats">
+      <div class="mini-stat"><strong>15</strong><span>อาชีพทางการ</span></div>
+      <div class="mini-stat"><strong>8 + A</strong><span>ช่องที่ต้องเติม</span></div>
+      <div class="mini-stat"><strong>~1 นาที</strong><span>เป้าหมายการพูด</span></div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="nav-tabs" aria-label="เมนูหลัก">
+    <button class="nav-tab active" data-tab="study"><span class="tab-num">1</span>เรียนรู้ &amp; เชื่อมโยง</button>
+    <button class="nav-tab" data-tab="cloze"><span class="tab-num">2</span>ฝึกซ่อนคำตอบ</button>
+    <button class="nav-tab" data-tab="exam"><span class="tab-num">3</span>พร้อมสอบพูด</button>
+    <button class="nav-tab" data-tab="practice"><span class="tab-num">4</span>ซ้อมพูด &amp; เช็กเบื้องต้น</button>
+  </nav>
+
+  <!-- SHARED JOB PICKER (visible in Study & Cloze) -->
+  <section class="card job-picker-card" id="sharedJobPicker">
+    <div class="job-picker-head">
+      <h2>เลือกอาชีพจาก 15 หัวข้อสอบจริง (Unit 2: Jobs in the Future)</h2>
+      <span id="currentJobSummary">กำลังดู: Doctors &amp; Physicians</span>
+    </div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+  </section>
+
+  <!-- SHARED AUDIO PLAYER (visible in Study & Cloze) -->
+  <div class="audio-bar" id="sharedAudioBar">
+    <div class="audio-group">
+      <button class="btn btn-primary btn-sm" id="btnPlayAll">▶ ฟังทั้งบท</button>
+      <button class="btn btn-sm" id="btnPauseTts" disabled>⏸ พัก</button>
+      <button class="btn btn-sm" id="btnStopTts" disabled>⏹ หยุด</button>
+      <div class="tts-status" id="ttsStatus"><span class="pulse-dot" id="ttsDot"></span><span id="ttsStatusText">พร้อมเล่นเสียง</span></div>
+    </div>
+    <div class="audio-group">
+      <div class="voice-seg" role="group" aria-label="เลือกเพศเสียง">
+        <button id="genderFemale" class="active">♀ เสียงผู้หญิง</button>
+        <button id="genderMale">♂ เสียงผู้ชาย</button>
+      </div>
+      <select class="voice-select" id="voiceSelect" title="เลือกเสียงอังกฤษในเครื่อง"></select>
+      <div class="speed-wrap">
+        <span>ความเร็ว:</span>
+        <input type="range" id="speedSlider" min="0.7" max="1.15" step="0.02" value="0.88">
+        <strong id="speedLabel" class="en">0.88x</strong>
+        <button class="speed-pill" data-speed="0.78">ช้า</button>
+        <button class="speed-pill active" data-speed="0.88">ปานกลาง</button>
+        <button class="speed-pill" data-speed="1.0">ปกติ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: STUDY & CONNECT -->
+  <section class="panel active" id="panel-study">
+    <div class="connector-stage" id="connectorStage">
+      <svg class="connector-svg" id="connectorSvg" aria-hidden="true"></svg>
+
+      <!-- Script Left -->
+      <div class="card script-card" id="scriptCard">
+        <div class="script-head">
+          <div class="script-title">
+            <div class="big-icon" id="studyIcon">🩺</div>
+            <div>
+              <h3 id="studyJobTitle">Doctors &amp; Physicians</h3>
+              <p id="studyJobThai">แพทย์ / หมอ · เวอร์ชันพร้อมสอบ (แก้ความสอดคล้องแล้ว)</p>
+            </div>
+          </div>
+          <div class="script-tools">
+            <button class="btn btn-sm active" id="btnLineFocus" style="border-color:var(--primary);color:var(--primary-dark);background:var(--primary-soft);">เน้นทีละข้อ</button>
+            <button class="btn btn-sm" id="btnLineAll">แสดงเส้นทั้งหมด</button>
+            <button class="btn btn-sm" id="btnFontDec">A-</button>
+            <button class="btn btn-sm" id="btnFontInc">A+</button>
+            <button class="btn btn-sm" id="btnCopyScript">คัดลอกบท</button>
+          </div>
+        </div>
+
+        <div class="meta-row" id="studyMetaRow"></div>
+        <div id="studySections"></div>
+        <div class="pron-tip-box" id="pronTipBox"></div>
+
+        <div class="mobile-inspector" id="mobileInspector">
+          <span class="slot-circle" id="mobCircle" style="background:var(--primary);">A</span>
+          <div>
+            <div id="mobTh" style="font-weight:700;line-height:1.3;"></div>
+            <div id="mobVal" style="font-size:0.78rem;color:#CBD5E1;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explanation Right -->
+      <aside class="card explain-panel" id="explainPanel">
+        <h4>คำอธิบายช่องที่เติมลงไป (Version 3)</h4>
+        <p class="explain-hint">วางเมาส์หรือคลิกที่วงกลม <strong>[A], [1–8]</strong> หรือการ์ดด้านล่าง เพื่อดูเส้นโยงความหมาย</p>
+        <div class="explain-list" id="explainList"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 2: CLOZE & TEMPLATE -->
+  <section class="panel" id="panel-cloze">
+    <div class="card">
+      <div class="script-head">
+        <div>
+          <h3 style="margin:0;font-size:1.12rem;">ฝึกจำบทพูด &amp; เทมเพลตเปล่า (Version 3)</h3>
+          <p style="margin:2px 0 0;font-size:0.84rem;color:var(--ink-muted);">สลับซ่อนคีย์เวิร์ดเพื่อฝึกนึก หรือดูโครงสร้างเปล่าแบบ 1 เวอร์ชันที่ใช้ได้กับทุกอาชีพ</p>
+        </div>
+        <div class="script-tools">
+          <button class="btn btn-sm btn-primary" id="btnClozeHideAll">ซ่อนคำทั้งหมด</button>
+          <button class="btn btn-sm" id="btnClozeShowAll">เฉลยทั้งหมด</button>
+          <button class="btn btn-sm" id="btnToggleOverview">ตารางคีย์เวิร์ดทั้ง 15 อาชีพ</button>
+        </div>
+      </div>
+
+      <div class="seg-bar" style="max-width:520px;">
+        <button class="active" data-cloze-mode="fill">ฝึกซ่อนคีย์เวิร์ด (<span id="clozeJobName">doctors</span>)</button>
+        <button data-cloze-mode="template">ดูเทมเพลตท่องจำเปล่า (ทุกอาชีพ)</button>
+      </div>
+
+      <div id="clozeFillView">
+        <div class="meta-row" style="margin-bottom:10px;">
+          <span class="meta-tag">คลิกช่องสี ๆ เพื่อเฉลยหรือซ่อนกลับ · เปิดเฉลยแล้ว <strong id="clozeCount">0 / 12</strong> ช่อง</span>
+        </div>
+        <div id="clozeSections"></div>
+      </div>
+
+      <div id="clozeTemplateView" style="display:none;">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+          <button class="btn btn-sm" id="btnCopyTemplate">คัดลอกเทมเพลตเปล่า</button>
+        </div>
+        <div class="template-box" id="templateBox"></div>
+      </div>
+
+      <div id="overviewSection" style="display:none;margin-top:18px;">
+        <h4 style="margin:0 0 8px;">สรุปคีย์เวิร์ด [A] และ [1]–[8] ครบทั้ง 15 อาชีพ</h4>
+        <div class="overview-table-wrap">
+          <table class="data-table" id="overviewTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXAM SIMULATOR -->
+  <section class="panel" id="panel-exam">
+    <div class="exam-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:1.12rem;">จำลองห้องสอบจริง (สุ่ม 2 เลือก 1)</h3>
+          <span class="pill-meta pill-exam">น้ำหนัก 5% · 10 คะแนน</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-soft);">กดสุ่ม 2 อาชีพจาก 15 หัวข้อ แล้วคลิกเลือก 1 อาชีพที่มั่นใจที่สุด — ในห้องสอบจริงเวลาเตรียม 30 วินาทีนับรวมช่วงเลือกหัวข้อด้วย</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="btn btn-primary" id="btnDrawTwo">🎲 สุ่ม 2 อาชีพ</button>
+          <select id="examManualSelect" class="voice-select" style="max-width:230px;padding:8px 10px;font-size:0.84rem;" title="หรือเลือกอาชีพเองเพื่อซ้อม"></select>
+          <button class="btn btn-sm" id="btnExamReset">รีเซ็ต</button>
+        </div>
+
+        <div class="draw-cards" id="drawCards">
+          <div class="draw-card placeholder">
+            <div class="dc-icon">❓</div>
+            <div class="dc-th">กดปุ่ม “สุ่ม 2 อาชีพ” ด้านบน</div>
+          </div>
+          <div class="draw-card placeholder">
+            <div class="dc-icon">❓</div>
+            <div class="dc-th">หรือเลือกอาชีพเองจากรายการ</div>
+          </div>
+        </div>
+
+        <div class="rule-banner">
+          <strong>กฎการสอบจริง:</strong> ห้ามจดโน้ต ห้ามดูโทรศัพท์หรือหน้าจอระหว่างเตรียมและพูด (อ่านจากโน้ต/หน้าจอได้ <strong>0 คะแนน</strong>) — ฟีเจอร์เปิดสคริปต์ด้านขวาไว้ใช้เฉพาะตอน<strong>ฝึกซ้อม</strong>เท่านั้นครับ
+        </div>
+
+        <!-- Requested feature: Toggle view script in Exam mode -->
+        <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:0.93rem;">ตัวช่วยเปิดดูสคริปต์ขณะฝึกในหน้านี้</strong>
+            <button class="btn btn-sm" id="btnExamPlayTts" disabled>▶ ฟังเสียงตัวอย่าง</button>
+          </div>
+          <div class="seg-bar" id="examScriptToggle">
+            <button class="active" data-exam-script="hidden">🙈 ปิดสคริปต์ (เหมือนสอบจริง)</button>
+            <button data-exam-script="full">📄 เปิดดูสคริปต์แบบเต็ม</button>
+            <button data-exam-script="cloze">🧩 เปิดดูแบบซ่อนส่วนที่เติมเอง</button>
+          </div>
+          <div id="examScriptBox"></div>
+        </div>
+      </div>
+
+      <!-- Timer Panel -->
+      <div class="card">
+        <div class="timer-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--ink-soft);" id="examSelectedBadge">ยังไม่ได้เลือกอาชีพ</span>
+            <label style="font-size:0.78rem;color:var(--ink-muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="chkExamChime" checked> เสียงเตือน
+            </label>
+          </div>
+          <div class="timer-ring-wrap">
+            <svg width="158" height="158" viewBox="0 0 158 158">
+              <circle cx="79" cy="79" r="68" fill="none" stroke="#E2E8F0" stroke-width="11"/>
+              <circle id="timerRing" cx="79" cy="79" r="68" fill="none" stroke="#2563EB" stroke-width="11"
+                      stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-center">
+              <div class="timer-digits" id="timerDigits">00:30</div>
+              <div class="timer-phase" id="timerPhase">รอเริ่ม</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px;">
+            <button class="btn btn-primary btn-sm" id="btnStartPrep">⏱ เริ่มเตรียม 30 วิ</button>
+            <button class="btn btn-teal btn-sm" id="btnStartSpeak">🎙 เริ่มพูด 1 นาที</button>
+            <button class="btn btn-soft-rose btn-sm" id="btnStopTimer" disabled>⏹ หยุด</button>
+          </div>
+
+          <div class="bracket-bar" id="examBracketBar">
+            <div class="bracket-step" data-br="short">&lt; 40 sec<br>สั้นไป</div>
+            <div class="bracket-step" data-br="near">40–55 sec<br>ใกล้เป้า</div>
+            <div class="bracket-step" data-br="target">~1 min<br>เป้าหมาย 🎯</div>
+            <div class="bracket-step" data-br="long">&gt; 1:15<br>ยาวเกิน</div>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-soft);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:12px;">
+          <strong style="font-size:0.88rem;">ลำดับสิ่งที่ต้องนึกใน 30 วินาที</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:0.83rem;color:var(--ink-soft);">
+            <li><strong>WHAT:</strong> ชื่ออาชีพ + หน้าที่หลัก + ตัวอย่างงานจริง</li>
+            <li><strong>HOW:</strong> เครื่องมือใหม่ + งานเบาที่ทำแทน + งานที่คนทำมากขึ้น + สิ่งที่เทคโนโลยียังทำไม่ได้</li>
+            <li><strong>WHY:</strong> เหตุผลที่ต้องใช้เครื่อง + สถานที่ทำงานจริงที่ใช้แล้ว</li>
+            <li><strong>ENDING:</strong> สรุปการใช้เทคโนโลยีคู่กับทักษะมนุษย์ + Thank you</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" id="btnGoPracticeFromExam">นำอาชีพนี้ไปซ้อมอัดเสียง &amp; เช็กเบื้องต้น →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: NON-AI PRACTICE CHECKER -->
+  <section class="panel" id="panel-practice">
+    <div class="privacy-banner">
+      <span style="font-size:1.15rem;">🔒</span>
+      <div><strong>โหมดซ้อมส่วนตัว 100% (ไม่ใช้ AI · ไม่เชื่อมฐานข้อมูล / Google Sheet / Apps Script):</strong> การอัดเสียง ถอดข้อความ และประวัติการซ้อมทั้งหมดทำงานอยู่ในเบราว์เซอร์เครื่องของคุณเอง ไม่มีการส่งข้อมูลหรือเสียงไปยังอาจารย์หรือเซิร์ฟเวอร์ภายนอก</div>
+    </div>
+
+    <div class="seg-bar" id="practiceSourceSeg">
+      <button class="active" data-src="app">1. ซ้อมจากบทพูดในแอป</button>
+      <button data-src="custom">2. บทพูดของฉันเอง (วางบทก่อนพูด)</button>
+      <button data-src="free">3. พูดสดไม่วางบท</button>
+    </div>
+
+    <div class="practice-grid">
+      <!-- Left: Controls & Script Input -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3 style="margin:0;font-size:1.05rem;">อัดเสียง / วิดีโอ &amp; จับเวลาฝึกพูด</h3>
+            <select id="recLang" class="voice-select" style="max-width:165px;">
+              <option value="en-US">สำเนียง US (en-US)</option>
+              <option value="en-GB">สำเนียง UK (en-GB)</option>
+            </select>
+          </div>
+
+          <!-- Source-specific area -->
+          <div id="srcAppBox" style="margin-bottom:12px;">
+            <label style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px;">อาชีพที่กำลังซ้อมเทียบ:</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="practiceJobSelect" class="voice-select" style="flex:1;max-width:none;padding:8px 10px;font-size:0.86rem;"></select>
+              <button class="btn btn-sm" id="btnPracticePeekToggle">ซ่อนบทขณะพูด</button>
+              <button class="btn btn-sm" id="btnPracticePlayModel">▶ ฟังต้นแบบ</button>
+            </div>
+            <div id="practiceModelPreview" style="margin-top:8px;padding:10px 12px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--line);font-size:0.86rem;line-height:1.7;color:var(--ink-soft);" class="en"></div>
+          </div>
+
+          <div id="srcCustomBox" style="display:none;margin-bottom:12px;">
+            <label style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px;">วางบทพูดภาษาอังกฤษที่คุณเตรียมมาเอง:</label>
+            <textarea class="studio-ta en" id="customScriptInput" placeholder="เช่น First, I want to talk about doctors. They play an important role..."></textarea>
+            <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:4px;" id="customScriptCount">0 คำ (เป้าหมายซ้อม ~100–140 คำ สำหรับ 1 นาที)</div>
+          </div>
+
+          <div id="srcFreeBox" style="display:none;margin-bottom:12px;">
+            <div style="padding:10px 12px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--line);font-size:0.84rem;color:var(--ink-soft);">
+              <strong>โหมดพูดสดไม่วางบท:</strong> เลือกอาชีพที่ต้องการพูด (ถ้าอยากระบุ) แล้วกดเริ่มอัดได้เลย ระบบจะนับคำ จับเวลา ความเร็ว จับช่วงหยุดเงียบนาน คำซ้ำ และเช็กคำสำคัญตามโครงเรื่อง WHAT → HOW → WHY
+              <select id="freeJobSelect" class="voice-select" style="display:block;width:100%;max-width:none;margin-top:8px;padding:7px 10px;"></select>
+            </div>
+          </div>
+
+          <!-- Camera Toggle & Live Preview -->
+          <div class="cam-toolbar">
+            <button type="button" class="btn btn-sm" id="btnToggleCam">📷 เปิดกล้อง (อัดวิดีโอ)</button>
+            <button type="button" class="btn btn-sm" id="btnMirrorCam" style="display:none;">🪞 สลับกระจก</button>
+            <span class="cam-mode-badge" id="camModeBadge">โหมดอัดเสียงอย่างเดียว</span>
+          </div>
+
+          <div class="cam-preview-wrap" id="cameraPreviewWrap" style="display:none;">
+            <video id="camPreviewVideo" class="mirrored" autoplay playsinline muted></video>
+            <div class="cam-badge" id="camRecBadge"><span class="cam-dot"></span><span id="camRecBadgeText">PREVIEW</span></div>
+            <div class="cam-caption" id="camLiveCaption">
+              <div class="cam-caption-label">ถอดข้อความ real-time</div>
+              <div class="cam-caption-text en placeholder" id="camLiveCaptionText">กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...</div>
+            </div>
+          </div>
+
+          <!-- Recorder Buttons -->
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 6px;">
+            <button class="btn btn-primary" id="btnRecStart">🎙 เริ่มอัดเสียง &amp; จับเวลา</button>
+            <button class="btn btn-soft-rose" id="btnRecStop" disabled>⏹ หยุดอัด &amp; วิเคราะห์</button>
+            <button class="btn btn-sm" id="btnRecReset">ล้างรอบนี้</button>
+            <span style="margin-left:auto;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.35rem;" id="recClock">00:00</span>
+          </div>
+
+          <div class="meter-bar" title="ระดับเสียงไมโครโฟน"><div class="meter-fill" id="micMeter"></div></div>
+          <div id="recStatusMsg" class="status-note">พร้อมใช้งาน · แนะนำเปิดใน Chrome หรือ Edge เพื่อถอดข้อความภาษาอังกฤษอัตโนมัติ</div>
+
+          <div id="audioPlaybackWrap" style="display:none;margin-top:12px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:0.8rem;font-weight:700;">
+              <span>🎧 ฟังเสียงของคุณย้อนหลัง</span>
+              <a id="btnDownloadAudio" class="btn btn-sm" download="speaking-practice.webm" href="#">ดาวน์โหลดเสียง</a>
+            </div>
+            <audio id="recAudioPlayer" controls style="width:100%;height:38px;"></audio>
+          </div>
+
+          <div id="videoPlaybackWrap" style="display:none;margin-top:12px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:0.8rem;font-weight:700;">
+              <span id="videoPlaybackLabel">🎬 ดูวิดีโอของคุณย้อนหลัง</span>
+              <a id="btnDownloadVideo" class="btn btn-sm btn-primary" download="speaking-practice-video.webm" href="#">⬇ ดาวน์โหลดวิดีโอ</a>
+            </div>
+            <video id="recVideoPlayer" controls playsinline style="width:100%;max-height:340px;border-radius:10px;background:#0F172A;display:block;"></video>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);">ข้อความที่ถอดได้ (แก้ไขหรือวางเองเพื่อวิเคราะห์ซ้ำได้):</label>
+              <button class="btn btn-sm" id="btnAnalyzeManual">🔍 วิเคราะห์ข้อความนี้</button>
+            </div>
+            <textarea class="studio-ta en" id="transcriptBox" style="min-height:105px;" placeholder="ข้อความภาษาอังกฤษจากการพูดจะปรากฏที่นี่ (หรือลองวางข้อความเองได้ถ้าไม่ได้เปิดไมค์)"></textarea>
+          </div>
+        </div>
+
+        <!-- Analysis Results -->
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:1.05rem;">ผลตรวจเบื้องต้นอัตโนมัติ (ไม่ใช้ AI)</h3>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">เวลาพูดจริง</div>
+              <div class="kpi-val" id="kpiTime">00:00</div>
+              <div class="kpi-sub" id="kpiBracket">ยังไม่มีผล</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">จำนวนคำ / ความเร็ว</div>
+              <div class="kpi-val" id="kpiWords">0 คำ</div>
+              <div class="kpi-sub" id="kpiWpm">0 คำ/นาที</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">หยุดเงียบ ≥1.8 วิ / พูดซ้ำ</div>
+              <div class="kpi-val" id="kpiPauses">0 / 0</div>
+              <div class="kpi-sub" id="kpiFillers">คำติดปากที่จับได้: 0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiCovLabel">ความตรงกับบทพูด</div>
+              <div class="kpi-val" id="kpiCoverage">—</div>
+              <div class="kpi-sub" id="kpiCovSub">กดเริ่มอัดหรือกดวิเคราะห์</div>
+            </div>
+          </div>
+
+          <div id="diffContainer" style="display:none;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <strong style="font-size:0.86rem;">เทียบคำต่อคำกับบทต้นฉบับ</strong>
+              <span style="font-size:0.74rem;color:var(--ink-muted);">
+                <span class="tok-ok">ตรงบท</span>
+                <span class="tok-miss">ตกหล่น</span>
+                <span class="tok-extra">พูดเพิ่ม</span>
+              </span>
+            </div>
+            <div class="diff-box" id="diffBox"></div>
+          </div>
+
+          <div>
+            <strong style="font-size:0.86rem;">เช็กคำเชื่อม / องค์ประกอบสำคัญ</strong>
+            <div class="check-list" id="connectorChecks"></div>
+          </div>
+
+          <div id="repeatDetails" style="margin-top:10px;font-size:0.8rem;color:var(--ink-soft);"></div>
+
+          <div class="status-note" style="margin-top:12px;">
+            <strong>ข้อจำกัดของการตรวจแบบไม่ใช้ AI:</strong> ระบบถอดเสียงของเบราว์เซอร์มักตัดคำว่า <em>um / uh</em> ออกเอง และอาจจับเสียงท้ายคำ <em>-s / -ed</em> คลาดเคลื่อนได้ จึง<strong>ไม่สามารถตัดสินคะแนนไวยากรณ์ (Accuracy) และสำเนียง/การเน้นเสียง (Pronunciation) แทนอาจารย์ได้</strong> กรุณาฟังเสียงย้อนหลังแล้วติ๊กประเมินตนเองทางขวาควบคู่กัน
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Official Self-Assessment Rubric -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;font-size:1.05rem;">แบบประเมินตนเอง (ตามใบ Rubric 10 คะแนน)</h3>
+            <p style="margin:2px 0 0;font-size:0.79rem;color:var(--ink-muted);">คลิกเลือกคะแนนแต่ละด้านหลังฟังเสียงที่อัดไว้</p>
+          </div>
+          <span class="pill-meta pill-course">ฝั่งซ้ายใบให้คะแนน</span>
+        </div>
+
+        <div id="rubricMount"></div>
+
+        <div style="border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--surface-soft);margin-top:8px;">
+          <strong style="font-size:0.85rem;">Quick Check — Time &amp; Delivery (สังเกตเวลาและอาการติดขัด)</strong>
+          <div class="qc-checks" id="qcChecks">
+            <label><input type="checkbox" data-qc="time_short"> &lt; 40 sec</label>
+            <label><input type="checkbox" data-qc="time_near"> 40–55 sec</label>
+            <label><input type="checkbox" data-qc="time_target"> ~1 min (target)</label>
+            <label><input type="checkbox" data-qc="time_long"> &gt; 1 min 15 sec</label>
+            <label><input type="checkbox" data-qc="fillers"> Too many fillers (um/uh)</label>
+            <label><input type="checkbox" data-qc="pauses"> Long pauses</label>
+            <label><input type="checkbox" data-qc="repeat"> Repetition</label>
+            <label><input type="checkbox" data-qc="stress"> Unclear stress / ending sounds</label>
+          </div>
+        </div>
+
+        <div style="margin-top:11px;">
+          <label style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px;">โน้ตเตือนตัวเองรอบหน้า:</label>
+          <input type="text" id="selfNoteInput" style="width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:8px 11px;font-size:0.85rem;" placeholder="เช่น ระวังออกเสียง patients และหยุดหายใจก่อน But">
+        </div>
+
+        <div class="total-bar">
+          <div>
+            <div style="font-size:0.78rem;color:#CBD5E1;">คะแนนประเมินตนเองรวม</div>
+            <div class="total-score-big"><span id="rubricTotal">0</span> <span style="font-size:1.1rem;font-weight:500;color:#94A3B8;">/ 10</span></div>
+            <div style="font-size:0.76rem;color:#CBD5E1;margin-top:2px;" id="rubricBreakdown">Fluency -/3 · Accuracy -/3 · Pronun. -/2 · Content -/2</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-teal" id="btnSaveHistory">💾 บันทึกลงเครื่อง</button>
+            <button class="btn btn-sm" id="btnResetRubric" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22);">ล้างคะแนน</button>
+          </div>
+        </div>
+
+        <!-- Local History -->
+        <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">ประวัติการซ้อมในเครื่องนี้ (LocalStorage)</strong>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" id="btnExportHistory">ส่งออก CSV</button>
+              <button class="btn btn-sm btn-soft-rose" id="btnClearHistory">ล้างประวัติ</button>
+            </div>
+          </div>
+          <div id="historyWrap" style="font-size:0.82rem;color:var(--ink-muted);">ยังไม่มีประวัติการซ้อมที่บันทึกไว้</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const JOBS = [
+  {
+    "id": 1,
+    "title": "Doctors & Physicians",
+    "thai": "แพทย์ / หมอ",
+    "icon": "🩺",
+    "A": "doctors",
+    "s1": "help sick people",
+    "s2": "check patients and give medicine",
+    "s3": "AI health apps",
+    "s4": "check test results fast",
+    "s5": "care for patients",
+    "s6": "understand human feelings",
+    "s7": "people live longer now",
+    "s8": "hospitals",
+    "tip": "เน้นเสียง MED-i-cine และ PA-tients · ออกเสียง -s ท้าย doctors, hospitals, apps, feelings ให้ชัด"
+  },
+  {
+    "id": 2,
+    "title": "Teachers & Educators",
+    "thai": "ครู / อาจารย์",
+    "icon": "📚",
+    "A": "teachers",
+    "s1": "help students learn",
+    "s2": "explain lessons and answer questions",
+    "s3": "AI apps",
+    "s4": "check simple homework",
+    "s5": "guide weak students",
+    "s6": "understand real feelings",
+    "s7": "classes are getting bigger",
+    "s8": "schools",
+    "tip": "ออกเสียง -s ท้าย teachers, lessons, questions, classes, students และ schools ให้ชัดเจน"
+  },
+  {
+    "id": 3,
+    "title": "Software Developers",
+    "thai": "นักพัฒนาซอฟต์แวร์",
+    "icon": "💻",
+    "A": "software developers",
+    "s1": "build computer programs",
+    "s2": "make apps and fix bugs",
+    "s3": "AI coding bots",
+    "s4": "write simple code",
+    "s5": "solve hard problems",
+    "s6": "understand user needs",
+    "s7": "people want new apps fast",
+    "s8": "tech companies",
+    "tip": "เน้นพยางค์ de-VEL-op-ers · ออกเสียง -s/-z ท้าย bugs, bots, problems, needs, companies"
+  },
+  {
+    "id": 4,
+    "title": "Accountants & Auditors",
+    "thai": "นักบัญชี / ผู้ตรวจสอบบัญชี",
+    "icon": "📊",
+    "A": "accountants",
+    "s1": "check money records",
+    "s2": "count cash and make reports",
+    "s3": "smart apps",
+    "s4": "check numbers fast",
+    "s5": "give money advice",
+    "s6": "build client trust",
+    "s7": "businesses want to save time",
+    "s8": "accounting offices",
+    "tip": "เน้น ac-COUN-tants และคำว่า RE-cords · ออกเสียงเสียงท้าย t ใน trust และ advice (เสียง s)"
+  },
+  {
+    "id": 5,
+    "title": "Graphic Designers",
+    "thai": "นักออกแบบกราฟิก",
+    "icon": "🎨",
+    "A": "graphic designers",
+    "s1": "create pictures and designs",
+    "s2": "make posters and logos",
+    "s3": "AI design apps",
+    "s4": "edit simple photos",
+    "s5": "share creative ideas",
+    "s6": "understand human taste",
+    "s7": "brands want designs faster",
+    "s8": "design studios",
+    "tip": "เน้นเสียง cre-A-tive, de-SIG-ners และออกเสียงตัว t ท้ายคำว่า taste และ edit"
+  },
+  {
+    "id": 6,
+    "title": "Customer Service Agents",
+    "thai": "พนักงานบริการลูกค้า",
+    "icon": "🎧",
+    "A": "customer service agents",
+    "s1": "help customers",
+    "s2": "answer calls and online chats",
+    "s3": "smart chatbots",
+    "s4": "reply to basic questions",
+    "s5": "help upset customers",
+    "s6": "show real kindness",
+    "s7": "customers want quick answers",
+    "s8": "online shops",
+    "tip": "ชื่ออาชีพค่อนข้างยาว แนะนำให้เว้นหายใจสั้น ๆ หลัง chats และ questions ไม่ต้องรีบพูดรัว"
+  },
+  {
+    "id": 7,
+    "title": "Translators & Interpreters",
+    "thai": "นักแปล / ล่าม",
+    "icon": "🌐",
+    "A": "translators",
+    "s1": "help people understand languages",
+    "s2": "translate emails and talks",
+    "s3": "AI translation apps",
+    "s4": "translate simple texts",
+    "s5": "explain the true meaning",
+    "s6": "understand local culture",
+    "s7": "more people work globally",
+    "s8": "international offices",
+    "tip": "ระวังออกเสียง LAN-gua-ges (แลง-กวิจ-เจส), CUL-ture และ GLO-bal-ly ให้ชัด"
+  },
+  {
+    "id": 8,
+    "title": "Farmers",
+    "thai": "เกษตรกร / ชาวนา",
+    "icon": "🌾",
+    "A": "farmers",
+    "s1": "grow food for people",
+    "s2": "plant rice and water crops",
+    "s3": "drones and smart machines",
+    "s4": "water large fields",
+    "s5": "care for crops",
+    "s6": "replace real experience",
+    "s7": "food demand is growing fast",
+    "s8": "modern farms",
+    "tip": "ออกเสียง drones (โดรนส์), ma-CHINES (มะ-ชีนส์) และ ex-PE-ri-ence ให้ชัดเจน"
+  },
+  {
+    "id": 9,
+    "title": "Logistics Drivers",
+    "thai": "พนักงานขับรถขนส่ง",
+    "icon": "🚚",
+    "A": "logistics drivers",
+    "s1": "deliver goods safely",
+    "s2": "bring boxes to homes",
+    "s3": "smart map apps",
+    "s4": "find the fastest road",
+    "s5": "solve road problems",
+    "s6": "carry heavy boxes upstairs",
+    "s7": "more people shop online",
+    "s8": "delivery companies",
+    "tip": "เน้น lo-GIS-tics และ de-LIV-er · ออกเสียง -s/-es ท้าย goods, boxes, homes"
+  },
+  {
+    "id": 10,
+    "title": "Journalists & Writers",
+    "thai": "นักข่าว / นักเขียน",
+    "icon": "📰",
+    "A": "journalists",
+    "s1": "write news and stories",
+    "s2": "interview people and write reports",
+    "s3": "AI writing apps",
+    "s4": "organize rough ideas",
+    "s5": "check true facts",
+    "s6": "build trust with readers",
+    "s7": "more people read news online",
+    "s8": "news offices",
+    "tip": "ระวังออกเสียง JOUR-na-lists (เจอร์-นะ-ลิสต์ส), rough (รัฟ) และ facts (แฟกต์ส)"
+  },
+  {
+    "id": 11,
+    "title": "Retail Sales Associates",
+    "thai": "พนักงานขายหน้าร้าน",
+    "icon": "🛍️",
+    "A": "retail sales associates",
+    "s1": "help shoppers",
+    "s2": "show items and take payments",
+    "s3": "smart store apps",
+    "s4": "check stock and prices",
+    "s5": "advise shoppers",
+    "s6": "give a warm welcome",
+    "s7": "shopping habits are changing",
+    "s8": "big stores",
+    "tip": "เน้น RE-tail และ as-SO-ci-ates (อะ-โซ-ชิ-เอทส์) · ออกเสียง v/z ใน advise"
+  },
+  {
+    "id": 12,
+    "title": "HR Specialists",
+    "thai": "ผู้เชี่ยวชาญฝ่ายบุคคล (HR)",
+    "icon": "🤝",
+    "A": "HR specialists",
+    "s1": "hire new workers",
+    "s2": "interview job seekers",
+    "s3": "AI hiring apps",
+    "s4": "check job applications",
+    "s5": "build good teams",
+    "s6": "know real personality",
+    "s7": "many people apply online",
+    "s8": "big companies",
+    "tip": "ออกเสียง HR ว่า เอช-อาร์ และเน้น SPE-cial-ists, ap-pli-CA-tions, per-son-AL-i-ty"
+  },
+  {
+    "id": 13,
+    "title": "Civil Engineers",
+    "thai": "วิศวกรโยธา",
+    "icon": "🏗️",
+    "A": "civil engineers",
+    "s1": "design roads and buildings",
+    "s2": "draw plans and check sites",
+    "s3": "smart design apps",
+    "s4": "test building plans",
+    "s5": "solve site problems",
+    "s6": "check safety with human eyes",
+    "s7": "cities need safer structures",
+    "s8": "building companies",
+    "tip": "เน้น CIV-il, en-gi-NEERS และ STRUC-tures (สตรัก-เชอร์ส) ให้ชัด"
+  },
+  {
+    "id": 14,
+    "title": "Bank Tellers",
+    "thai": "พนักงานธนาคาร",
+    "icon": "🏦",
+    "A": "bank tellers",
+    "s1": "help with banking",
+    "s2": "count cash and open accounts",
+    "s3": "mobile banking apps",
+    "s4": "do simple transfers",
+    "s5": "explain bank services",
+    "s6": "build real trust",
+    "s7": "more people bank online",
+    "s8": "local banks",
+    "tip": "ระวังออกเสียง -s ท้าย tellers, accounts, TRANS-fers, SER-vic-es, banks"
+  },
+  {
+    "id": 15,
+    "title": "Lawyers & Legal Advisors",
+    "thai": "ทนายความ / ที่ปรึกษากฎหมาย",
+    "icon": "⚖️",
+    "A": "lawyers",
+    "s1": "explain the law",
+    "s2": "advise clients and read cases",
+    "s3": "AI legal apps",
+    "s4": "find legal facts",
+    "s5": "protect client rights",
+    "s6": "win trust in court",
+    "s7": "cases have many papers",
+    "s8": "law firms",
+    "tip": "ออกเสียง LAW-yers (ลอ-เยอร์ส), CLI-ents, rights และ firms ให้ชัด"
+  }
+];
+
+  const SLOTS = [
+    { key: "A", label: "A", desc: "ชื่ออาชีพ", repeatNote: "ใช้ซ้ำใน WHAT, WHY, ENDING" },
+    { key: "1", label: "1", desc: "หน้าที่หลักว่าอาชีพนี้ทำอะไร", repeatNote: "" },
+    { key: "2", label: "2", desc: "ตัวอย่างงานจริงที่อาชีพนี้ทำเป็นประจำ", repeatNote: "" },
+    { key: "3", label: "3", desc: "เครื่องมือหรือเทคโนโลยีใหม่", repeatNote: "ใช้ซ้ำใน HOW, WHY" },
+    { key: "4", label: "4", desc: "งานเบา ๆ ที่ให้เครื่องมือหรือเทคโนโลยีใหม่ทำแทนได้", repeatNote: "" },
+    { key: "5", label: "5", desc: "งานที่คนจะไปเน้นทำมากขึ้นเมื่อเทคโนโลยีใหม่มาช่วยแบ่งเบา", repeatNote: "" },
+    { key: "6", label: "6", desc: "สิ่งที่เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ยังทำไม่ได้", repeatNote: "" },
+    { key: "7", label: "7", desc: "ทำไมอาชีพนี้ถึงต้องเริ่มใช้เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI เข้ามาช่วย", repeatNote: "" },
+    { key: "8", label: "8", desc: "สถานที่ทำงานจริงของอาชีพนี้", repeatNote: "" }
+  ];
+
+  const SLOT_COLORS = {
+    A: "#1D4ED8", "1": "#4338CA", "2": "#6D28D9", "3": "#0F766E",
+    "4": "#0E7490", "5": "#047857", "6": "#7E22CE", "7": "#B45309", "8": "#C2410C"
+  };
+
+  const RUBRIC_CRITERIA = [
+    {
+      id: "fluency", name: "Fluency & Delivery", max: 3,
+      opts: [
+        { pt: 0, desc: "ฟังตามยากมาก หยุดนาน ใช้คำติดปาก/พูดซ้ำบ่อย เชื่อมความไม่ดี" },
+        { pt: 1, desc: "หยุดชะงักบ่อยจากคำติดปาก การหยุด พูดซ้ำ เชื่อมความอ่อน" },
+        { pt: 2, desc: "โดยรวมคล่อง มีติดขัด หยุด หรือเชื่อมความสะดุดเล็กน้อย" },
+        { pt: 3, desc: "คล่อง เป็นลำดับ หยุดเป็นธรรมชาติ พูดซ้ำน้อย ใช้คำเชื่อมดี" }
+      ]
+    },
+    {
+      id: "accuracy", name: "Overall Accuracy", max: 3,
+      opts: [
+        { pt: 0, desc: "ผิดบ่อยจนกระทบความเข้าใจมาก (Ex. Yesterday, I will to go...)" },
+        { pt: 1, desc: "ผิดบ่อยแต่ยังเข้าใจได้ (Ex. Yesterday, I go to the hospital.)" },
+        { pt: 2, desc: "ผิดบางจุด กระทบความเข้าใจเล็กน้อย (Ex. I wented to hospital.)" },
+        { pt: 3, desc: "ผิดน้อยมาก ไม่กระทบความเข้าใจ (Ex. Yesterday, I went to hospital.)" }
+      ]
+    },
+    {
+      id: "pronunciation", name: "Pronunciation", max: 2,
+      opts: [
+        { pt: 0, desc: "ออกเสียงไม่ชัดจนฟังไม่เข้าใจ" },
+        { pt: 1, desc: "ส่วนใหญ่ชัดและเป็นธรรมชาติ มีผิดบางคำ" },
+        { pt: 2, desc: "ออกเสียงชัด เป็นธรรมชาติ เข้าใจได้สม่ำเสมอ" }
+      ]
+    },
+    {
+      id: "content", name: "Content", max: 2,
+      opts: [
+        { pt: 0, desc: "ไม่กล่าวถึงองค์ประกอบที่กำหนดเลย" },
+        { pt: 1, desc: "ครบไม่เกินครึ่ง หรือครบแต่ไม่มีตัวอย่างเจาะจง" },
+        { pt: 2, desc: "ครบ WHAT / HOW / WHY พร้อมตัวอย่างเกี่ยวข้องและเจาะจง" }
+      ]
+    }
+  ];
+
+  // App state
+  const state = {
+    tab: "study",
+    jobId: 1,
+    activeSlot: "A",
+    showAllLines: false,
+    scriptScale: 1.09,
+    ttsGender: "female",
+    ttsRate: 0.88,
+    ttsVoiceURI: "",
+    ttsPlaying: false,
+    ttsPaused: false,
+    clozeMode: "fill",
+    clozeRevealed: new Set(),
+    examDraw: [],
+    examChosenId: null,
+    examScriptView: "hidden",
+    examPhase: "idle", // idle | prep | speak
+    examSec: 30,
+    examInterval: null,
+    practiceSource: "app",
+    practicePeekHidden: false,
+    lastRecordingSec: 0,
+    lastPauseCount: 0,
+    rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }
+  };
+
+  // Helpers
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const getJob = (id = state.jobId) => JOBS.find(j => j.id === Number(id)) || JOBS[0];
+  const slotValue = (job, key) => key === "A" ? job.A : job["s" + key];
+  const countWords = (txt) => (txt.trim().match(/[A-Za-z0-9'’-]+/g) || []).length;
+  const formatTime = (sec) => {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+  };
+
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+  }
+
+  function buildSectionsText(job) {
+    return {
+      what: `First, I want to talk about ${job.A}. They play an important role in modern life. Their main job is to ${job.s1}. For example, they often ${job.s2}.`,
+      how: `Next, this job will change over the next ten years. They will use smart tools, such as ${job.s3}, to ${job.s4}. So, they will have more time to ${job.s5}. But technology still cannot ${job.s6}. That means this job always needs real people.`,
+      why: `Then, why is this change happening? One clear reason is that ${job.s7}. In fact, many ${job.s8} already use ${job.s3} to save time. So, ${job.A} must be ready for this.`,
+      end: `Finally, I think ${job.A} will do best when they use new technology and keep their human skills. Thank you for listening.`
+    };
+  }
+
+  function buildFullText(job) {
+    const s = buildSectionsText(job);
+    return `${s.what} ${s.how} ${s.why} ${s.end}`;
+  }
+
+  function slotPillHtml(job, key, occIndex = 0) {
+    const val = esc(slotValue(job, key));
+    return `<button type="button" class="slot-pill s-${key}" data-slot="${key}" data-occ="${occIndex}" aria-label="ช่อง ${key}: ${val}"><span class="slot-circle">${key}</span><span>${val}</span></button>`;
+  }
+
+  function clozePillHtml(job, key, occId, revealedSet) {
+    const val = esc(slotValue(job, key));
+    const slotInfo = SLOTS.find(s => s.key === key);
+    const shortHint = key === "A" ? "ชื่ออาชีพ" :
+      key === "1" ? "หน้าที่หลัก" :
+      key === "2" ? "ตัวอย่างงานประจำ" :
+      key === "3" ? "เครื่องมือ/เทคโนโลยี" :
+      key === "4" ? "งานเบาที่เครื่องทำแทน" :
+      key === "5" ? "งานที่คนเน้นทำมากขึ้น" :
+      key === "6" ? "สิ่งที่เทคโนโลยียังทำไม่ได้" :
+      key === "7" ? "ทำไมต้องใช้เครื่องช่วย" : "สถานที่ทำงานจริง";
+    const isRev = revealedSet.has(occId);
+    return `<button type="button" class="blank-pill s-${key} ${isRev ? "revealed" : ""}" data-occ-id="${occId}" title="${esc(slotInfo.desc)}"><span class="slot-circle">${key}</span>${isRev ? `<span>${val}</span>` : `<span class="blank-hint">${shortHint}</span>`}</button>`;
+  }
+
+  function renderScriptSectionBlocks(job, mode = "study", revealedSet = state.clozeRevealed, prefix = "c") {
+    const secText = buildSectionsText(job);
+    const makeP = (key, occ) => mode === "study"
+      ? slotPillHtml(job, key, occ)
+      : clozePillHtml(job, key, `${prefix}-${key}-${occ}`, revealedSet);
+    const cw = (t) => `<span class="conn-word">${t}</span>`;
+    const playBtn = (secKey) => mode === "study"
+      ? `<button type="button" class="btn btn-sm sec-play-btn" data-play-sec="${secKey}" style="padding:2px 8px;font-size:0.74rem;">🔊 ฟังส่วนนี้</button>`
+      : "";
+
+    const rows = [
+      {
+        key: "what", cls: "what", title: "WHAT", sub: "บอกชื่ออาชีพและหน้าที่ปัจจุบัน",
+        wc: countWords(secText.what),
+        html: `${cw("First,")} I want to talk about ${makeP("A", 1)}. They play an important role in modern life. Their main job is to ${makeP("1", 1)}. ${cw("For example,")} they often ${makeP("2", 1)}.`
+      },
+      {
+        key: "how", cls: "how", title: "HOW", sub: "จะเปลี่ยนอย่างไรใน 10 ปีข้างหน้า",
+        wc: countWords(secText.how),
+        html: `${cw("Next,")} this job will change over the next ten years. They will use smart tools, ${cw("such as")} ${makeP("3", 1)}, to ${makeP("4", 1)}. ${cw("So,")} they will have more time to ${makeP("5", 1)}. ${cw("But")} technology still cannot ${makeP("6", 1)}. That means this job always needs real people.`
+      },
+      {
+        key: "why", cls: "why", title: "WHY", sub: "ทำไมจึงเกิดการเปลี่ยนแปลงนี้",
+        wc: countWords(secText.why),
+        html: `${cw("Then,")} why is this change happening? One clear reason is that ${makeP("7", 1)}. ${cw("In fact,")} many ${makeP("8", 1)} already use ${makeP("3", 2)} to save time. ${cw("So,")} ${makeP("A", 2)} must be ready for this.`
+      },
+      {
+        key: "end", cls: "end", title: "ENDING", sub: "ประโยคปิดท้าย",
+        wc: countWords(secText.end),
+        html: `${cw("Finally,")} I think ${makeP("A", 3)} will do best when they use new technology and keep their human skills. ${cw("Thank you for listening.")}`
+      }
+    ];
+
+    return rows.map(r => `
+      <div class="script-section ${r.cls}" data-sec-box="${r.key}">
+        <div class="sec-top">
+          <div class="sec-label">${r.title} <span class="sec-sub">· ${r.sub}</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="sec-wc">${r.wc} คำ</span>
+            ${playBtn(r.key)}
+          </div>
+        </div>
+        <div class="sec-text">${r.html}</div>
+      </div>
+    `).join("");
+  }
+
+  // ===== TAB SWITCHING =====
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tab}`));
+    const showShared = (tab === "study" || tab === "cloze");
+    $("sharedJobPicker").style.display = showShared ? "" : "none";
+    $("sharedAudioBar").style.display = showShared ? "" : "none";
+    if (tab === "study") {
+      requestAnimationFrame(() => setTimeout(drawConnectors, 30));
+    }
+    if (tab === "cloze") renderCloze();
+    if (tab === "exam") renderExamScriptBox();
+    if (tab === "practice") syncPracticeSelectors();
+    else if (typeof stopCamera === "function" && typeof camEnabled !== "undefined" && camEnabled && !isRecording) {
+      stopCamera(true);
+    }
+  }
+
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // ===== JOB PICKER =====
+  function renderJobsGrid() {
+    $("jobsGrid").innerHTML = JOBS.map(j => `
+      <button type="button" class="job-chip ${j.id === state.jobId ? "selected" : ""}" data-job-id="${j.id}">
+        <span class="job-chip-icon">${j.icon}</span>
+        <span class="job-chip-text">
+          <span class="job-chip-title">${j.id}. ${esc(j.title)}</span>
+          <span class="job-chip-thai">${esc(j.thai)}</span>
+        </span>
+      </button>
+    `).join("");
+
+    $("jobsGrid").querySelectorAll(".job-chip").forEach(btn => {
+      btn.addEventListener("click", () => selectJob(Number(btn.dataset.jobId)));
+    });
+  }
+
+  function selectJob(id) {
+    stopTts();
+    state.jobId = id;
+    state.clozeRevealed.clear();
+    const job = getJob(id);
+    $("currentJobSummary").textContent = `กำลังดู: ${job.title} (${job.thai})`;
+    document.querySelectorAll(".job-chip").forEach(el => el.classList.toggle("selected", Number(el.dataset.jobId) === id));
+    renderStudy();
+    renderCloze();
+    if (state.tab === "study") requestAnimationFrame(() => setTimeout(drawConnectors, 40));
+  }
+
+  // ===== STUDY & CONNECTORS =====
+  function renderStudy() {
+    const job = getJob();
+    const full = buildFullText(job);
+    const totalWords = countWords(full);
+    const secFast = Math.round(totalWords / (144 / 60));
+    const secMed = Math.round(totalWords / (125 / 60));
+
+    $("studyIcon").textContent = job.icon;
+    $("studyJobTitle").textContent = job.title;
+    $("studyJobThai").textContent = `${job.thai} · เวอร์ชันพร้อมสอบ B1`;
+    $("studyMetaRow").innerHTML = `
+      <span class="meta-tag">รวมทั้งบท <strong>${totalWords} คำ</strong></span>
+      <span class="meta-tag">ความเร็วปกติ (~144 คำ/นาที) <strong>~${secFast} วิ</strong></span>
+      <span class="meta-tag">ความเร็วปานกลาง (~125 คำ/นาที) <strong>~${secMed} วิ</strong></span>
+      <span class="meta-tag">ช่องซ้ำอัตโนมัติ: <strong>A (×3) · 3 (×2)</strong></span>
+    `;
+
+    $("studySections").innerHTML = renderScriptSectionBlocks(job, "study");
+    $("pronTipBox").innerHTML = `<span>🗣️</span><div><strong>ทริกการออกเสียงอาชีพนี้:</strong> ${esc(job.tip)}</div>`;
+
+    $("explainList").innerHTML = SLOTS.map(s => `
+      <div class="explain-item s-${s.key}" data-slot="${s.key}">
+        <span class="slot-circle">${s.key}</span>
+        <div class="explain-body">
+          <div class="explain-th">${esc(s.desc)}${s.repeatNote ? `<span class="explain-repeat">${esc(s.repeatNote)}</span>` : ""}</div>
+          <div class="explain-val">${esc(slotValue(job, s.key))}</div>
+        </div>
+      </div>
+    `).join("");
+
+    // Section audio buttons
+    $("studySections").querySelectorAll(".sec-play-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const secKey = btn.dataset.playSec;
+        const txt = buildSectionsText(job)[secKey];
+        speakSegments([{ sec: secKey, text: txt }]);
+      });
+    });
+
+    // Hover & Click for pills and explain cards
+    const bindSlotTrigger = (el) => {
+      const slot = el.dataset.slot;
+      el.addEventListener("mouseenter", () => {
+        if (!state.showAllLines) {
+          state.activeSlot = slot;
+          applySlotHighlight();
+          drawConnectors();
+        } else {
+          state.activeSlot = slot;
+          applySlotHighlight();
+          drawConnectors();
+        }
+      });
+      el.addEventListener("click", () => {
+        state.activeSlot = slot;
+        applySlotHighlight();
+        drawConnectors();
+        updateMobileInspector(slot);
+      });
+    };
+
+    $("studySections").querySelectorAll(".slot-pill").forEach(bindSlotTrigger);
+    $("explainList").querySelectorAll(".explain-item").forEach(bindSlotTrigger);
+
+    applySlotHighlight();
+    updateMobileInspector(state.activeSlot);
+  }
+
+  function updateMobileInspector(slotKey) {
+    const info = SLOTS.find(s => s.key === slotKey);
+    const job = getJob();
+    if (!info) return;
+    const box = $("mobileInspector");
+    box.classList.add("has-active");
+    $("mobCircle").textContent = info.key;
+    $("mobCircle").style.background = SLOT_COLORS[info.key];
+    $("mobTh").textContent = info.desc;
+    $("mobVal").textContent = `${slotValue(job, info.key)}${info.repeatNote ? " (" + info.repeatNote + ")" : ""}`;
+  }
+
+  function applySlotHighlight() {
+    const active = state.activeSlot;
+    $("studySections").querySelectorAll(".slot-pill").forEach(p => {
+      const match = p.dataset.slot === active;
+      p.classList.toggle("active", match);
+      p.classList.toggle("dimmed", !state.showAllLines && !!active && !match);
+    });
+    $("explainList").querySelectorAll(".explain-item").forEach(item => {
+      const match = item.dataset.slot === active;
+      item.classList.toggle("active", match);
+      item.classList.toggle("dimmed", !state.showAllLines && !!active && !match);
+    });
+  }
+
+  function drawConnectors() {
+    const svg = $("connectorSvg");
+    const stage = $("connectorStage");
+    if (!svg || !stage || state.tab !== "study") return;
+    if (window.innerWidth <= 980) { svg.innerHTML = ""; return; }
+
+    const sRect = stage.getBoundingClientRect();
+    if (sRect.width === 0 || sRect.height === 0) return;
+
+    svg.setAttribute("viewBox", `0 0 ${sRect.width} ${sRect.height}`);
+    const pills = Array.from($("studySections").querySelectorAll(".slot-pill"));
+    const cardsMap = {};
+    $("explainList").querySelectorAll(".explain-item").forEach(el => {
+      cardsMap[el.dataset.slot] = el;
+    });
+
+    const NS = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+
+    const drawOne = (pill, card, color, isActive) => {
+      const pr = pill.getBoundingClientRect();
+      const cr = card.getBoundingClientRect();
+      const x1 = pr.right - sRect.left + 2;
+      const y1 = pr.top + pr.height / 2 - sRect.top;
+      const x2 = cr.left - sRect.left - 2;
+      const y2 = cr.top + cr.height / 2 - sRect.top;
+      const dx = Math.max(40, Math.abs(x2 - x1) * 0.56);
+      const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", isActive ? "2.6" : "1.35");
+      path.setAttribute("stroke-opacity", isActive ? "0.9" : "0.22");
+      path.setAttribute("stroke-linecap", "round");
+      if (isActive) {
+        path.setAttribute("stroke-dasharray", "6 4");
+      }
+      svg.appendChild(path);
+
+      if (isActive || state.showAllLines) {
+        [[x1, y1], [x2, y2]].forEach(([cx, cy]) => {
+          const dot = document.createElementNS(NS, "circle");
+          dot.setAttribute("cx", cx);
+          dot.setAttribute("cy", cy);
+          dot.setAttribute("r", isActive ? "4.2" : "2.6");
+          dot.setAttribute("fill", color);
+          dot.setAttribute("fill-opacity", isActive ? "1" : "0.35");
+          svg.appendChild(dot);
+        });
+      }
+    };
+
+    // Draw inactive background lines first if showAllLines
+    if (state.showAllLines) {
+      pills.forEach(pill => {
+        const key = pill.dataset.slot;
+        if (key === state.activeSlot) return;
+        const card = cardsMap[key];
+        if (card) drawOne(pill, card, SLOT_COLORS[key], false);
+      });
+    }
+    // Draw active lines on top
+    pills.forEach(pill => {
+      const key = pill.dataset.slot;
+      if (key !== state.activeSlot) return;
+      const card = cardsMap[key];
+      if (card) drawOne(pill, card, SLOT_COLORS[key], true);
+    });
+  }
+
+  $("btnLineFocus").addEventListener("click", () => {
+    state.showAllLines = false;
+    $("btnLineFocus").style.cssText = "border-color:var(--primary);color:var(--primary-dark);background:var(--primary-soft);";
+    $("btnLineAll").style.cssText = "";
+    applySlotHighlight();
+    drawConnectors();
+  });
+  $("btnLineAll").addEventListener("click", () => {
+    state.showAllLines = true;
+    $("btnLineAll").style.cssText = "border-color:var(--primary);color:var(--primary-dark);background:var(--primary-soft);";
+    $("btnLineFocus").style.cssText = "";
+    applySlotHighlight();
+    drawConnectors();
+  });
+
+  $("btnFontInc").addEventListener("click", () => {
+    state.scriptScale = Math.min(1.38, +(state.scriptScale + 0.06).toFixed(2));
+    document.documentElement.style.setProperty("--script-size", `${state.scriptScale}rem`);
+    setTimeout(drawConnectors, 30);
+  });
+  $("btnFontDec").addEventListener("click", () => {
+    state.scriptScale = Math.max(0.92, +(state.scriptScale - 0.06).toFixed(2));
+    document.documentElement.style.setProperty("--script-size", `${state.scriptScale}rem`);
+    setTimeout(drawConnectors, 30);
+  });
+
+  $("btnCopyScript").addEventListener("click", () => {
+    const job = getJob();
+    const s = buildSectionsText(job);
+    const out = `${job.title}\n\nWHAT\n${s.what}\n\nHOW\n${s.how}\n\nWHY\n${s.why}\n\nENDING\n${s.end}`;
+    copyText(out, `คัดลอกบทพูด ${job.title} แล้ว`);
+  });
+
+  function copyText(txt, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+    } else fallbackCopy(txt, okMsg);
+  }
+  function fallbackCopy(txt, okMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(okMsg); } catch (e) { showToast("คัดลอกไม่สำเร็จ กรุณาลากคลุมคัดลอกเอง"); }
+    ta.remove();
+  }
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawConnectors, 80);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => drawConnectors());
+  }
+
+  // ===== TAB 2: CLOZE & TEMPLATE =====
+  const TEMPLATE_PLAIN = `WHAT
+First, I want to talk about [A] (ชื่ออาชีพ). They play an important role in modern life. Their main job is to [1] (หน้าที่หลักว่าอาชีพนี้ทำอะไร). For example, they often [2] (ตัวอย่างงานจริงที่อาชีพนี้ทำเป็นประจำ).
+
+HOW
+Next, this job will change over the next ten years. They will use smart tools, such as [3] (เครื่องมือหรือเทคโนโลยีใหม่), to [4] (งานเบา ๆ ที่ให้เครื่องมือหรือเทคโนโลยีใหม่ทำแทนได้). So, they will have more time to [5] (งานที่คนจะไปเน้นทำมากขึ้นเมื่อเทคโนโลยีใหม่มาช่วยแบ่งเบา). But technology still cannot [6] (สิ่งที่เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ยังทำไม่ได้). That means this job always needs real people.
+
+WHY
+Then, why is this change happening? One clear reason is that [7] (ทำไมอาชีพนี้ถึงต้องเริ่มใช้เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI เข้ามาช่วย). In fact, many [8] (สถานที่ทำงานจริงของอาชีพนี้) already use [3] (เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ที่เคยพูดในเลข 3) to save time. So, [A] (ชื่ออาชีพเดิม) must be ready for this.
+
+ENDING
+Finally, I think [A] (ชื่ออาชีพเดิม) will do best when they use new technology and keep their human skills. Thank you for listening.`;
+
+  const ALL_CLOZE_KEYS = ["c-A-1","c-1-1","c-2-1","c-3-1","c-4-1","c-5-1","c-6-1","c-7-1","c-8-1","c-3-2","c-A-2","c-A-3"];
+
+  function renderCloze() {
+    const job = getJob();
+    $("clozeJobName").textContent = job.A;
+    $("clozeSections").innerHTML = renderScriptSectionBlocks(job, "cloze", state.clozeRevealed, "c");
+    $("clozeCount").textContent = `${state.clozeRevealed.size} / ${ALL_CLOZE_KEYS.length}`;
+    $("clozeSections").querySelectorAll(".blank-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const oid = btn.dataset.occId;
+        if (state.clozeRevealed.has(oid)) state.clozeRevealed.delete(oid);
+        else state.clozeRevealed.add(oid);
+        renderCloze();
+      });
+    });
+  }
+
+  function renderTemplateBox() {
+    const p = (k, th) => `<span class="slot-pill s-${k}" style="cursor:default;"><span class="slot-circle">${k}</span><span>${k}</span></span> <span class="th-cue">(${th})</span>`;
+    $("templateBox").innerHTML = `
+      <div style="margin-bottom:12px;"><strong style="color:var(--sec-what);">WHAT</strong><br>
+      First, I want to talk about ${p("A","ชื่ออาชีพ")}. They play an important role in modern life. Their main job is to ${p("1","หน้าที่หลักว่าอาชีพนี้ทำอะไร")}. For example, they often ${p("2","ตัวอย่างงานจริงที่อาชีพนี้ทำเป็นประจำ")}.</div>
+      <div style="margin-bottom:12px;"><strong style="color:var(--sec-how);">HOW</strong><br>
+      Next, this job will change over the next ten years. They will use smart tools, such as ${p("3","เครื่องมือหรือเทคโนโลยีใหม่")}, to ${p("4","งานเบา ๆ ที่ให้เครื่องมือหรือเทคโนโลยีใหม่ทำแทนได้")}. So, they will have more time to ${p("5","งานที่คนจะไปเน้นทำมากขึ้นเมื่อเทคโนโลยีใหม่มาช่วยแบ่งเบา")}. But technology still cannot ${p("6","สิ่งที่เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ยังทำไม่ได้")}. That means this job always needs real people.</div>
+      <div style="margin-bottom:12px;"><strong style="color:var(--sec-why);">WHY</strong><br>
+      Then, why is this change happening? One clear reason is that ${p("7","ทำไมอาชีพนี้ถึงต้องเริ่มใช้เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI เข้ามาช่วย")}. In fact, many ${p("8","สถานที่ทำงานจริงของอาชีพนี้")} already use ${p("3","เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ที่เคยพูดในเลข 3")} to save time. So, ${p("A","ชื่ออาชีพเดิม")} must be ready for this.</div>
+      <div><strong style="color:var(--sec-end);">ENDING</strong><br>
+      Finally, I think ${p("A","ชื่ออาชีพเดิม")} will do best when they use new technology and keep their human skills. Thank you for listening.</div>
+    `;
+  }
+
+  function renderOverviewTable() {
+    const head = `<thead><tr><th>อาชีพ</th><th>[A] ชื่ออาชีพ</th><th>[1] หน้าที่หลัก</th><th>[2] งานประจำ</th><th>[3] เครื่องมือ/AI</th><th>[4] งานเบาที่เครื่องทำ</th><th>[5] งานที่คนเน้นทำ</th><th>[6] เครื่องยังทำไม่ได้</th><th>[7] ทำไมต้องใช้ช่วย</th><th>[8] สถานที่ทำงาน</th></tr></thead>`;
+    const body = JOBS.map(j => `<tr>
+      <td><strong>${j.id}. ${esc(j.title)}</strong><br><span style="color:var(--ink-muted);font-size:0.74rem;">${esc(j.thai)}</span></td>
+      <td>${esc(j.A)}</td><td>${esc(j.s1)}</td><td>${esc(j.s2)}</td><td>${esc(j.s3)}</td>
+      <td>${esc(j.s4)}</td><td>${esc(j.s5)}</td><td>${esc(j.s6)}</td><td>${esc(j.s7)}</td><td>${esc(j.s8)}</td>
+    </tr>`).join("");
+    $("overviewTable").innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+
+  document.querySelectorAll("[data-cloze-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.clozeMode = btn.dataset.clozeMode;
+      document.querySelectorAll("[data-cloze-mode]").forEach(b => b.classList.toggle("active", b === btn));
+      $("clozeFillView").style.display = state.clozeMode === "fill" ? "" : "none";
+      $("clozeTemplateView").style.display = state.clozeMode === "template" ? "" : "none";
+    });
+  });
+  $("btnClozeHideAll").addEventListener("click", () => { state.clozeRevealed.clear(); renderCloze(); });
+  $("btnClozeShowAll").addEventListener("click", () => { ALL_CLOZE_KEYS.forEach(k => state.clozeRevealed.add(k)); renderCloze(); });
+  $("btnCopyTemplate").addEventListener("click", () => copyText(TEMPLATE_PLAIN, "คัดลอกเทมเพลตเปล่าแล้ว"));
+  $("btnToggleOverview").addEventListener("click", () => {
+    const el = $("overviewSection");
+    const open = el.style.display === "none";
+    el.style.display = open ? "" : "none";
+    $("btnToggleOverview").textContent = open ? "ซ่อนตารางคีย์เวิร์ด 15 อาชีพ" : "ตารางคีย์เวิร์ดทั้ง 15 อาชีพ";
+  });
+
+  // ===== TEXT-TO-SPEECH (FEMALE / MALE, CHUNKED BY SENTENCE) =====
+  let availableVoices = [];
+  let ttsQueue = [];
+  let ttsIndex = 0;
+  let ttsNextTimer = null;
+
+  function isFemaleVoice(v) {
+    const n = (v.name || "").toLowerCase();
+    return /female|zira|aria|jenny|hazel|libby|sonia|samantha|karen|moira|tessa|fiona|serena|allison|ava|nicky|susan|heera|kate|veena|clara|emma|olivia|natural.*en-(us|gb).*f/.test(n)
+      || (n.includes("google us english") && !n.includes("male"));
+  }
+  function isMaleVoice(v) {
+    const n = (v.name || "").toLowerCase();
+    return /\bmale\b|david|mark|guy|george|ryan|daniel|alex|oliver|aaron|fred|arthur|gordon|rishi|thomas|james|william|christopher|eric|andrew|brian/.test(n);
+  }
+
+  function populateVoices() {
+    if (!("speechSynthesis" in window)) {
+      $("ttsStatusText").textContent = "เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน";
+      $("btnPlayAll").disabled = true;
+      return;
+    }
+    const all = window.speechSynthesis.getVoices();
+    availableVoices = all.filter(v => /^en[-_]/i.test(v.lang));
+    if (availableVoices.length === 0) availableVoices = all;
+
+    const sel = $("voiceSelect");
+    const prev = sel.value;
+    sel.innerHTML = availableVoices.map(v => {
+      const tag = isFemaleVoice(v) ? "♀ " : isMaleVoice(v) ? "♂ " : "";
+      return `<option value="${esc(v.voiceURI)}">${tag}${esc(v.name)} (${esc(v.lang)})</option>`;
+    }).join("");
+
+    if (prev && availableVoices.some(v => v.voiceURI === prev)) {
+      sel.value = prev;
+    } else {
+      autoSelectVoiceByGender(state.ttsGender);
+    }
+  }
+
+  function autoSelectVoiceByGender(gender) {
+    state.ttsGender = gender;
+    $("genderFemale").classList.toggle("active", gender === "female");
+    $("genderMale").classList.toggle("active", gender === "male");
+    const matcher = gender === "female" ? isFemaleVoice : isMaleVoice;
+    let found = availableVoices.find(v => /en[-_]us/i.test(v.lang) && matcher(v))
+             || availableVoices.find(v => /en[-_]gb/i.test(v.lang) && matcher(v))
+             || availableVoices.find(matcher);
+    if (found) {
+      $("voiceSelect").value = found.voiceURI;
+      state.ttsVoiceURI = found.voiceURI;
+    } else if (availableVoices[0]) {
+      $("voiceSelect").value = availableVoices[0].voiceURI;
+      state.ttsVoiceURI = availableVoices[0].voiceURI;
+      showToast(`เครื่องนี้มีเสียงอังกฤษจำกัด ระบบจะปรับโทน${gender === "male" ? "ทุ้ม" : "ใส"}ช่วยแทน`);
+    }
+  }
+
+  function getSelectedVoiceAndPitch() {
+    const uri = $("voiceSelect").value;
+    const voice = availableVoices.find(v => v.voiceURI === uri) || availableVoices[0] || null;
+    let pitch = 1.0;
+    if (voice) {
+      if (state.ttsGender === "male" && !isMaleVoice(voice) && isFemaleVoice(voice)) pitch = 0.86;
+      if (state.ttsGender === "female" && !isFemaleVoice(voice) && isMaleVoice(voice)) pitch = 1.12;
+    }
+    return { voice, pitch };
+  }
+
+  function splitSentences(text) {
+    return text.match(/[^.?!]+[.?!]*/g)?.map(s => s.trim()).filter(Boolean) || [text];
+  }
+
+  function speakSegments(segments) {
+    if (!("speechSynthesis" in window)) { showToast("เบราว์เซอร์นี้ไม่รองรับการเล่นเสียง"); return; }
+    stopTts();
+    ttsQueue = [];
+    segments.forEach(seg => {
+      splitSentences(seg.text).forEach(sent => {
+        ttsQueue.push({ sec: seg.sec, text: sent });
+      });
+    });
+    ttsIndex = 0;
+    state.ttsPlaying = true;
+    state.ttsPaused = false;
+    updateTtsControls();
+    playNextTts();
+  }
+
+  function playNextTts() {
+    if (!state.ttsPlaying || ttsIndex >= ttsQueue.length) {
+      stopTts();
+      return;
+    }
+    const item = ttsQueue[ttsIndex++];
+    document.querySelectorAll(".script-section").forEach(el => {
+      el.classList.toggle("speaking-now", el.dataset.secBox === item.sec);
+    });
+    const labelMap = { what: "WHAT", how: "HOW", why: "WHY", end: "ENDING" };
+    $("ttsStatusText").textContent = `กำลังอ่าน ${labelMap[item.sec] || ""} (${state.ttsRate.toFixed(2)}x)`;
+
+    const utter = new SpeechSynthesisUtterance(item.text);
+    const { voice, pitch } = getSelectedVoiceAndPitch();
+    if (voice) utter.voice = voice;
+    utter.lang = voice?.lang || "en-US";
+    utter.rate = state.ttsRate;
+    utter.pitch = pitch;
+
+    utter.onend = () => {
+      if (state.ttsPlaying && !state.ttsPaused) {
+        const prevSec = item.sec;
+        const nextItem = ttsQueue[ttsIndex];
+        const delay = (nextItem && nextItem.sec !== prevSec) ? 380 : 120;
+        clearTimeout(ttsNextTimer);
+        ttsNextTimer = setTimeout(playNextTts, delay);
+      }
+    };
+    utter.onerror = () => { stopTts(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function stopTts() {
+    clearTimeout(ttsNextTimer);
+    ttsNextTimer = null;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    state.ttsPlaying = false;
+    state.ttsPaused = false;
+    ttsQueue = [];
+    ttsIndex = 0;
+    document.querySelectorAll(".script-section").forEach(el => el.classList.remove("speaking-now"));
+    updateTtsControls();
+  }
+
+  function updateTtsControls() {
+    $("ttsDot").classList.toggle("playing", state.ttsPlaying && !state.ttsPaused);
+    $("btnPauseTts").disabled = !state.ttsPlaying;
+    $("btnStopTts").disabled = !state.ttsPlaying;
+    $("btnPauseTts").textContent = state.ttsPaused ? "▶ เล่นต่อ" : "⏸ พัก";
+    if (!state.ttsPlaying) {
+      $("ttsStatusText").textContent = "พร้อมเล่นเสียง";
+      if ($("btnExamPlayTts")) $("btnExamPlayTts").textContent = "▶ ฟังเสียงตัวอย่าง";
+      if ($("btnPracticePlayModel")) $("btnPracticePlayModel").textContent = "▶ ฟังต้นแบบ";
+    }
+  }
+
+  $("btnPlayAll").addEventListener("click", () => {
+    const s = buildSectionsText(getJob());
+    speakSegments([
+      { sec: "what", text: s.what },
+      { sec: "how", text: s.how },
+      { sec: "why", text: s.why },
+      { sec: "end", text: s.end }
+    ]);
+  });
+  $("btnPauseTts").addEventListener("click", () => {
+    if (!state.ttsPlaying) return;
+    if (state.ttsPaused) {
+      window.speechSynthesis.resume();
+      state.ttsPaused = false;
+      $("ttsStatusText").textContent = "กำลังอ่านต่อ...";
+    } else {
+      window.speechSynthesis.pause();
+      state.ttsPaused = true;
+      $("ttsStatusText").textContent = "พักเสียงชั่วคราว";
+    }
+    updateTtsControls();
+  });
+  $("btnStopTts").addEventListener("click", stopTts);
+
+  $("genderFemale").addEventListener("click", () => { autoSelectVoiceByGender("female"); });
+  $("genderMale").addEventListener("click", () => { autoSelectVoiceByGender("male"); });
+  $("voiceSelect").addEventListener("change", (e) => { state.ttsVoiceURI = e.target.value; });
+
+  function setSpeed(val) {
+    state.ttsRate = Number(val);
+    $("speedSlider").value = state.ttsRate;
+    $("speedLabel").textContent = `${state.ttsRate.toFixed(2)}x`;
+    document.querySelectorAll(".speed-pill").forEach(b => {
+      b.classList.toggle("active", Math.abs(Number(b.dataset.speed) - state.ttsRate) < 0.015);
+    });
+  }
+  $("speedSlider").addEventListener("input", (e) => setSpeed(e.target.value));
+  document.querySelectorAll(".speed-pill").forEach(b => b.addEventListener("click", () => setSpeed(b.dataset.speed)));
+
+  if ("speechSynthesis" in window) {
+    populateVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  // ===== TAB 3: EXAM SIMULATOR =====
+  const RING_CIRC = 427.26;
+  const examClozeRevealed = new Set();
+
+  function populateExamDropdown() {
+    $("examManualSelect").innerHTML = `<option value="">-- หรือเลือกอาชีพเอง --</option>` +
+      JOBS.map(j => `<option value="${j.id}">${j.id}. ${esc(j.title)} (${esc(j.thai)})</option>`).join("");
+  }
+
+  function playChime() {
+    if (!$("chkExamChime").checked) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.55);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.55);
+    } catch (e) {}
+  }
+
+  function stopExamTimer() {
+    clearInterval(state.examInterval);
+    state.examInterval = null;
+    $("btnStopTimer").disabled = true;
+  }
+
+  function updateExamRing(pct, color, phaseLabel, digits) {
+    const ring = $("timerRing");
+    ring.style.stroke = color;
+    ring.style.strokeDashoffset = String(RING_CIRC * (1 - Math.max(0, Math.min(1, pct))));
+    $("timerPhase").textContent = phaseLabel;
+    $("timerDigits").textContent = digits;
+  }
+
+  function updateExamBracket(sec) {
+    const bar = $("examBracketBar");
+    bar.querySelectorAll(".bracket-step").forEach(el => {
+      el.classList.remove("hit-short", "hit-ok", "hit-long");
+    });
+    if (sec <= 0) return;
+    const hit = sec < 40 ? ["short","hit-short"] : sec <= 55 ? ["near","hit-short"] : sec <= 75 ? ["target","hit-ok"] : ["long","hit-long"];
+    const target = bar.querySelector(`[data-br="${hit[0]}"]`);
+    if (target) target.classList.add(hit[1]);
+  }
+
+  function startPrepTimer() {
+    stopExamTimer();
+    state.examPhase = "prep";
+    state.examSec = 30;
+    $("btnStopTimer").disabled = false;
+    updateExamBracket(0);
+    updateExamRing(1, "#2563EB", "เตรียมในใจ 30 วิ", "00:30");
+    state.examInterval = setInterval(() => {
+      state.examSec--;
+      if (state.examSec <= 0) {
+        stopExamTimer();
+        updateExamRing(0, "#0F766E", "หมดเวลาเตรียม!", "00:00");
+        playChime();
+        showToast("ครบ 30 วินาทีแล้ว! เริ่มพูด 1 นาทีได้เลย");
+        return;
+      }
+      updateExamRing(state.examSec / 30, state.examSec <= 5 ? "#B45309" : "#2563EB", "เตรียมในใจ", formatTime(state.examSec));
+    }, 1000);
+  }
+
+  function startSpeakTimer() {
+    stopExamTimer();
+    state.examPhase = "speak";
+    state.examSec = 0;
+    $("btnStopTimer").disabled = false;
+    updateExamBracket(0);
+    updateExamRing(0, "#0F766E", "กำลังพูด", "00:00");
+    state.examInterval = setInterval(() => {
+      state.examSec++;
+      const color = state.examSec < 40 ? "#0F766E" : state.examSec <= 55 ? "#0284C7" : state.examSec <= 75 ? "#047857" : "#BE123C";
+      updateExamRing(Math.min(state.examSec / 60, 1), color, state.examSec === 60 ? "ครบ 1 นาที 🎯" : "กำลังพูด", formatTime(state.examSec));
+      updateExamBracket(state.examSec);
+      if (state.examSec === 60) { playChime(); showToast("ครบ 1 นาทีแล้วครับ!"); }
+    }, 1000);
+  }
+
+  function renderDrawCards() {
+    const wrap = $("drawCards");
+    if (state.examDraw.length === 0 && !state.examChosenId) {
+      wrap.innerHTML = `<div class="draw-card placeholder"><div class="dc-icon">❓</div><div class="dc-th">กดปุ่ม “สุ่ม 2 อาชีพ” ด้านบน</div></div>
+                        <div class="draw-card placeholder"><div class="dc-icon">❓</div><div class="dc-th">หรือเลือกอาชีพเองจากรายการ</div></div>`;
+      $("examSelectedBadge").textContent = "ยังไม่ได้เลือกอาชีพ";
+      $("btnExamPlayTts").disabled = true;
+      renderExamScriptBox();
+      return;
+    }
+    const list = state.examDraw.length ? state.examDraw : [getJob(state.examChosenId)];
+    wrap.innerHTML = list.map(j => `
+      <button type="button" class="draw-card ${j.id === state.examChosenId ? "chosen" : ""}" data-choose="${j.id}">
+        <div class="dc-icon">${j.icon}</div>
+        <div class="dc-en">${j.id}. ${esc(j.title)}</div>
+        <div class="dc-th">${esc(j.thai)}</div>
+        ${j.id === state.examChosenId ? `<span class="pill-meta pill-offline" style="margin-top:4px;">เลือกแล้ว ✓</span>` : `<span style="font-size:0.72rem;color:var(--primary);font-weight:700;">คลิกเพื่อเลือกอาชีพนี้</span>`}
+      </button>
+    `).join("");
+    wrap.querySelectorAll("[data-choose]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.examChosenId = Number(btn.dataset.choose);
+        examClozeRevealed.clear();
+        const j = getJob(state.examChosenId);
+        $("examSelectedBadge").textContent = `${j.icon} ${j.title}`;
+        $("btnExamPlayTts").disabled = false;
+        renderDrawCards();
+        renderExamScriptBox();
+      });
+    });
+    if (state.examChosenId) {
+      const j = getJob(state.examChosenId);
+      $("examSelectedBadge").textContent = `${j.icon} ${j.title}`;
+      $("btnExamPlayTts").disabled = false;
+    }
+    renderExamScriptBox();
+  }
+
+  function renderExamScriptBox() {
+    const box = $("examScriptBox");
+    const mode = state.examScriptView;
+    if (!state.examChosenId) {
+      box.innerHTML = `<div class="status-note">กรุณาสุ่มและคลิกเลือก 1 อาชีพด้านบนก่อน จึงจะเปิดดูสคริปต์ของอาชีพนั้นได้ครับ</div>`;
+      return;
+    }
+    const job = getJob(state.examChosenId);
+    if (mode === "hidden") {
+      box.innerHTML = `<div style="text-align:center;padding:24px 16px;border-radius:14px;background:var(--surface-soft);border:1.5px dashed var(--line-strong);color:var(--ink-muted);">
+        <div style="font-size:1.6rem;margin-bottom:4px;">🙈</div>
+        <strong style="color:var(--ink);font-size:0.92rem;">ซ่อนสคริปต์อยู่ (จำลองห้องสอบจริง)</strong>
+        <div style="font-size:0.8rem;margin-top:3px;">พูดจากความทรงจำเรื่อง <strong>${esc(job.title)}</strong> — หากอยากแอบดูตอนซ้อม กดสลับปุ่มด้านบนได้เลยครับ</div>
+      </div>`;
+      return;
+    }
+    const warnNote = `<div style="font-size:0.78rem;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-border);border-radius:10px;padding:7px 10px;margin-bottom:10px;">
+      ⚠️ เปิดดูสคริปต์เพื่อ<strong>ฝึกซ้อมเท่านั้น</strong> — ในห้องสอบจริงห้ามอ่านจากหน้าจอเด็ดขาด
+    </div>`;
+    if (mode === "full") {
+      box.innerHTML = warnNote + renderScriptSectionBlocks(job, "study");
+      box.querySelectorAll(".sec-play-btn").forEach(b => {
+        b.addEventListener("click", () => speakSegments([{ sec: b.dataset.playSec, text: buildSectionsText(job)[b.dataset.playSec] }]));
+      });
+    } else {
+      const topControls = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="btn btn-sm" id="btnExamPeekAll">เฉลยทั้งหมด</button>
+        <button class="btn btn-sm" id="btnExamHideAll">ซ่อนทั้งหมด</button>
+      </div>`;
+      box.innerHTML = warnNote + topControls + renderScriptSectionBlocks(job, "cloze", examClozeRevealed, "ex");
+      box.querySelectorAll(".blank-pill").forEach(b => {
+        b.addEventListener("click", () => {
+          const oid = b.dataset.occId;
+          if (examClozeRevealed.has(oid)) examClozeRevealed.delete(oid);
+          else examClozeRevealed.add(oid);
+          renderExamScriptBox();
+        });
+      });
+      $("btnExamPeekAll").addEventListener("click", () => {
+        ["ex-A-1","ex-1-1","ex-2-1","ex-3-1","ex-4-1","ex-5-1","ex-6-1","ex-7-1","ex-8-1","ex-3-2","ex-A-2","ex-A-3"].forEach(k => examClozeRevealed.add(k));
+        renderExamScriptBox();
+      });
+      $("btnExamHideAll").addEventListener("click", () => { examClozeRevealed.clear(); renderExamScriptBox(); });
+    }
+  }
+
+  $("btnDrawTwo").addEventListener("click", () => {
+    const pool = [...JOBS];
+    const i1 = Math.floor(Math.random() * pool.length);
+    const first = pool.splice(i1, 1)[0];
+    const i2 = Math.floor(Math.random() * pool.length);
+    const second = pool[i2];
+    state.examDraw = [first, second];
+    state.examChosenId = null;
+    examClozeRevealed.clear();
+    $("examManualSelect").value = "";
+    renderDrawCards();
+    startPrepTimer();
+    showToast("สุ่มได้ 2 อาชีพแล้ว — เวลาเตรียมตัว 30 วินาทีเริ่มนับทันที!");
+  });
+
+  $("examManualSelect").addEventListener("change", (e) => {
+    if (!e.target.value) return;
+    stopExamTimer();
+    const id = Number(e.target.value);
+    state.examDraw = [];
+    state.examChosenId = id;
+    examClozeRevealed.clear();
+    renderDrawCards();
+    updateExamRing(1, "#2563EB", "พร้อมเริ่มซ้อม", "00:30");
+  });
+
+  $("btnExamReset").addEventListener("click", () => {
+    stopExamTimer();
+    state.examDraw = [];
+    state.examChosenId = null;
+    state.examSec = 30;
+    $("examManualSelect").value = "";
+    updateExamBracket(0);
+    updateExamRing(1, "#2563EB", "รอเริ่ม", "00:30");
+    renderDrawCards();
+  });
+
+  $("btnStartPrep").addEventListener("click", startPrepTimer);
+  $("btnStartSpeak").addEventListener("click", startSpeakTimer);
+  $("btnStopTimer").addEventListener("click", () => { stopExamTimer(); $("timerPhase").textContent = "หยุดเวลาแล้ว"; });
+
+  $("examScriptToggle").querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.examScriptView = btn.dataset.examScript;
+      $("examScriptToggle").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+      renderExamScriptBox();
+    });
+  });
+
+  $("btnExamPlayTts").addEventListener("click", () => {
+    if (!state.examChosenId) return;
+    if (state.ttsPlaying) {
+      stopTts();
+      $("btnExamPlayTts").textContent = "▶ ฟังเสียงตัวอย่าง";
+      return;
+    }
+    const s = buildSectionsText(getJob(state.examChosenId));
+    speakSegments([{ sec: "what", text: s.what }, { sec: "how", text: s.how }, { sec: "why", text: s.why }, { sec: "end", text: s.end }]);
+    $("btnExamPlayTts").textContent = "⏹ หยุดเสียง";
+  });
+
+  $("btnGoPracticeFromExam").addEventListener("click", () => {
+    if (state.examChosenId) state.jobId = state.examChosenId;
+    state.practiceSource = "app";
+    switchTab("practice");
+    setPracticeSource("app");
+    $("practiceJobSelect").value = String(state.jobId);
+    updatePracticePreview();
+  });
+
+  // ===== TAB 4: NON-AI PRACTICE CHECKER =====
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let micStream = null;
+  let camStream = null;
+  let camEnabled = false;
+  let camMirrored = true;
+  let recordingWithVideo = false;
+  let discardNextStop = false;
+  let pendingCamOpen = false;
+  let audioCtx = null;
+  let analyser = null;
+  let meterRaf = null;
+  let recTimer = null;
+  let recStartMs = 0;
+  let recognition = null;
+  let recognitionFatalError = false;
+  let finalTranscriptParts = [];
+  let silenceStartMs = null;
+  let pauseCount = 0;
+  let isRecording = false;
+  let audioBlobUrl = null;
+  let videoBlobUrl = null;
+
+  function pickSupportedMime(candidates) {
+    if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return "";
+    return candidates.find(t => {
+      try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; }
+    }) || "";
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes || bytes < 1024) return "";
+    const mb = bytes / (1024 * 1024);
+    if (mb >= 1) return `${mb.toFixed(1)} MB`;
+    return `${Math.round(bytes / 1024)} KB`;
+  }
+
+  function updateCamCaption(text, placeholderText) {
+    const cap = $("camLiveCaptionText");
+    if (!cap) return;
+    if (text) {
+      cap.classList.remove("placeholder");
+      cap.textContent = text;
+      cap.scrollTop = cap.scrollHeight;
+    } else {
+      cap.classList.add("placeholder");
+      cap.textContent = placeholderText || "กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...";
+    }
+  }
+
+  function updateCamBadge(recording, elapsedSec = 0) {
+    const badge = $("camRecBadge");
+    const txt = $("camRecBadgeText");
+    if (!badge || !txt) return;
+    badge.classList.toggle("recording", recording);
+    txt.textContent = recording ? `REC ${formatTime(elapsedSec)}` : "PREVIEW";
+  }
+
+  function updateCameraUI() {
+    const btn = $("btnToggleCam");
+    const mirrorBtn = $("btnMirrorCam");
+    const badge = $("camModeBadge");
+    const wrap = $("cameraPreviewWrap");
+    const startBtn = $("btnRecStart");
+    if (camEnabled) {
+      btn.textContent = "📷 ปิดกล้อง";
+      btn.classList.add("btn-cam-active");
+      mirrorBtn.style.display = "";
+      badge.textContent = "เปิดกล้องอยู่ · พรีวิวปิดเสียงกันสะท้อน";
+      badge.classList.add("on");
+      wrap.style.display = "";
+      startBtn.textContent = "🎥 เริ่มอัดวิดีโอ & จับเวลา";
+    } else {
+      btn.textContent = "📷 เปิดกล้อง (อัดวิดีโอ)";
+      btn.classList.remove("btn-cam-active");
+      mirrorBtn.style.display = "none";
+      badge.textContent = "โหมดอัดเสียงอย่างเดียว";
+      badge.classList.remove("on");
+      wrap.style.display = "none";
+      startBtn.textContent = "🎙 เริ่มอัดเสียง & จับเวลา";
+      updateCamBadge(false);
+    }
+  }
+
+  async function openCamera() {
+    if (isRecording || pendingCamOpen) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $("recStatusMsg").textContent = "เบราว์เซอร์นี้ไม่รองรับการเปิดกล้อง (กรุณาเปิดใน Chrome หรือ Edge ผ่าน https หรือไฟล์บนเครื่อง)";
+      showToast("เบราว์เซอร์ไม่รองรับกล้อง");
+      return;
+    }
+    pendingCamOpen = true;
+    $("btnToggleCam").disabled = true;
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+    } catch (err) {
+      pendingCamOpen = false;
+      $("btnToggleCam").disabled = false;
+      let reason = "ไม่สามารถเปิดกล้องได้ (อาจถูกบล็อกหรือไม่มีกล้อง)";
+      if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
+        reason = "ยังไม่ได้อนุญาตสิทธิ์กล้องในเบราว์เซอร์ — กรุณาอนุญาตกล้องหรือใช้งานโหมดอัดเสียงตามปกติ";
+      } else if (err && (err.name === "NotFoundError" || err.name === "DevicesNotFoundError")) {
+        reason = "ไม่พบกล้องในอุปกรณ์นี้ — สามารถใช้งานโหมดอัดเสียงตามปกติได้ครับ";
+      } else if (err && (err.name === "NotReadableError" || err.name === "TrackStartError")) {
+        reason = "กล้องกำลังถูกใช้งานโดยโปรแกรมอื่นอยู่ กรุณาปิดโปรแกรมนั้นแล้วลองใหม่";
+      }
+      $("recStatusMsg").textContent = reason;
+      showToast("เปิดกล้องไม่สำเร็จ");
+      return;
+    }
+
+    const preview = $("camPreviewVideo");
+    preview.srcObject = camStream;
+    preview.classList.toggle("mirrored", camMirrored);
+    preview.play().catch(() => {});
+
+    camStream.getVideoTracks().forEach(track => {
+      track.onended = () => {
+        if (camEnabled && !isRecording) {
+          stopCamera(false);
+          $("recStatusMsg").textContent = "กล้องถูกปิดหรือตัดการเชื่อมต่อ — กลับเป็นโหมดอัดเสียงแล้ว";
+          showToast("กล้องถูกตัดการเชื่อมต่อ");
+        }
+      };
+    });
+
+    pendingCamOpen = false;
+    $("btnToggleCam").disabled = false;
+    camEnabled = true;
+    updateCameraUI();
+    updateCamBadge(false);
+    updateCamCaption($("transcriptBox").value.trim());
+    $("recStatusMsg").textContent = "เปิดกล้องเรียบร้อยแล้ว · กด “เริ่มอัดวิดีโอ & จับเวลา” เพื่อบันทึกภาพ เสียง และถอดข้อความ real-time";
+  }
+
+  function stopCamera(autoFromTab = false) {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+    const preview = $("camPreviewVideo");
+    if (preview) preview.srcObject = null;
+    camEnabled = false;
+    updateCameraUI();
+    if (autoFromTab) {
+      showToast("ปิดกล้องอัตโนมัติเมื่อสลับออกจากหน้าซ้อม");
+    } else if (!isRecording) {
+      $("recStatusMsg").textContent = "ปิดกล้องแล้ว · กลับมาเป็นโหมดอัดเสียงอย่างเดียว";
+    }
+  }
+
+  function syncPracticeSelectors() {
+    const opts = JOBS.map(j => `<option value="${j.id}">${j.id}. ${esc(j.title)} (${esc(j.thai)})</option>`).join("");
+    if (!$("practiceJobSelect").innerHTML) {
+      $("practiceJobSelect").innerHTML = opts;
+      $("freeJobSelect").innerHTML = `<option value="">-- ไม่ระบุอาชีพเฉพาะ --</option>` + opts;
+    }
+    $("practiceJobSelect").value = String(state.jobId);
+    updatePracticePreview();
+  }
+
+  function updatePracticePreview() {
+    const j = getJob(Number($("practiceJobSelect").value || state.jobId));
+    const el = $("practiceModelPreview");
+    if (state.practicePeekHidden) {
+      el.innerHTML = `<span style="color:var(--ink-muted);font-family:'IBM Plex Sans Thai',sans-serif;">🙈 ซ่อนบทพูดอยู่ — กด “แสดงบทขณะพูด” หากต้องการดูเทียบ</span>`;
+    } else {
+      el.textContent = buildFullText(j);
+    }
+  }
+
+  function setPracticeSource(src) {
+    state.practiceSource = src;
+    $("practiceSourceSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.src === src));
+    $("srcAppBox").style.display = src === "app" ? "" : "none";
+    $("srcCustomBox").style.display = src === "custom" ? "" : "none";
+    $("srcFreeBox").style.display = src === "free" ? "" : "none";
+    $("kpiCovLabel").textContent = src === "free" ? "องค์ประกอบที่พูดถึง" : "ความตรงกับบทพูด";
+    $("diffContainer").style.display = src === "free" ? "none" : ($("transcriptBox").value.trim() ? "" : "none");
+  }
+
+  $("practiceSourceSeg").querySelectorAll("button").forEach(b => b.addEventListener("click", () => setPracticeSource(b.dataset.src)));
+  $("practiceJobSelect").addEventListener("change", (e) => { state.jobId = Number(e.target.value); updatePracticePreview(); });
+  $("btnPracticePeekToggle").addEventListener("click", () => {
+    state.practicePeekHidden = !state.practicePeekHidden;
+    $("btnPracticePeekToggle").textContent = state.practicePeekHidden ? "แสดงบทขณะพูด" : "ซ่อนบทขณะพูด";
+    updatePracticePreview();
+  });
+  $("btnPracticePlayModel").addEventListener("click", () => {
+    if (state.ttsPlaying) {
+      stopTts();
+      $("btnPracticePlayModel").textContent = "▶ ฟังต้นแบบ";
+      return;
+    }
+    const j = getJob(Number($("practiceJobSelect").value || state.jobId));
+    const s = buildSectionsText(j);
+    speakSegments([{ sec: "what", text: s.what }, { sec: "how", text: s.how }, { sec: "why", text: s.why }, { sec: "end", text: s.end }]);
+    $("btnPracticePlayModel").textContent = "⏹ หยุดเสียง";
+  });
+  $("customScriptInput").addEventListener("input", () => {
+    const wc = countWords($("customScriptInput").value);
+    $("customScriptCount").textContent = `${wc} คำ (เป้าหมายซ้อม ~100–140 คำ สำหรับ 1 นาที)`;
+  });
+
+  function checkSpeechSupport() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      $("recStatusMsg").textContent = "เบราว์เซอร์นี้ไม่รองรับการถอดข้อความอัตโนมัติ (แนะนำ Chrome หรือ Edge) — แต่ยังอัดเสียง จับเวลา วางข้อความเอง และประเมินตนเองได้ตามปกติครับ";
+    }
+  }
+
+  async function startRecording() {
+    stopTts();
+    finalTranscriptParts = [];
+    audioChunks = [];
+    pauseCount = 0;
+    silenceStartMs = null;
+    recognitionFatalError = false;
+    discardNextStop = false;
+    $("transcriptBox").value = "";
+    $("audioPlaybackWrap").style.display = "none";
+    $("videoPlaybackWrap").style.display = "none";
+
+    // Check camera stream if camera mode is enabled
+    const liveVideoTrack = camEnabled && camStream
+      ? camStream.getVideoTracks().find(t => t.readyState === "live")
+      : null;
+    if (camEnabled && !liveVideoTrack) {
+      stopCamera(false);
+      showToast("กล้องไม่พร้อมใช้งาน — กรุณาเปิดกล้องใหม่อีกครั้ง");
+      return;
+    }
+    recordingWithVideo = Boolean(liveVideoTrack);
+
+    // Start microphone
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (err) {
+        $("recStatusMsg").textContent = "ไม่สามารถเข้าถึงไมโครโฟนได้ (อาจถูกบล็อกหรือไม่มีไมค์) — กรุณาอนุญาตไมค์ในเบราว์เซอร์ หรือลองวางข้อความในช่องด้านล่างเพื่อวิเคราะห์";
+        showToast("เข้าถึงไมโครโฟนไม่สำเร็จ");
+        return;
+      }
+    } else {
+      $("recStatusMsg").textContent = "เบราว์เซอร์นี้ไม่รองรับการอัดไมโครโฟน (กรุณาเปิดไฟล์โดยตรงใน Chrome หรือ Edge)";
+      return;
+    }
+
+    // MediaRecorder (Video+Audio when camera is ON, Audio-only when camera is OFF)
+    const activeStream = micStream;
+    const isVideoMode = recordingWithVideo;
+    try {
+      const recordStream = isVideoMode
+        ? new MediaStream([liveVideoTrack, ...micStream.getAudioTracks()])
+        : micStream;
+      const mimeType = isVideoMode
+        ? pickSupportedMime(["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"])
+        : pickSupportedMime(["audio/webm;codecs=opus", "audio/mp4"]);
+      const rec = mimeType ? new MediaRecorder(recordStream, { mimeType }) : new MediaRecorder(recordStream);
+      mediaRecorder = rec;
+      const chunksRef = audioChunks;
+      rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunksRef.push(e.data); };
+      rec.onstop = () => {
+        const shouldDiscard = discardNextStop;
+        discardNextStop = false;
+        if (!shouldDiscard && chunksRef.length > 0) {
+          const fallbackType = isVideoMode ? "video/webm" : "audio/webm";
+          const finalType = rec.mimeType || mimeType || fallbackType;
+          const blob = new Blob(chunksRef, { type: finalType });
+          const sizeLabel = formatBytes(blob.size);
+          if (isVideoMode) {
+            if (videoBlobUrl) URL.revokeObjectURL(videoBlobUrl);
+            videoBlobUrl = URL.createObjectURL(blob);
+            const vPlayer = $("recVideoPlayer");
+            vPlayer.src = videoBlobUrl;
+            vPlayer.load();
+            const ext = finalType.toLowerCase().includes("mp4") ? "mp4" : "webm";
+            $("btnDownloadVideo").href = videoBlobUrl;
+            $("btnDownloadVideo").download = `speaking-practice-video-${Date.now()}.${ext}`;
+            $("videoPlaybackLabel").textContent = `🎬 ดูวิดีโอของคุณย้อนหลัง (${ext.toUpperCase()}${sizeLabel ? " · " + sizeLabel : ""})`;
+            $("videoPlaybackWrap").style.display = "";
+            $("audioPlaybackWrap").style.display = "none";
+          } else {
+            if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
+            audioBlobUrl = URL.createObjectURL(blob);
+            $("recAudioPlayer").src = audioBlobUrl;
+            const ext = finalType.toLowerCase().includes("mp4") ? "m4a" : "webm";
+            $("btnDownloadAudio").href = audioBlobUrl;
+            $("btnDownloadAudio").download = `speaking-practice-${Date.now()}.${ext}`;
+            $("audioPlaybackWrap").style.display = "";
+            $("videoPlaybackWrap").style.display = "none";
+          }
+        }
+        // Release microphone after final chunk is flushed (camera preview remains open if user wants another take)
+        if (activeStream && activeStream !== micStream) {
+          activeStream.getTracks().forEach(t => t.stop());
+        } else if (!isRecording && micStream === activeStream) {
+          micStream.getTracks().forEach(t => t.stop());
+          micStream = null;
+        }
+      };
+      rec.start(250);
+    } catch (e) {
+      mediaRecorder = null;
+      if (isVideoMode) showToast("เบราว์เซอร์นี้อัดวิดีโอไม่สำเร็จ แต่ยังจับเวลาและถอดข้อความได้");
+    }
+
+    // Audio level meter + silence pause detector
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 512;
+      src.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      const tickMeter = () => {
+        if (!isRecording || !analyser) return;
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = (data[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / data.length);
+        const pct = Math.min(100, rms * 380);
+        $("micMeter").style.width = `${pct}%`;
+
+        const now = Date.now();
+        const elapsed = (now - recStartMs) / 1000;
+        if (elapsed > 2.2) { // ignore initial lead-in
+          if (rms < 0.022) {
+            if (!silenceStartMs) silenceStartMs = now;
+            else if (now - silenceStartMs >= 1800) {
+              pauseCount++;
+              silenceStartMs = now + 1000; // cooldown so one long pause isn't double counted immediately
+            }
+          } else {
+            silenceStartMs = null;
+          }
+        }
+        meterRaf = requestAnimationFrame(tickMeter);
+      };
+      isRecording = true;
+      recStartMs = Date.now();
+      tickMeter();
+    } catch (e) {
+      isRecording = true;
+      recStartMs = Date.now();
+    }
+
+    const modeWord = isVideoMode ? "วิดีโอ" : "เสียง";
+    if (isVideoMode) {
+      updateCamBadge(true, 0);
+      updateCamCaption("", "กำลังฟัง... เริ่มพูดภาษาอังกฤษได้เลย");
+    }
+
+    // Speech Recognition (identical real-time transcription for both audio and video modes)
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try {
+        recognition = new SR();
+        recognition.lang = $("recLang").value;
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.onresult = (event) => {
+          let interim = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res.isFinal) finalTranscriptParts.push(res[0].transcript.trim());
+            else interim += res[0].transcript;
+          }
+          const combined = [...finalTranscriptParts, interim.trim()].filter(Boolean).join(" ");
+          $("transcriptBox").value = combined;
+          if (isVideoMode) updateCamCaption(combined, "กำลังฟัง... เริ่มพูดภาษาอังกฤษได้เลย");
+        };
+        recognition.onerror = (event) => {
+          const code = event && event.error;
+          if (code === "not-allowed" || code === "service-not-allowed") {
+            recognitionFatalError = true;
+            $("recStatusMsg").textContent = `กำลังอัด${modeWord} (เบราว์เซอร์ไม่อนุญาตให้ถอดข้อความอัตโนมัติ แต่ยังบันทึก${modeWord}และกดดาวน์โหลดได้ปกติ)`;
+          }
+        };
+        recognition.onend = () => {
+          if (isRecording && !recognitionFatalError) {
+            try { recognition.start(); } catch (err) {}
+          }
+        };
+        recognition.start();
+        $("recStatusMsg").textContent = `กำลังอัด${modeWord}และถอดข้อความ real-time... พูดให้ชัดใกล้ไมโครโฟนได้เลยครับ`;
+      } catch (e) {
+        $("recStatusMsg").textContent = `กำลังอัด${modeWord} (ระบบถอดข้อความเริ่มไม่สำเร็จ แต่ยังฟัง/ดูย้อนหลังได้ครับ)`;
+      }
+    } else {
+      $("recStatusMsg").textContent = `กำลังอัด${modeWord} (เบราว์เซอร์นี้ไม่รองรับถอดข้อความอัตโนมัติ)`;
+    }
+
+    $("btnRecStart").disabled = true;
+    $("btnRecStop").disabled = false;
+    $("btnToggleCam").disabled = true;
+    recTimer = setInterval(() => {
+      const sec = (Date.now() - recStartMs) / 1000;
+      $("recClock").textContent = formatTime(sec);
+      if (isVideoMode) updateCamBadge(true, sec);
+    }, 250);
+  }
+
+  function stopRecording() {
+    if (!isRecording) return;
+    isRecording = false;
+    const elapsedSec = Math.max(1, Math.round((Date.now() - recStartMs) / 1000));
+    state.lastRecordingSec = elapsedSec;
+    state.lastPauseCount = pauseCount;
+    const wasVideo = recordingWithVideo;
+
+    clearInterval(recTimer);
+    cancelAnimationFrame(meterRaf);
+    $("micMeter").style.width = "0%";
+    $("btnRecStart").disabled = false;
+    $("btnRecStop").disabled = true;
+    $("btnToggleCam").disabled = false;
+    $("recClock").textContent = formatTime(elapsedSec);
+    if (wasVideo) updateCamBadge(false);
+
+    if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
+    const recIsActive = mediaRecorder && mediaRecorder.state !== "inactive";
+    const wasDiscarded = discardNextStop;
+    if (recIsActive) {
+      try { mediaRecorder.stop(); } catch (e) { discardNextStop = false; }
+    } else {
+      discardNextStop = false;
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+    }
+    if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; analyser = null; }
+
+    if (!wasDiscarded) {
+      $("recStatusMsg").textContent = wasVideo
+        ? `อัดวิดีโอเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์ เล่นย้อนหลัง หรือกดดาวน์โหลดวิดีโอด้านล่าง`
+        : `อัดเสียงเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์และฟังเสียงของคุณย้อนหลังด้านล่าง`;
+      setTimeout(() => runAnalysis(elapsedSec, pauseCount), 350);
+    }
+  }
+
+  function tokenize(text) {
+    return (text.toLowerCase().replace(/[’‘]/g, "'").match(/[a-z0-9']+/g) || []);
+  }
+
+  // Proper LCS token diff
+  function lcsDiff(refTokens, hypTokens) {
+    const m = refTokens.length, n = hypTokens.length;
+    const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        dp[i][j] = refTokens[i - 1] === hypTokens[j - 1]
+          ? dp[i - 1][j - 1] + 1
+          : Math.max(dp[i - 1][j], dp[i][j - 1]);
+      }
+    }
+    const out = [];
+    let i = m, j = n, matched = 0;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && refTokens[i - 1] === hypTokens[j - 1]) {
+        out.push({ type: "ok", word: refTokens[i - 1] });
+        matched++; i--; j--;
+      } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+        out.push({ type: "extra", word: hypTokens[j - 1] });
+        j--;
+      } else {
+        out.push({ type: "miss", word: refTokens[i - 1] });
+        i--;
+      }
+    }
+    return { ops: out.reverse(), matched, refLen: m };
+  }
+
+  function runAnalysis(sec = state.lastRecordingSec, pauses = state.lastPauseCount) {
+    const transcript = $("transcriptBox").value.trim();
+    const hyp = tokenize(transcript);
+    const totalWords = hyp.length;
+    const wpm = sec > 0 ? Math.round((totalWords / sec) * 60) : 0;
+
+    // Bracket
+    let brText = "ยังไม่มีเวลาอัด", brKey = "";
+    if (sec > 0) {
+      if (sec < 40) { brText = "< 40 sec (สั้นเกินไป)"; brKey = "time_short"; }
+      else if (sec <= 55) { brText = "40–55 sec (ใกล้เป้าหมาย)"; brKey = "time_near"; }
+      else if (sec <= 75) { brText = "~1 min (เป้าหมาย 🎯)"; brKey = "time_target"; }
+      else { brText = "> 1 min 15 sec (ยาวเกิน)"; brKey = "time_long"; }
+      // Auto check time checkbox in Quick Check
+      ["time_short","time_near","time_target","time_long"].forEach(k => {
+        const box = document.querySelector(`[data-qc="${k}"]`);
+        if (box) box.checked = (k === brKey);
+      });
+    }
+
+    // Repeats & Fillers
+    const fillerSet = new Set(["um", "uh", "er", "ah", "erm", "hmm"]);
+    const fillersFound = hyp.filter(w => fillerSet.has(w));
+    const repeatsFound = [];
+    for (let i = 1; i < hyp.length; i++) {
+      if (hyp[i] === hyp[i - 1] && hyp[i].length > 0) repeatsFound.push(hyp[i]);
+    }
+
+    $("kpiTime").textContent = formatTime(sec);
+    $("kpiBracket").textContent = brText;
+    $("kpiWords").textContent = `${totalWords} คำ`;
+    $("kpiWpm").textContent = sec > 0 ? `${wpm} คำ/นาที` : "กดอัดเสียงเพื่อจับความเร็ว";
+    $("kpiPauses").textContent = `${pauses} / ${repeatsFound.length}`;
+    $("kpiFillers").textContent = `คำติดปากที่จับได้: ${fillersFound.length}`;
+
+    // Mode-specific checks
+    const lowerTxt = transcript.toLowerCase();
+    const checkItems = [];
+
+    if (state.practiceSource === "app" || state.practiceSource === "custom") {
+      const refText = state.practiceSource === "app"
+        ? buildFullText(getJob(Number($("practiceJobSelect").value || state.jobId)))
+        : $("customScriptInput").value.trim();
+      const ref = tokenize(refText);
+
+      if (ref.length > 0 && hyp.length > 0) {
+        const { ops, matched, refLen } = lcsDiff(ref, hyp);
+        const pct = Math.round((matched / refLen) * 100);
+        $("kpiCoverage").textContent = `${pct}%`;
+        $("kpiCovSub").textContent = `พูดตรง ${matched} / ${refLen} คำ`;
+        $("diffContainer").style.display = "";
+        $("diffBox").innerHTML = ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
+      } else {
+        $("kpiCoverage").textContent = "—";
+        $("kpiCovSub").textContent = ref.length === 0 ? "กรุณาวางบทต้นฉบับก่อน" : "ยังไม่มีข้อความที่พูด";
+        $("diffContainer").style.display = "none";
+      }
+
+      if (state.practiceSource === "app") {
+        const job = getJob(Number($("practiceJobSelect").value || state.jobId));
+        ["first","next","such as","but","then","so","finally","thank you"].forEach(kw => {
+          checkItems.push({ label: kw, ok: lowerTxt.includes(kw) });
+        });
+        checkItems.push({ label: job.A, ok: lowerTxt.includes(job.A.toLowerCase()) });
+        checkItems.push({ label: job.s3, ok: lowerTxt.includes(job.s3.toLowerCase()) });
+        checkItems.push({ label: job.s8, ok: lowerTxt.includes(job.s8.toLowerCase()) });
+      } else {
+        buildGeneralChecks(lowerTxt, checkItems, "");
+      }
+    } else {
+      $("diffContainer").style.display = "none";
+      const chosenId = $("freeJobSelect").value;
+      const job = chosenId ? getJob(Number(chosenId)) : null;
+      buildGeneralChecks(lowerTxt, checkItems, job ? job.A : "");
+      const passed = checkItems.filter(c => c.ok).length;
+      $("kpiCoverage").textContent = `${passed} / ${checkItems.length}`;
+      $("kpiCovSub").textContent = "องค์ประกอบที่ตรวจพบ";
+    }
+
+    $("connectorChecks").innerHTML = checkItems.map(c =>
+      `<span class="chk-chip ${c.ok ? "pass" : ""}">${c.ok ? "✓" : "○"} ${esc(c.label)}</span>`
+    ).join("");
+
+    const detailBits = [];
+    if (repeatsFound.length) detailBits.push(`คำที่พูดซ้ำติดกัน: <strong>${esc(repeatsFound.join(", "))}</strong>`);
+    if (fillersFound.length) detailBits.push(`คำติดปากที่พบ: <strong>${esc(fillersFound.join(", "))}</strong>`);
+    $("repeatDetails").innerHTML = detailBits.join(" · ");
+
+    if (pauses >= 3) {
+      const box = document.querySelector(`[data-qc="pauses"]`);
+      if (box) box.checked = true;
+    }
+    if (repeatsFound.length >= 2) {
+      const box = document.querySelector(`[data-qc="repeat"]`);
+      if (box) box.checked = true;
+    }
+  }
+
+  function buildGeneralChecks(lowerTxt, list, jobWord) {
+    if (jobWord) {
+      list.push({ label: `ชื่ออาชีพ (${jobWord})`, ok: lowerTxt.includes(jobWord.toLowerCase()) });
+    }
+    list.push({ label: "เปิดเรื่อง (First / Today / talk about)", ok: /\b(first|today|talk about|topic|chose|introduce)\b/.test(lowerTxt) });
+    list.push({ label: "หน้าที่ปัจจุบัน (job / main / responsible / work)", ok: /\b(job|main|responsible|usually|every day|role|work|help)\b/.test(lowerTxt) });
+    list.push({ label: "อนาคต 10 ปี (next / ten years / future / will)", ok: /\b(next|ten years|10 years|future|decade|will|change|shift)\b/.test(lowerTxt) });
+    list.push({ label: "ตัวอย่าง (for example / such as / for instance)", ok: /(for example|such as|for instance|in fact|a simple example)/.test(lowerTxt) });
+    list.push({ label: "เหตุผล (because / reason / factor / so)", ok: /\b(because|reason|factor|cause|as a result|therefore|so)\b/.test(lowerTxt) });
+    list.push({ label: "สรุปจบ (finally / to sum up / thank you)", ok: /(finally|to sum up|in short|thank you)/.test(lowerTxt) });
+  }
+
+  $("btnToggleCam").addEventListener("click", () => {
+    if (camEnabled) stopCamera(false);
+    else openCamera();
+  });
+  $("btnMirrorCam").addEventListener("click", () => {
+    camMirrored = !camMirrored;
+    $("camPreviewVideo").classList.toggle("mirrored", camMirrored);
+    $("btnMirrorCam").textContent = camMirrored ? "🪞 สลับกระจก" : "↔ ภาพจริง";
+  });
+  $("btnRecStart").addEventListener("click", startRecording);
+  $("btnRecStop").addEventListener("click", stopRecording);
+  $("btnAnalyzeManual").addEventListener("click", () => {
+    runAnalysis(state.lastRecordingSec, state.lastPauseCount);
+    showToast("วิเคราะห์ข้อความเรียบร้อยแล้ว");
+  });
+  $("btnRecReset").addEventListener("click", () => {
+    if (isRecording) discardNextStop = true;
+    stopRecording();
+    state.lastRecordingSec = 0; state.lastPauseCount = 0;
+    $("recClock").textContent = "00:00";
+    $("transcriptBox").value = "";
+    updateCamCaption("");
+    $("audioPlaybackWrap").style.display = "none";
+    $("videoPlaybackWrap").style.display = "none";
+    if (audioBlobUrl) { URL.revokeObjectURL(audioBlobUrl); audioBlobUrl = null; $("recAudioPlayer").src = ""; }
+    if (videoBlobUrl) { URL.revokeObjectURL(videoBlobUrl); videoBlobUrl = null; $("recVideoPlayer").src = ""; }
+    $("diffContainer").style.display = "none";
+    $("kpiTime").textContent = "00:00"; $("kpiBracket").textContent = "ยังไม่มีผล";
+    $("kpiWords").textContent = "0 คำ"; $("kpiWpm").textContent = "0 คำ/นาที";
+    $("kpiPauses").textContent = "0 / 0"; $("kpiFillers").textContent = "คำติดปากที่จับได้: 0";
+    $("kpiCoverage").textContent = "—"; $("kpiCovSub").textContent = "กดเริ่มอัดหรือกดวิเคราะห์";
+    $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = "";
+    $("recStatusMsg").textContent = "ล้างข้อมูลรอบนี้แล้ว พร้อมอัดรอบใหม่";
+  });
+
+  // ===== SELF RUBRIC =====
+  function renderRubric() {
+    $("rubricMount").innerHTML = RUBRIC_CRITERIA.map(c => `
+      <div class="rubric-group">
+        <div class="rubric-head">
+          <strong>${c.name} (เต็ม ${c.max})</strong>
+          <span class="rubric-score-badge" id="rb-${c.id}">${state.rubric[c.id] === null ? "-" : state.rubric[c.id]} / ${c.max}</span>
+        </div>
+        <div class="rubric-opts ${c.opts.length === 3 ? "cols-3" : ""}">
+          ${c.opts.map(o => `
+            <button type="button" class="r-opt ${state.rubric[c.id] === o.pt ? "selected" : ""}" data-crit="${c.id}" data-pt="${o.pt}">
+              <span class="r-pt">${o.pt} คะแนน</span>
+              <span class="r-desc">${esc(o.desc)}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    $("rubricMount").querySelectorAll(".r-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.rubric[btn.dataset.crit] = Number(btn.dataset.pt);
+        renderRubric();
+        updateRubricTotal();
+      });
+    });
+    updateRubricTotal();
+  }
+
+  function updateRubricTotal() {
+    const vals = RUBRIC_CRITERIA.map(c => state.rubric[c.id] ?? 0);
+    const total = vals.reduce((a, b) => a + b, 0);
+    $("rubricTotal").textContent = total;
+    $("rubricBreakdown").textContent =
+      `Fluency ${state.rubric.fluency ?? "-"}/3 · Accuracy ${state.rubric.accuracy ?? "-"}/3 · Pronun. ${state.rubric.pronunciation ?? "-"}/2 · Content ${state.rubric.content ?? "-"}/2`;
+  }
+
+  $("btnResetRubric").addEventListener("click", () => {
+    state.rubric = { fluency: null, accuracy: null, pronunciation: null, content: null };
+    document.querySelectorAll("[data-qc]").forEach(b => b.checked = false);
+    $("selfNoteInput").value = "";
+    renderRubric();
+  });
+
+  // ===== LOCAL HISTORY (Browser Only) =====
+  const HIST_KEY = "unit2_speaking_student_history_v1";
+
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch { return []; }
+  }
+  function saveHistoryList(list) {
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); } catch {}
+  }
+
+  function renderHistory() {
+    const list = loadHistory();
+    const wrap = $("historyWrap");
+    if (!list.length) {
+      wrap.innerHTML = "ยังไม่มีประวัติการซ้อมที่บันทึกไว้ (เก็บเฉพาะในเครื่องของคุณ)";
+      return;
+    }
+    wrap.innerHTML = `<div class="overview-table-wrap" style="margin-top:0;"><table class="data-table">
+      <thead><tr><th>วัน/เวลา</th><th>โหมด / อาชีพ</th><th>เวลา</th><th>คำ</th><th>ความตรง</th><th>คะแนนตนเอง</th><th>โน้ต</th></tr></thead>
+      <tbody>${list.slice().reverse().map(row => `
+        <tr>
+          <td style="white-space:nowrap;">${esc(row.date)}</td>
+          <td>${esc(row.label)}</td>
+          <td>${esc(row.time)}</td>
+          <td>${esc(row.words)}</td>
+          <td>${esc(row.coverage)}</td>
+          <td><strong>${esc(row.score)}/10</strong></td>
+          <td>${esc(row.note || "-")}</td>
+        </tr>
+      `).join("")}</tbody>
+    </table></div>`;
+  }
+
+  $("btnSaveHistory").addEventListener("click", () => {
+    const total = RUBRIC_CRITERIA.reduce((a, c) => a + (state.rubric[c.id] ?? 0), 0);
+    const label = state.practiceSource === "app"
+      ? `บทแอป: ${getJob(Number($("practiceJobSelect").value || state.jobId)).title}`
+      : state.practiceSource === "custom" ? "บทพูดของฉันเอง"
+      : `พูดสด${$("freeJobSelect").value ? ": " + getJob(Number($("freeJobSelect").value)).title : ""}`;
+    const entry = {
+      date: new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }),
+      label,
+      time: $("kpiTime").textContent,
+      words: $("kpiWords").textContent,
+      coverage: $("kpiCoverage").textContent,
+      score: total,
+      note: $("selfNoteInput").value.trim()
+    };
+    const list = loadHistory();
+    list.push(entry);
+    saveHistoryList(list);
+    renderHistory();
+    showToast("บันทึกผลการซ้อมลงเครื่องเรียบร้อยแล้ว");
+  });
+
+  $("btnClearHistory").addEventListener("click", () => {
+    if (!loadHistory().length) return;
+    if (confirm("ต้องการล้างประวัติการซ้อมทั้งหมดในเครื่องนี้ใช่ไหมครับ?")) {
+      saveHistoryList([]);
+      renderHistory();
+      showToast("ล้างประวัติแล้ว");
+    }
+  });
+
+  $("btnExportHistory").addEventListener("click", () => {
+    const list = loadHistory();
+    if (!list.length) { showToast("ยังไม่มีข้อมูลให้ส่งออกครับ"); return; }
+    const header = ["Date","Mode/Job","Time","Words","Coverage","SelfScore(/10)","Note"];
+    const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+    const csv = "\uFEFF" + [header.join(","), ...list.map(r => [r.date, r.label, r.time, r.words, r.coverage, r.score, r.note].map(q).join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "unit2-speaking-practice-log.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // ===== INIT =====
+  renderJobsGrid();
+  renderStudy();
+  renderCloze();
+  renderTemplateBox();
+  renderOverviewTable();
+  populateExamDropdown();
+  renderExamScriptBox();
+  syncPracticeSelectors();
+  checkSpeechSupport();
+  renderRubric();
+  renderHistory();
+  setSpeed(0.88);
+  setTimeout(drawConnectors, 120);
+})();
+</script>
+</body>
+</html>
