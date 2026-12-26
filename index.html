@@ -1403,7 +1403,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v7</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v8</span>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -3247,7 +3247,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   // Browsers write "fragmented" MP4, which some players and chat apps show without a length or cannot seek.
   // This re-indexes it into an ordinary MP4 (no re-encoding, no quality loss). On any surprise the original is kept.
-  async function toStandardMp4(blob) {
+  async function toStandardMp4(blob, cut) {
     try {
       const u8 = new Uint8Array(await blob.arrayBuffer());
       const dv = new DataView(u8.buffer);
@@ -3287,7 +3287,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       const top = boxes(0, u8.length);
       const moofs = top.filter(b => b.type === "moof");
       const ftyp = find(top, "ftyp"), moov = find(top, "moov");
-      if (!moofs.length || !ftyp || !moov) return blob;
+      if (!ftyp || !moov || (!moofs.length && !cut)) return blob;
 
       const moovKids = kids(moov);
       const mvhd = find(moovKids, "mvhd");
@@ -3304,6 +3304,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           trak, tkhd, mdia, mdhd,
           id: u32(tkhd.body + (u8[tkhd.body] === 1 ? 20 : 12)),
           scale: u32(mdhd.body + (u8[mdhd.body] === 1 ? 20 : 12)),
+          type: String.fromCharCode(...u8.subarray(find(md, "hdlr").body + 8, find(md, "hdlr").body + 12)),
           samples: [], chunks: [], next: 0
         };
       });
@@ -3351,6 +3352,67 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           });
         });
       });
+
+      if (!moofs.length) tracks.forEach(t => { // already an ordinary MP4: read its index
+        const st = kids(find(kids(find(kids(t.mdia), "minf")), "stbl"));
+        const table = (type) => { const b = find(st, type); return b ? b.body : 0; };
+        const stts = table("stts"), stsz = table("stsz"), stsc = table("stsc"), stss = table("stss"), ctts = table("ctts");
+        const stco = table("stco"), co64 = table("co64");
+        const count = u32(stsz + 8), fixedSize = u32(stsz + 4);
+        for (let i = 0; i < count; i++) t.samples.push({ dts: 0, dur: 0, size: fixedSize || u32(stsz + 12 + i * 4), cto: 0, flags: stss ? 0x10000 : 0 });
+        let k = 0, dts = 0;
+        for (let e = 0; e < u32(stts + 4); e++) for (let n = u32(stts + 8 + e * 8), d = u32(stts + 12 + e * 8); n > 0 && k < count; n--, k++) {
+          t.samples[k].dts = dts; t.samples[k].dur = d; dts += d;
+        }
+        k = 0;
+        if (ctts) for (let e = 0; e < u32(ctts + 4); e++) for (let n = u32(ctts + 8 + e * 8), d = dv.getInt32(ctts + 12 + e * 8); n > 0 && k < count; n--, k++) t.samples[k].cto = d;
+        if (stss) for (let e = 0; e < u32(stss + 4); e++) t.samples[u32(stss + 8 + e * 4) - 1].flags = 0;
+        const nChunks = u32((stco || co64) + 4), runsN = u32(stsc + 4);
+        let run = 0;
+        k = 0;
+        for (let c = 0; c < nChunks && k < count; c++) {
+          while (run + 1 < runsN && u32(stsc + 8 + (run + 1) * 12) <= c + 1) run++;
+          const n = Math.min(count - k, u32(stsc + 12 + run * 12));
+          const from = stco ? u32(stco + 8 + c * 4) : u64(co64 + 8 + c * 8);
+          let bytes = 0;
+          for (let i = 0; i < n; i++) bytes += t.samples[k++].size;
+          t.chunks.push({ at: dataLen, n });
+          pieces.push(u8.subarray(from, from + bytes));
+          dataLen += bytes;
+        }
+      });
+
+      if (cut) {
+        const dropFirst = (t, n) => {
+          t.samples.slice(0, n).forEach(x => {
+            const c = t.chunks[0];
+            c.at += x.size;
+            if (--c.n === 0) t.chunks.shift();
+          });
+          t.samples.splice(0, n);
+        };
+        const dropLast = (t, until) => {
+          while (t.samples.length > 1 && t.samples[t.samples.length - 1].dts / t.scale >= until) {
+            t.samples.pop();
+            if (--t.chunks[t.chunks.length - 1].n === 0) t.chunks.pop();
+          }
+        };
+        const sound = tracks.find(t => t.type === "soun"), picture = tracks.find(t => t.type === "vide");
+        if (!sound || !picture || !sound.samples.length || !picture.samples.length) return blob;
+        if (cut.sound > 0) { // sound is late: every packet stands alone, so the surplus can simply go
+          const n = sound.samples.findIndex(x => (x.dts + x.dur / 2) / sound.scale >= cut.sound);
+          if (n < 0) return blob;
+          dropFirst(sound, n);
+          const zero = sound.samples[0].dts;
+          sound.samples.forEach(x => { x.dts -= zero; });
+        } else if (cut.sound < 0) { // sound is early: skip the still frames before the clip began to move
+          const by = Math.round(-cut.sound * picture.scale);
+          picture.samples.forEach((x, i) => { x.dts = Math.max(i, x.dts - by); });
+        }
+        dropLast(sound, cut.length + 0.05);
+        const last = sound.samples[sound.samples.length - 1];
+        dropLast(picture, Math.max(cut.length, 0.1) === Infinity ? (last.dts + last.dur) / sound.scale : cut.length + 0.05);
+      }
 
       const used = tracks.filter(t => t.samples.length);
       if (!used.length) return blob;
@@ -3959,6 +4021,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     v.load();
     if (uploadUrl) { URL.revokeObjectURL(uploadUrl); uploadUrl = null; }
     uploadCues = [];
+    uploadAudio = null;
     $("uploadCueList").innerHTML = "";
     $("uploadCueBox").style.display = "none";
     $("uploadPanel").style.display = "none";
@@ -4198,6 +4261,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       try { audio = await decodeTo16k(file); } catch (e) { throw new Error("AUDIO"); }
       if (!live()) return;
       const duration = audio.length / 16000;
+      uploadAudio = audio;
       if (duration > UPLOAD_MAX_SEC + 5) throw new Error("LONG");
       const rms = loudness(audio);
       if (!rms.some(x => x > 0.004)) throw new Error("SILENT");
@@ -4246,6 +4310,60 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
+  // ===== PICTURE / SOUND ALIGNMENT FOR EXPORTED CLIPS =====
+  // Browsers drop the short gap before the first sound packet, by a different amount on every device, which moves the
+  // sound ahead of the picture. So the sound is sent in late on purpose, the real offset is measured by comparing the
+  // recorded sound with the original, and the surplus is cut from the start of the sound track.
+  const SOUND_HEAD_START = 0.9;
+  let uploadAudio = null;       // 16 kHz sound of the current clip
+  let plainSoundPath = false;   // set when this browser's MP4 cannot be trimmed afterwards
+
+  function envelope(audio, step) {
+    const out = new Float32Array(Math.floor(audio.length / step));
+    let mean = 0;
+    for (let i = 0; i < out.length; i++) {
+      let s = 0;
+      for (let k = i * step; k < (i + 1) * step; k++) s += Math.abs(audio[k]);
+      out[i] = s / step;
+      mean += out[i];
+    }
+    mean /= out.length || 1;
+    for (let i = 0; i < out.length; i++) out[i] -= mean;
+    return out;
+  }
+
+  // Best lag of b against a (b[i + lag] ~ a[i]) with its correlation, over a window of a
+  function bestLag(a, b, from, to, minLag, maxLag) {
+    let best = 0, top = -Infinity;
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      let ab = 0, aa = 0, bb = 0;
+      const s = Math.max(from, -lag), e = Math.min(to, b.length - lag, a.length);
+      for (let i = s; i < e; i++) { ab += a[i] * b[i + lag]; aa += a[i] * a[i]; bb += b[i + lag] * b[i + lag]; }
+      const r = e - s > (to - from) / 2 && aa && bb ? ab / Math.sqrt(aa * bb) : -Infinity;
+      if (r > top) { top = r; best = lag; }
+    }
+    return { lag: best, r: top };
+  }
+
+  // Seconds by which the recorded sound lags the original, or null when it cannot be told
+  async function measureSoundDelay(blob, original) {
+    let recorded;
+    try { recorded = await decodeTo16k(blob); } catch (e) { return null; }
+    const n = Math.min(original.length, 16000 * 60);
+    const a = envelope(original.subarray(0, n), 80), b = envelope(recorded.subarray(0, n + 16000 * 4), 80); // 5 ms steps
+    const rough = bestLag(a, b, 0, a.length, -300, 700);
+    if (rough.r < 0.5) return null;
+    // refine on the loudest second
+    let loud = 0, top = -1;
+    for (let i = 0; i + 200 < a.length; i += 40) {
+      let s = 0;
+      for (let k = i; k < i + 200; k++) s += Math.max(0, a[k]);
+      if (s > top) { top = s; loud = i; }
+    }
+    const fine = bestLag(original, recorded, loud * 80, Math.min(n, loud * 80 + 16000), rough.lag * 80 - 160, rough.lag * 80 + 160);
+    return (fine.r > 0.6 ? fine.lag : rough.lag * 80) / 16000;
+  }
+
   // Plays the clip once from start to end while recording picture + captions + original sound.
   // Must run directly from a tap: iPhone only allows sound to start that way.
   async function renderUpload() {
@@ -4272,13 +4390,17 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     v.src = uploadUrl;
     document.body.appendChild(v);
     const out = ctx.createMediaStreamDestination();
-    ctx.createMediaElementSource(v).connect(out); // goes to the file, not the speakers
+    const late = ctx.createDelay(3);
+    const trimmable = (mimeType || "").includes("mp4") && !plainSoundPath;
+    late.delayTime.value = trimmable ? SOUND_HEAD_START : 0;
+    ctx.createMediaElementSource(v).connect(late).connect(out); // goes to the file, not the speakers
+    const original = uploadAudio;
 
     let burner = null, rec = null, lock = null, aborted = false, ending = false;
     const chunks = [];
     const onVisibility = () => {
       if (!rec || rec.state === "inactive" || ending) return;
-      if (document.hidden) { v.pause(); if (rec.state === "recording") rec.pause(); }
+      if (document.hidden) { v.pause(); if (rec.state === "recording") rec.pause(); ctx.suspend().catch(() => {}); } // freezes sound still on its way
       else { ctx.resume().catch(() => {}); if (rec.state === "paused") rec.resume(); v.play().catch(() => {}); }
     };
     const cleanup = () => {
@@ -4302,7 +4424,20 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       v.currentTime = 0;
       await new Promise(ok => { const t = setTimeout(ok, 1500); v.addEventListener("seeked", () => { clearTimeout(t); ok(); }, { once: true }); });
       if (aborted) return;
-      burner = createCaptionBurner(v, null, () => cueAt(uploadCues, v.currentTime));
+      let startedAt = 0, shownTime = 0, lastShown = 0;
+      const watchFrames = () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback((_, m) => { shownTime = m.mediaTime; watchFrames(); }); };
+      watchFrames();
+      const pictureDelays = [];
+      burner = createCaptionBurner(v, null, () => {
+        const now = performance.now();
+        if (rec && rec.state === "recording") {
+          // compare against the exact frame being drawn where the browser can tell us; currentTime runs slightly ahead of it
+          const shown = v.requestVideoFrameCallback ? shownTime : v.currentTime;
+          if (!v.paused && shown > 0.3 && shown !== lastShown && pictureDelays.length < 90) pictureDelays.push((now - startedAt) / 1000 - shown);
+          lastShown = shown;
+        }
+        return cueAt(uploadCues, v.currentTime);
+      });
       burner.canvas.style.cssText = "width:100%;max-height:460px;object-fit:contain;display:block;";
       preview.style.display = "none";
       $("uploadCaption").style.display = "none";
@@ -4322,18 +4457,32 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         v.addEventListener("ended", ok, { once: true });
         v.addEventListener("error", () => no(new Error("play")), { once: true });
       });
+      const v0Duration = isFinite(v.duration) ? v.duration : Infinity;
       rec.start(250);
+      startedAt = performance.now();
       await v.play();
       await Promise.race([finished, stopped]);
       ending = true;
       if (aborted) return;
-      setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 150);
+      setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, trimmable ? SOUND_HEAD_START * 1000 + 700 : 150);
       await stopped;
       if (aborted) return;
       cleanup();
       const type = rec.mimeType || mimeType || "video/webm";
       let blob = new Blob(chunks, { type });
-      if (type.toLowerCase().includes("mp4")) blob = await toStandardMp4(blob);
+      if (type.toLowerCase().includes("mp4")) {
+        uploadStatus("กำลังจัดเสียงให้ตรงกับภาพ...", 100);
+        const plain = await toStandardMp4(blob);
+        if (trimmable) {
+          const sorted = pictureDelays.sort((x, y) => x - y);
+          const picture = sorted.length ? sorted[sorted.length >> 1] : 0;
+          const measured = original ? await measureSoundDelay(plain, original) : null;
+          const sound = measured === null ? SOUND_HEAD_START + picture : measured;
+          const fixed = await toStandardMp4(plain, { sound: sound - picture, length: v0Duration + Math.max(0, picture) });
+          if (fixed === plain) { plainSoundPath = true; throw new Error("cannot align"); }
+          blob = fixed;
+        } else blob = plain;
+      }
       if (token !== uploadToken) return;
       setUploadBusy(false);
       uploadStatus("สร้างวิดีโอเสร็จแล้ว ✓ ดูและดาวน์โหลดได้ด้านล่าง หากต้องการแก้ captions ให้แก้แล้วกดสร้างใหม่ได้");
