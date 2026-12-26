@@ -2247,7 +2247,7 @@
     if (tab === "cloze") renderCloze();
     if (tab === "exam") renderExamScriptBox();
     if (tab === "practice") syncPracticeSelectors();
-    else if (typeof stopCamera === "function" && typeof camEnabled !== "undefined" && camEnabled && !isRecording && !finishTake) {
+    else if (typeof stopCamera === "function" && typeof camEnabled !== "undefined" && camEnabled && !isRecording && !startPending && !finishTake) {
       stopCamera(true);
     }
   }
@@ -3008,7 +3008,6 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   // ===== TAB 4: NON-AI PRACTICE CHECKER =====
   let mediaRecorder = null;
-  let audioChunks = [];
   let micStream = null;
   let camStream = null;
   let camEnabled = false;
@@ -3029,6 +3028,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   let isRecording = false;
   let audioBlobUrl = null;
   let videoBlobUrl = null;
+  let startPending = false;
   let currentTake = 0;
   let finishTake = null; // set while the last caption words are still being collected after "stop"
 
@@ -3469,10 +3469,27 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
+  // Opening the microphone takes a moment. Without this lock a second click in that gap starts a second
+  // recorder and a second speech recogniser on top of the first, which mixes two takes into one file.
+  async function beginRecording() {
+    if (startPending || isRecording || finishTake) return;
+    startPending = true;
+    $("btnRecStart").disabled = true;
+    $("btnToggleCam").disabled = true;
+    try {
+      await startRecording();
+    } finally {
+      startPending = false;
+      if (!isRecording) {
+        $("btnRecStart").disabled = false;
+        $("btnToggleCam").disabled = false;
+      }
+    }
+  }
+
   async function startRecording() {
     stopTts();
     finalTranscriptParts = [];
-    audioChunks = [];
     pauseCount = 0;
     silenceStartMs = null;
     recognitionFatalError = false;
@@ -3524,7 +3541,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (mimeType) recOpts.mimeType = mimeType;
       const rec = new MediaRecorder(recordStream, recOpts);
       mediaRecorder = rec;
-      const chunksRef = audioChunks;
+      const chunksRef = []; // belongs to this take only
       rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunksRef.push(e.data); };
       rec.onstop = async () => {
         if (burner) burner.stop();
@@ -3887,7 +3904,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("camPreviewVideo").classList.toggle("mirrored", camMirrored);
     $("btnMirrorCam").textContent = camMirrored ? "🪞 สลับกระจก" : "↔ ภาพจริง";
   });
-  $("btnRecStart").addEventListener("click", startRecording);
+  $("btnRecStart").addEventListener("click", beginRecording);
   $("btnRecStop").addEventListener("click", stopRecording);
   $("btnAnalyzeManual").addEventListener("click", () => {
     runAnalysis(state.lastRecordingSec, state.lastPauseCount);
