@@ -1130,8 +1130,8 @@
   .cam-caption-text {
     font-size: 0.87rem;
     line-height: 1.45;
-    max-height: 4.35em;
-    overflow-y: auto;
+    min-height: 2.9em;
+    white-space: pre-line;
     word-break: break-word;
   }
   .cam-caption-text.placeholder {
@@ -1354,7 +1354,6 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta pill-offline">🔒 โหมดซ้อมออฟไลน์ · ไม่ใช้ AI / ไม่เชื่อม Sheet</span>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -1595,11 +1594,6 @@
 
   <!-- TAB 4: NON-AI PRACTICE CHECKER -->
   <section class="panel" id="panel-practice">
-    <div class="privacy-banner">
-      <span style="font-size:1.15rem;">🔒</span>
-      <div><strong>โหมดซ้อมส่วนตัว 100% (ไม่ใช้ AI · ไม่เชื่อมฐานข้อมูล / Google Sheet / Apps Script):</strong> การอัดเสียง ถอดข้อความ และประวัติการซ้อมทั้งหมดทำงานอยู่ในเบราว์เซอร์เครื่องของคุณเอง ไม่มีการส่งข้อมูลหรือเสียงไปยังอาจารย์หรือเซิร์ฟเวอร์ภายนอก</div>
-    </div>
-
     <div class="seg-bar" id="practiceSourceSeg">
       <button class="active" data-src="app">1. ซ้อมจากบทพูดในแอป</button>
       <button data-src="custom">2. บทพูดของฉันเอง (วางบทก่อนพูด)</button>
@@ -1653,7 +1647,7 @@
             <video id="camPreviewVideo" class="mirrored" autoplay playsinline muted></video>
             <div class="cam-badge" id="camRecBadge"><span class="cam-dot"></span><span id="camRecBadgeText">PREVIEW</span></div>
             <div class="cam-caption" id="camLiveCaption">
-              <div class="cam-caption-label">ถอดข้อความ real-time</div>
+              <div class="cam-caption-label">คำบรรยาย real-time · ฝังลงในวิดีโอที่ดาวน์โหลด</div>
               <div class="cam-caption-text en placeholder" id="camLiveCaptionText">กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...</div>
             </div>
           </div>
@@ -1672,7 +1666,7 @@
           <div id="audioPlaybackWrap" style="display:none;margin-top:12px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:0.8rem;font-weight:700;">
               <span>🎧 ฟังเสียงของคุณย้อนหลัง</span>
-              <a id="btnDownloadAudio" class="btn btn-sm" download="speaking-practice.webm" href="#">ดาวน์โหลดเสียง</a>
+              <a id="btnDownloadAudio" class="btn btn-sm" download="speaking-practice.m4a" href="#">ดาวน์โหลดเสียง</a>
             </div>
             <audio id="recAudioPlayer" controls style="width:100%;height:38px;"></audio>
           </div>
@@ -1680,7 +1674,7 @@
           <div id="videoPlaybackWrap" style="display:none;margin-top:12px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:0.8rem;font-weight:700;">
               <span id="videoPlaybackLabel">🎬 ดูวิดีโอของคุณย้อนหลัง</span>
-              <a id="btnDownloadVideo" class="btn btn-sm btn-primary" download="speaking-practice-video.webm" href="#">⬇ ดาวน์โหลดวิดีโอ</a>
+              <a id="btnDownloadVideo" class="btn btn-sm btn-primary" download="speaking-practice-video.mp4" href="#">⬇ ดาวน์โหลดวิดีโอ</a>
             </div>
             <video id="recVideoPlayer" controls playsinline style="width:100%;max-height:340px;border-radius:10px;background:#0F172A;display:block;"></video>
           </div>
@@ -2253,7 +2247,7 @@
     if (tab === "cloze") renderCloze();
     if (tab === "exam") renderExamScriptBox();
     if (tab === "practice") syncPracticeSelectors();
-    else if (typeof stopCamera === "function" && typeof camEnabled !== "undefined" && camEnabled && !isRecording) {
+    else if (typeof stopCamera === "function" && typeof camEnabled !== "undefined" && camEnabled && !isRecording && !finishTake) {
       stopCamera(true);
     }
   }
@@ -3035,6 +3029,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   let isRecording = false;
   let audioBlobUrl = null;
   let videoBlobUrl = null;
+  let currentTake = 0;
+  let finishTake = null; // set while the last caption words are still being collected after "stop"
 
   function pickSupportedMime(candidates) {
     if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return "";
@@ -3042,6 +3038,253 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; }
     }) || "";
   }
+
+  // MP4 (H.264 + AAC) first: it opens on Windows, Mac, iPhone, Android and LINE without extra software.
+  // WebM stays only as a last resort for browsers that cannot record MP4.
+  const VIDEO_MIMES = [
+    "video/mp4;codecs=avc1.42E01F,mp4a.40.2",
+    "video/mp4;codecs=avc1.4D401F,mp4a.40.2",
+    "video/mp4;codecs=avc1.42E01F,opus",
+    "video/mp4",
+    "video/webm;codecs=vp9,opus",
+    "video/webm;codecs=vp8,opus",
+    "video/webm"
+  ];
+  const AUDIO_MIMES = ["audio/mp4;codecs=mp4a.40.2", "audio/mp4", "audio/webm;codecs=opus"];
+
+  // Draws camera + captions onto a canvas and exposes that canvas as a video track.
+  function createCaptionBurner(videoEl, camTrack) {
+    const set = camTrack.getSettings ? camTrack.getSettings() : {};
+    const srcW = videoEl.videoWidth || set.width || 1280;
+    const srcH = videoEl.videoHeight || set.height || 720;
+    const shrink = Math.min(1, 1280 / Math.max(srcW, srcH));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(srcW * shrink / 2) * 2;   // H.264 needs even sizes
+    canvas.height = Math.round(srcH * shrink / 2) * 2;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const W = canvas.width, H = canvas.height;
+    const fontPx = Math.round(Math.max(Math.min(W, H) * 0.052, W * 0.03));
+    const lineH = Math.round(fontPx * 1.35);
+    const padX = Math.round(fontPx * 0.6), padY = Math.round(fontPx * 0.35);
+    const font = `600 ${fontPx}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+    let lines = [];
+    let changedAt = 0;
+
+    const draw = () => {
+      if (videoEl.readyState >= 2 && videoEl.videoWidth) {
+        // cover-fit, so rotating a phone mid-take does not stretch the face
+        const k = Math.max(W / videoEl.videoWidth, H / videoEl.videoHeight);
+        const w = videoEl.videoWidth * k, h = videoEl.videoHeight * k;
+        ctx.drawImage(videoEl, (W - w) / 2, (H - h) / 2, w, h);
+      }
+      if (!lines.length || Date.now() - changedAt > 5000) return;
+      ctx.font = font;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const boxW = Math.max(...lines.map(l => ctx.measureText(l).width)) + padX * 2;
+      const boxH = lines.length * lineH + padY * 2;
+      const top = H - boxH - Math.round(H * 0.05);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+      ctx.fillRect((W - boxW) / 2, top, boxW, boxH);
+      ctx.fillStyle = "#FFFFFF";
+      lines.forEach((l, i) => ctx.fillText(l, W / 2, top + padY + lineH * (i + 0.5)));
+    };
+
+    draw();
+    const track = canvas.captureStream(30).getVideoTracks()[0];
+    const timer = setInterval(draw, 1000 / 30);
+
+    return {
+      track,
+      // Wraps everything said so far and keeps the newest two lines, like TV captions. Returns what is shown.
+      setText(text) {
+        ctx.font = font;
+        const maxW = W * 0.88 - padX * 2;
+        const all = [];
+        let cur = "";
+        text.split(/\s+/).filter(Boolean).forEach(word => {
+          const next = cur ? cur + " " + word : word;
+          if (cur && ctx.measureText(next).width > maxW) { all.push(cur); cur = word; }
+          else cur = next;
+        });
+        if (cur) all.push(cur);
+        const shown = all.slice(-2);
+        if (shown.join("\n") !== lines.join("\n")) { lines = shown; changedAt = Date.now(); }
+        return shown.join("\n");
+      },
+      stop() {
+        clearInterval(timer);
+        track.stop();
+      }
+    };
+  }
+
+  // Browsers write "fragmented" MP4, which some players and chat apps show without a length or cannot seek.
+  // This re-indexes it into an ordinary MP4 (no re-encoding, no quality loss). On any surprise the original is kept.
+  async function toStandardMp4(blob) {
+    try {
+      const u8 = new Uint8Array(await blob.arrayBuffer());
+      const dv = new DataView(u8.buffer);
+      const u32 = (p) => dv.getUint32(p);
+      const u64 = (p) => dv.getUint32(p) * 4294967296 + dv.getUint32(p + 4);
+      const boxes = (from, to) => {
+        const list = [];
+        for (let p = from; p + 8 <= to;) {
+          let size = u32(p), head = 8;
+          if (size === 1) { size = u64(p + 8); head = 16; }
+          else if (size === 0) size = to - p;
+          if (size < head || p + size > to) throw new Error("bad box");
+          list.push({ type: String.fromCharCode(...u8.subarray(p + 4, p + 8)), start: p, body: p + head, end: p + size });
+          p += size;
+        }
+        return list;
+      };
+      const kids = (b) => boxes(b.body, b.end);
+      const find = (list, type) => list.find(b => b.type === type);
+      const raw = (b) => u8.slice(b.start, b.end);
+      const join = (parts) => {
+        const out = new Uint8Array(parts.reduce((a, x) => a + x.length, 0));
+        let p = 0;
+        parts.forEach(x => { out.set(x, p); p += x.length; });
+        return out;
+      };
+      const ints = (arr) => {
+        const out = new Uint8Array(arr.length * 4), v = new DataView(out.buffer);
+        arr.forEach((n, i) => v.setUint32(i * 4, n >>> 0));
+        return out;
+      };
+      const box = (type, ...parts) => {
+        const body = join(parts);
+        return join([ints([body.length + 8]), Uint8Array.from(type, c => c.charCodeAt(0)), body]);
+      };
+
+      const top = boxes(0, u8.length);
+      const moofs = top.filter(b => b.type === "moof");
+      const ftyp = find(top, "ftyp"), moov = find(top, "moov");
+      if (!moofs.length || !ftyp || !moov) return blob;
+
+      const moovKids = kids(moov);
+      const mvhd = find(moovKids, "mvhd");
+      const movieScale = u32(mvhd.body + (u8[mvhd.body] === 1 ? 20 : 12));
+      const defaults = {};
+      const mvex = find(moovKids, "mvex");
+      if (mvex) kids(mvex).filter(b => b.type === "trex").forEach(b => {
+        defaults[u32(b.body + 4)] = { dur: u32(b.body + 12), size: u32(b.body + 16), flags: u32(b.body + 20) };
+      });
+
+      const tracks = moovKids.filter(b => b.type === "trak").map(trak => {
+        const tk = kids(trak), tkhd = find(tk, "tkhd"), mdia = find(tk, "mdia"), md = kids(mdia), mdhd = find(md, "mdhd");
+        return {
+          trak, tkhd, mdia, mdhd,
+          id: u32(tkhd.body + (u8[tkhd.body] === 1 ? 20 : 12)),
+          scale: u32(mdhd.body + (u8[mdhd.body] === 1 ? 20 : 12)),
+          samples: [], chunks: [], next: 0
+        };
+      });
+
+      // Collect every sample from every fragment
+      const pieces = [];
+      let dataLen = 0;
+      moofs.forEach(moof => {
+        kids(moof).filter(b => b.type === "traf").forEach(traf => {
+          const tf = kids(traf), tfhd = find(tf, "tfhd"), tfdt = find(tf, "tfdt");
+          const flags = u32(tfhd.body) & 0xffffff;
+          const id = u32(tfhd.body + 4);
+          const t = tracks.find(x => x.id === id);
+          const d = Object.assign({ dur: 0, size: 0, flags: 0 }, defaults[id]);
+          let p = tfhd.body + 8, base = moof.start;
+          if (flags & 0x1) { base = u64(p); p += 8; }
+          if (flags & 0x2) p += 4;
+          if (flags & 0x8) { d.dur = u32(p); p += 4; }
+          if (flags & 0x10) { d.size = u32(p); p += 4; }
+          if (flags & 0x20) { d.flags = u32(p); p += 4; }
+          if (tfdt) t.next = u8[tfdt.body] === 1 ? u64(tfdt.body + 4) : u32(tfdt.body + 4);
+          let pos = base;
+          tf.filter(b => b.type === "trun").forEach(trun => {
+            const f = u32(trun.body) & 0xffffff, n = u32(trun.body + 4);
+            let q = trun.body + 8, firstFlags = null;
+            if (f & 0x1) { pos = base + dv.getInt32(q); q += 4; }
+            if (f & 0x4) { firstFlags = u32(q); q += 4; }
+            const from = pos;
+            for (let i = 0; i < n; i++) {
+              const s = { dts: t.next, dur: d.dur, size: d.size, cto: 0, flags: i === 0 && firstFlags !== null ? firstFlags : d.flags };
+              if (f & 0x100) { s.dur = u32(q); q += 4; }
+              if (f & 0x200) { s.size = u32(q); q += 4; }
+              if (f & 0x400) { s.flags = u32(q); q += 4; }
+              if (f & 0x800) { s.cto = dv.getInt32(q); q += 4; }
+              t.next += s.dur;
+              pos += s.size;
+              t.samples.push(s);
+            }
+            if (pos > u8.length) throw new Error("bad run");
+            if (n) {
+              t.chunks.push({ at: dataLen, n });
+              pieces.push(u8.subarray(from, pos));
+              dataLen += pos - from;
+            }
+          });
+        });
+      });
+
+      const used = tracks.filter(t => t.samples.length);
+      if (!used.length) return blob;
+      const origin = Math.min(...used.map(t => t.samples[0].dts / t.scale));
+      const setDuration = (bytes, headBody, v0, v1, value) => {
+        const v = new DataView(bytes.buffer);
+        if (bytes[headBody] === 1) { v.setUint32(headBody + v1, Math.floor(value / 4294967296)); v.setUint32(headBody + v1 + 4, value >>> 0); }
+        else v.setUint32(headBody + v0, value);
+        return bytes;
+      };
+      const runs = (values) => {
+        const out = [];
+        values.forEach(v => {
+          if (out.length && out[out.length - 1][1] === v) out[out.length - 1][0]++;
+          else out.push([1, v]);
+        });
+        return out;
+      };
+
+      const buildMoov = (dataStart) => {
+        let movieDur = 0;
+        const traks = used.map(t => {
+          const s = t.samples;
+          const start = Math.round(origin * t.scale);
+          const deltas = s.map((x, i) => i + 1 < s.length ? s[i + 1].dts - (i ? x.dts : start) : x.dur || 1);
+          const total = deltas.reduce((a, b) => a + b, 0);
+          const inMovie = Math.round(total / t.scale * movieScale);
+          movieDur = Math.max(movieDur, inMovie);
+          const stts = runs(deltas), ctts = runs(s.map(x => x.cto));
+          const stsc = [];
+          t.chunks.forEach((c, i) => { if (!i || t.chunks[i - 1].n !== c.n) stsc.push(i + 1, c.n, 1); });
+          const sync = [];
+          s.forEach((x, i) => { if (!(x.flags & 0x10000)) sync.push(i + 1); });
+          const tables = [
+            box("stts", ints([0, stts.length, ...stts.flat()])),
+            ...(s.some(x => x.cto) ? [box("ctts", ints([0x01000000, ctts.length, ...ctts.flat()]))] : []),
+            ...(sync.length && sync.length < s.length ? [box("stss", ints([0, sync.length, ...sync]))] : []),
+            box("stsc", ints([0, stsc.length / 3, ...stsc])),
+            box("stsz", ints([0, 0, s.length, ...s.map(x => x.size)])),
+            box("stco", ints([0, t.chunks.length, ...t.chunks.map(c => dataStart + c.at)]))
+          ];
+          const minf = find(kids(t.mdia), "minf"), stbl = find(kids(minf), "stbl"), stsd = find(kids(stbl), "stsd");
+          const newMinf = box("minf", ...kids(minf).map(b => b === stbl || b.type === "stbl" ? box("stbl", raw(stsd), ...tables) : raw(b)));
+          const newMdia = box("mdia", ...kids(t.mdia).map(b => b.type === "minf" ? newMinf : b.type === "mdhd" ? setDuration(raw(b), b.body - b.start, 16, 24, total) : raw(b)));
+          return box("trak", ...kids(t.trak).filter(b => b.type !== "edts").map(b =>
+            b.type === "mdia" ? newMdia : b.type === "tkhd" ? setDuration(raw(b), b.body - b.start, 20, 28, inMovie) : raw(b)));
+        });
+        return box("moov", setDuration(raw(mvhd), mvhd.body - mvhd.start, 16, 24, movieDur), ...traks);
+      };
+
+      const brand = box("ftyp", Uint8Array.from("isom\0\0\x02\0isomiso2avc1mp41", c => c.charCodeAt(0)));
+      const moovSize = buildMoov(0).length;
+      const dataStart = brand.length + moovSize + 8;
+      const mdatHead = join([ints([dataLen + 8]), Uint8Array.from("mdat", c => c.charCodeAt(0))]);
+      return new Blob([brand, buildMoov(dataStart), mdatHead, ...pieces], { type: blob.type });
+    } catch (e) {
+      return blob;
+    }
+  }
+
 
   function formatBytes(bytes) {
     if (!bytes || bytes < 1024) return "";
@@ -3056,7 +3299,6 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (text) {
       cap.classList.remove("placeholder");
       cap.textContent = text;
-      cap.scrollTop = cap.scrollHeight;
     } else {
       cap.classList.add("placeholder");
       cap.textContent = placeholderText || "กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...";
@@ -3098,7 +3340,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   async function openCamera() {
-    if (isRecording || pendingCamOpen) return;
+    if (isRecording || finishTake || pendingCamOpen) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       $("recStatusMsg").textContent = "เบราว์เซอร์นี้ไม่รองรับการเปิดกล้อง (กรุณาเปิดใน Chrome หรือ Edge ผ่าน https หรือไฟล์บนเครื่อง)";
       showToast("เบราว์เซอร์ไม่รองรับกล้อง");
@@ -3134,7 +3376,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
     camStream.getVideoTracks().forEach(track => {
       track.onended = () => {
-        if (camEnabled && !isRecording) {
+        if (camEnabled && !isRecording && !finishTake) {
           stopCamera(false);
           $("recStatusMsg").textContent = "กล้องถูกปิดหรือตัดการเชื่อมต่อ — กลับเป็นโหมดอัดเสียงแล้ว";
           showToast("กล้องถูกตัดการเชื่อมต่อ");
@@ -3267,24 +3509,36 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     // MediaRecorder (Video+Audio when camera is ON, Audio-only when camera is OFF)
     const activeStream = micStream;
     const isVideoMode = recordingWithVideo;
+    let burner = null;
+    const takeId = ++currentTake;
     try {
+      // Video mode records a canvas (camera image + captions), so the captions are part of the picture itself
+      if (isVideoMode) burner = createCaptionBurner($("camPreviewVideo"), liveVideoTrack);
       const recordStream = isVideoMode
-        ? new MediaStream([liveVideoTrack, ...micStream.getAudioTracks()])
+        ? new MediaStream([burner.track, ...micStream.getAudioTracks()])
         : micStream;
       const mimeType = isVideoMode
-        ? pickSupportedMime(["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"])
-        : pickSupportedMime(["audio/webm;codecs=opus", "audio/mp4"]);
-      const rec = mimeType ? new MediaRecorder(recordStream, { mimeType }) : new MediaRecorder(recordStream);
+        ? pickSupportedMime(VIDEO_MIMES)
+        : pickSupportedMime(AUDIO_MIMES);
+      const recOpts = isVideoMode ? { videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 } : {};
+      if (mimeType) recOpts.mimeType = mimeType;
+      const rec = new MediaRecorder(recordStream, recOpts);
       mediaRecorder = rec;
       const chunksRef = audioChunks;
       rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunksRef.push(e.data); };
-      rec.onstop = () => {
+      rec.onstop = async () => {
+        if (burner) burner.stop();
+        // Release this take's microphone now that the final chunk is flushed (camera preview stays open for another take)
+        activeStream.getTracks().forEach(t => t.stop());
+        if (micStream === activeStream) micStream = null;
         const shouldDiscard = discardNextStop;
         discardNextStop = false;
         if (!shouldDiscard && chunksRef.length > 0) {
           const fallbackType = isVideoMode ? "video/webm" : "audio/webm";
           const finalType = rec.mimeType || mimeType || fallbackType;
-          const blob = new Blob(chunksRef, { type: finalType });
+          let blob = new Blob(chunksRef, { type: finalType });
+          if (finalType.toLowerCase().includes("mp4")) blob = await toStandardMp4(blob);
+          if (takeId !== currentTake) return; // cleared or re-recorded while the file was being prepared
           const sizeLabel = formatBytes(blob.size);
           if (isVideoMode) {
             if (videoBlobUrl) URL.revokeObjectURL(videoBlobUrl);
@@ -3295,7 +3549,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
             const ext = finalType.toLowerCase().includes("mp4") ? "mp4" : "webm";
             $("btnDownloadVideo").href = videoBlobUrl;
             $("btnDownloadVideo").download = `speaking-practice-video-${Date.now()}.${ext}`;
+            $("btnDownloadVideo").textContent = `⬇ ดาวน์โหลดวิดีโอ (${ext.toUpperCase()})`;
             $("videoPlaybackLabel").textContent = `🎬 ดูวิดีโอของคุณย้อนหลัง (${ext.toUpperCase()}${sizeLabel ? " · " + sizeLabel : ""})`;
+            if (ext !== "mp4") $("recStatusMsg").textContent = "เบราว์เซอร์นี้บันทึกเป็น MP4 ไม่ได้ จึงได้ไฟล์ WEBM แทน — หากต้องการ MP4 กรุณาใช้ Chrome หรือ Edge เวอร์ชันล่าสุด";
             $("videoPlaybackWrap").style.display = "";
             $("audioPlaybackWrap").style.display = "none";
           } else {
@@ -3309,17 +3565,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
             $("videoPlaybackWrap").style.display = "none";
           }
         }
-        // Release microphone after final chunk is flushed (camera preview remains open if user wants another take)
-        if (activeStream && activeStream !== micStream) {
-          activeStream.getTracks().forEach(t => t.stop());
-        } else if (!isRecording && micStream === activeStream) {
-          micStream.getTracks().forEach(t => t.stop());
-          micStream = null;
-        }
       };
       rec.start(250);
     } catch (e) {
       mediaRecorder = null;
+      if (burner) { burner.stop(); burner = null; }
       if (isVideoMode) showToast("เบราว์เซอร์นี้อัดวิดีโอไม่สำเร็จ แต่ยังจับเวลาและถอดข้อความได้");
     }
 
@@ -3381,6 +3631,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         recognition.continuous = true;
         recognition.interimResults = true;
         recognition.onresult = (event) => {
+          if (takeId !== currentTake) return;
           let interim = "";
           for (let i = event.resultIndex; i < event.results.length; i++) {
             const res = event.results[i];
@@ -3389,7 +3640,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           }
           const combined = [...finalTranscriptParts, interim.trim()].filter(Boolean).join(" ");
           $("transcriptBox").value = combined;
-          if (isVideoMode) updateCamCaption(combined, "กำลังฟัง... เริ่มพูดภาษาอังกฤษได้เลย");
+          if (isVideoMode) {
+            const shown = burner ? burner.setText(combined) : combined;
+            updateCamCaption(shown, "กำลังฟัง... เริ่มพูดภาษาอังกฤษได้เลย");
+          }
         };
         recognition.onerror = (event) => {
           const code = event && event.error;
@@ -3399,6 +3653,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           }
         };
         recognition.onend = () => {
+          if (finishTake) { finishTake(700); return; }
           if (isRecording && !recognitionFatalError) {
             try { recognition.start(); } catch (err) {}
           }
@@ -3423,6 +3678,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   function stopRecording() {
+    if (finishTake) { if (discardNextStop) finishTake(0); return; }
     if (!isRecording) return;
     isRecording = false;
     const elapsedSec = Math.max(1, Math.round((Date.now() - recStartMs) / 1000));
@@ -3433,31 +3689,50 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     clearInterval(recTimer);
     cancelAnimationFrame(meterRaf);
     $("micMeter").style.width = "0%";
-    $("btnRecStart").disabled = false;
     $("btnRecStop").disabled = true;
-    $("btnToggleCam").disabled = false;
     $("recClock").textContent = formatTime(elapsedSec);
     if (wasVideo) updateCamBadge(false);
 
-    if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
-    const recIsActive = mediaRecorder && mediaRecorder.state !== "inactive";
-    const wasDiscarded = discardNextStop;
-    if (recIsActive) {
-      try { mediaRecorder.stop(); } catch (e) { discardNextStop = false; }
-    } else {
-      discardNextStop = false;
-      if (micStream) {
-        micStream.getTracks().forEach(t => t.stop());
-        micStream = null;
+    const closeTake = () => {
+      const wasDiscarded = discardNextStop;
+      if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        try { mediaRecorder.stop(); } catch (e) { discardNextStop = false; }
+      } else {
+        discardNextStop = false;
+        if (micStream) {
+          micStream.getTracks().forEach(t => t.stop());
+          micStream = null;
+        }
       }
-    }
-    if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; analyser = null; }
+      if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; analyser = null; }
+      $("btnRecStart").disabled = false;
+      $("btnToggleCam").disabled = false;
 
-    if (!wasDiscarded) {
-      $("recStatusMsg").textContent = wasVideo
-        ? `อัดวิดีโอเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์ เล่นย้อนหลัง หรือกดดาวน์โหลดวิดีโอด้านล่าง`
-        : `อัดเสียงเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์และฟังเสียงของคุณย้อนหลังด้านล่าง`;
-      setTimeout(() => runAnalysis(elapsedSec, pauseCount), 350);
+      if (!wasDiscarded) {
+        $("recStatusMsg").textContent = wasVideo
+          ? `อัดวิดีโอเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์ เล่นย้อนหลัง หรือกดดาวน์โหลดวิดีโอด้านล่าง`
+          : `อัดเสียงเสร็จแล้ว (${formatTime(elapsedSec)}) — ตรวจดูผลวิเคราะห์และฟังเสียงของคุณย้อนหลังด้านล่าง`;
+        const takeId = currentTake;
+        setTimeout(() => { if (takeId === currentTake) runAnalysis(elapsedSec, state.lastPauseCount); }, 350);
+      }
+    };
+
+    // Speech recognition runs about a second behind the voice. In video mode keep filming until the
+    // last words have arrived, otherwise the closing sentence would have no caption in the file.
+    if (wasVideo && recognition && !recognitionFatalError && !discardNextStop) {
+      $("recStatusMsg").textContent = "กำลังเก็บคำบรรยายช่วงท้ายและสร้างไฟล์วิดีโอ...";
+      let timer = null;
+      finishTake = (delayMs) => {
+        clearTimeout(timer);
+        timer = null;
+        const done = () => { finishTake = null; closeTake(); };
+        if (delayMs > 0) timer = setTimeout(done, delayMs); else done();
+      };
+      finishTake(2500); // upper limit; recognition.onend shortens it
+      try { recognition.stop(); } catch (e) { finishTake(0); }
+    } else {
+      closeTake();
     }
   }
 
@@ -3619,8 +3894,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     showToast("วิเคราะห์ข้อความเรียบร้อยแล้ว");
   });
   $("btnRecReset").addEventListener("click", () => {
-    if (isRecording) discardNextStop = true;
+    if (isRecording || finishTake) discardNextStop = true;
     stopRecording();
+    currentTake++; // drop any file still being prepared
     state.lastRecordingSec = 0; state.lastPauseCount = 0;
     $("recClock").textContent = "00:00";
     $("transcriptBox").value = "";
