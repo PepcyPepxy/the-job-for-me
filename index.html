@@ -1157,6 +1157,17 @@
   .flow-tag.part { background: var(--warn-soft); color: var(--warn); }
   .flow-tag.miss { background: var(--miss-soft); color: var(--miss); }
   .flow-heard { font-size: 0.79rem; color: var(--ink-soft); margin-top: 2px; }
+  .flow-review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .flow-review > div { border-radius: 14px; padding: 12px 15px; font-size: 0.88rem; border: 1px solid; }
+  .flow-review .good { background: var(--ok-soft); border-color: var(--ok-border); color: #065F46; }
+  .flow-review .fix { background: var(--warn-soft); border-color: var(--warn-border); color: #92400E; }
+  .flow-review ul { margin: 6px 0 0; padding-left: 18px; }
+  .flow-review li { margin-bottom: 6px; }
+  .flow-say { background: rgba(255,255,255,0.75); border-radius: 8px; padding: 4px 8px; margin-top: 3px; color: var(--ink); }
+  .job-step { border: 2px solid var(--primary); margin-bottom: 14px; padding: 14px 16px; }
+  .job-step.needs-job { border-color: var(--miss); box-shadow: 0 0 0 4px rgba(190, 18, 60, 0.14); }
+  .job-step select, .job-step input { width: 100%; max-width: none !important; padding: 10px 11px; font-size: 1rem; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); margin-top: 7px; }
+  .step-label { font-size: 0.84rem; font-weight: 700; color: var(--ink-soft); margin: 0 0 6px; }
   .flow-tips { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: var(--primary-soft); border: 1px solid #BFDBFE; font-size: 0.85rem; color: #1E3A8A; display: flex; flex-direction: column; gap: 8px; }
 
   /* Uploaded video */
@@ -1362,8 +1373,9 @@
   }
 
   @media (max-width: 980px) {
-    .connector-stage { grid-template-columns: 1fr; gap: 16px; }
+    .connector-stage { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .connector-svg { display: none !important; }
+    .flow-review { grid-template-columns: minmax(0, 1fr); }
     .exam-grid, .practice-grid { grid-template-columns: minmax(0, 1fr); }
     .practice-grid > *, .practice-grid .card { min-width: 0; }
     .practice-grid select { min-width: 0; max-width: 100% !important; }
@@ -1391,7 +1403,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v5</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v7</span>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -1632,10 +1644,17 @@
 
   <!-- TAB 4: NON-AI PRACTICE CHECKER -->
   <section class="panel" id="panel-practice">
+    <div class="card job-step" id="jobStep">
+      <label for="practiceJobSelect" style="font-weight:700;font-size:1rem;">ขั้นที่ 1 · เลือกอาชีพที่จะพูด</label>
+      <select id="practiceJobSelect"></select>
+      <input type="text" id="otherJobInput" class="en" maxlength="40" placeholder="พิมพ์ชื่ออาชีพภาษาอังกฤษ เช่น chefs" style="display:none;">
+    </div>
+
+    <p class="step-label">ขั้นที่ 2 · จะพูดแบบไหน (วิเคราะห์โครงสร้างให้เหมือนกันทุกแบบ)</p>
     <div class="seg-bar" id="practiceSourceSeg">
-      <button class="active" data-src="app">1. ซ้อมจากบทพูดในแอป</button>
-      <button data-src="custom">2. บทพูดของฉันเอง (วางบทก่อนพูด)</button>
-      <button data-src="free">3. พูดสดไม่วางบท</button>
+      <button class="active" data-src="app">ใช้บทในแอป</button>
+      <button data-src="custom">ใช้บทของฉันเอง</button>
+      <button data-src="free">พูดสด ไม่มีบท</button>
     </div>
 
     <div class="practice-grid">
@@ -1643,7 +1662,7 @@
       <div style="display:flex;flex-direction:column;gap:16px;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h3 style="margin:0;font-size:1.05rem;">อัดเสียง / วิดีโอ &amp; จับเวลาฝึกพูด</h3>
+            <h3 style="margin:0;font-size:1.05rem;">ขั้นที่ 3 · พูดสด หรืออัปโหลดวิดีโอ</h3>
             <select id="recLang" class="voice-select" style="max-width:165px;">
               <option value="en-US">สำเนียง US (en-US)</option>
               <option value="en-GB">สำเนียง UK (en-GB)</option>
@@ -1652,9 +1671,8 @@
 
           <!-- Source-specific area -->
           <div id="srcAppBox" style="margin-bottom:12px;">
-            <label style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px;">อาชีพที่กำลังซ้อมเทียบ:</label>
+            <label style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px;">บทต้นแบบ:</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <select id="practiceJobSelect" class="voice-select" style="flex:1;max-width:none;padding:8px 10px;font-size:0.86rem;"></select>
               <button class="btn btn-sm" id="btnPracticePeekToggle">ซ่อนบทขณะพูด</button>
               <button class="btn btn-sm" id="btnPracticePlayModel">▶ ฟังต้นแบบ</button>
             </div>
@@ -1669,8 +1687,7 @@
 
           <div id="srcFreeBox" style="display:none;margin-bottom:12px;">
             <div style="padding:10px 12px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--line);font-size:0.84rem;color:var(--ink-soft);">
-              <strong>โหมดพูดสดไม่วางบท:</strong> เลือกอาชีพที่ต้องการพูด (ถ้าอยากระบุ) แล้วกดเริ่มอัดได้เลย ระบบจะนับคำ จับเวลา ความเร็ว จับช่วงหยุดเงียบนาน คำซ้ำ และเช็กคำสำคัญตามโครงเรื่อง WHAT → HOW → WHY
-              <select id="freeJobSelect" class="voice-select" style="display:block;width:100%;max-width:none;margin-top:8px;padding:7px 10px;"></select>
+              <strong>พูดสดไม่มีบท:</strong> เริ่มอัดหรืออัปโหลดวิดีโอได้เลย ระบบจะจัดสิ่งที่พูดลงโครง WHAT → HOW → WHY → ENDING แล้วบอกจุดดีและจุดที่ควรเพิ่ม
             </div>
           </div>
 
@@ -1767,17 +1784,17 @@
               <div class="kpi-sub" id="kpiFillers">คำติดปากที่จับได้: 0</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label" id="kpiCovLabel">ความตรงกับบทพูด</div>
+              <div class="kpi-label" id="kpiCovLabel">ประเด็นที่พูดถึง</div>
               <div class="kpi-val" id="kpiCoverage">—</div>
               <div class="kpi-sub" id="kpiCovSub">กดเริ่มอัดหรือกดวิเคราะห์</div>
             </div>
           </div>
 
-          <button type="button" class="btn btn-primary" id="btnGoFlow" style="display:none;width:100%;margin-bottom:12px;">🔗 ดูผลแบบเรียนรู้ &amp; เชื่อมโยง (WHAT → HOW → WHY)</button>
+          <button type="button" class="btn btn-primary" id="btnGoFlow" style="display:none;width:100%;margin-bottom:12px;">🔗 ดูโครงสร้าง จุดดี และจุดที่ควรเพิ่ม</button>
 
           <div id="diffContainer" style="display:none;margin-bottom:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-              <strong style="font-size:0.86rem;">เทียบคำต่อคำกับบทต้นฉบับ</strong>
+              <strong style="font-size:0.86rem;">เทียบคำต่อคำกับบท (ไม่จำเป็นต้องตรงทุกคำ)</strong>
               <span style="font-size:0.74rem;color:var(--ink-muted);">
                 <span class="tok-ok">ตรงบท</span>
                 <span class="tok-miss">ตกหล่น</span>
@@ -1870,6 +1887,18 @@
                 <p id="flowSub"></p>
               </div>
             </div>
+            <label id="flowJobWrap" style="max-width:100%;font-size:0.8rem;font-weight:700;color:var(--ink-soft);min-width:0;">อาชีพที่ใช้เทียบ
+              <select id="flowJobSelect" class="voice-select" style="display:block;max-width:100%;margin-top:3px;padding:7px 9px;"></select>
+            </label>
+          </div>
+          <div class="rule-banner" id="flowNotice" role="status" style="display:none;margin-bottom:12px;"></div>
+          <div class="flow-review">
+            <div class="good"><strong>👍 จุดที่ดี</strong><ul id="flowGood"></ul></div>
+            <div class="fix"><strong>🔧 จุดที่ควรเพิ่มหรือปรับ</strong><ul id="flowFix"></ul></div>
+          </div>
+          <div class="seg-bar" id="flowViewSeg">
+            <button type="button" data-flow-view="structure">โครงสร้างที่พูด</button>
+            <button type="button" data-flow-view="compare">เทียบกับบททีละคำ</button>
           </div>
           <div class="meta-row" id="flowMeta" style="align-items:center;"></div>
           <div id="flowSections"></div>
@@ -2362,6 +2391,7 @@
 
   function selectJob(id) {
     stopTts();
+    if ($("practiceJobSelect").options.length) setPracticeJob(id);
     state.jobId = id;
     state.clozeRevealed.clear();
     const job = getJob(id);
@@ -2964,6 +2994,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     wrap.querySelectorAll("[data-choose]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.examChosenId = Number(btn.dataset.choose);
+        selectJob(state.examChosenId);
         examClozeRevealed.clear();
         const j = getJob(state.examChosenId);
         $("examSelectedBadge").textContent = `${j.icon} ${j.title}`;
@@ -3047,6 +3078,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const id = Number(e.target.value);
     state.examDraw = [];
     state.examChosenId = id;
+    selectJob(id);
     examClozeRevealed.clear();
     renderDrawCards();
     updateExamRing(1, "#2563EB", "พร้อมเริ่มซ้อม", "00:30");
@@ -3088,11 +3120,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   });
 
   $("btnGoPracticeFromExam").addEventListener("click", () => {
-    if (state.examChosenId) state.jobId = state.examChosenId;
+    if (state.examChosenId) selectJob(state.examChosenId);
     state.practiceSource = "app";
     switchTab("practice");
     setPracticeSource("app");
-    $("practiceJobSelect").value = String(state.jobId);
     updatePracticePreview();
   });
 
@@ -3520,24 +3551,49 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
+  // The job is chosen before speaking. Returns { value, job, otherName }.
+  function chosenJob() {
+    const value = $("practiceJobSelect").value;
+    return {
+      value,
+      job: Number(value) ? getJob(Number(value)) : null,
+      otherName: value === "other" ? $("otherJobInput").value.trim() : ""
+    };
+  }
+
+  function askForJob() {
+    if (chosenJob().value) return false;
+    $("jobStep").classList.add("needs-job");
+    $("jobStep").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("practiceJobSelect").focus({ preventScroll: true });
+    showToast("เลือกอาชีพที่จะพูดก่อนครับ");
+    return true;
+  }
+
+  function setPracticeJob(value) {
+    $("practiceJobSelect").value = String(value || "");
+    $("jobStep").classList.toggle("needs-job", false);
+    $("otherJobInput").style.display = value === "other" ? "" : "none";
+    updatePracticePreview();
+  }
+
   function syncPracticeSelectors() {
-    const opts = JOBS.map(j => `<option value="${j.id}">${j.id}. ${esc(j.title)} (${esc(j.thai)})</option>`).join("");
-    if (!$("practiceJobSelect").innerHTML) {
-      $("practiceJobSelect").innerHTML = opts;
-      $("freeJobSelect").innerHTML = `<option value="">-- ไม่ระบุอาชีพเฉพาะ --</option>` + opts;
-    }
-    $("practiceJobSelect").value = String(state.jobId);
+    if ($("practiceJobSelect").options.length) return;
+    $("practiceJobSelect").innerHTML = `<option value="">— เลือกอาชีพก่อนเริ่ม —</option>` +
+      JOBS.map(j => `<option value="${j.id}">${j.id}. ${esc(j.title)} (${esc(j.thai)})</option>`).join("") +
+      `<option value="other">อาชีพอื่น (ไม่อยู่ใน 15 อาชีพ)</option>`;
     updatePracticePreview();
   }
 
   function updatePracticePreview() {
-    const j = getJob(Number($("practiceJobSelect").value || state.jobId));
+    const { value, job } = chosenJob();
     const el = $("practiceModelPreview");
-    if (state.practicePeekHidden) {
-      el.innerHTML = `<span style="color:var(--ink-muted);font-family:'IBM Plex Sans Thai',sans-serif;">🙈 ซ่อนบทพูดอยู่ — กด “แสดงบทขณะพูด” หากต้องการดูเทียบ</span>`;
-    } else {
-      el.textContent = buildFullText(j);
-    }
+    const note = (t) => { el.innerHTML = `<span style="color:var(--ink-muted);font-family:'IBM Plex Sans Thai',sans-serif;">${t}</span>`; };
+    $("btnPracticePlayModel").disabled = !job;
+    if (!value) note("เลือกอาชีพด้านบนก่อน แล้วบทต้นแบบจะขึ้นที่นี่");
+    else if (!job) note("อาชีพนี้ไม่มีบทในแอป พูดได้เลย ระบบจะวิเคราะห์โครงสร้างให้เหมือนกัน");
+    else if (state.practicePeekHidden) note("🙈 ซ่อนบทพูดอยู่ — กด “แสดงบทขณะพูด” หากต้องการดูเทียบ");
+    else el.textContent = buildFullText(job);
   }
 
   function setPracticeSource(src) {
@@ -3546,12 +3602,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("srcAppBox").style.display = src === "app" ? "" : "none";
     $("srcCustomBox").style.display = src === "custom" ? "" : "none";
     $("srcFreeBox").style.display = src === "free" ? "" : "none";
-    $("kpiCovLabel").textContent = src === "free" ? "องค์ประกอบที่พูดถึง" : "ความตรงกับบทพูด";
     $("diffContainer").style.display = src === "free" ? "none" : ($("transcriptBox").value.trim() ? "" : "none");
   }
 
   $("practiceSourceSeg").querySelectorAll("button").forEach(b => b.addEventListener("click", () => setPracticeSource(b.dataset.src)));
-  $("practiceJobSelect").addEventListener("change", (e) => { state.jobId = Number(e.target.value); updatePracticePreview(); });
+  $("practiceJobSelect").addEventListener("change", (e) => chooseJobByHand(e.target.value));
+  $("otherJobInput").addEventListener("change", () => chooseJobByHand("other"));
   $("btnPracticePeekToggle").addEventListener("click", () => {
     state.practicePeekHidden = !state.practicePeekHidden;
     $("btnPracticePeekToggle").textContent = state.practicePeekHidden ? "แสดงบทขณะพูด" : "ซ่อนบทขณะพูด";
@@ -3563,7 +3619,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       $("btnPracticePlayModel").textContent = "▶ ฟังต้นแบบ";
       return;
     }
-    const j = getJob(Number($("practiceJobSelect").value || state.jobId));
+    const j = chosenJob().job;
+    if (!j) return;
     const s = buildSectionsText(j);
     speakSegments([{ sec: "what", text: s.what }, { sec: "how", text: s.how }, { sec: "why", text: s.why }, { sec: "end", text: s.end }]);
     $("btnPracticePlayModel").textContent = "⏹ หยุดเสียง";
@@ -3584,6 +3641,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   // recorder and a second speech recogniser on top of the first, which mixes two takes into one file.
   async function beginRecording() {
     if (startPending || isRecording || finishTake || uploadBusy) return;
+    if (askForJob()) return;
     if (uploadUrl) closeUpload();
     startPending = true;
     $("btnUploadVideo").disabled = true;
@@ -3604,6 +3662,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   async function startRecording() {
     stopTts();
     hideFlow();
+    jobLocked = false;
     finalTranscriptParts = [];
     pauseCount = 0;
     silenceStartMs = null;
@@ -4123,6 +4182,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("videoPlaybackWrap").style.display = "none";
     $("transcriptBox").value = "";
     hideFlow();
+    jobLocked = false;
     setUploadBusy(true);
     uploadStatus("กำลังอ่านไฟล์วิดีโอ...", 2);
     try {
@@ -4289,7 +4349,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
-  $("btnUploadVideo").addEventListener("click", () => $("uploadInput").click());
+  $("btnUploadVideo").addEventListener("click", () => { if (!askForJob()) $("uploadInput").click(); });
   $("uploadInput").addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = ""; // lets the same file be chosen again
@@ -4332,9 +4392,58 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     return { ops: out.reverse(), matched, refLen: m };
   }
 
+  // ===== WHICH JOB WAS ACTUALLY SPOKEN ABOUT =====
+  // Every script shares the same frame, so only the slot words tell the 15 jobs apart. Words that few jobs use count more.
+  let jobLocked = false;   // the learner corrected the job by hand; keep it until the next take
+  let jobNotice = "";
+  const JOB_WORDS = (() => {
+    const sets = JOBS.map(j => new Set(SLOTS.flatMap(s => tokenize(slotValue(j, s.key)))));
+    const uses = {};
+    sets.forEach(set => set.forEach(w => { uses[w] = (uses[w] || 0) + 1; }));
+    return JOBS.map((j, i) => ({ id: j.id, words: [...sets[i]].map(w => [w, Math.log(1 + JOBS.length / uses[w]) - Math.log(2)]).filter(x => x[1] > 0) }));
+  })();
+
+  function detectJob(text) {
+    const said = new Set(tokenize(text));
+    const stems = [...said];
+    const list = JOB_WORDS.map(j => {
+      let got = 0, all = 0;
+      j.words.forEach(([w, weight]) => {
+        all += weight;
+        if (said.has(w)) got += weight;
+        else if (stems.some(s => sameStem(s, w))) got += weight * 0.8;
+      });
+      return { id: j.id, score: got / all };
+    }).sort((a, b) => b.score - a.score);
+    const sure = list[0].score >= 0.25 && list[0].score - list[1].score >= 0.08;
+    return { id: sure ? list[0].id : null, scoreOf: (id) => (list.find(x => x.id === id) || { score: 0 }).score, top: list[0] };
+  }
+
+  // The learner's choice stands unless the speech is clearly about another of the 15 jobs (for example, a choice left over from the last take)
+  function matchJobToSpeech(transcript) {
+    jobNotice = "";
+    if (jobLocked || !transcript) return;
+    const { value, job } = chosenJob();
+    if (value === "other") return;
+    if (job && new RegExp(`\\b${jobNamePattern(job, "")}\\b`, "i").test(transcript)) return;
+    const found = detectJob(transcript);
+    if (!found.id || (job && found.id === job.id)) return;
+    selectJob(found.id);
+    jobNotice = `ตรวจพบว่าคุณพูดเรื่อง <strong>${esc(getJob(found.id).title)}</strong>${job ? ` ไม่ใช่ ${esc(job.title)} ที่เลือกไว้ จึงเปลี่ยนให้` : ""} — ถ้าไม่ใช่ เลือกอาชีพที่ถูกต้องได้ตรงนี้`;
+  }
+
+  function chooseJobByHand(value) {
+    if (Number(value)) selectJob(Number(value)); else setPracticeJob(value);
+    if (value && $("transcriptBox").value.trim() && !isRecording && !startPending && !finishTake && !uploadBusy) {
+      jobLocked = true;
+      runAnalysis();
+    }
+  }
+
   function runAnalysis(sec = state.lastRecordingSec, pauses = state.lastPauseCount) {
     const transcript = $("transcriptBox").value.trim();
     const hyp = tokenize(transcript);
+    matchJobToSpeech(transcript);
     const totalWords = hyp.length;
     const wpm = sec > 0 ? Math.round((totalWords / sec) * 60) : 0;
 
@@ -4371,48 +4480,23 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const lowerTxt = transcript.toLowerCase();
     const checkItems = [];
 
-    if (state.practiceSource === "app" || state.practiceSource === "custom") {
-      const refText = state.practiceSource === "app"
-        ? buildFullText(getJob(Number($("practiceJobSelect").value || state.jobId)))
-        : $("customScriptInput").value.trim();
-      const ref = tokenize(refText);
-
-      if (ref.length > 0 && hyp.length > 0) {
-        const { ops, matched, refLen } = lcsDiff(ref, hyp);
-        const pct = Math.round((matched / refLen) * 100);
-        $("kpiCoverage").textContent = `${pct}%`;
-        $("kpiCovSub").textContent = `พูดตรง ${matched} / ${refLen} คำ`;
-        $("diffContainer").style.display = "";
-        renderFlow(state.practiceSource, state.practiceSource === "app" ? getJob(Number($("practiceJobSelect").value || state.jobId)) : null, refText, transcript, ops);
-        $("diffBox").innerHTML = ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
-      } else {
-        $("kpiCoverage").textContent = "—";
-        $("kpiCovSub").textContent = ref.length === 0 ? "กรุณาวางบทต้นฉบับก่อน" : "ยังไม่มีข้อความที่พูด";
-        $("diffContainer").style.display = "none";
-        hideFlow();
-      }
-
-      if (state.practiceSource === "app") {
-        const job = getJob(Number($("practiceJobSelect").value || state.jobId));
-        ["first","next","such as","but","then","so","finally","thank you"].forEach(kw => {
-          checkItems.push({ label: kw, ok: lowerTxt.includes(kw) });
-        });
-        checkItems.push({ label: job.A, ok: lowerTxt.includes(job.A.toLowerCase()) });
-        checkItems.push({ label: job.s3, ok: lowerTxt.includes(job.s3.toLowerCase()) });
-        checkItems.push({ label: job.s8, ok: lowerTxt.includes(job.s8.toLowerCase()) });
-      } else {
-        buildGeneralChecks(lowerTxt, checkItems, "");
-      }
-    } else {
-      $("diffContainer").style.display = "none";
-      const chosenId = $("freeJobSelect").value;
-      const job = chosenId ? getJob(Number(chosenId)) : null;
-      buildGeneralChecks(lowerTxt, checkItems, job ? job.A : "");
-      if (hyp.length) renderFlow("free", job, "", transcript, null); else hideFlow();
-      const passed = checkItems.filter(c => c.ok).length;
-      $("kpiCoverage").textContent = `${passed} / ${checkItems.length}`;
-      $("kpiCovSub").textContent = "องค์ประกอบที่ตรวจพบ";
+    // Every source gets the same structure review; a script, when there is one, only adds a word-by-word view
+    const { job, otherName } = chosenJob();
+    const refText = state.practiceSource === "app" ? (job ? buildFullText(job) : "")
+      : state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "";
+    const ref = tokenize(refText);
+    let ops = null, matchNote = "จาก 9 ประเด็นของโครงเรื่อง";
+    if (ref.length && hyp.length) {
+      const diff = lcsDiff(ref, hyp);
+      ops = diff.ops;
+      matchNote = `คำตรงกับบท ${Math.round(diff.matched / diff.refLen * 100)}% (ไม่ต้องตรงทุกคำ)`;
+      $("diffBox").innerHTML = ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
     }
+    $("diffContainer").style.display = ops ? "" : "none";
+    const review = showFlow({ mode: state.practiceSource, job, otherName, refText, transcript, ops, sec, pauses });
+    $("kpiCoverage").textContent = review ? `${review.found} / 9` : "—";
+    $("kpiCovSub").textContent = review ? matchNote : "ยังไม่มีข้อความที่พูด";
+    buildGeneralChecks(lowerTxt, checkItems, job ? job.A : otherName);
 
     $("connectorChecks").innerHTML = checkItems.map(c =>
       `<span class="chk-chip ${c.ok ? "pass" : ""}">${c.ok ? "✓" : "○"} ${esc(c.label)}</span>`
@@ -4454,65 +4538,168 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }));
   }
 
-  // The learner's own text: find sections by their signal words and slots by the sentence frames around them.
-  // Live transcripts have no punctuation, so every frame also ends at the next signal word.
-  function docFromText(text) {
-    const stop = (words) => `(?=\\s*(?:[.?!]|$${words ? `|,?\\s+(?:${words})\\b` : ""}))`;
-    const val = "([^.?!]{2,90}?)";
-    const frames = {
-      A: `(\\b(?:talk|speak|tell you) about (?:the job of )?)${val}${stop("they|their|this job|who|because")}`,
-      1: `(\\bjob is to )${val}${stop("for example|for instance|they often|next")}`,
-      2: `(\\bfor (?:example|instance),?\\s+they (?:often |usually |always |also )?)${val}${stop("next|in the future|this job will")}`,
-      3: `(\\bsuch as )${val}(?=,?\\s+(?:to|already|can|will)\\b|\\s*(?:[.?!]|$))`,
-      4: `(\\bsuch as [^.?!]{2,60}?,? to )${val}${stop("so|they will have|but")}`,
-      5: `(\\bmore time to )${val}${stop("but|however|that means")}`,
-      6: `(\\b(?:cannot|can't|can not) )${val}${stop("that means|this job|so|then")}`,
-      7: `(\\breason is (?:that |because )?)${val}${stop("in fact|for example|so")}`,
-      8: `(\\bin fact,?\\s+(?:many|some|most) )${val}(?=\\s+(?:already |now |also )?(?:use|have|are)\\b)`
+  // Reads any English talk (from the app, self-written or spoken freely) and finds WHAT / HOW / WHY / ENDING and
+  // the nine content points. Live transcripts have no punctuation, so signal words also count as boundaries.
+  const TALK_STOP = "so|but|because|however|and they|and it|next|then|finally|for example|for instance|in fact|that means|they will|they often|they usually|they also|they have|also|thank you|first|(?:one|the|another) (?:\\w+ )?reason|in the future|in conclusion";
+  const TECH_NOUN = "ai|a i|apps?|applications?|robots?|softwares?|drones?|chat ?bots?|chatbox|computers?|programs?|sensors?|automation|websites?|online (?:systems?|platforms?|tools?)|smart ?phones?|ovens?|kiosks?|chatgpt|cameras?|machines?|tools?|technolog(?:y|ies)";
+  const VAGUE_TECH = /^(?:(?:new|smart|modern|digital|many|more|some|the) )*(?:tools?|technolog(?:y|ies)|machines?)$/i;
+
+  function jobNamePattern(job, otherName) {
+    const names = job
+      ? [job.A, ...job.title.toLowerCase().split(/\s*&\s*/), ...(job.A.includes(" ") && !/agents|associates|specialists/.test(job.A) ? [job.A.split(" ").pop()] : [])]
+      : otherName ? [otherName] : [];
+    const list = [...new Set(names.map(n => n.toLowerCase().trim()).filter(Boolean))].sort((a, b) => b.length - a.length)
+      .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/s$/, "s?").replace(/([^s?])$/, "$1s?"));
+    return list.length ? `(?:${list.join("|")})` : "";
+  }
+
+  function findPoints(text, job, otherName) {
+    const end = `(?=\\s*(?:[.?!;]|$|,?\\s+(?:${TALK_STOP})\\b))`;
+    const V = `([^.?!;]{2,90}?)${end}`;
+    const tech = `(?:${TECH_NOUN}|they|it)`;
+    const name = jobNamePattern(job, otherName);
+    // Each point: exact sentence frames first, looser wording after. Group 1 is the lead-in, group 2 the content.
+    const rules = {
+      A: [
+        name && `(\\b)(${name})(?=\\b)`,
+        `(\\b(?:talk|speak|tell you) about (?:the job of )?)([^.?!;]{2,40}?)(?=\\s*(?:[.?!;,]|$|\\s(?:they|their|this|who|because|and)\\b))`,
+        `(\\b(?:my topic is|i choose|i chose|the job is|i want to be an?|introduce) )([^.?!;]{2,40}?)(?=\\s*(?:[.?!;,]|$|\\s(?:they|their|this|who|because|and)\\b))`
+      ],
+      1: [
+        `(\\b(?:jobs?|dut(?:y|ies)|roles?|responsibilit(?:y|ies)|work) (?:is|are) to )${V}`,
+        `(\\b(?:responsible for|in charge of|take care of) )${V}`,
+        `(\\b(?:people|persons?|workers?) who )(?!will\\b)${V}`,
+        `(\\bthey )(?!will|are|were|can|could|have|had|play|often|usually|always|also|still|need|must|use|should|do\\b)([a-z]+ [^.?!;]{2,60}?)${end}`
+      ],
+      2: [
+        `(\\bfor (?:example|instance),?\\s+(?:they |he |she |we )?(?:often |usually |always |also |can )?)${V}`,
+        `(\\b(?:they|he|she|we) (?:often|usually|always|normally|sometimes) )${V}`,
+        `(\\bevery ?day,?\\s+(?:they|he|she|we) )${V}`
+      ],
+      3: [
+        `(\\b(?:tools?|technolog(?:y|ies)|machines?|things|apps?|systems?),? (?:such as|like) )([^.?!;]{2,60}?)(?=,?\\s+(?:to|already|can|will|for|that|which)\\b|\\s*(?:[.?!;]|$)|,?\\s+(?:${TALK_STOP})\\b)`,
+        `(\\b)((?:(?!use|uses|using|used|the|with|of|and|or|to|by|will|that|than|from|in|on|have|has|a|an|this|these|but|so|new|their|our|do|is|are|many|help|because|save|some|more|already|like|as|also|when|if)[a-z-]+ ){0,2}(?:${TECH_NOUN}))(?=\\b)`
+      ],
+      4: [
+        `(\\bsuch as [^.?!;]{2,60}?,? to )${V}`,
+        `(\\b(?:use|uses|using) [^.?!;]{2,50}? to )(?!save time)${V}`,
+        `(\\b(?:${TECH_NOUN}) (?:can|will|could|may|might|helps?)(?: help)?(?: them| us| people)?(?: to)? )(?!not\\b|never\\b|change\\b|be\\b)${V}`,
+        `(\\b(?:replace|instead of) )${V}`
+      ],
+      5: [
+        `(\\bmore time (?:to|for|with|on) )${V}`,
+        `(\\b(?:focus|concentrate|spend(?: more)? time|work)(?: more)? on )${V}`,
+        `(\\b(?:do|give|have) more )(?!time)${V}`
+      ],
+      6: [
+        `(\\b${tech}\\b[^.?!;]{0,30}?\\b(?:cannot|can't|can not|could not|couldn't|will never|can never) )${V}`,
+        `(\\b(?:unable to|not able to|not good at) )${V}`,
+        `(\\b)((?:still|always) needs? (?:real |the )?(?:people|humans?)[^.?!;]{0,40}?)${end}`
+      ],
+      7: [
+        `(\\breasons? (?:for this |why )?(?:is|are) (?:that |because )?)${V}`,
+        `(\\bbecause (?:of )?)${V}`,
+        `(\\b(?:due to|thanks to|as a result of) )${V}`
+      ],
+      8: [
+        `(\\b(?:many|some|most) )([^.?!;]{2,40}?)(?=\\s+(?:in \\w+ )?(?:already |now |also )(?:use|have)\\b)`,
+        job && `(\\b)(${job.s8.replace(/s$/, "s?")})(?=\\b)`,
+        `(\\b(?:in|at) (?:a |an |the |many |big |some )?)((?:[a-z]+ )?(?:hospitals?|clinics?|schools?|universit(?:y|ies)|compan(?:y|ies)|offices?|banks?|farms?|shops?|stores?|malls?|courts?|factor(?:y|ies)|restaurants?|hotels?|studios?|firms?|airports?|thailand|bangkok))(?=\\b)`
+      ]
     };
     const hits = [];
-    const add = (slot, start, end) => {
-      if (end > start && !hits.some(h => start < h.end && end > h.start)) hits.push({ slot, start, end });
+    const add = (slot, start, stop) => {
+      if (stop <= start) return false;
+      const over = hits.filter(h => start < h.end && stop > h.start);
+      if (slot === "8" && over.length === 1 && over[0].end === stop && start - over[0].start > 8) {
+        // "look after patients in hospitals" holds both a duty and a workplace: give each its own part
+        const h = over[0];
+        h.end = h.start + text.slice(h.start, start).replace(/\s+(?:in|at)\s+(?:(?:a|an|the|many|big|some)\s+)?$/i, "").length;
+        if (h.end >= start) h.end = start;
+      } else if (over.length === 1 && over[0].slot === "8" && over[0].end === stop && over[0].start - start > 8) {
+        stop = start + text.slice(start, over[0].start).replace(/\s+(?:in|at)\s+(?:(?:a|an|the|many|big|some)\s+)?$/i, "").length;
+      } else if (over.length) return false;
+      hits.push({ slot, start, end: stop });
+      return true;
     };
-    Object.entries(frames).forEach(([slot, src]) => {
-      const m = new RegExp(src, "i").exec(text);
-      if (m) add(slot, m.index + m[1].length, m.index + m[1].length + m[2].length);
-    });
-    ["A", "3"].forEach(slot => { // these two are said again later
+    const depth = Math.max(...Object.values(rules).map(r => r.length));
+    for (let level = 0; level < depth; level++) { // all exact frames get their text before any loose rule runs
+      Object.entries(rules).forEach(([slot, list]) => {
+        if (!list[level] || hits.some(h => h.slot === slot)) return;
+        const re = new RegExp(list[level], "gi");
+        for (let m = re.exec(text); m; m = re.exec(text)) {
+          const at = m.index + m[1].length;
+          if (add(slot, at, at + m[2].length)) break;
+          re.lastIndex = m.index + 1;
+        }
+      });
+    }
+    ["A", "3"].forEach(slot => { // these two are normally said again later
       const first = hits.find(h => h.slot === slot);
       if (!first) return;
-      const word = text.slice(first.start, first.end).toLowerCase();
-      const low = text.toLowerCase();
-      for (let p = low.indexOf(word, first.end); p >= 0; p = low.indexOf(word, p + word.length)) {
-        if (!/[a-z0-9]/.test(low[p - 1] || "") && !/[a-z0-9]/.test(low[p + word.length] || "")) add(slot, p, p + word.length);
-      }
+      const word = slot === "A" && name ? name : text.slice(first.start, first.end).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`\\b${word}\\b`, "gi");
+      for (let m = re.exec(text); m; m = re.exec(text)) add(slot, m.index, m.index + m[0].length);
     });
-    hits.sort((a, b) => a.start - b.start);
+    return hits.sort((a, b) => a.start - b.start);
+  }
 
-    const marks = {
-      how: /\b(?:next(?!,? (?:ten|10|few|year|decade))|in the future|over the next|in ten years|in 10 years)\b/i,
-      why: /\b(?:then,? why|why is this|why does|why will|(?:one|the|another)(?: \w+)? reason|this change is happening)\b/i,
-      end: /\b(?:finally|to sum up|in conclusion|in short|thank you)\b/i
-    };
-    const starts = [{ key: "what", at: 0 }];
-    ["how", "why", "end"].forEach(key => {
-      const from = starts[starts.length - 1].at;
-      const m = marks[key].exec(text.slice(from));
-      if (m) starts.push({ key, at: from + m.index });
+  // Scores each clause for each section and picks the best WHAT → HOW → WHY → ENDING split
+  function splitTalk(text) {
+    const cuts = [0];
+    const re = new RegExp(`[.?!;]+\\s+|\\s+(?=(?:${TALK_STOP}|their (?:main )?(?:job|duty|role)|why is)\\b)`, "gi");
+    for (let m = re.exec(text); m; m = re.exec(text)) {
+      const at = m.index + m[0].length;
+      if (/[.?!;]/.test(m[0]) || tokenize(text.slice(cuts[cuts.length - 1], at)).length >= 3) cuts.push(at);
+      if (!m[0]) re.lastIndex++;
+    }
+    const clues = [
+      [[/\bfirst\b/i, 2], [/\b(?:talk about|my name|topic|hello|today)\b/i, 2], [/\b(?:main|important|duty|duties|responsible|role)\b/i, 1.5], [/\b(?:often|usually|every ?day)\b/i, 1.5]],
+      [[/\bnext\b(?! (?:to|ten|10|few|year|decade))/i, 3], [/\b(?:in the future|(?:ten|10) years|decade)\b/i, 3], [/\bwill\b/i, 1], [/\bmore time\b/i, 2], [/\b(?:cannot|can't|can not|replace)\b/i, 1.5], [/\b(?:ai|a i|apps?|robots?|technolog\w+|machines?|software|such as)\b/i, 1]],
+      [[/\bwhy\b/i, 3], [/\breasons?\b/i, 3], [/\bbecause\b/i, 2], [/\bin fact\b/i, 2], [/\b(?:due to|as a result)\b/i, 2], [/\balready\b/i, 1.5], [/\bthen\b/i, 1]],
+      [[/\bfinally\b/i, 4], [/\b(?:in conclusion|to sum up|in short|in summary|to conclude)\b/i, 4], [/\bthank you|thanks for\b/i, 4], [/\bi (?:think|believe|hope)\b/i, 1]]
+    ];
+    const n = cuts.length;
+    const score = cuts.map((at, i) => {
+      const t = text.slice(at, i + 1 < n ? cuts[i + 1] : text.length);
+      return clues.map(c => c.reduce((a, [rx, w]) => a + (rx.test(t) ? w : 0), 0));
     });
-    return FLOW_SECTIONS.map(s => {
-      const i = starts.findIndex(x => x.key === s.key);
-      if (i < 0) return { key: s.key, pieces: [] };
-      const from = starts[i].at, to = i + 1 < starts.length ? starts[i + 1].at : text.length;
+    const best = [], from = [];
+    for (let i = 0; i < n; i++) {
+      best.push([]); from.push([]);
+      for (let k = 0; k < 4; k++) {
+        let b = -Infinity, f = 0;
+        if (i === 0) b = k === 0 ? 0.5 : 0;
+        else for (let j = 0; j <= k; j++) {
+          const v = best[i - 1][j] + (j === k ? 0.01 : 0); // stay where we are unless there is a clue
+          if (v > b) { b = v; f = j; }
+        }
+        best[i].push(b + score[i][k]); from[i].push(f);
+      }
+    }
+    let k = best[n - 1].indexOf(Math.max(...best[n - 1]));
+    const label = [];
+    for (let i = n - 1; i >= 0; i--) { label[i] = k; k = from[i][k]; }
+    return FLOW_SECTIONS.map((s, sec) => {
+      const i = label.indexOf(sec), j = label.lastIndexOf(sec);
+      return { key: s.key, from: i < 0 ? 0 : cuts[i], to: i < 0 ? 0 : (j + 1 < n ? cuts[j + 1] : text.length) };
+    });
+  }
+
+  function docFromText(text, job, otherName) {
+    const hits = findPoints(text, job, otherName);
+    return splitTalk(text).map(({ key, from, to }) => {
       const pieces = [];
       let p = from;
-      hits.filter(h => h.start >= from && h.end <= to).forEach(h => {
-        if (h.start > p) pieces.push({ text: text.slice(p, h.start) });
-        pieces.push({ slot: h.slot, text: text.slice(h.start, h.end) });
-        p = h.end;
+      hits.forEach(h => {
+        const a = Math.max(h.start, from), b = Math.min(h.end, to);
+        if (b <= a) return;
+        if (a > p) pieces.push({ text: text.slice(p, a) });
+        pieces.push({ slot: h.slot, text: text.slice(a, b) });
+        p = b;
       });
       if (p < to) pieces.push({ text: text.slice(p, to) });
-      return { key: s.key, pieces: pieces.filter(x => x.text.trim()) };
+      return { key, pieces: pieces.filter(x => x.text.trim()) };
     });
   }
 
@@ -4553,12 +4740,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     return tokens.every(t => t.st === "ok") ? "pass" : said >= 0.5 ? "part" : "miss";
   };
 
-  function renderFlow(mode, job, refText, transcript, ops) {
-    const card = $("flowCard");
-    if (!transcript || (mode !== "free" && !refText)) { card.style.display = "none"; return; }
-    const compare = mode !== "free";
-    const doc = mode === "app" ? docFromJob(job) : docFromText(compare ? refText : transcript);
-    const aligned = compare ? alignSpeech(ops) : tokenize(transcript).map(w => ({ word: w, st: "ok", heard: w, extra: [] }));
+  function renderCompare(mode, job, refText, transcript, ops, otherName) {
+    const compare = true;
+    const doc = mode === "app" ? docFromJob(job) : docFromText(refText, job, otherName);
+    const aligned = alignSpeech(ops);
     let next = 0;
     const slots = {};
     const occ = {};
@@ -4611,9 +4796,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const found = SLOTS.filter(s => slotGrade(s.key) !== "miss").length;
     const passed = SLOTS.filter(s => slotGrade(s.key) === "pass").length;
 
-    $("flowIcon").textContent = job ? job.icon : "🗣️";
-    $("flowTitle").textContent = job ? job.title : mode === "custom" ? "บทพูดของฉันเอง" : "พูดสดไม่วางบท";
-    $("flowSub").textContent = compare ? "สิ่งที่คุณพูดจริง เทียบกับบททีละส่วน" : "สิ่งที่คุณพูดจริง จัดตามโครง WHAT → HOW → WHY → ENDING";
+    $("flowSub").textContent = "เทียบกับบททีละคำ ใช้ดูว่าตกหล่นตรงไหน ไม่ใช่คะแนน";
     $("flowMeta").innerHTML = `
       <span class="meta-tag">ส่วนที่พูดถึง <strong>${sections.filter(s => s.ok).length} / 4</strong></span>
       <span class="meta-tag">ช่องที่พบ <strong>${found} / 9</strong>${compare ? ` (ตรงทุกคำ ${passed})` : ""}</span>
@@ -4654,25 +4837,193 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       ${job ? `<div><strong>ทริกการออกเสียงอาชีพนี้:</strong> ${esc(job.tip)}</div>` : ""}
       <div>ผลนี้มาจากข้อความที่ระบบถอดได้ คำที่ขึ้นว่าไม่ได้ยินอาจเป็นเพราะระบบฟังผิด ลองฟังเสียงตัวเองประกอบ</div>`;
 
-    card.style.display = "";
-    $("btnGoFlow").style.display = "";
     if (job) $("flowSections").querySelectorAll("[data-flow-play]").forEach(b => b.addEventListener("click", () => {
       speakSegments([{ sec: b.dataset.flowPlay, text: buildSectionsText(job)[b.dataset.flowPlay] }]);
     }));
     $("flowTips").querySelectorAll("[data-flow-word]").forEach(b => b.addEventListener("click", () => {
       speakSegments([{ sec: "", text: flowPractice[Number(b.dataset.flowWord)] }]);
     }));
-    const weak = SLOTS.find(s => slotGrade(s.key) !== "pass");
-    flowActive = weak ? weak.key : "A";
+  }
+
+  let flowCtx = null;
+  let flowView = "structure";
+
+  // The model sentence that carries a given point, used as a concrete suggestion
+  function exampleSentence(job, otherName, slot) {
+    const src = job || { A: otherName || "this job", s1: "...", s2: "...", s3: "...", s4: "...", s5: "...", s6: "...", s7: "...", s8: "..." };
+    const marked = { ...src };
+    const field = slot === "A" ? "A" : "s" + slot;
+    marked[field] = `\u0001${src[field]}`;
+    const line = splitSentences(Object.values(buildSectionsText(marked)).join(" ").replace(/\.\.\./g, "\u2026")).find(x => x.includes("\u0001")) || "";
+    return line.replace(/\u0001/g, "").replace(/\u2026/g, "...").trim();
+  }
+
+  function reviewTalk(ctx) {
+    const { transcript, job, otherName } = ctx;
+    const doc = docFromText(transcript, job, otherName);
+    const points = {};
+    doc.forEach(s => s.pieces.forEach(p => { if (p.slot) (points[p.slot] = points[p.slot] || []).push(p.text.trim()); }));
+    // A misheard word can hide a point that was clearly in the learner's script; the word-by-word match recovers it
+    if (ctx.ops) {
+      const aligned = alignSpeech(ctx.ops);
+      let next = 0;
+      (ctx.mode === "app" ? docFromJob(job) : docFromText(ctx.refText, job, otherName)).forEach(s => s.pieces.forEach(p => {
+        const n = tokenize(p.text).length;
+        const toks = aligned.slice(next, next + n);
+        next += n;
+        if (!p.slot || points[p.slot] || flowGrade(toks) === "miss") return;
+        points[p.slot] = [toks.map(t => [t.heard, ...t.extra].filter(Boolean).join(" ")).filter(Boolean).join(" ")];
+      }));
+    }
+    const has = (k) => Boolean(points[k]);
+    const vague = has("3") && points["3"].every(t => VAGUE_TECH.test(t));
+    const words = (key) => tokenize(doc.find(s => s.key === key).pieces.map(p => p.text).join(" ")).length;
+    const closing = /\b(?:finally|in conclusion|to sum up|in short|in summary|to conclude|thank you|thanks for)\b/i.test(transcript);
+    const parts = {
+      what: has("1") || has("2"),
+      how: ["3", "4", "5", "6"].filter(has).length >= 2,
+      why: has("7"),
+      end: closing
+    };
+    const low = transcript.toLowerCase();
+    const links = ["first", "next", "then", "for example", "for instance", "such as", "so", "but", "because", "however", "also", "in fact", "that means", "finally"]
+      .filter(w => new RegExp(`\\b${w}\\b`).test(low));
+    const hyp = tokenize(transcript);
+    const sec = ctx.sec, wpm = sec > 0 ? Math.round(hyp.length / sec * 60) : 0;
+    const repeats = hyp.filter((w, i) => i && w === hyp[i - 1]).length;
+    const good = [], fix = [];
+    const say = (k) => exampleSentence(job, otherName, k);
+    const need = (ok, k, text) => { if (!ok) fix.push({ text, say: say(k) }); };
+
+    const nParts = Object.values(parts).filter(Boolean).length;
+    if (nParts === 4) good.push("โครงเรื่องครบทั้ง WHAT → HOW → WHY → ENDING");
+    else if (nParts) good.push(`มีส่วน ${FLOW_SECTIONS.filter(s => parts[s.key]).map(s => s.title).join(", ")} แล้ว`);
+    if (has("2")) good.push(`มีตัวอย่างงานจริง: “${points["2"][0]}”`);
+    if (has("3") && !vague) good.push(`ระบุเครื่องมือชัดเจน: “${points["3"][0]}”`);
+    if (has("6")) good.push(`เทียบคนกับเทคโนโลยีได้: “${points["6"][0]}”`);
+    if (has("7")) good.push(`ให้เหตุผลของการเปลี่ยนแปลง: “${points["7"][0]}”`);
+    if (links.length >= 5) good.push(`ใช้คำเชื่อมหลากหลาย (${links.slice(0, 7).join(", ")})`);
+    if (sec > 55 && sec <= 75) good.push(`คุมเวลาได้ดี (${formatTime(sec)} ใกล้ 1 นาที)`);
+    if (wpm >= 100 && wpm <= 155) good.push(`ความเร็วกำลังดี (${wpm} คำ/นาที)`);
+
+    need(has("A"), "A", "บอกชื่ออาชีพให้ชัดตั้งแต่ประโยคแรก");
+    need(has("1"), "1", "เพิ่มหน้าที่หลักของอาชีพ");
+    need(has("2"), "2", "เพิ่มตัวอย่างงานจริง จะทำให้เนื้อหาเจาะจงขึ้น");
+    need(has("3"), "3", "เพิ่มชื่อเครื่องมือหรือเทคโนโลยีที่จะเข้ามาช่วย");
+    if (vague) fix.push({ text: `“${points["3"][0]}” ยังกว้างไป ลองระบุชื่อเครื่องมือ${has("4") ? "" : " และบอกว่าช่วยทำอะไร"}`, say: say("3") });
+    if (has("3") && !vague && !has("4")) fix.push({ text: "บอกว่าเทคโนโลยีจะช่วยทำอะไร", say: say("4") });
+    need(has("5"), "5", "บอกว่าคนจะมีเวลาไปทำอะไรมากขึ้น");
+    need(has("6"), "6", "บอกสิ่งที่เทคโนโลยียังทำแทนคนไม่ได้");
+    need(has("7"), "7", "เพิ่มเหตุผลว่าทำไมจึงเกิดการเปลี่ยนแปลง (ส่วน WHY)");
+    need(has("8"), "8", "ยกสถานที่จริงที่ใช้เทคโนโลยีแล้ว ช่วยให้เหตุผลหนักแน่นขึ้น");
+    if (!closing) fix.push({ text: "เพิ่มประโยคปิดท้าย ให้ผู้ฟังรู้ว่าจบแล้ว", say: `Finally, I think ${job ? job.A : otherName || "this job"} will do best when they use new technology and keep their human skills. Thank you for listening.` });
+    if (links.length < 4) fix.push({ text: `ใช้คำเชื่อมน้อย (${links.length ? links.join(", ") : "ยังไม่พบ"}) ลองเพิ่ม First, Next, For example, But, Finally` });
+    if (sec > 0 && sec <= 55) fix.push({ text: `พูดสั้นไป (${formatTime(sec)}) เติมรายละเอียดให้ใกล้ 1 นาที` });
+    if (sec > 75) fix.push({ text: `พูดยาวเกิน 1:15 นาที (${formatTime(sec)}) ลองตัดประโยคที่ซ้ำความ` });
+    if (wpm > 155) fix.push({ text: `พูดเร็วไป (${wpm} คำ/นาที) เว้นจังหวะหลังจบประโยค` });
+    if (wpm && wpm < 100) fix.push({ text: `พูดช้าหรือหยุดบ่อย (${wpm} คำ/นาที) ลองซ้อมให้ต่อเนื่องขึ้น` });
+    if (ctx.pauses >= 3) fix.push({ text: `มีช่วงเงียบนาน ${ctx.pauses} ครั้ง` });
+    if (repeats >= 2) fix.push({ text: `พูดคำซ้ำติดกัน ${repeats} ครั้ง` });
+    return { doc, points, parts, vague, good, fix, words, found: SLOTS.filter(s => has(s.key)).length };
+  }
+
+  // What the learner said, in their own words. It is never marked down for differing from a script.
+  function renderStructure(ctx, review) {
+    const { job, otherName } = ctx;
+    const refPoints = {};
+    if (ctx.mode === "custom" && ctx.refText) {
+      docFromText(ctx.refText, job, otherName).forEach(s => s.pieces.forEach(p => { if (p.slot && !refPoints[p.slot]) refPoints[p.slot] = p.text.trim(); }));
+    }
+    $("flowSub").textContent = "โครงสร้างจากคำพูดของคุณเอง ไม่จำเป็นต้องตรงกับบท";
+    $("flowMeta").innerHTML = `
+      <span class="meta-tag">โครงเรื่อง <strong>${Object.values(review.parts).filter(Boolean).length} / 4 ส่วน</strong></span>
+      <span class="meta-tag">ประเด็นที่พูดถึง <strong>${review.found} / 9</strong></span>`;
+    $("flowSections").innerHTML = FLOW_SECTIONS.map((s, i) => {
+      const html = review.doc[i].pieces.map(p => p.slot
+        ? `<button type="button" class="slot-pill s-${p.slot}" data-slot="${p.slot}"><span class="slot-circle">${p.slot}</span><span>${esc(p.text.trim())}</span></button>${/\s$/.test(p.text) ? " " : ""}`
+        : esc(p.text)).join("");
+      const ok = review.parts[s.key];
+      const empty = ok ? "พูดถึงแล้ว แต่ปนอยู่ในส่วนอื่น ลองแยกให้เป็นลำดับ" : "ยังไม่พบส่วนนี้ในสิ่งที่พูด";
+      return `
+      <div class="script-section ${s.key}" data-sec-box="${s.key}">
+        <div class="sec-top">
+          <div class="sec-label">${s.title} <span class="sec-sub">· ${s.sub}</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="flow-tag ${ok ? "pass" : "miss"}">${ok ? "✓ มีแล้ว" : "✕ ควรเพิ่ม"}</span>
+            <span class="sec-wc">${review.words(s.key)} คำ</span>
+          </div>
+        </div>
+        <div class="sec-text">${html || `<span class="flow-none">${empty}</span>`}</div>
+      </div>`;
+    }).join("");
+    $("flowList").innerHTML = SLOTS.map(s => {
+      const said = review.points[s.key];
+      const grade = !said ? "miss" : s.key === "3" && review.vague ? "part" : "pass";
+      const label = { pass: "✓ มีแล้ว", part: "◐ ยังกว้าง", miss: "✕ ควรเพิ่ม" }[grade];
+      const example = refPoints[s.key] || (job ? slotValue(job, s.key) : "");
+      return `
+      <div class="explain-item s-${s.key}" data-slot="${s.key}">
+        <span class="slot-circle">${s.key}</span>
+        <div class="explain-body">
+          <div class="explain-th">${esc(s.desc)} <span class="flow-tag ${grade}">${label}</span></div>
+          ${said ? `<div class="explain-val">คุณพูดว่า: ${esc([...new Set(said.map(x => x.toLowerCase()))].slice(0, 2).join(" / "))}</div>` : ""}
+          ${example ? `<div class="flow-heard">${refPoints[s.key] ? "ในบทของคุณ" : "ตัวอย่างเทียบ"}: <span class="en">${esc(example)}</span></div>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+    $("flowTips").innerHTML = `
+      ${job ? `<div><strong>ทริกการออกเสียงอาชีพนี้:</strong> ${esc(job.tip)}</div>` : ""}
+      <div>ผลนี้ดูจากข้อความที่ระบบถอดได้และคำสัญญาณในประโยค ถ้าพูดแล้วแต่ระบบไม่เจอ อาจเพราะใช้สำนวนต่างออกไปหรือระบบฟังผิด</div>`;
+  }
+
+  function renderFeedback(review) {
+    const fix = review.fix.slice(0, 6);
+    $("flowGood").innerHTML = (review.good.length ? review.good : ["เริ่มต้นได้แล้ว ลองพูดให้ยาวขึ้นเพื่อให้ระบบเห็นโครงเรื่อง"]).map(t => `<li>${esc(t)}</li>`).join("");
+    $("flowFix").innerHTML = fix.length ? fix.map((f, i) => `<li>${esc(f.text)}${f.say ? `
+      <div class="flow-say"><span class="en">${esc(f.say)}</span>${f.say.includes("...") ? "" : ` <button type="button" class="speed-pill" data-flow-say="${i}">🔊 ฟัง</button>`}</div>` : ""}</li>`).join("")
+      : "<li>ไม่พบจุดที่ขาดในโครงเรื่อง ลองฟังเสียงตัวเองเพื่อเช็กการออกเสียงและไวยากรณ์ต่อ</li>";
+    $("flowFix").querySelectorAll("[data-flow-say]").forEach(b => b.addEventListener("click", () => speakSegments([{ sec: "", text: fix[Number(b.dataset.flowSay)].say }])));
+  }
+
+  function showFlow(ctx) {
+    flowCtx = ctx;
+    if (!ctx || !ctx.transcript) { hideFlow(); return null; }
+    const { job, otherName } = ctx;
+    const review = reviewTalk(ctx);
+    const canCompare = Boolean(ctx.ops);
+    if (!canCompare) flowView = "structure";
+    $("flowCard").style.display = "";
+    $("btnGoFlow").style.display = "";
+    $("flowNotice").innerHTML = jobNotice;
+    $("flowNotice").style.display = jobNotice ? "" : "none";
+    $("flowJobSelect").innerHTML = $("practiceJobSelect").innerHTML;
+    $("flowJobSelect").value = $("practiceJobSelect").value;
+    $("flowIcon").textContent = job ? job.icon : "🗣️";
+    $("flowTitle").textContent = job ? job.title : otherName || "อาชีพอื่น";
+    $("flowViewSeg").style.display = canCompare ? "" : "none";
+    $("flowViewSeg").querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.flowView === flowView));
+    renderFeedback(review);
+    if (flowView === "compare") renderCompare(ctx.mode, job, ctx.refText, ctx.transcript, ctx.ops, otherName);
+    else renderStructure(ctx, review);
+    const list = [...$("flowList").querySelectorAll(".explain-item")];
+    const weak = list.find(x => !x.querySelector(".flow-tag.pass"));
+    flowActive = weak ? weak.dataset.slot : "A";
     $("flowStage").querySelectorAll("[data-slot]").forEach(el => ["mouseenter", "click"].forEach(ev => el.addEventListener(ev, () => {
       flowActive = el.dataset.slot;
       paintFlow();
     })));
     paintFlow();
     requestAnimationFrame(() => setTimeout(paintFlow, 60));
+    return review;
   }
 
+  $("flowViewSeg").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    flowView = b.dataset.flowView;
+    if (flowCtx) showFlow(flowCtx);
+  }));
+
   function hideFlow() {
+    flowCtx = null;
     $("flowCard").style.display = "none";
     $("btnGoFlow").style.display = "none";
   }
@@ -4685,6 +5036,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     drawSlotLines($("flowSvg"), $("flowStage"), $("flowSections"), $("flowList"), flowActive, false);
   }
 
+  $("flowJobSelect").addEventListener("change", (e) => chooseJobByHand(e.target.value));
   $("btnGoFlow").addEventListener("click", () => $("flowCard").scrollIntoView({ behavior: "smooth", block: "start" }));
   window.addEventListener("resize", () => { clearTimeout(paintFlow._t); paintFlow._t = setTimeout(paintFlow, 90); });
 
@@ -4735,6 +5087,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("kpiCoverage").textContent = "—"; $("kpiCovSub").textContent = "กดเริ่มอัดหรือกดวิเคราะห์";
     $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = "";
     hideFlow();
+    jobLocked = false;
     $("recStatusMsg").textContent = "ล้างข้อมูลรอบนี้แล้ว พร้อมอัดรอบใหม่";
   });
 
@@ -4800,7 +5153,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       return;
     }
     wrap.innerHTML = `<div class="overview-table-wrap" style="margin-top:0;"><table class="data-table">
-      <thead><tr><th>วัน/เวลา</th><th>โหมด / อาชีพ</th><th>เวลา</th><th>คำ</th><th>ความตรง</th><th>คะแนนตนเอง</th><th>โน้ต</th></tr></thead>
+      <thead><tr><th>วัน/เวลา</th><th>โหมด / อาชีพ</th><th>เวลา</th><th>คำ</th><th>ประเด็น/ความตรง</th><th>คะแนนตนเอง</th><th>โน้ต</th></tr></thead>
       <tbody>${list.slice().reverse().map(row => `
         <tr>
           <td style="white-space:nowrap;">${esc(row.date)}</td>
@@ -4817,10 +5170,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   $("btnSaveHistory").addEventListener("click", () => {
     const total = RUBRIC_CRITERIA.reduce((a, c) => a + (state.rubric[c.id] ?? 0), 0);
+    const picked = chosenJob();
+    const jobTitle = picked.job ? picked.job.title : picked.otherName || "ไม่ระบุอาชีพ";
     const label = state.practiceSource === "app"
-      ? `บทแอป: ${getJob(Number($("practiceJobSelect").value || state.jobId)).title}`
-      : state.practiceSource === "custom" ? "บทพูดของฉันเอง"
-      : `พูดสด${$("freeJobSelect").value ? ": " + getJob(Number($("freeJobSelect").value)).title : ""}`;
+      ? `บทแอป: ${jobTitle}`
+      : state.practiceSource === "custom" ? `บทของฉัน: ${jobTitle}`
+      : `พูดสด: ${jobTitle}`;
     const entry = {
       date: new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }),
       label,
