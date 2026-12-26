@@ -1140,6 +1140,41 @@
     font-size: 0.8rem;
   }
 
+  /* Speech analysis laid out like Learn & Connect */
+  .flow-card { margin-top: 18px; scroll-margin-top: 92px; }
+  .sec-wc { white-space: nowrap; }
+  .flow-stage .sec-top { flex-wrap: wrap; }
+  .flow-miss { color: var(--miss); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .flow-near { text-decoration: underline wavy #D97706; text-underline-offset: 4px; }
+  .flow-extra { background: #FEF3C7; color: #92400E; padding: 1px 6px; border-radius: 6px; font-size: 0.86em; }
+  .flow-none { color: var(--ink-muted); font-size: 0.88rem; }
+  .flow-legend { font-size: 0.8rem; display: inline-flex; gap: 10px; align-items: center; }
+  .slot-pill.flow-part { border-style: dashed; }
+  .slot-pill.flow-miss { text-decoration: none; background: #fff; border-style: dashed; border-color: var(--miss-border); }
+  .flow-stage .slot-pill { text-align: left; font-family: inherit; font-size: inherit; }
+  .flow-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+  .flow-tag.pass { background: var(--ok-soft); color: var(--ok); }
+  .flow-tag.part { background: var(--warn-soft); color: var(--warn); }
+  .flow-tag.miss { background: var(--miss-soft); color: var(--miss); }
+  .flow-heard { font-size: 0.79rem; color: var(--ink-soft); margin-top: 2px; }
+  .flow-tips { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: var(--primary-soft); border: 1px solid #BFDBFE; font-size: 0.85rem; color: #1E3A8A; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Uploaded video */
+  .upload-panel { margin: 8px 0 10px; padding: 12px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--line); }
+  .upload-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; }
+  .upload-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .upload-stage { position: relative; border-radius: 12px; overflow: hidden; background: #0F172A; }
+  .upload-stage video { width: 100%; max-height: 460px; display: block; object-fit: contain; }
+  .upload-caption {
+    position: absolute; left: 6%; right: 6%; bottom: 58px; margin: 0 auto; width: fit-content; max-width: 88%;
+    background: rgba(15, 23, 42, 0.8); color: #fff; padding: 5px 10px; text-align: center;
+    font-weight: 600; font-size: 0.95rem; line-height: 1.4; pointer-events: none;
+  }
+  .cue-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
+  .cue-row { display: flex; gap: 8px; align-items: flex-start; }
+  .cue-row button { flex-shrink: 0; padding: 8px 9px; }
+  .cue-row textarea { flex: 1; min-width: 0; border: 1px solid var(--line-strong); border-radius: 9px; padding: 6px 9px; font-size: 1rem; line-height: 1.45; resize: vertical; background: #fff; color: var(--ink); }
+
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1329,7 +1364,9 @@
   @media (max-width: 980px) {
     .connector-stage { grid-template-columns: 1fr; gap: 16px; }
     .connector-svg { display: none !important; }
-    .exam-grid, .practice-grid { grid-template-columns: 1fr; }
+    .exam-grid, .practice-grid { grid-template-columns: minmax(0, 1fr); }
+    .practice-grid > *, .practice-grid .card { min-width: 0; }
+    .practice-grid select { min-width: 0; max-width: 100% !important; }
     .mobile-inspector.has-active { display: flex; }
   }
 
@@ -1354,7 +1391,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v3</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v5</span>
       </div>
       <h1>Unit 2 Speaking Quiz Studio</h1>
       <p>เวอร์ชันนักศึกษาฝึกซ้อม — โครงสร้าง B1 แบบท่องจำชุดเดียว (134–143 คำ) พร้อมเสียงอ่าน ช่องโยงคำอธิบาย และตัวช่วยซ้อมพูด</p>
@@ -1641,6 +1678,8 @@
           <div class="cam-toolbar">
             <button type="button" class="btn btn-sm" id="btnToggleCam">📷 เปิดกล้อง (อัดวิดีโอ)</button>
             <button type="button" class="btn btn-sm" id="btnMirrorCam" style="display:none;">🪞 สลับกระจก</button>
+            <button type="button" class="btn btn-sm" id="btnUploadVideo">📁 อัปโหลดวิดีโอ</button>
+            <input type="file" id="uploadInput" accept="video/*" style="display:none;">
             <span class="cam-mode-badge" id="camModeBadge">โหมดอัดเสียงอย่างเดียว</span>
           </div>
 
@@ -1650,6 +1689,25 @@
             <div class="cam-caption" id="camLiveCaption">
               <div class="cam-caption-label">คำบรรยาย real-time · ฝังลงในวิดีโอที่ดาวน์โหลด</div>
               <div class="cam-caption-text en placeholder" id="camLiveCaptionText">กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...</div>
+            </div>
+          </div>
+
+          <!-- Uploaded video: transcribe, edit captions, export MP4 -->
+          <div class="upload-panel" id="uploadPanel" style="display:none;">
+            <div class="upload-head">
+              <span id="uploadFileName"></span>
+              <button type="button" class="btn btn-sm" id="btnCloseUpload">✕ ปิด</button>
+            </div>
+            <div class="upload-stage" id="uploadStage">
+              <video id="uploadPreviewVideo" controls playsinline preload="auto"></video>
+              <div class="upload-caption en" id="uploadCaption" style="display:none;"></div>
+            </div>
+            <div class="meter-bar" id="uploadProgressWrap" style="display:none;"><div class="meter-fill" id="uploadProgress"></div></div>
+            <div class="status-note" id="uploadStatus" role="status"></div>
+            <div id="uploadCueBox" style="display:none;margin-top:10px;">
+              <strong style="font-size:0.84rem;">Captions (แก้ได้ก่อนสร้างวิดีโอ · เว้นว่างเพื่อไม่ให้แสดง)</strong>
+              <div class="cue-list" id="uploadCueList"></div>
+              <button type="button" class="btn btn-primary" id="btnRenderUpload" style="width:100%;">🎬 สร้างวิดีโอ MP4 พร้อม captions</button>
             </div>
           </div>
 
@@ -1714,6 +1772,8 @@
               <div class="kpi-sub" id="kpiCovSub">กดเริ่มอัดหรือกดวิเคราะห์</div>
             </div>
           </div>
+
+          <button type="button" class="btn btn-primary" id="btnGoFlow" style="display:none;width:100%;margin-bottom:12px;">🔗 ดูผลแบบเรียนรู้ &amp; เชื่อมโยง (WHAT → HOW → WHY)</button>
 
           <div id="diffContainer" style="display:none;margin-bottom:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
@@ -1794,6 +1854,32 @@
           </div>
           <div id="historyWrap" style="font-size:0.82rem;color:var(--ink-muted);">ยังไม่มีประวัติการซ้อมที่บันทึกไว้</div>
         </div>
+      </div>
+    </div>
+
+    <!-- What was actually said, in the Learn & Connect layout -->
+    <div class="flow-card" id="flowCard" style="display:none;">
+      <div class="connector-stage flow-stage" id="flowStage">
+        <svg class="connector-svg" id="flowSvg" aria-hidden="true"></svg>
+        <div class="card script-card">
+          <div class="script-head">
+            <div class="script-title">
+              <div class="big-icon" id="flowIcon"></div>
+              <div>
+                <h3 id="flowTitle"></h3>
+                <p id="flowSub"></p>
+              </div>
+            </div>
+          </div>
+          <div class="meta-row" id="flowMeta" style="align-items:center;"></div>
+          <div id="flowSections"></div>
+          <div class="flow-tips" id="flowTips"></div>
+        </div>
+        <aside class="card explain-panel">
+          <h4>คุณพูดครบทุกช่องไหม</h4>
+          <p class="explain-hint">คลิกวงกลม <strong>[A], [1–8]</strong> หรือการ์ด เพื่อดูเส้นโยงว่าอยู่ตรงไหนในสิ่งที่พูด</p>
+          <div class="explain-list" id="flowList"></div>
+        </aside>
       </div>
     </div>
   </section>
@@ -2247,7 +2333,7 @@
     }
     if (tab === "cloze") renderCloze();
     if (tab === "exam") renderExamScriptBox();
-    if (tab === "practice") syncPracticeSelectors();
+    if (tab === "practice") { syncPracticeSelectors(); requestAnimationFrame(() => setTimeout(paintFlow, 30)); }
     else if (typeof stopCamera === "function" && typeof camEnabled !== "undefined" && camEnabled && !isRecording && !startPending && !finishTake) {
       stopCamera(true);
     }
@@ -2383,18 +2469,21 @@
   }
 
   function drawConnectors() {
-    const svg = $("connectorSvg");
-    const stage = $("connectorStage");
-    if (!svg || !stage || state.tab !== "study") return;
+    if (state.tab !== "study") return;
+    drawSlotLines($("connectorSvg"), $("connectorStage"), $("studySections"), $("explainList"), state.activeSlot, state.showAllLines);
+  }
+
+  function drawSlotLines(svg, stage, pillsRoot, cardsRoot, activeSlot, showAll) {
+    if (!svg || !stage) return;
     if (window.innerWidth <= 980) { svg.innerHTML = ""; return; }
 
     const sRect = stage.getBoundingClientRect();
     if (sRect.width === 0 || sRect.height === 0) return;
 
     svg.setAttribute("viewBox", `0 0 ${sRect.width} ${sRect.height}`);
-    const pills = Array.from($("studySections").querySelectorAll(".slot-pill"));
+    const pills = Array.from(pillsRoot.querySelectorAll(".slot-pill"));
     const cardsMap = {};
-    $("explainList").querySelectorAll(".explain-item").forEach(el => {
+    cardsRoot.querySelectorAll(".explain-item").forEach(el => {
       cardsMap[el.dataset.slot] = el;
     });
 
@@ -2423,7 +2512,7 @@
       }
       svg.appendChild(path);
 
-      if (isActive || state.showAllLines) {
+      if (isActive || showAll) {
         [[x1, y1], [x2, y2]].forEach(([cx, cy]) => {
           const dot = document.createElementNS(NS, "circle");
           dot.setAttribute("cx", cx);
@@ -2437,10 +2526,10 @@
     };
 
     // Draw inactive background lines first if showAllLines
-    if (state.showAllLines) {
+    if (showAll) {
       pills.forEach(pill => {
         const key = pill.dataset.slot;
-        if (key === state.activeSlot) return;
+        if (key === activeSlot) return;
         const card = cardsMap[key];
         if (card) drawOne(pill, card, SLOT_COLORS[key], false);
       });
@@ -2448,7 +2537,7 @@
     // Draw active lines on top
     pills.forEach(pill => {
       const key = pill.dataset.slot;
-      if (key !== state.activeSlot) return;
+      if (key !== activeSlot) return;
       const card = cardsMap[key];
       if (card) drawOne(pill, card, SLOT_COLORS[key], true);
     });
@@ -3054,8 +3143,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   const AUDIO_MIMES = ["audio/mp4;codecs=mp4a.40.2", "audio/mp4", "audio/webm;codecs=opus"];
 
   // Draws camera + captions onto a canvas and exposes that canvas as a video track.
-  function createCaptionBurner(videoEl, camTrack) {
-    const set = camTrack.getSettings ? camTrack.getSettings() : {};
+  function createCaptionBurner(videoEl, camTrack, textNow) {
+    const set = camTrack && camTrack.getSettings ? camTrack.getSettings() : {};
     const srcW = videoEl.videoWidth || set.width || 1280;
     const srcH = videoEl.videoHeight || set.height || 720;
     const shrink = Math.min(1, 1280 / Math.max(srcW, srcH));
@@ -3071,14 +3160,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     let lines = [];
     let changedAt = 0;
 
+    const maxLines = textNow ? 4 : 2; // an edited line may be longer than two rows
     const draw = () => {
+      if (textNow) setText(textNow());
       if (videoEl.readyState >= 2 && videoEl.videoWidth) {
         // cover-fit, so rotating a phone mid-take does not stretch the face
         const k = Math.max(W / videoEl.videoWidth, H / videoEl.videoHeight);
         const w = videoEl.videoWidth * k, h = videoEl.videoHeight * k;
         ctx.drawImage(videoEl, (W - w) / 2, (H - h) / 2, w, h);
       }
-      if (!lines.length || Date.now() - changedAt > 5000) return;
+      if (!lines.length || (!textNow && Date.now() - changedAt > 5000)) return;
       ctx.font = font;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -3091,28 +3182,31 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       lines.forEach((l, i) => ctx.fillText(l, W / 2, top + padY + lineH * (i + 0.5)));
     };
 
+    // Wraps the text and keeps the newest lines, like TV captions. Returns what is shown.
+    function setText(text) {
+      ctx.font = font;
+      const maxW = W * 0.88 - padX * 2;
+      const all = [];
+      let cur = "";
+      text.split(/\s+/).filter(Boolean).forEach(word => {
+        const next = cur ? cur + " " + word : word;
+        if (cur && ctx.measureText(next).width > maxW) { all.push(cur); cur = word; }
+        else cur = next;
+      });
+      if (cur) all.push(cur);
+      const shown = all.slice(-maxLines);
+      if (shown.join("\n") !== lines.join("\n")) { lines = shown; changedAt = Date.now(); }
+      return shown.join("\n");
+    }
+
     draw();
     const track = canvas.captureStream(30).getVideoTracks()[0];
     const timer = setInterval(draw, 1000 / 30);
 
     return {
       track,
-      // Wraps everything said so far and keeps the newest two lines, like TV captions. Returns what is shown.
-      setText(text) {
-        ctx.font = font;
-        const maxW = W * 0.88 - padX * 2;
-        const all = [];
-        let cur = "";
-        text.split(/\s+/).filter(Boolean).forEach(word => {
-          const next = cur ? cur + " " + word : word;
-          if (cur && ctx.measureText(next).width > maxW) { all.push(cur); cur = word; }
-          else cur = next;
-        });
-        if (cur) all.push(cur);
-        const shown = all.slice(-2);
-        if (shown.join("\n") !== lines.join("\n")) { lines = shown; changedAt = Date.now(); }
-        return shown.join("\n");
-      },
+      canvas,
+      setText,
       stop() {
         clearInterval(timer);
         track.stop();
@@ -3294,6 +3388,22 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     return `${Math.round(bytes / 1024)} KB`;
   }
 
+  function showVideoResult(blob, type, baseName) {
+    const sizeLabel = formatBytes(blob.size);
+    const ext = type.toLowerCase().includes("mp4") ? "mp4" : "webm";
+    if (videoBlobUrl) URL.revokeObjectURL(videoBlobUrl);
+    videoBlobUrl = URL.createObjectURL(blob);
+    $("recVideoPlayer").src = videoBlobUrl;
+    $("recVideoPlayer").load();
+    $("btnDownloadVideo").href = videoBlobUrl;
+    $("btnDownloadVideo").download = `${baseName}-${Date.now()}.${ext}`;
+    $("btnDownloadVideo").textContent = `⬇ ดาวน์โหลดวิดีโอ (${ext.toUpperCase()})`;
+    $("videoPlaybackLabel").textContent = `🎬 ดูวิดีโอของคุณย้อนหลัง (${ext.toUpperCase()}${sizeLabel ? " · " + sizeLabel : ""})`;
+    if (ext !== "mp4") $("recStatusMsg").textContent = "เบราว์เซอร์นี้บันทึกเป็น MP4 ไม่ได้ จึงได้ไฟล์ WEBM แทน — หากต้องการ MP4 กรุณาใช้ Chrome หรือ Edge เวอร์ชันล่าสุด";
+    $("videoPlaybackWrap").style.display = "";
+    $("audioPlaybackWrap").style.display = "none";
+  }
+
   function updateCamCaption(text, placeholderText) {
     const cap = $("camLiveCaptionText");
     if (!cap) return;
@@ -3473,8 +3583,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   // Opening the microphone takes a moment. Without this lock a second click in that gap starts a second
   // recorder and a second speech recogniser on top of the first, which mixes two takes into one file.
   async function beginRecording() {
-    if (startPending || isRecording || finishTake) return;
+    if (startPending || isRecording || finishTake || uploadBusy) return;
+    if (uploadUrl) closeUpload();
     startPending = true;
+    $("btnUploadVideo").disabled = true;
     $("btnRecStart").disabled = true;
     $("btnToggleCam").disabled = true;
     try {
@@ -3484,12 +3596,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (!isRecording) {
         $("btnRecStart").disabled = false;
         $("btnToggleCam").disabled = false;
+        $("btnUploadVideo").disabled = false;
       }
     }
   }
 
   async function startRecording() {
     stopTts();
+    hideFlow();
     finalTranscriptParts = [];
     pauseCount = 0;
     silenceStartMs = null;
@@ -3557,21 +3671,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
           let blob = new Blob(chunksRef, { type: finalType });
           if (finalType.toLowerCase().includes("mp4")) blob = await toStandardMp4(blob);
           if (takeId !== currentTake) return; // cleared or re-recorded while the file was being prepared
-          const sizeLabel = formatBytes(blob.size);
           if (isVideoMode) {
-            if (videoBlobUrl) URL.revokeObjectURL(videoBlobUrl);
-            videoBlobUrl = URL.createObjectURL(blob);
-            const vPlayer = $("recVideoPlayer");
-            vPlayer.src = videoBlobUrl;
-            vPlayer.load();
-            const ext = finalType.toLowerCase().includes("mp4") ? "mp4" : "webm";
-            $("btnDownloadVideo").href = videoBlobUrl;
-            $("btnDownloadVideo").download = `speaking-practice-video-${Date.now()}.${ext}`;
-            $("btnDownloadVideo").textContent = `⬇ ดาวน์โหลดวิดีโอ (${ext.toUpperCase()})`;
-            $("videoPlaybackLabel").textContent = `🎬 ดูวิดีโอของคุณย้อนหลัง (${ext.toUpperCase()}${sizeLabel ? " · " + sizeLabel : ""})`;
-            if (ext !== "mp4") $("recStatusMsg").textContent = "เบราว์เซอร์นี้บันทึกเป็น MP4 ไม่ได้ จึงได้ไฟล์ WEBM แทน — หากต้องการ MP4 กรุณาใช้ Chrome หรือ Edge เวอร์ชันล่าสุด";
-            $("videoPlaybackWrap").style.display = "";
-            $("audioPlaybackWrap").style.display = "none";
+            showVideoResult(blob, finalType, "speaking-practice-video");
           } else {
             if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
             audioBlobUrl = URL.createObjectURL(blob);
@@ -3726,6 +3827,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; analyser = null; }
       $("btnRecStart").disabled = false;
       $("btnToggleCam").disabled = false;
+      $("btnUploadVideo").disabled = false;
 
       if (!wasDiscarded) {
         $("recStatusMsg").textContent = wasVideo
@@ -3754,8 +3856,452 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
   }
 
+  // ===== UPLOADED VIDEO → CAPTIONS → MP4 =====
+  // Browsers' live speech recognition cannot read a file on iPhone/iPad/Android, so uploaded clips are
+  // transcribed by a small Whisper model that runs inside the browser. The clip itself never leaves the device.
+  const ASR_LIB = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js";
+  const ASR_MODEL = "onnx-community/whisper-base_timestamped";
+  const UPLOAD_MAX_MB = 500;
+  const UPLOAD_MAX_SEC = 600;
+  let uploadBusy = false;
+  let uploadToken = 0;      // changes whenever the current clip is cancelled or replaced
+  let uploadUrl = null;
+  let uploadName = "";
+  let uploadCues = [];
+  let asrWorker = null;
+  let abortRender = null;
+
+  function setUploadBusy(on) {
+    uploadBusy = on;
+    $("btnRecStart").disabled = on;
+    $("btnToggleCam").disabled = on;
+    $("btnUploadVideo").disabled = on;
+    $("btnRenderUpload").disabled = on;
+    $("uploadCueList").querySelectorAll("textarea").forEach(t => { t.disabled = on; });
+  }
+
+  function uploadStatus(text, pct) {
+    $("uploadStatus").textContent = text;
+    $("uploadProgressWrap").style.display = pct === undefined ? "none" : "";
+    if (pct !== undefined) $("uploadProgress").style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  }
+
+  function stopAsrWorker() {
+    if (asrWorker) { asrWorker.terminate(); asrWorker = null; }
+  }
+
+  function closeUpload() {
+    uploadToken++;
+    if (abortRender) abortRender();
+    stopAsrWorker();
+    const v = $("uploadPreviewVideo");
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
+    if (uploadUrl) { URL.revokeObjectURL(uploadUrl); uploadUrl = null; }
+    uploadCues = [];
+    $("uploadCueList").innerHTML = "";
+    $("uploadCueBox").style.display = "none";
+    $("uploadPanel").style.display = "none";
+    if (uploadBusy) setUploadBusy(false);
+  }
+
+  async function decodeTo16k(file) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    try {
+      const bytes = await file.arrayBuffer();
+      const decoded = await new Promise((ok, no) => {
+        const p = ctx.decodeAudioData(bytes, ok, no); // callback form also covers older Safari
+        if (p && p.catch) p.catch(no);
+      });
+      const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * 16000)), 16000);
+      const src = off.createBufferSource();
+      src.buffer = decoded;
+      src.connect(off.destination);
+      src.start();
+      return (await off.startRendering()).getChannelData(0);
+    } finally {
+      try { ctx.close(); } catch (e) {}
+    }
+  }
+
+  // Loudness every 20 ms, used to cut at quiet spots and to count long pauses the same way live mode does
+  function loudness(audio) {
+    const step = 320, out = new Float32Array(Math.floor(audio.length / step));
+    for (let i = 0; i < out.length; i++) {
+      let sum = 0;
+      for (let k = i * step; k < (i + 1) * step; k++) sum += audio[k] * audio[k];
+      out[i] = Math.sqrt(sum / step);
+    }
+    return out;
+  }
+
+  function countLongPauses(rms) {
+    let pauses = 0, run = 0, last = rms.length;
+    while (last > 0 && rms[last - 1] < 0.022) last--;
+    for (let i = 110; i < last; i++) { // skip the first 2.2 s, like live mode
+      if (rms[i] < 0.022) { if (++run === 90) pauses++; } else run = 0;
+    }
+    return pauses;
+  }
+
+  // Whisper reads at most 30 s at once. Cut at the quietest moment between 18 and 28 s so no word is split.
+  function cutPoints(rms) {
+    const cuts = [0];
+    let at = 0;
+    while (rms.length - at > 1400) {
+      let best = at + 1400, low = Infinity;
+      for (let i = at + 900; i < at + 1400; i++) {
+        let s = 0;
+        for (let k = i - 8; k <= i + 8; k++) s += rms[k];
+        if (s < low) { low = s; best = i; }
+      }
+      cuts.push(best);
+      at = best;
+    }
+    cuts.push(rms.length);
+    return cuts;
+  }
+
+  function startAsrWorker(onProgress) {
+    const code = `
+      let pipe;
+      const files = {};
+      self.onmessage = async ({ data }) => {
+        try {
+          if (data.type === "load") {
+            const { pipeline, env } = await import(${JSON.stringify(ASR_LIB)});
+            env.allowLocalModels = false;
+            pipe = await pipeline("automatic-speech-recognition", ${JSON.stringify(ASR_MODEL)}, {
+              device: "wasm", dtype: "q8",
+              progress_callback: (p) => {
+                if (p.status !== "progress" || !p.total) return;
+                files[p.file] = [p.loaded, p.total];
+                const all = Object.values(files);
+                self.postMessage({ progress: all.reduce((a, x) => a + x[0], 0) });
+              }
+            });
+            self.postMessage({ id: data.id, result: true });
+          } else {
+            const base = { language: "en", task: "transcribe" };
+            let out;
+            try { out = await pipe(data.audio, { ...base, return_timestamps: "word" }); }
+            catch (e) { out = await pipe(data.audio, { ...base, return_timestamps: true }); }
+            self.postMessage({ id: data.id, result: out.chunks && out.chunks.length ? out.chunks : [{ text: out.text, timestamp: [0, data.audio.length / 16000] }] });
+          }
+        } catch (e) {
+          self.postMessage({ id: data.id, error: String(e && e.message || e) });
+        }
+      };`;
+    const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+    const worker = new Worker(url, { type: "module" });
+    const waiting = {};
+    let n = 0;
+    worker.onmessage = ({ data }) => {
+      if (data.progress !== undefined) { onProgress(data.progress); return; }
+      const w = waiting[data.id];
+      delete waiting[data.id];
+      if (w) data.error ? w.no(new Error(data.error)) : w.ok(data.result);
+    };
+    worker.onerror = (e) => {
+      Object.values(waiting).forEach(w => w.no(new Error(e.message || "worker failed")));
+    };
+    return {
+      call: (msg, transfer) => new Promise((ok, no) => {
+        const id = ++n;
+        waiting[id] = { ok, no };
+        worker.postMessage({ ...msg, id }, transfer || []);
+      }),
+      terminate: () => { worker.terminate(); URL.revokeObjectURL(url); }
+    };
+  }
+
+  // Turns recogniser chunks (single words, or whole phrases as a fallback) into a flat word list with times
+  function chunksToWords(chunks, offset, length) {
+    const words = [];
+    chunks.forEach(c => {
+      const parts = String(c.text || "").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return;
+      const start = Math.min(length, Math.max(0, (c.timestamp && c.timestamp[0]) || 0));
+      const rawEnd = c.timestamp && c.timestamp[1];
+      const end = Math.min(length, Math.max(start + 0.05, rawEnd == null ? start + parts.length * 0.4 : rawEnd));
+      const total = parts.reduce((a, w) => a + w.length + 1, 0);
+      let t = start;
+      parts.forEach(w => {
+        const d = (end - start) * (w.length + 1) / total;
+        words.push({ text: w, start: offset + t, end: offset + t + d });
+        t += d;
+      });
+    });
+    return words;
+  }
+
+  function buildCues(words, maxChars) {
+    const cues = [];
+    let cur = null;
+    words.forEach(w => {
+      const breakHere = cur && (
+        cur.text.length + 1 + w.text.length > maxChars ||
+        w.start - cur.end > 0.9 ||
+        (/[.?!]$/.test(cur.text) && cur.text.length > 6));
+      if (!cur || breakHere) { cur = { text: w.text, start: w.start, end: w.end }; cues.push(cur); }
+      else { cur.text += " " + w.text; cur.end = Math.max(cur.end, w.end); }
+    });
+    cues.forEach((c, i) => {
+      const next = cues[i + 1];
+      c.end = next ? Math.min(Math.max(c.end + 0.6, c.start + 1), next.start) : c.end + 1.2;
+      if (next && next.start - c.end < 0.3) c.end = next.start; // no flicker between close lines
+    });
+    return cues;
+  }
+
+  const cueAt = (cues, t) => { const c = cues.find(x => t >= x.start && t < x.end); return c ? c.text : ""; };
+
+  function renderCueEditor() {
+    $("uploadCueList").innerHTML = uploadCues.map((c, i) => `
+      <div class="cue-row">
+        <button type="button" class="speed-pill" data-cue-seek="${i}" title="เล่นจากตรงนี้">▶ ${formatTime(Math.floor(c.start))}</button>
+        <textarea class="en" rows="2" data-cue-text="${i}" aria-label="คำบรรยายช่วง ${formatTime(Math.floor(c.start))}">${esc(c.text)}</textarea>
+      </div>`).join("");
+    $("uploadCueList").querySelectorAll("[data-cue-text]").forEach(t => t.addEventListener("input", () => {
+      uploadCues[Number(t.dataset.cueText)].text = t.value.replace(/\s+/g, " ").trim();
+      showUploadCaption();
+    }));
+    $("uploadCueList").querySelectorAll("[data-cue-seek]").forEach(b => b.addEventListener("click", () => {
+      if (uploadBusy) return;
+      const v = $("uploadPreviewVideo");
+      v.currentTime = uploadCues[Number(b.dataset.cueSeek)].start + 0.01;
+      v.play().catch(() => {});
+    }));
+  }
+
+  function showUploadCaption() {
+    const text = cueAt(uploadCues, $("uploadPreviewVideo").currentTime);
+    $("uploadCaption").textContent = text;
+    $("uploadCaption").style.display = text ? "" : "none";
+  }
+
+  function waitVideoInfo(v) {
+    return new Promise((ok, no) => {
+      if (v.readyState >= 1) return ok();
+      const timer = setTimeout(() => no(new Error("VIDEO")), 20000);
+      v.addEventListener("loadedmetadata", () => { clearTimeout(timer); ok(); }, { once: true });
+      v.addEventListener("error", () => { clearTimeout(timer); no(new Error("VIDEO")); }, { once: true });
+    });
+  }
+
+  const UPLOAD_ERRORS = {
+    VIDEO: "เบราว์เซอร์นี้เปิดภาพของไฟล์นี้ไม่ได้ (มักเป็นวิดีโอ HEVC จาก iPhone ที่เปิดบนคอม) — ลองอัปโหลดจาก iPhone/iPad เครื่องที่ถ่ายโดยตรง หรือตั้งกล้องเป็น Settings > Camera > Formats > Most Compatible แล้วถ่ายใหม่",
+    AUDIO: "อ่านเสียงจากไฟล์นี้ไม่ได้ — ไฟล์อาจไม่มีเสียง หรือเป็นชนิดที่เบราว์เซอร์นี้ไม่รองรับ ลองใช้ไฟล์ MP4 หรือ MOV",
+    SILENT: "ไม่พบเสียงพูดในวิดีโอนี้ — กรุณาตรวจว่าไฟล์มีเสียงและดังพอ",
+    LONG: `วิดีโอยาวเกินไป (รองรับไม่เกิน ${UPLOAD_MAX_SEC / 60} นาที) — กรุณาตัดให้สั้นลงก่อน`,
+    MODEL: "โหลดตัวถอดเสียงไม่สำเร็จ — ครั้งแรกต้องต่ออินเทอร์เน็ต กรุณาเช็กสัญญาณแล้วเลือกไฟล์ใหม่อีกครั้ง",
+    ASR: "ถอดเสียงไม่สำเร็จ — ลองปิดแอปหรือแท็บอื่นเพื่อเพิ่มหน่วยความจำ แล้วเลือกไฟล์ใหม่อีกครั้ง"
+  };
+
+  async function handleUpload(file) {
+    if (isRecording || finishTake || startPending || uploadBusy) return;
+    closeUpload();
+    if (file.size > UPLOAD_MAX_MB * 1048576) {
+      $("uploadPanel").style.display = "";
+      $("uploadStage").style.display = "none";
+      uploadStatus(`ไฟล์ใหญ่เกินไป (${formatBytes(file.size)}) — รองรับไม่เกิน ${UPLOAD_MAX_MB} MB กรุณาถ่ายที่ 1080p หรือตัดให้สั้นลง`);
+      return;
+    }
+    if (camEnabled) stopCamera(false);
+    stopTts();
+    currentTake++; // results still arriving from an earlier recording must not overwrite this clip
+    const token = uploadToken;
+    const live = () => token === uploadToken;
+    uploadName = (file.name || "video").replace(/\.[^.]+$/, "");
+    $("uploadFileName").textContent = `${file.name || "วิดีโอ"} · ${formatBytes(file.size)}`;
+    $("uploadPanel").style.display = "";
+    $("uploadStage").style.display = "";
+    $("uploadCaption").style.display = "none";
+    $("audioPlaybackWrap").style.display = "none";
+    $("videoPlaybackWrap").style.display = "none";
+    $("transcriptBox").value = "";
+    hideFlow();
+    setUploadBusy(true);
+    uploadStatus("กำลังอ่านไฟล์วิดีโอ...", 2);
+    try {
+      const v = $("uploadPreviewVideo");
+      uploadUrl = URL.createObjectURL(file);
+      v.src = uploadUrl;
+      await waitVideoInfo(v);
+      if (!live()) return;
+      if (!v.videoWidth) throw new Error("VIDEO");
+      if (isFinite(v.duration) && v.duration > UPLOAD_MAX_SEC) throw new Error("LONG");
+
+      let audio;
+      try { audio = await decodeTo16k(file); } catch (e) { throw new Error("AUDIO"); }
+      if (!live()) return;
+      const duration = audio.length / 16000;
+      if (duration > UPLOAD_MAX_SEC + 5) throw new Error("LONG");
+      const rms = loudness(audio);
+      if (!rms.some(x => x > 0.004)) throw new Error("SILENT");
+
+      uploadStatus("กำลังเตรียมตัวถอดเสียง (ครั้งแรกดาวน์โหลดราว 100 MB ครั้งต่อไปเร็วขึ้น)...", 5);
+      asrWorker = startAsrWorker((bytes) => {
+        if (live()) uploadStatus(`กำลังโหลดตัวถอดเสียง ${formatBytes(bytes)} (โหลดครั้งแรกครั้งเดียว)...`, 5 + Math.min(1, bytes / 81e6) * 35);
+      });
+      try { await asrWorker.call({ type: "load" }); } catch (e) { if (!live()) return; console.error(e); throw new Error("MODEL"); }
+      if (!live()) return;
+
+      const cuts = cutPoints(rms);
+      let words = [];
+      for (let i = 0; i + 1 < cuts.length; i++) {
+        uploadStatus(`กำลังถอดเสียงพูด... ช่วงที่ ${i + 1} จาก ${cuts.length - 1}`, 40 + (i / (cuts.length - 1)) * 58);
+        if (!rms.subarray(cuts[i], cuts[i + 1]).some(x => x > 0.004)) continue; // silence makes the model invent words
+        const from = cuts[i] * 320, to = i + 2 === cuts.length ? audio.length : cuts[i + 1] * 320;
+        const part = audio.slice(from, to);
+        const length = part.length / 16000;
+        let chunks;
+        try { chunks = await asrWorker.call({ type: "run", audio: part }, [part.buffer]); } catch (e) { if (!live()) return; console.error(e); throw new Error("ASR"); }
+        if (!live()) return;
+        words = words.concat(chunksToWords(chunks, from / 16000, length));
+      }
+      stopAsrWorker(); // frees memory before the video is built; the download stays cached
+      if (!words.some(w => /[a-z0-9]/i.test(w.text))) throw new Error("SILENT");
+
+      uploadCues = buildCues(words, v.videoHeight > v.videoWidth ? 46 : 72);
+      $("transcriptBox").value = words.map(w => w.text).join(" ");
+      renderCueEditor();
+      $("uploadCueBox").style.display = "";
+      showUploadCaption();
+      setUploadBusy(false);
+      uploadStatus("ถอดเสียงเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่างได้ แล้วกด “สร้างวิดีโอ MP4”");
+      state.lastRecordingSec = Math.max(1, Math.round(duration));
+      state.lastPauseCount = countLongPauses(rms);
+      $("recClock").textContent = formatTime(state.lastRecordingSec);
+      runAnalysis(state.lastRecordingSec, state.lastPauseCount);
+    } catch (e) {
+      if (!live()) return;
+      stopAsrWorker();
+      setUploadBusy(false);
+      if (e.message === "VIDEO") $("uploadStage").style.display = "none";
+      if (!UPLOAD_ERRORS[e.message]) console.error(e);
+      uploadStatus(UPLOAD_ERRORS[e.message] || UPLOAD_ERRORS.ASR);
+    }
+  }
+
+  // Plays the clip once from start to end while recording picture + captions + original sound.
+  // Must run directly from a tap: iPhone only allows sound to start that way.
+  async function renderUpload() {
+    if (uploadBusy || isRecording || finishTake || startPending || !uploadUrl) return;
+    const mimeType = pickSupportedMime(VIDEO_MIMES);
+    if (typeof MediaRecorder === "undefined" || !HTMLCanvasElement.prototype.captureStream) {
+      uploadStatus("เบราว์เซอร์นี้สร้างไฟล์วิดีโอไม่ได้ — กรุณาใช้ Chrome, Edge หรือ Safari เวอร์ชันล่าสุด");
+      return;
+    }
+    const token = uploadToken;
+    const preview = $("uploadPreviewVideo");
+    preview.pause();
+    setUploadBusy(true);
+    $("videoPlaybackWrap").style.display = "none";
+    uploadStatus("กำลังสร้างวิดีโอ... กรุณาเปิดหน้านี้ค้างไว้", 0);
+
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    ctx.resume().catch(() => {});
+    const v = document.createElement("video");
+    v.playsInline = true;
+    v.preload = "auto";
+    v.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;";
+    v.src = uploadUrl;
+    document.body.appendChild(v);
+    const out = ctx.createMediaStreamDestination();
+    ctx.createMediaElementSource(v).connect(out); // goes to the file, not the speakers
+
+    let burner = null, rec = null, lock = null, aborted = false, ending = false;
+    const chunks = [];
+    const onVisibility = () => {
+      if (!rec || rec.state === "inactive" || ending) return;
+      if (document.hidden) { v.pause(); if (rec.state === "recording") rec.pause(); }
+      else { ctx.resume().catch(() => {}); if (rec.state === "paused") rec.resume(); v.play().catch(() => {}); }
+    };
+    const cleanup = () => {
+      abortRender = null;
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (burner) { burner.stop(); burner.canvas.remove(); }
+      v.pause();
+      v.removeAttribute("src");
+      v.remove();
+      try { ctx.close(); } catch (e) {}
+      if (lock) lock.release().catch(() => {});
+      preview.style.display = "";
+      showUploadCaption();
+    };
+    abortRender = () => { aborted = true; if (rec && rec.state !== "inactive") rec.stop(); cleanup(); };
+
+    try {
+      const firstPlay = v.play(); // claimed inside the tap, then rewound once the size is known
+      await firstPlay;
+      v.pause();
+      v.currentTime = 0;
+      await new Promise(ok => { const t = setTimeout(ok, 1500); v.addEventListener("seeked", () => { clearTimeout(t); ok(); }, { once: true }); });
+      if (aborted) return;
+      burner = createCaptionBurner(v, null, () => cueAt(uploadCues, v.currentTime));
+      burner.canvas.style.cssText = "width:100%;max-height:460px;object-fit:contain;display:block;";
+      preview.style.display = "none";
+      $("uploadCaption").style.display = "none";
+      $("uploadStage").prepend(burner.canvas);
+
+      const opts = { videoBitsPerSecond: 4000000, audioBitsPerSecond: 128000 };
+      if (mimeType) opts.mimeType = mimeType;
+      rec = new MediaRecorder(new MediaStream([burner.track, ...out.stream.getAudioTracks()]), opts);
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      const stopped = new Promise(ok => { rec.onstop = ok; });
+      if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { if (abortRender) lock = l; else l.release(); }).catch(() => {});
+      document.addEventListener("visibilitychange", onVisibility);
+      v.addEventListener("timeupdate", () => {
+        if (!aborted && !ending && isFinite(v.duration)) uploadStatus(`กำลังสร้างวิดีโอ ${formatTime(Math.floor(v.currentTime))} / ${formatTime(Math.floor(v.duration))} — กรุณาเปิดหน้านี้ค้างไว้`, v.currentTime / v.duration * 100);
+      });
+      const finished = new Promise((ok, no) => {
+        v.addEventListener("ended", ok, { once: true });
+        v.addEventListener("error", () => no(new Error("play")), { once: true });
+      });
+      rec.start(250);
+      await v.play();
+      await Promise.race([finished, stopped]);
+      ending = true;
+      if (aborted) return;
+      setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, 150);
+      await stopped;
+      if (aborted) return;
+      cleanup();
+      const type = rec.mimeType || mimeType || "video/webm";
+      let blob = new Blob(chunks, { type });
+      if (type.toLowerCase().includes("mp4")) blob = await toStandardMp4(blob);
+      if (token !== uploadToken) return;
+      setUploadBusy(false);
+      uploadStatus("สร้างวิดีโอเสร็จแล้ว ✓ ดูและดาวน์โหลดได้ด้านล่าง หากต้องการแก้ captions ให้แก้แล้วกดสร้างใหม่ได้");
+      showVideoResult(blob, type, `${uploadName}-captions`);
+      $("videoPlaybackWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (e) {
+      if (aborted) return;
+      console.error(e);
+      if (rec && rec.state !== "inactive") rec.stop();
+      cleanup();
+      setUploadBusy(false);
+      uploadStatus("สร้างวิดีโอไม่สำเร็จ — กรุณากดสร้างใหม่อีกครั้ง และเปิดหน้านี้ค้างไว้จนเสร็จ");
+    }
+  }
+
+  $("btnUploadVideo").addEventListener("click", () => $("uploadInput").click());
+  $("uploadInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = ""; // lets the same file be chosen again
+    if (file) handleUpload(file);
+  });
+  $("btnRenderUpload").addEventListener("click", renderUpload);
+  $("btnCloseUpload").addEventListener("click", closeUpload);
+  ["timeupdate", "seeked"].forEach(ev => $("uploadPreviewVideo").addEventListener(ev, showUploadCaption));
+
   function tokenize(text) {
-    return (text.toLowerCase().replace(/[’‘]/g, "'").match(/[a-z0-9']+/g) || []);
+    const digits = { "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten" };
+    return (text.toLowerCase().replace(/[’‘]/g, "'").match(/[a-z0-9']+/g) || []).map(w => digits[w] || w);
   }
 
   // Proper LCS token diff
@@ -3837,11 +4383,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         $("kpiCoverage").textContent = `${pct}%`;
         $("kpiCovSub").textContent = `พูดตรง ${matched} / ${refLen} คำ`;
         $("diffContainer").style.display = "";
+        renderFlow(state.practiceSource, state.practiceSource === "app" ? getJob(Number($("practiceJobSelect").value || state.jobId)) : null, refText, transcript, ops);
         $("diffBox").innerHTML = ops.map(o => `<span class="tok-${o.type}">${esc(o.word)}</span>`).join(" ");
       } else {
         $("kpiCoverage").textContent = "—";
         $("kpiCovSub").textContent = ref.length === 0 ? "กรุณาวางบทต้นฉบับก่อน" : "ยังไม่มีข้อความที่พูด";
         $("diffContainer").style.display = "none";
+        hideFlow();
       }
 
       if (state.practiceSource === "app") {
@@ -3860,6 +4408,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       const chosenId = $("freeJobSelect").value;
       const job = chosenId ? getJob(Number(chosenId)) : null;
       buildGeneralChecks(lowerTxt, checkItems, job ? job.A : "");
+      if (hyp.length) renderFlow("free", job, "", transcript, null); else hideFlow();
       const passed = checkItems.filter(c => c.ok).length;
       $("kpiCoverage").textContent = `${passed} / ${checkItems.length}`;
       $("kpiCovSub").textContent = "องค์ประกอบที่ตรวจพบ";
@@ -3883,6 +4432,261 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (box) box.checked = true;
     }
   }
+
+  // ===== SPEECH LAID OUT LIKE "LEARN & CONNECT" =====
+  const FLOW_SECTIONS = [
+    { key: "what", title: "WHAT", sub: "บอกชื่ออาชีพและหน้าที่ปัจจุบัน" },
+    { key: "how", title: "HOW", sub: "จะเปลี่ยนอย่างไรใน 10 ปีข้างหน้า" },
+    { key: "why", title: "WHY", sub: "ทำไมจึงเกิดการเปลี่ยนแปลงนี้" },
+    { key: "end", title: "ENDING", sub: "ประโยคปิดท้าย" }
+  ];
+  let flowActive = "A";
+  let flowPractice = [];
+
+  // The app's own script, cut into plain text and slots. Built from buildSectionsText so the two never drift apart.
+  function docFromJob(job) {
+    const marked = { A: "\u0001A\u0001" };
+    for (let i = 1; i <= 8; i++) marked["s" + i] = `\u0001${i}\u0001`;
+    const text = buildSectionsText(marked);
+    return FLOW_SECTIONS.map(s => ({
+      key: s.key,
+      pieces: text[s.key].split("\u0001").map((t, i) => i % 2 ? { slot: t, text: slotValue(job, t) } : { text: t }).filter(p => p.text)
+    }));
+  }
+
+  // The learner's own text: find sections by their signal words and slots by the sentence frames around them.
+  // Live transcripts have no punctuation, so every frame also ends at the next signal word.
+  function docFromText(text) {
+    const stop = (words) => `(?=\\s*(?:[.?!]|$${words ? `|,?\\s+(?:${words})\\b` : ""}))`;
+    const val = "([^.?!]{2,90}?)";
+    const frames = {
+      A: `(\\b(?:talk|speak|tell you) about (?:the job of )?)${val}${stop("they|their|this job|who|because")}`,
+      1: `(\\bjob is to )${val}${stop("for example|for instance|they often|next")}`,
+      2: `(\\bfor (?:example|instance),?\\s+they (?:often |usually |always |also )?)${val}${stop("next|in the future|this job will")}`,
+      3: `(\\bsuch as )${val}(?=,?\\s+(?:to|already|can|will)\\b|\\s*(?:[.?!]|$))`,
+      4: `(\\bsuch as [^.?!]{2,60}?,? to )${val}${stop("so|they will have|but")}`,
+      5: `(\\bmore time to )${val}${stop("but|however|that means")}`,
+      6: `(\\b(?:cannot|can't|can not) )${val}${stop("that means|this job|so|then")}`,
+      7: `(\\breason is (?:that |because )?)${val}${stop("in fact|for example|so")}`,
+      8: `(\\bin fact,?\\s+(?:many|some|most) )${val}(?=\\s+(?:already |now |also )?(?:use|have|are)\\b)`
+    };
+    const hits = [];
+    const add = (slot, start, end) => {
+      if (end > start && !hits.some(h => start < h.end && end > h.start)) hits.push({ slot, start, end });
+    };
+    Object.entries(frames).forEach(([slot, src]) => {
+      const m = new RegExp(src, "i").exec(text);
+      if (m) add(slot, m.index + m[1].length, m.index + m[1].length + m[2].length);
+    });
+    ["A", "3"].forEach(slot => { // these two are said again later
+      const first = hits.find(h => h.slot === slot);
+      if (!first) return;
+      const word = text.slice(first.start, first.end).toLowerCase();
+      const low = text.toLowerCase();
+      for (let p = low.indexOf(word, first.end); p >= 0; p = low.indexOf(word, p + word.length)) {
+        if (!/[a-z0-9]/.test(low[p - 1] || "") && !/[a-z0-9]/.test(low[p + word.length] || "")) add(slot, p, p + word.length);
+      }
+    });
+    hits.sort((a, b) => a.start - b.start);
+
+    const marks = {
+      how: /\b(?:next(?!,? (?:ten|10|few|year|decade))|in the future|over the next|in ten years|in 10 years)\b/i,
+      why: /\b(?:then,? why|why is this|why does|why will|(?:one|the|another)(?: \w+)? reason|this change is happening)\b/i,
+      end: /\b(?:finally|to sum up|in conclusion|in short|thank you)\b/i
+    };
+    const starts = [{ key: "what", at: 0 }];
+    ["how", "why", "end"].forEach(key => {
+      const from = starts[starts.length - 1].at;
+      const m = marks[key].exec(text.slice(from));
+      if (m) starts.push({ key, at: from + m.index });
+    });
+    return FLOW_SECTIONS.map(s => {
+      const i = starts.findIndex(x => x.key === s.key);
+      if (i < 0) return { key: s.key, pieces: [] };
+      const from = starts[i].at, to = i + 1 < starts.length ? starts[i + 1].at : text.length;
+      const pieces = [];
+      let p = from;
+      hits.filter(h => h.start >= from && h.end <= to).forEach(h => {
+        if (h.start > p) pieces.push({ text: text.slice(p, h.start) });
+        pieces.push({ slot: h.slot, text: text.slice(h.start, h.end) });
+        p = h.end;
+      });
+      if (p < to) pieces.push({ text: text.slice(p, to) });
+      return { key: s.key, pieces: pieces.filter(x => x.text.trim()) };
+    });
+  }
+
+  // Same word with only the ending different (doctor/doctors, need/needed)
+  function sameStem(a, b) {
+    const [s, l] = a.length <= b.length ? [a, b] : [b, a];
+    return s.length >= 3 && s !== l && l.startsWith(s) && /^(?:s|es|d|ed|ing|'s)$/.test(l.slice(s.length));
+  }
+
+  // One entry per script word: said, said with another ending, or not heard, plus anything heard instead
+  function alignSpeech(ops) {
+    const out = [];
+    let misses = [], extras = [];
+    const flush = () => {
+      misses.forEach(m => {
+        const i = extras.findIndex(x => sameStem(x, m.word));
+        if (i >= 0) { m.st = "near"; m.heard = extras.splice(i, 1)[0]; }
+      });
+      const host = misses.find(m => m.st === "miss") || out[out.length - 1];
+      if (host) host.extra = host.extra.concat(extras);
+      misses = [];
+      extras = [];
+    };
+    ops.forEach(o => {
+      if (o.type === "extra") { extras.push(o.word); return; }
+      const t = { word: o.word, st: o.type, heard: o.type === "ok" ? o.word : "", extra: [] };
+      if (o.type === "ok") flush();
+      out.push(t);
+      if (o.type === "miss") misses.push(t);
+    });
+    flush();
+    return out;
+  }
+
+  const flowGrade = (tokens) => {
+    if (!tokens.length) return "miss";
+    const said = tokens.filter(t => t.st !== "miss").length / tokens.length;
+    return tokens.every(t => t.st === "ok") ? "pass" : said >= 0.5 ? "part" : "miss";
+  };
+
+  function renderFlow(mode, job, refText, transcript, ops) {
+    const card = $("flowCard");
+    if (!transcript || (mode !== "free" && !refText)) { card.style.display = "none"; return; }
+    const compare = mode !== "free";
+    const doc = mode === "app" ? docFromJob(job) : docFromText(compare ? refText : transcript);
+    const aligned = compare ? alignSpeech(ops) : tokenize(transcript).map(w => ({ word: w, st: "ok", heard: w, extra: [] }));
+    let next = 0;
+    const slots = {};
+    const occ = {};
+    const missed = [];
+    const heardOf = (toks) => toks.map(t => [t.heard, ...t.extra].filter(Boolean).join(" ")).filter(Boolean).join(" ");
+
+    const words = (text, inSlot) => {
+      const toks = [];
+      const html = text.split(/(\s+)/).map(w => {
+        const n = tokenize(w).length;
+        if (!n) return esc(w);
+        const mine = aligned.slice(next, next + n);
+        next += n;
+        toks.push(...mine);
+        if (!compare) return esc(w);
+        const extra = mine.flatMap(t => t.extra);
+        const near = mine.find(t => t.st === "near");
+        const bad = mine.some(t => t.st === "miss");
+        if (near || bad) missed.push(w.replace(/[^A-Za-z0-9'’-]/g, ""));
+        let out = bad ? `<span class="flow-miss" title="ระบบไม่ได้ยินคำนี้">${esc(w)}</span>`
+          : near ? `<span class="flow-near" title="ได้ยินว่า ${esc(near.heard)}">${esc(w)}</span>` : esc(w);
+        if (extra.length && !inSlot) out += ` <span class="flow-extra" title="คำที่ได้ยินตรงนี้">${esc(extra.join(" "))}</span>`;
+        return out;
+      }).join("");
+      return { html, toks };
+    };
+
+    const sections = FLOW_SECTIONS.map((info, i) => {
+      const all = [];
+      const html = doc[i].pieces.map(p => {
+        if (!p.slot) { const r = words(p.text, false); all.push(...r.toks); return r.html; }
+        const r = words(p.text, true);
+        all.push(...r.toks);
+        const grade = flowGrade(r.toks);
+        const heard = heardOf(r.toks);
+        occ[p.slot] = (occ[p.slot] || 0) + 1;
+        (slots[p.slot] = slots[p.slot] || []).push({ grade, heard, text: p.text });
+        const changed = compare && heard && heard !== tokenize(p.text).join(" ");
+        return `<button type="button" class="slot-pill flow-${grade} s-${p.slot}" data-slot="${p.slot}"><span class="slot-circle">${p.slot}</span><span>${r.html}</span></button>${changed ? ` <span class="flow-extra" title="ได้ยินว่า">${esc(heard)}</span>` : ""}`;
+      }).join("");
+      const said = all.filter(t => t.st !== "miss").length;
+      return { ...info, html, total: all.length, said, ok: all.length > 0 && said / all.length >= 0.6 };
+    });
+
+    const slotGrade = (key) => {
+      const list = slots[key];
+      if (!list) return "miss";
+      return list.every(x => x.grade === "pass") ? "pass" : list.every(x => x.grade === "miss") ? "miss" : "part";
+    };
+    const found = SLOTS.filter(s => slotGrade(s.key) !== "miss").length;
+    const passed = SLOTS.filter(s => slotGrade(s.key) === "pass").length;
+
+    $("flowIcon").textContent = job ? job.icon : "🗣️";
+    $("flowTitle").textContent = job ? job.title : mode === "custom" ? "บทพูดของฉันเอง" : "พูดสดไม่วางบท";
+    $("flowSub").textContent = compare ? "สิ่งที่คุณพูดจริง เทียบกับบททีละส่วน" : "สิ่งที่คุณพูดจริง จัดตามโครง WHAT → HOW → WHY → ENDING";
+    $("flowMeta").innerHTML = `
+      <span class="meta-tag">ส่วนที่พูดถึง <strong>${sections.filter(s => s.ok).length} / 4</strong></span>
+      <span class="meta-tag">ช่องที่พบ <strong>${found} / 9</strong>${compare ? ` (ตรงทุกคำ ${passed})` : ""}</span>
+      ${compare ? `<span class="flow-legend"><span class="flow-miss">ไม่ได้ยิน</span> <span class="flow-near">ท้ายคำต่าง</span> <span class="flow-extra">ได้ยินว่า</span></span>` : ""}`;
+
+    $("flowSections").innerHTML = sections.map(s => `
+      <div class="script-section ${s.key}" data-sec-box="${s.key}">
+        <div class="sec-top">
+          <div class="sec-label">${s.title} <span class="sec-sub">· ${s.sub}</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="sec-wc">${compare ? `พูดได้ ${s.said} / ${s.total} คำ` : `${s.total} คำ`}</span>
+            ${mode === "app" ? `<button type="button" class="btn btn-sm" data-flow-play="${s.key}" style="padding:2px 8px;font-size:0.74rem;">🔊 ฟังต้นแบบ</button>` : ""}
+          </div>
+        </div>
+        <div class="sec-text">${s.html || `<span class="flow-none">ยังไม่พบส่วนนี้ใน${compare ? "บทที่วาง" : "สิ่งที่พูด"}</span>`}</div>
+      </div>`).join("");
+
+    const label = { pass: compare ? "✓ ตรงบท" : "✓ พบ", part: "◐ บางส่วน", miss: "✕ ไม่พบ" };
+    $("flowList").innerHTML = SLOTS.map(s => {
+      const g = slotGrade(s.key), list = slots[s.key] || [];
+      const model = mode === "app" ? slotValue(job, s.key) : compare && list[0] ? list[0].text : "";
+      const heard = list.map(x => x.heard).filter(Boolean);
+      const uniq = [...new Set(heard)];
+      return `
+      <div class="explain-item s-${s.key}" data-slot="${s.key}">
+        <span class="slot-circle">${s.key}</span>
+        <div class="explain-body">
+          <div class="explain-th">${esc(s.desc)} <span class="flow-tag ${g}">${label[g]}</span></div>
+          ${model ? `<div class="explain-val">${esc(model)}</div>` : ""}
+          ${uniq.length && uniq.join() !== tokenize(model).join(" ") ? `<div class="flow-heard">ได้ยินว่า: <span class="en">${esc(uniq.join(" / "))}</span></div>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+
+    flowPractice = [...new Set(missed.map(w => /^(?:AI|HR|I)$/.test(w) ? w : w.toLowerCase()))].filter(w => w.length > 3).slice(0, 14);
+    $("flowTips").innerHTML = `
+      ${flowPractice.length ? `<div><strong>คำที่ควรฝึกซ้ำ (กดเพื่อฟัง):</strong> ${flowPractice.map((w, i) => `<button type="button" class="speed-pill en" data-flow-word="${i}">🔊 ${esc(w)}</button>`).join(" ")}</div>` : ""}
+      ${job ? `<div><strong>ทริกการออกเสียงอาชีพนี้:</strong> ${esc(job.tip)}</div>` : ""}
+      <div>ผลนี้มาจากข้อความที่ระบบถอดได้ คำที่ขึ้นว่าไม่ได้ยินอาจเป็นเพราะระบบฟังผิด ลองฟังเสียงตัวเองประกอบ</div>`;
+
+    card.style.display = "";
+    $("btnGoFlow").style.display = "";
+    if (job) $("flowSections").querySelectorAll("[data-flow-play]").forEach(b => b.addEventListener("click", () => {
+      speakSegments([{ sec: b.dataset.flowPlay, text: buildSectionsText(job)[b.dataset.flowPlay] }]);
+    }));
+    $("flowTips").querySelectorAll("[data-flow-word]").forEach(b => b.addEventListener("click", () => {
+      speakSegments([{ sec: "", text: flowPractice[Number(b.dataset.flowWord)] }]);
+    }));
+    const weak = SLOTS.find(s => slotGrade(s.key) !== "pass");
+    flowActive = weak ? weak.key : "A";
+    $("flowStage").querySelectorAll("[data-slot]").forEach(el => ["mouseenter", "click"].forEach(ev => el.addEventListener(ev, () => {
+      flowActive = el.dataset.slot;
+      paintFlow();
+    })));
+    paintFlow();
+    requestAnimationFrame(() => setTimeout(paintFlow, 60));
+  }
+
+  function hideFlow() {
+    $("flowCard").style.display = "none";
+    $("btnGoFlow").style.display = "none";
+  }
+
+  function paintFlow() {
+    if ($("flowCard").style.display === "none") return;
+    $("flowStage").querySelectorAll("[data-slot]").forEach(el => {
+      el.classList.toggle("active", el.dataset.slot === flowActive);
+    });
+    drawSlotLines($("flowSvg"), $("flowStage"), $("flowSections"), $("flowList"), flowActive, false);
+  }
+
+  $("btnGoFlow").addEventListener("click", () => $("flowCard").scrollIntoView({ behavior: "smooth", block: "start" }));
+  window.addEventListener("resize", () => { clearTimeout(paintFlow._t); paintFlow._t = setTimeout(paintFlow, 90); });
 
   function buildGeneralChecks(lowerTxt, list, jobWord) {
     if (jobWord) {
@@ -3915,6 +4719,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (isRecording || finishTake) discardNextStop = true;
     stopRecording();
     currentTake++; // drop any file still being prepared
+    closeUpload();
     state.lastRecordingSec = 0; state.lastPauseCount = 0;
     $("recClock").textContent = "00:00";
     $("transcriptBox").value = "";
@@ -3929,6 +4734,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("kpiPauses").textContent = "0 / 0"; $("kpiFillers").textContent = "คำติดปากที่จับได้: 0";
     $("kpiCoverage").textContent = "—"; $("kpiCovSub").textContent = "กดเริ่มอัดหรือกดวิเคราะห์";
     $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = "";
+    hideFlow();
     $("recStatusMsg").textContent = "ล้างข้อมูลรอบนี้แล้ว พร้อมอัดรอบใหม่";
   });
 
