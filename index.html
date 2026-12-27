@@ -1549,6 +1549,21 @@
   .now-person { border: 2px solid var(--primary); background: var(--primary-soft); border-radius: 14px; padding: 9px 13px; margin-bottom: 11px; text-align: center; }
   .now-person strong { display: block; font-size: 1.45rem; line-height: 1.35; overflow-wrap: anywhere; } .now-person span { font-size: 0.8rem; color: var(--ink-soft); }
   @media (max-width: 720px) { .room-act { white-space: normal; } }
+  /* List and caption queue */
+  .queue-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .room-where { font-size: 0.84rem; color: var(--ink-soft); margin: 9px 2px 0; overflow-wrap: anywhere; }
+  .room-more { margin-top: 3px; font-size: 0.8rem; } .room-more button { background: none; border: 0; padding: 3px 5px; font: inherit; color: var(--primary-dark); cursor: pointer; text-decoration: underline; }
+  .btn.is-ok { background: var(--ok-soft); border-color: var(--ok-border); color: #065F46; }
+  .file-tree { font-size: 0.84rem; } .file-tree details { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; margin-bottom: 6px; } .file-tree summary { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+  .file-tree details > div { display: flex; gap: 8px; align-items: center; padding: 3px 0 3px 12px; } .file-tree details > div > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .when { white-space: nowrap; font-size: 0.82rem; line-height: 1.5; } .ok-at { font-size: 0.78rem; color: var(--ink-soft); margin-top: 3px; }
+  .time-help { font-size: 0.8rem; color: var(--ink-soft); margin: 9px 2px 0; line-height: 1.6; }
+  #watchCard, #threeCard { margin-top: 16px; } .watch-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .watch-head h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .watch-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin: 10px 0; } .watch-grid video { width: 100%; max-height: 62vh; background: #0F172A; border-radius: 12px; display: block; margin-top: 6px; }
+  .watch-cues { max-height: 62vh; margin: 0; } .watch-cues .is-now textarea { border-color: var(--primary); background: #EFF6FF; } .watch-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 820px) { .watch-grid { grid-template-columns: minmax(0, 1fr); } .watch-cues { max-height: 46vh; } }
+  .rep-when { font-size: 0.78em; white-space: nowrap; line-height: 1.35; }
+  .is-teacher #compareModes { display: none !important; }
   /* Results after the talk, report viewer */
   .is-live #srcAppBox, .is-live #srcFreeBox { display: none !important; }
   .after-talk { margin-top: 18px; scroll-margin-top: 92px; }
@@ -1578,7 +1593,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v19</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v21</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -1842,13 +1857,26 @@
         <button type="button" class="btn" id="btnRoomFolder">📁 เลือกโฟลเดอร์</button>
         <button type="button" class="btn" id="btnRoomTest">🧪 ทดสอบเครื่อง</button>
         <button type="button" class="btn" id="btnRoomOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
-        <button type="button" class="btn" id="btnRoomReport">📄 รายงานทั้งห้อง</button>
-        <button type="button" class="btn" id="btnRoomRedo" style="display:none;"></button>
       </div>
       <label class="listen-row"><input type="checkbox" data-listen checked><span>ฟังสดระหว่างสอบ เพื่อให้ผลตรวจขึ้นทันทีหลังพูดจบ (ปิดได้ ผลจะขึ้นหลังทำ captions แทน)</span></label>
       <div class="room-safe" id="roomSafe" role="status"></div>
-      <div class="room-line"><strong id="roomCount"></strong><span id="roomNote"></span></div>
+      <div class="room-where" id="roomWhere"></div>
+      <div class="room-line"><span id="roomNote"></span></div>
+    </div>
+
+    <div class="card teacher-only" id="queueCard" style="margin-bottom:14px;">
+      <strong class="eval-head" id="queueHeading">รายชื่อและคิว captions</strong>
+      <div class="queue-tools">
+        <button type="button" class="btn" id="btnRoomRedo">✨ ทำ captions ที่ค้างทั้งหมด</button>
+        <button type="button" class="btn" id="btnApproveAll">✅ อนุมัติทั้งหมด</button>
+        <button type="button" class="btn" id="btnRoomCsv">⬇ คะแนนทั้งห้อง (CSV)</button>
+        <button type="button" class="btn" id="btnRoomReport">📄 รายงานทั้งห้อง (PDF ได้)</button>
+        <button type="button" class="btn" id="btnRoomZip">⬇ ใบรายงานทุกคน</button>
+      </div>
+      <label class="listen-row"><input type="checkbox" id="chkAuto"><span>อนุมัติให้เองเมื่อทำ captions เสร็จ (ไม่ต้องกดทีละคน)</span></label>
+      <div class="room-line"><strong id="roomCount"></strong></div>
       <div id="roomTable"></div>
+      <div class="time-help"><strong>เวลาสอบ</strong> นับจากตอนกดเริ่มพูดถึงตอนกดหยุด จึงตรงกับช่องเวลาพูด<br><strong>เวลาอนุมัติ</strong> บันทึกตอนกดอนุมัติ ถ้าแก้คะแนนหรือ captions ทีหลัง ต้องอนุมัติใหม่ และเวลาจะเปลี่ยนตาม</div>
     </div>
 
     <div class="card info-step" id="infoStep">
@@ -2233,6 +2261,22 @@
           </aside>
         </div>
       </details>
+    </div>
+
+    <!-- One result: the clip, its captions and the approval -->
+    <div class="card teacher-only" id="watchCard" style="display:none;">
+      <div class="watch-head"><h3 id="watchTitle"></h3><button type="button" class="btn btn-sm" id="btnWatchClose">✕ ปิด</button></div>
+      <div class="hist-sub" id="watchMeta"></div>
+      <div class="room-safe" id="watchState" role="status"></div>
+      <div class="watch-grid">
+        <div><strong id="watchKind" style="font-size:0.9rem;"></strong><video id="watchVideo" controls playsinline preload="metadata"></video></div>
+        <div class="cue-list watch-cues" id="watchCues"></div>
+      </div>
+      <div class="watch-buttons"><button type="button" class="btn" id="btnWatchSave">บันทึก captions แล้วทำคลิปนี้ใหม่</button><button type="button" class="btn" id="btnWatchOk">✅ อนุมัติ</button></div>
+    </div>
+    <div class="card teacher-only" id="threeCard">
+      <div class="watch-head" style="margin-bottom:10px;"><strong class="eval-head" id="threeHeading" style="margin:0;">เทียบผลประเมิน 3 แบบ (ในเครื่องนี้)</strong><button type="button" class="btn btn-sm" id="btnThreeCsv">ส่งออก CSV</button></div>
+      <div id="threeTable"></div>
     </div>
   </section>
 
@@ -4486,6 +4530,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     isRecording = false;
     const elapsedSec = Math.max(1, Math.round((Date.now() - recStartMs) / 1000));
     state.lastRecordingSec = elapsedSec;
+    state.lastTake = { sec: elapsedSec, from: recStartMs, up: 0 };
     state.lastPauseCount = pauseCount;
     const wasVideo = recordingWithVideo;
 
@@ -7094,7 +7139,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     stopRecording();
     currentTake++; // drop any file still being prepared
     closeUpload();
-    state.lastRecordingSec = 0; state.lastPauseCount = 0;
+    state.lastRecordingSec = 0; state.lastPauseCount = 0; state.lastTake = null;
     $("recClock").textContent = "00:00";
     $("transcriptBox").value = "";
     heardText = null;
@@ -7202,9 +7247,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   const isLive = () => evalMode !== "self";
   const evaluators = { peer: "", teacher: "" };
   try { Object.assign(evaluators, JSON.parse(sessionStorage.getItem(EVAL_KEY) || "{}")); } catch (e) {}
-  const blankForm = (keep) => ({ no: "", sid: "", name: "", sec: "", topic: "", rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }, offTopic: false, ticks: [], note: "", good: "", improve: "", savedId: null, savedAs: "", spoke: 0, draw: [], take: null, heard: "", heard0: "", source: "free", script: "", pauses: null, alts: [], kept: [], ...keep });
+  const blankForm = (keep) => ({ no: "", sid: "", name: "", sec: "", topic: "", rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }, offTopic: false, ticks: [], note: "", good: "", improve: "", savedId: null, savedAs: "", spoke: 0, draw: [], take: null, heard: "", heard0: "", source: "free", script: "", pauses: null, alts: [], kept: [], from: 0, to: 0, up: 0, ...keep });
   const forms = { peer: blankForm(), teacher: blankForm() }; // what was on the sheet when leaving that mode
-  let sheet = { savedId: null, savedAs: "", spoke: 0, draw: [], take: null };
+  let sheet = { savedId: null, savedAs: "", spoke: 0, draw: [], take: null, from: 0, to: 0, up: 0 };
   let liveRec = "none", selfSource = "app", selfFold = false;
   const live = { phase: "idle", t0: 0, timer: null, recording: false }; // idle | prep | ready | speak | done
   const tickBoxes = () => [...document.querySelectorAll("[data-qc]")];
@@ -7221,7 +7266,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     rubricOpen = null;
     tickBoxes().forEach(b => { b.checked = f.ticks.includes(b.dataset.qc); });
     $("selfNoteInput").value = f.note; $("goodInput").value = f.good; $("improveInput").value = f.improve;
-    sheet = { savedId: f.savedId, savedAs: f.savedAs, spoke: f.spoke, draw: f.draw, take: f.take };
+    sheet = { savedId: f.savedId, savedAs: f.savedAs, spoke: f.spoke, draw: f.draw, take: f.take, from: f.from || 0, to: f.to || 0, up: f.up || 0 };
     if (Number(f.topic)) selectJob(Number(f.topic));
     else { $("otherJobInput").value = f.topic || ""; setPracticeJob(f.topic ? "other" : ""); }
     infoChanged(before);
@@ -7231,7 +7276,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
   // The part of the sheet that is worth saving, to tell whether it changed since the last save
   function sheetText() {
-    const { savedId, savedAs, draw, take, heard0, alts, pauses, ...rest } = readForm();
+    const { savedId, savedAs, draw, take, heard0, alts, pauses, up, ...rest } = readForm();
     return JSON.stringify([rest, evaluators[evalMode]]);
   }
   const hasScore = () => Boolean(state.offTopic) || rubricScored() > 0;
@@ -7344,6 +7389,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
   async function startLiveSpeak() {
     if (evalBusy()) return;
+    $("watchVideo").pause(); // its sound must not reach the microphone
     if (!info.topic) { showToast("สุ่มหรือเลือกหัวข้อก่อนครับ"); $("liveCard").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (!navigator.onLine && listenOn && liveRec === "none") showToast("ไม่มีเน็ต ถ้าอยากได้ผลตรวจ ให้เลือกอัดเสียงหรือวิดีโอ");
     if (sheet.spoke && !confirm("เริ่มพูดใหม่ เวลาของรอบก่อนจะถูกแทนที่ คะแนนที่ให้ไว้ยังอยู่ ทำต่อไหมครับ?")) return;
@@ -7372,7 +7418,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (live.phase !== "speak") return;
     clearInterval(live.timer);
     const sec = Math.max(1, Math.round((Date.now() - live.t0) / 1000));
-    sheet.spoke = sec;
+    Object.assign(sheet, { spoke: sec, from: live.t0, to: live.t0 + sec * 1000, up: 0 });
     live.phase = "done";
     if (isRecording) stopRecording();
     showClock(sec, "เวลาที่พูด", "done");
@@ -7419,8 +7465,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const n = rubricScored(), picked = chosenJob();
     const topic = topicTitle() || (picked.job ? picked.job.title : picked.otherName) || "ไม่ระบุอาชีพ";
     const how = isLive() ? "" : state.practiceSource === "app" ? "บทแอป" : state.practiceSource === "custom" ? "บทของฉัน" : "พูดสด";
-    const sec = isLive() ? sheet.spoke : state.lastRecordingSec;
+    const sec = isLive() ? sheet.spoke : state.lastRecordingSec, t = state.lastTake;
+    const when = isLive() ? { from: sheet.from, to: sheet.to, up: sheet.up } : !t || !sec ? {} : t.up ? { up: t.up } : t.sec === sec ? { from: t.from, to: t.from + sec * 1000 } : {};
     return {
+      ...when,
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       date: new Date().toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }),
       mode: evalMode, no: info.no.trim(), sid: info.sid.trim(), name: info.name.trim(), sec: info.sec.trim(),
@@ -7440,15 +7488,20 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const n = rubricScored();
     if (!state.offTopic && n && n < RUBRIC_CRITERIA.length && !confirm(`ให้คะแนนแล้ว ${n} จาก ${RUBRIC_CRITERIA.length} หัวข้อ หัวข้อที่ยังไม่ได้ให้จะนับเป็น 0 บันทึกเลยไหมครับ?`)) return false;
     const rec = makeRecord(), list = loadHistory();
+    let again = false;
     const old = isLive() && sheet.savedId ? list.findIndex(r => r.id === sheet.savedId) : -1; // correcting the same sheet replaces it
-    if (old >= 0) { Object.assign(rec, { id: list[old].id, date: list[old].date, heard: rec.heard || list[old].heard, heard0: rec.heard0 || list[old].heard0 || "", folder: list[old].folder, report: list[old].report }); list[old] = rec; } else list.push(rec);
+    if (old >= 0) { Object.assign(rec, { id: list[old].id, date: list[old].date, heard: rec.heard || list[old].heard, heard0: rec.heard0 || list[old].heard0 || "", folder: list[old].folder, report: list[old].report, approved: list[old].approved, okAt: list[old].okAt || 0 }); again = isApproved(list[old]) && (JSON.stringify([rec.score, rec.rubric, Boolean(rec.offTopic), rec.no, rec.sid, rec.name, rec.sec, rec.topic, rec.take]) !== JSON.stringify([list[old].score, list[old].rubric, Boolean(list[old].offTopic), list[old].no, list[old].sid, list[old].name, list[old].sec, list[old].topic, list[old].take]) || Boolean(uploadUrl && clip && clip.cuesTouched)); list[old] = rec; } else list.push(rec);
     if (!saveHistoryList(list)) { alert("บันทึกไม่สำเร็จ ที่เก็บข้อมูลของเบราว์เซอร์อาจเต็มหรือถูกปิดไว้\n\nกด “คัดลอกผลประเมิน” เก็บผลคนนี้ไว้ก่อน แล้วส่งออก CSV และล้างประวัติเก่า"); return false; }
     if (isLive()) { sheet.savedId = rec.id; sheet.savedAs = sheetText(); }
     renderHistory();
     scoreSaved(rec);
+    if (again && rec.mode === "teacher") {
+      const c = clips.get(rec.take), now = Boolean(room.auto) && (!c || c.status === "done");
+      setApproved(rec, now).then(() => { saveRoomFiles(rec.sec); wantReport(rec.id); paintRoom(); });
+    }
     wantReport(rec.id);
     guide.saved++;
-    showToast(old >= 0 ? "แก้ผลที่บันทึกไว้แล้ว" : "บันทึกผลลงเครื่องนี้แล้ว");
+    showToast(again && !room.auto && rec.mode === "teacher" ? "แก้ผลแล้ว ต้องกดอนุมัติใหม่" : old >= 0 ? "แก้ผลที่บันทึกไว้แล้ว" : "บันทึกผลลงเครื่องนี้แล้ว");
     return true;
   }
   // Words may arrive, or be corrected, after the score was saved: the saved result follows
@@ -7535,6 +7588,20 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   });
   window.addEventListener("beforeunload", (e) => { if (sheetUnsaved()) { e.preventDefault(); e.returnValue = ""; } });
 
+  // ===== WHEN THE TALK AND THE APPROVAL HAPPENED =====
+  const two = (n) => String(n).padStart(2, "0");
+  const dayText = (ms) => { const d = new Date(ms); return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear() + 543}`; };
+  const clockText = (ms) => { const d = new Date(ms); return `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`; };
+  const stampText = (ms) => ms ? `${dayText(ms)} ${clockText(ms)}` : "";
+  const sheetStamp = (ms) => ms ? `${dayText(ms)} เวลา ${clockText(ms)}` : ""; // stays as written when a spreadsheet opens it
+  const examText = (r) => r.from ? `${dayText(r.from)} ${clockText(r.from)}-${clockText(r.to)}` : r.up ? `อัปโหลดคลิป ${stampText(r.up)}` : "";
+  const okText = (r) => !isApproved(r) ? "" : r.okAt ? stampText(r.okAt) : "ไม่มีเวลา (อนุมัติก่อน v21)";
+  const TIME_HEAD = ["วันและเวลาเริ่มพูด", "วันและเวลาหยุดพูด", "วันและเวลาอนุมัติ"];
+  const timeCells = (r) => !r ? ["", "", ""] : [r.from ? sheetStamp(r.from) : r.up ? `อัปโหลด ${sheetStamp(r.up)}` : "", r.from ? sheetStamp(r.to) : "", modeOf(r) === "teacher" && isApproved(r) ? r.okAt ? sheetStamp(r.okAt) : okText(r) : ""];
+  const topicNo = (r) => { const j = JOBS.find(x => x.title === r.topic); return j ? j.id : ""; };
+
+  const watching = { id: null, key: null, url: "", cues: [], touched: false, made: 0, state: "" };
+
   // ===== LOCAL HISTORY (Browser Only) =====
   const HIST_KEY = "unit2_speaking_student_history_v1";
   let histFilter = "all";
@@ -7552,6 +7619,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const list = loadHistory();
     const wrap = $("historyWrap");
     renderCompareModes(list);
+    renderCompareAll();
     $("histFilter").style.display = new Set(list.map(modeOf)).size > 1 ? "" : "none";
     if ($("histFilter").style.display === "none") histFilter = "all";
     $("histFilter").value = histFilter;
@@ -7637,12 +7705,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const list = loadHistory();
     if (!list.length) { showToast("ยังไม่มีข้อมูลให้ส่งออกครับ"); return; }
     const names = { self: "ตนเอง", peer: "เพื่อน", teacher: "ผู้สอน" };
-    const header = ["วันที่", "แบบประเมิน", "ผู้ประเมิน", "Section", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "จุดที่ดี", "ควรปรับ", "หมายเหตุ", ...SUM_HEAD];
+    const header = ["วันที่", "แบบประเมิน", "ผู้ประเมิน", "Section", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "จุดที่ดี", "ควรปรับ", "หมายเหตุ", ...SUM_HEAD, ...TIME_HEAD];
     // a leading = + - @ would be run as a formula by a spreadsheet
     const q = (s) => { const t = String(s ?? ""); return `"${(/^[=+@]|^-./.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
     const pt = (r, k) => r.rubric && !r.offTopic ? r.rubric[k] ?? "" : "";
     const rows = list.map(r => [r.date, names[modeOf(r)], r.evaluator || "ตนเอง", r.sec, r.no, r.sid, r.name, r.topic || r.label, r.seconds || r.time, pt(r, "fluency"), pt(r, "accuracy"), pt(r, "pronunciation"), pt(r, "content"), r.score, r.offTopic ? "ใช่" : "",
-      tickNames(r, true), tickNames(r, false), r.good, r.improve, r.note, ...sumCells(r)]);
+      tickNames(r, true), tickNames(r, false), r.good, r.improve, r.note, ...sumCells(r), ...timeCells(r)]);
     const csv = "\uFEFF" + [header, ...rows].map(r => r.map(q).join(",")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
@@ -7654,7 +7722,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   // ===== EXAM ROOM (teacher, on a computer): name lists, a folder on this computer, and clips finished in the background =====
   const ROOM_KEY = "unit2_speaking_rooms_v1", SYS_FILE = "ข้อมูลระบบ_ห้ามลบ.json", RAW_DIR = "1_ต้นฉบับ", DONE_DIR = "2_อนุมัติแล้ว", OLD_DONE_DIR = "2_พร้อม_captions";
-  const doneDir = (c) => c.done || OLD_DONE_DIR;
+  const doneDir = (c) => c.dir || c.done || OLD_DONE_DIR;
   const room = { lists: {}, absent: {}, section: "" };
   try { Object.assign(room, JSON.parse(localStorage.getItem(ROOM_KEY) || "{}")); } catch (e) {}
   const saveRoom = () => { try { localStorage.setItem(ROOM_KEY, JSON.stringify(room)); return true; } catch (e) { return false; } };
@@ -7748,6 +7816,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     catchUpReports();
     runQueue();
     retryTimes();
+    auditFiles().catch(e => console.error(e));
   }
   async function chooseFolder() {
     if (!canUseFolder) { openSheet("เลือกโฟลเดอร์ไม่ได้ในเบราว์เซอร์นี้", "<p>การบันทึกลงโฟลเดอร์ใช้ได้กับ Chrome หรือ Edge บนคอมพิวเตอร์ เครื่องนี้ยังให้คะแนน อัดคลิป และดาวน์โหลดเองได้ตามปกติ</p>", [["เข้าใจแล้ว", null, true]]); return; }
@@ -7756,15 +7825,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         if (await disk.root.requestPermission({ mode: "readwrite" }) === "granted") await useFolder(disk.root, false);
         return;
       }
-      if (evalBusy() || queue.now) { showToast("รอให้คลิปที่กำลังทำเสร็จก่อนครับ"); return; }
-      await useFolder(await window.showDirectoryPicker({ id: "unit2exam", mode: "readwrite", startIn: "documents" }), true);
-      showToast("เลือกโฟลเดอร์แล้ว ระบบจะบันทึกให้เอง");
-    } catch (e) { if (e.name !== "AbortError") { console.error(e); openSheet("ใช้โฟลเดอร์นี้ไม่ได้", "<p>ลองสร้างโฟลเดอร์ใหม่ใน Documents เช่น “สอบพูด Unit2” แล้วเลือกโฟลเดอร์นั้น โฟลเดอร์ระบบของ Windows ใช้ไม่ได้</p>", [["เลือกใหม่", chooseFolder, true], ["ปิด"]]); } }
+      await pickFolder();
+    } catch (e) { console.error(e); showToast("เปิดโฟลเดอร์ไม่สำเร็จ ลองอีกครั้ง"); }
     paintRoom();
   }
   async function wakeRoom() {
     try {
-      (await dbDo("clips", "readonly", s => s.getAll())).forEach(c => { if (c.status === "work") c.status = "wait"; clips.set(c.key, c); });
+      (await dbDo("clips", "readonly", s => s.getAll())).forEach(c => { if (c.status === "work") c.status = "wait"; if (c.approved === undefined) c.approved = c.everDone = c.status === "done"; clips.set(c.key, c); });
       const h = await dbDo("kv", "readonly", s => s.get("root"));
       if (h) {
         disk.root = h;
@@ -7789,7 +7856,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const line = (p, r, nth) => {
       const pt = (k) => r && r.rubric && !r.offTopic ? r.rubric[k] ?? "" : "", c = r && clips.get(r.take);
       rows.push([p.no, p.sid, p.name, sec, r ? "สอบแล้ว" : room.absent[p.sid] ? "ขาดสอบ" : "ยังไม่สอบ", r ? nth : "", r && r.topic, r && r.seconds, pt("fluency"), pt("accuracy"), pt("pronunciation"), pt("content"), r && r.score, r && r.offTopic ? "ใช่" : "",
-        r && tickNames(r, true), r && tickNames(r, false), r && r.note, r && r.evaluator, r && r.date, c ? `${c.base}.mp4` : "", c ? VIDEO_WORDS[c.status] : "", ...sumCells(r)]);
+        r && tickNames(r, true), r && tickNames(r, false), r && r.note, r && r.evaluator, r && r.date, c ? `${c.base}.mp4` : "", c ? VIDEO_WORDS[c.status] : "", !r ? "" : isApproved(r) ? "อนุมัติแล้ว" : "รออนุมัติ", ...sumCells(r), ...timeCells(r)]);
     };
     const same = (r, p) => p.sid ? r.sid === p.sid : r.name === p.name;
     roomList(sec).forEach(p => {
@@ -7798,7 +7865,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (!mine.length) line(p, null);
     });
     results.filter(r => !seen.has(r)).forEach(r => line(r, r, 1)); // scored without being on the list
-    const head = ["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "สถานะ", "ครั้งที่", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "หมายเหตุ", "ผู้สอน", "วันที่", "ไฟล์วิดีโอ", "สถานะวิดีโอ", ...SUM_HEAD];
+    const head = ["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "สถานะ", "ครั้งที่", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "หมายเหตุ", "ผู้สอน", "วันที่", "ไฟล์วิดีโอ", "สถานะวิดีโอ", "การอนุมัติ", ...SUM_HEAD, ...TIME_HEAD];
     return "\uFEFF" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
   }
   function saveRoomFiles(sec) {
@@ -7833,12 +7900,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (!usesFolder()) return;
     const ext = fileExt || (type.toLowerCase().includes("mp4") ? (audioOnly ? "m4a" : "mp4") : "webm");
     const base = [cleanName(info.no).padStart(2, "0"), cleanName(info.sid), cleanName(info.name), cleanName(topicTitle())].filter(Boolean).join("_") || `clip_${Date.now()}`;
-    const c = { key: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, folder: roomFolder(info.sec), base, ext, done: DONE_DIR, audioOnly, blob, cues: [], bar: null, title: topicTitle(), timed: "live", status: "hold", note: "" };
+    const c = { key: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, folder: roomFolder(info.sec), base, ext, done: DONE_DIR, approved: false, audioOnly, blob, cues: [], bar: null, title: topicTitle(), timed: "live", status: "hold", note: "" };
     sheet.take = c.key;
     clips.set(c.key, c);
     keeping.set(c.key, keepOriginal(c).then(ok => {
       keeping.delete(c.key);
-      $("roomNote").textContent = ok ? `เก็บต้นฉบับแล้ว ✓ ${c.base}.${c.ext}` : "ยังเขียนลงโฟลเดอร์ไม่ได้ เก็บคลิปไว้ในเบราว์เซอร์ก่อน";
+      $("roomNote").textContent = ok ? `เก็บต้นฉบับแล้ว ✓ ${disk.root.name} › ${c.folder} › ${RAW_DIR} › ${c.base}.${c.ext}` : "ยังเขียนลงโฟลเดอร์ไม่ได้ เก็บคลิปไว้ในเบราว์เซอร์ก่อน";
       paintRoom();
     }));
   }
@@ -7912,7 +7979,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const made = await renderExact(original, { cues: c.cues, bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, alive: () => !queue.redo.has(c.key), onProgress: p => { queue.step = "ฝัง captions"; queue.pct = p; paintQueue(); } });
     if (made.report.gap > 0.5) c.note = [c.note, `ต้นฉบับมีภาพค้าง ${made.report.gap.toFixed(1)} วิ`].filter(Boolean).join(" · ");
     queue.step = "บันทึกไฟล์";
-    await writeFile(`${c.folder}/${doneDir(c)}/${c.base}.mp4`, made.blob);
+    const before = c.dir || (c.everDone ? doneDir(c) : ""), self = room.auto && !c.approved;
+    if (self) { c.approved = true; const all = loadHistory(), rec = all.find(x => x.take === c.key); if (rec) { rec.approved = true; rec.okAt = Date.now(); saveHistoryList(all); wantReport(rec.id); } }
+    const dir = c.approved ? DONE_DIR : WAIT_DIR;
+    await writeFile(`${c.folder}/${dir}/${c.base}.mp4`, made.blob);
+    if (before && before !== dir) await removeFile(`${c.folder}/${before}/${c.base}.mp4`);
+    Object.assign(c, { dir, everDone: true, madeAt: Date.now() });
+    lost.delete(c.key);
   }
   function heardLater(key, text) {
     const list = loadHistory(), r = list.find(x => x.take === key);
@@ -8007,7 +8080,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   async function reopen(r) {
     if (!leaveSheet()) return;
     const job = JOBS.find(j => j.title === r.topic);
-    writeForm(blankForm({ no: r.no, sid: r.sid, name: r.name, sec: r.sec, topic: job ? String(job.id) : r.topic, rubric: { ...r.rubric }, offTopic: r.offTopic, ticks: r.ticks || [], note: r.note || "", good: r.good || "", improve: r.improve || "", savedId: r.id, spoke: r.seconds || 0, take: r.take || null, heard: r.heard || "", heard0: r.heard0 || "", source: sourceOf(r), script: r.script || "", pauses: r.pauses === undefined ? null : r.pauses, alts: r.alts || [], kept: r.kept || [] }));
+    writeForm(blankForm({ no: r.no, sid: r.sid, name: r.name, sec: r.sec, topic: job ? String(job.id) : r.topic, rubric: { ...r.rubric }, offTopic: r.offTopic, ticks: r.ticks || [], note: r.note || "", good: r.good || "", improve: r.improve || "", savedId: r.id, spoke: r.seconds || 0, take: r.take || null, heard: r.heard || "", heard0: r.heard0 || "", from: r.from, to: r.to, up: r.up, source: sourceOf(r), script: r.script || "", pauses: r.pauses === undefined ? null : r.pauses, alts: r.alts || [], kept: r.kept || [] }));
     evaluators.teacher = r.evaluator; $("evaluatorInput").value = r.evaluator;
     sheet.savedAs = sheetText();
     $("foldRubric").open = true;
@@ -8037,17 +8110,6 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     paintInfo(); showCues();
     uploadStatus("เปิดจากโฟลเดอร์แล้ว แก้ captions ได้ แล้วกด “บันทึกลงเครื่อง” ด้านใบคะแนน ระบบจะทำวิดีโอใหม่ให้เอง");
   }
-  async function watch(r) {
-    const c = clips.get(r.take);
-    if (!c) return;
-    let file, done = c.status === "done";
-    try { file = done ? await readFile(`${c.folder}/${doneDir(c)}/${c.base}.mp4`) : c.blob || await readFile(`${c.folder}/${RAW_DIR}/${c.base}.${c.ext}`); }
-    catch (e) { showToast("ไม่พบไฟล์นี้ในโฟลเดอร์"); return; }
-    const url = URL.createObjectURL(file);
-    const close = () => { const v = $("sheetBody").querySelector("video"); if (v) v.pause(); URL.revokeObjectURL(url); };
-    openSheet(`${r.no ? `${r.no}. ` : ""}${r.name}`, `<p>${done ? "วิดีโอพร้อม captions" : "ต้นฉบับ (ยังไม่มี captions)"} · ${esc(r.topic)} · ${esc(r.score)}/10</p><video controls playsinline autoplay style="width:100%;max-height:56vh;background:#0F172A;border-radius:12px;"></video>${c.note ? `<p class="sheet-note" style="margin-top:9px;">${esc(c.note)}</p>` : ""}`, [["ปิด", close, true]], close);
-    $("sheetBody").querySelector("video").src = url;
-  }
   function moveResult(r) {
     const others = roomList(r.sec).filter(p => p.sid !== r.sid || p.name !== r.name);
     openSheet("ย้ายผลไปให้คนที่ถูกต้อง", `<p>คะแนนและคลิปนี้อยู่ที่ <strong>${esc(r.no)}. ${esc(r.name)}</strong> จริง ๆ แล้วเป็นของใคร</p><select id="moveWho" class="voice-select" style="width:100%;max-width:none;padding:10px;">${others.map((p, i) => `<option value="${i}">${esc(p.no)}. ${esc(p.name)}</option>`).join("")}</select><p class="sheet-note" style="margin-top:10px;">ชื่อไฟล์และชื่อบนวิดีโอจะเปลี่ยนตามให้</p>`,
@@ -8061,7 +8123,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (sheet.savedId === id && !leaveSheet()) return;
     if (c && queue.now === c.key) queue.redo.add(c.key);
     const was = c && { base: c.base, bar: c.bar };
-    Object.assign(r, { no: p.no, sid: p.sid, name: p.name });
+    Object.assign(r, { no: p.no, sid: p.sid, name: p.name, approved: false, okAt: 0 }); // another person: to be approved again
+    if (c) c.approved = false;
+    if (watching.id === id) stopWatching(false);
     saveHistoryList(list);
     wantReport(r.id);
     if (sheet.savedId === id) writeForm(blankForm({ sec: room.section }));
@@ -8289,6 +8353,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   // --- drawing ---
   function paintQueue() {
+    paintWatch();
     const el = queue.now && $("roomTable").querySelector(`[data-clip="${queue.now}"]`);
     if (el) el.textContent = `⚙️ ${queue.step} ${queue.pct ? `${Math.round(queue.pct * 100)}%` : ""}`;
   }
@@ -8310,34 +8375,40 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   function paintRoom() {
     if (!$("roomTable")) return;
     paintSafe();
+    paintWatch();
     const names = roomNames(), sec = room.section;
     $("roomSelect").innerHTML = names.length ? names.map(s => `<option value="${esc(s)}">Section ${esc(s)} (${roomList(s).length} คน)</option>`).join("") : `<option value="">ยังไม่มีรายชื่อ</option>`;
     $("roomSelect").value = sec;
     $("roomSelect").disabled = !names.length;
     $("btnRoomEdit").style.display = names.length ? "" : "none";
-    $("btnRoomFolder").textContent = disk.state === "ok" ? `📁 ${disk.root.name || "โฟลเดอร์สอบ"}` : disk.state === "ask" ? "🔓 อนุญาตโฟลเดอร์อีกครั้ง" : "📁 เลือกโฟลเดอร์";
+    $("btnRoomFolder").textContent = disk.state === "ok" ? "📂 ดูไฟล์ในโฟลเดอร์" : disk.state === "ask" ? "🔓 อนุญาตโฟลเดอร์อีกครั้ง" : "📁 เลือกโฟลเดอร์";
     $("btnRoomFolder").classList.toggle("btn-primary", disk.state !== "ok");
-    const redo = [...clips.values()].filter(c => c.status === "fail" || (c.status === "done" && c.timed === "estimate")).length;
-    $("btnRoomRedo").style.display = redo && !queue.now ? "" : "none";
-    $("btnRoomRedo").textContent = `🔁 ทำ captions ใหม่ ${redo} คลิป`;
+    $("roomWhere").innerHTML = disk.state === "ok" ? `📁 ไฟล์ลงที่ <strong>${esc(disk.root.name)}</strong> › <strong>${esc(roomFolder(sec || info.sec.trim()))}</strong> › ${RAW_DIR} · ${WAIT_DIR} หรือ ${DONE_DIR} · ${REPORT_DIR}` : "";
+    const redo = [...clips.values()].filter(c => !lost.has(c.key) && (c.status === "fail" || c.status === "wait" || c.status === "work" || (c.status === "done" && c.timed === "estimate"))).length;
+    $("btnRoomRedo").textContent = `✨ ทำ captions ที่ค้างทั้งหมด${redo ? ` (${redo})` : ""}`;
     const now = isLive() && info.name.trim();
     $("nowPerson").innerHTML = now ? `<span>กำลังจะสอบ ตรวจชื่อก่อนเริ่ม</span><strong>${esc(info.no ? `${info.no}. ` : "")}${esc(info.name)}</strong><span>${esc([info.sid, info.sec && `Section ${info.sec}`].filter(Boolean).join(" · "))}</span>` : `<span>ยังไม่ได้เลือกผู้พูด</span>`;
     const list = roomList(sec), results = roomResults(sec);
     const latest = (p) => results.filter(r => p.sid ? r.sid === p.sid : r.name === p.name);
     const done = list.filter(p => latest(p).length).length, away = list.filter(p => !latest(p).length && room.absent[p.sid || p.name]).length;
     const made = results.filter(r => clips.get(r.take)), ready = made.filter(r => clips.get(r.take).status === "done").length;
-    $("roomCount").textContent = list.length ? `สอบแล้ว ${done}/${list.length}${away ? ` · ขาด ${away}` : ""}${made.length ? ` · วิดีโอเสร็จ ${ready}/${made.length}` : ""}` : "";
+    const okd = results.filter(isApproved).length, inList = new Set(list.flatMap(p => latest(p))), outside = list.length ? results.filter(r => !inList.has(r)).length : 0;
+    $("roomCount").textContent = list.length || results.length ? `สอบแล้ว ${list.length ? `${done} / ${list.length}` : results.length} คน${outside ? ` + นอกรายชื่อ ${outside} คน` : ""} · อนุมัติแล้ว ${okd}${away ? ` · ขาดสอบ ${away}` : ""}${made.length ? ` · วิดีโอเสร็จ ${ready}/${made.length}` : ""}` : "";
+    $("btnApproveAll").textContent = `✅ อนุมัติทั้งหมด${results.length - okd ? ` (${results.length - okd})` : ""}`;
     const top = $("roomTable").firstElementChild ? $("roomTable").firstElementChild.scrollTop : 0;
     const extra = results.filter(r => !list.some(p => p.sid ? r.sid === p.sid : r.name === p.name));
     const people = list.map(p => [p, latest(p)]).concat(extra.map(r => [r, [r]]));
-    $("roomTable").innerHTML = people.length ? `<div class="overview-table-wrap room-scroll"><table class="data-table"><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>คะแนน</th><th>วิดีโอ</th><th></th></tr></thead><tbody>${people.map(([p, rs]) => {
+    $("roomTable").innerHTML = people.length ? `<div class="overview-table-wrap room-scroll"><table class="data-table"><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>Topic</th><th>เวลาพูด</th><th>วันและเวลาสอบ</th><th>คะแนน</th><th>วิดีโอ</th><th>ทำอะไรได้ / เวลาอนุมัติ</th></tr></thead><tbody>${people.map(([p, rs]) => {
       const r = rs[rs.length - 1], c = r && clips.get(r.take), here = samePerson(p), missing = !r && room.absent[p.sid || p.name];
-      const video = here && recordingNow() ? "🔴 กำลังสอบ" : !c ? (r ? "ไม่ได้อัด" : "–") : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}%` : c.status === "wait" ? "⚪ รอคิว" : c.status === "done" ? `🟢 เสร็จแล้ว${c.note ? " *" : ""}` : c.status === "fail" ? "🔴 ไม่สำเร็จ" : "⚪ รอคะแนน";
+      const video = here && recordingNow() ? "🔴 กำลังสอบ" : !c ? (r ? "ไม่ได้อัด" : "–") : lost.has(c.key) ? "🔴 ไม่พบไฟล์ในโฟลเดอร์นี้" : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}%` : c.status === "wait" ? "⚪ รอคิว" : c.status === "done" ? `${c.approved ? "🟢 บันทึกแล้ว" : "🟡 รออนุมัติ"}${c.note ? " *" : ""}` : c.status === "fail" ? "🔴 ไม่สำเร็จ" : "⚪ รอคะแนน";
       const key = esc(p.sid || p.name), id = r ? esc(r.id) : "";
-      return `<tr class="${here ? "is-now" : ""}"><td>${esc(p.no)}</td><td>${esc(p.name)}<br><span class="hist-sub">${esc(p.sid)}</span></td>
+      return `<tr class="${here || (r && r.id === watching.id) ? "is-now" : ""}"><td>${esc(p.no)}</td><td>${esc(p.name)}<br><span class="hist-sub">${esc(p.sid)}</span></td>
+        <td>${r ? topicNo(r) ? `<strong>${topicNo(r)}</strong><br><span class="hist-sub">${esc(r.topic)}</span>` : esc(r.topic) : ""}</td><td>${r && r.seconds ? formatTime(r.seconds) : ""}</td>
+        <td class="when">${!r ? "" : r.from ? `${dayText(r.from)}<br>${clockText(r.from)}-${clockText(r.to)}` : r.up ? `${stampText(r.up)}<br><span class="hist-sub">อัปโหลดคลิป</span>` : `–<br><span class="hist-sub">บันทึกผล ${esc(r.date)}</span>`}</td>
         <td>${r ? `<strong>${esc(r.score)}</strong>${rs.length > 1 ? `<br><span class="hist-sub">ครั้งที่ ${rs.length}</span>` : ""}` : missing ? "ขาดสอบ" : "–"}</td>
         <td><span data-clip="${c ? c.key : ""}" title="${esc(c && c.note || "")}">${video}</span></td>
-        <td class="room-act">${r ? `${c ? `<button type="button" class="btn btn-sm" data-act="watch" data-id="${id}">▶ ดู</button>` : ""}<button type="button" class="btn btn-sm" data-act="report" data-id="${id}">📄 ผล</button><button type="button" class="btn btn-sm" data-act="edit" data-id="${id}">แก้</button><button type="button" class="btn btn-sm" data-act="again" data-who="${key}">สอบซ้ำ</button>${list.length ? `<button type="button" class="btn btn-sm" data-act="move" data-id="${id}">ย้าย</button>` : ""}`
+        <td class="room-act">${r ? `<button type="button" class="btn btn-sm" data-act="report" data-id="${id}">📄 รายงาน</button>${c ? `<button type="button" class="btn btn-sm" data-act="watch" data-id="${id}">▶ ดู</button>` : ""}<button type="button" class="btn btn-sm ${isApproved(r) ? "is-ok" : "btn-primary"}" data-act="${isApproved(r) ? "unapprove" : "approve"}" data-id="${id}">${isApproved(r) ? "✓ อนุมัติแล้ว" : "✓ อนุมัติ"}</button>
+          ${isApproved(r) ? `<div class="ok-at">${esc(okText(r))}</div>` : ""}<div class="room-more">${c ? `${c.status === "done" ? `<button type="button" data-act="getvideo" data-id="${id}">⬇ วิดีโอ</button>` : ""}<button type="button" data-act="getraw" data-id="${id}">⬇ ต้นฉบับ</button>` : ""}<button type="button" data-act="edit" data-id="${id}">แก้คะแนน/captions</button><button type="button" data-act="again" data-who="${key}">สอบซ้ำ</button>${list.length ? `<button type="button" data-act="move" data-id="${id}">ย้ายไปให้คนอื่น</button>` : ""}</div>`
         : missing ? `<button type="button" class="btn btn-sm" data-act="back" data-who="${key}">มาแล้ว</button>`
         : `<button type="button" class="btn btn-sm ${here ? "" : "btn-primary"}" data-act="call" data-who="${key}">${here ? "คนนี้" : "สอบ"}</button><button type="button" class="btn btn-sm" data-act="absent" data-who="${key}">ขาด</button>`}</td></tr>`;
     }).join("")}</tbody></table></div>` : `<div class="live-empty">กด “ใส่รายชื่อ” เพื่ออัปโหลดรายชื่อทุก section ครั้งเดียว หรือพิมพ์ชื่อเองในขั้นที่ 1 ก็ได้</div>`;
@@ -8353,6 +8424,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (act === "absent") markAbsent(p, true);
     if (act === "back") markAbsent(p, false);
     if (act === "watch" && r) watch(r);
+    if (act === "getvideo" && r) downloadClip(r, false);
+    if (act === "getraw" && r) downloadClip(r, true);
+    if ((act === "approve" || act === "unapprove") && r) { b.disabled = true; approveOne(r, act === "approve"); }
     if (act === "report" && r) showReport(r);
     if (act === "edit" && r) reopen(r);
     if (act === "move" && r) moveResult(r);
@@ -8360,9 +8434,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   $("roomSelect").addEventListener("change", (e) => chooseSection(e.target.value));
   $("btnRoomLists").addEventListener("click", () => openLists(""));
   $("btnRoomEdit").addEventListener("click", () => openLists(room.section));
-  $("btnRoomFolder").addEventListener("click", chooseFolder);
+  $("btnRoomFolder").addEventListener("click", () => disk.state === "ok" ? showFiles() : chooseFolder());
   $("btnRoomTest").addEventListener("click", testRoom);
-  $("btnRoomRedo").addEventListener("click", () => { clips.forEach(c => { if (c.status === "fail" || (c.status === "done" && c.timed === "estimate")) { c.status = "wait"; c.note = ""; } }); runQueue(); });
   setInterval(() => { if (evalMode === "teacher") paintSafe(); }, 700);
   window.addEventListener("beforeunload", (e) => { if (disk.busy || disk.late.size || [...clips.values()].some(c => c.blob)) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -8485,7 +8558,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("uploadInput").click();
   });
   function uploadStarted(file) { // the clip is on the page, listening to it comes next
+    state.lastTake = { sec: 0, from: 0, up: Date.now() };
     if (!isLive()) return;
+    Object.assign(sheet, { from: 0, to: 0, up: Date.now() });
     const ext = (/\.([a-z0-9]{2,4})$/i.exec(file.name || "") || [])[1];
     sheet.take = null;
     takeFinished(file, file.type || "video/mp4", false, ext ? ext.toLowerCase() : "mp4");
@@ -8503,7 +8578,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   // ===== REPORT SHEETS =====
-  const REPORT_DIR = "3_ผลรายบุคคล", REPORT_V = 4;
+  const REPORT_DIR = "3_ผลรายบุคคล", REPORT_V = 5;
   const sourceName = { app: "บทตัวอย่างในแอป", custom: "บทที่เตรียมมา", free: "ประโยคที่ระบบแนะนำ" };
   const sourceOf = (r) => r.source || (r.how === "บทแอป" ? "app" : r.how === "บทของฉัน" ? "custom" : "free");
 
@@ -8543,8 +8618,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     pages.push(`${head(1)}
       <div class="rep-top"><div><div class="rep-kind">${m.icon} ใบรายงานผลการพูด · ${m.name}</div><h1>${esc(r.name || "ไม่ระบุชื่อ")}</h1>
         <div class="rep-who">${[r.no && `เลขที่ <strong>${esc(r.no)}</strong>`, r.sid && `รหัส <strong>${esc(r.sid)}</strong>`, r.sec && `Section <strong>${esc(r.sec)}</strong>`].filter(Boolean).join(" · ")}</div>
-        <div class="rep-who">หัวข้อ <strong>${job ? job.icon + " " : ""}${esc(r.topic || r.label)}</strong> · ${esc(r.date)}${r.nth > 1 ? ` · ครั้งที่ ${r.nth}` : ""}</div>
-        <div class="rep-who">ผู้ประเมิน <strong>${esc(modeOf(r) === "self" ? "ตนเอง" : r.evaluator || "-")}</strong></div></div>
+        <div class="rep-who">หัวข้อ <strong>${job ? job.icon + " " : ""}${esc(r.topic || r.label)}</strong>${r.from ? "" : ` · บันทึกผล ${esc(r.date)}`}${r.nth > 1 ? ` · ครั้งที่ ${r.nth}` : ""}</div>
+        <div class="rep-who">ผู้ประเมิน <strong>${esc(modeOf(r) === "self" ? "ตนเอง" : r.evaluator || "-")}</strong></div>
+        ${r.exam || r.okd ? `<div class="rep-who">${[r.exam && `${r.from ? "วันและเวลาสอบ " : ""}<strong>${esc(r.exam)}</strong>${r.seconds ? ` (${formatTime(r.seconds)})` : ""}`, r.okd && `เวลาอนุมัติ <strong>${esc(r.okd)}</strong>`].filter(Boolean).join(" · ")}</div>` : ""}</div>
         <div class="rep-total"><span>${r.score === "" ? "–" : esc(r.score)}</span><small>${r.score === "" ? "ยังไม่ให้คะแนน" : "จาก 10"}</small></div></div>
       ${off ? `<div class="rep-note warn"><strong>นอกเรื่องแต่พยายามพูด</strong> ได้ 1 จาก 10 คะแนนตามเกณฑ์</div>` : ""}
       <h2>คะแนน 4 หัวข้อ</h2>
@@ -8590,7 +8666,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
 
   const reportCache = new Map();
   const hash = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36) + t.length; };
-  const reportSig = (r) => hash(JSON.stringify([REPORT_V, r.mode, r.no, r.sid, r.name, r.sec, r.evaluator, r.topic, r.date, r.seconds, r.rubric, r.offTopic, r.score, r.ticks, r.good, r.improve, r.note, r.heard, r.heard0, r.source, r.how, r.script, r.pauses, r.alts, r.kept, r.take, r.nth]));
+  const reportSig = (r) => hash(JSON.stringify([REPORT_V, r.mode, r.no, r.sid, r.name, r.sec, r.evaluator, r.topic, r.date, r.seconds, r.rubric, r.offTopic, r.score, r.ticks, r.good, r.improve, r.note, r.heard, r.heard0, r.source, r.how, r.script, r.pauses, r.alts, r.kept, r.take, r.nth, r.from, r.to, r.up, r.exam, r.okd]));
   let maker = null;
   function reportMaker() { // a second, invisible copy of this page that only does reports
     if (maker) return maker;
@@ -8611,7 +8687,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
   const personKey = (r) => `${modeOf(r)}|${r.sec || ""}|${r.sid || r.name || r.id}`;
   function nthOf(r, list) { return r.id ? list.filter(x => personKey(x) === personKey(r)).findIndex(x => x.id === r.id) + 1 : 1; }
   async function buildReport(rec, list) {
-    const r = { ...rec, nth: nthOf(rec, list || loadHistory()) || 1 }, sig = reportSig(r), key = rec.id && `rep:${rec.id}`;
+    const r = { ...rec, nth: nthOf(rec, list || loadHistory()) || 1, exam: examText(rec), okd: modeOf(rec) === "teacher" ? okText(rec) || "ยังไม่อนุมัติ" : "" }, sig = reportSig(r), key = rec.id && `rep:${rec.id}`;
     let hit = key && reportCache.get(key);
     if (!hit && key) try { hit = await dbDo("kv", "readonly", s => s.get(key)); } catch (e) {}
     if (hit && hit.sig === sig) { reportCache.set(key, hit); return hit; }
@@ -8630,7 +8706,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
       const id = `p${bodies.length + 1}`, nth = nthOf(r, all);
       bodies.push(`<article class="rep" id="${id}">${made.body}</article>`);
       const pt = (k) => r.offTopic ? "" : r.rubric ? r.rubric[k] ?? "–" : "–";
-      lines.push(`<tr><td>${esc(r.no || "")}</td><td><a href="#${id}">${esc(r.name || r.label)}</a>${nth > 1 ? ` (ครั้งที่ ${nth})` : ""}</td><td>${esc(r.sid || "")}</td><td>${esc(r.topic || r.label)}</td><td>${pt("fluency")}</td><td>${pt("accuracy")}</td><td>${pt("pronunciation")}</td><td>${pt("content")}</td><td><strong>${r.score === "" ? "–" : esc(r.score)}</strong></td></tr>`);
+      lines.push(`<tr><td>${esc(r.no || "")}</td><td><a href="#${id}">${esc(r.name || r.label)}</a>${nth > 1 ? ` (ครั้งที่ ${nth})` : ""}</td><td>${esc(r.sid || "")}</td><td>${esc(r.topic || r.label)}</td><td>${pt("fluency")}</td><td>${pt("accuracy")}</td><td>${pt("pronunciation")}</td><td>${pt("content")}</td><td><strong>${r.score === "" ? "–" : esc(r.score)}</strong></td><td class="rep-when">${r.from ? `${dayText(r.from)}<br>${clockText(r.from)}-${clockText(r.to)}` : r.up ? `อัปโหลด<br>${stampText(r.up)}` : "–"}</td><td class="rep-when">${modeOf(r) !== "teacher" ? "–" : isApproved(r) ? r.okAt ? `${dayText(r.okAt)}<br>${clockText(r.okAt)}` : "อนุมัติแล้ว" : "ยังไม่อนุมัติ"}</td></tr>`);
       if (step) step(++done, records.length);
       await new Promise(breathe);
     };
@@ -8638,12 +8714,12 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
     for (const p of people || []) {
       const mine = records.filter(r => p.sid ? r.sid === p.sid : r.name === p.name);
       for (const r of mine) { left.delete(r); await add(r); }
-      if (!mine.length) lines.push(`<tr class="none"><td>${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.sid)}</td><td colspan="6">${room.absent[p.sid || p.name] ? "ขาดสอบ" : "ยังไม่สอบ"}</td></tr>`);
+      if (!mine.length) lines.push(`<tr class="none"><td>${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.sid)}</td><td colspan="8">${room.absent[p.sid || p.name] ? "ขาดสอบ" : "ยังไม่สอบ"}</td></tr>`);
     }
     for (const r of [...left]) await add(r);
     const scores = records.map(r => Number(r.score)).filter((x, i) => records[i].score !== "");
     const index = `<section class="rep-page rep-index"><div class="rep-kind">Unit 2 Speaking Quiz · ENGLISH 2 (LI101002)</div><h1>${esc(title)}</h1><div class="rep-who">${records.length} รายงาน${scores.length ? ` · คะแนนเฉลี่ย ${short(scores.reduce((a, b) => a + b, 0) / scores.length)} · สูงสุด ${Math.max(...scores)} · ต่ำสุด ${Math.min(...scores)}` : ""} · ออกเมื่อ ${esc(new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }))}</div>
-      <table class="rep-table"><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>รหัส</th><th>หัวข้อ</th><th>F</th><th>A</th><th>P</th><th>C</th><th>รวม</th></tr></thead><tbody>${lines.join("")}</tbody></table><div class="rep-foot">F ความคล่อง (3) · A ความถูกต้อง (3) · P การออกเสียง (2) · C เนื้อหา (2)</div></section>`;
+      <table class="rep-table"><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>รหัส</th><th>หัวข้อ</th><th>F</th><th>A</th><th>P</th><th>C</th><th>รวม</th><th>วันและเวลาสอบ</th><th>เวลาอนุมัติ</th></tr></thead><tbody>${lines.join("")}</tbody></table><div class="rep-foot">F ความคล่อง (3) · A ความถูกต้อง (3) · P การออกเสียง (2) · C เนื้อหา (2)</div></section>`;
     return reportDoc(title, bodies, index);
   }
 
@@ -8673,10 +8749,10 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
           if (rec.report && rec.report !== path) removeFile(rec.report);
           rec.report = path;
           const title = `ผลการพูด Unit 2 · ${[rec.no, rec.name].filter(Boolean).join(". ")}`;
+          saveHistoryList(fresh);
           await writeTable(path, () => reportDoc(title, [`<article class="rep">${made.body}</article>`]));
           rooms.add(rec.sec);
-        }
-        saveHistoryList(fresh);
+        } else saveHistoryList(fresh);
         await new Promise(breathe);
       }
       for (const sec of rooms) if (disk.state === "ok") {
@@ -8748,6 +8824,397 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
     showMany(list, `รายงานรวม${histFilter === "all" ? "ทุกแบบประเมิน" : EVAL[histFilter].name}`, null, `Unit2_รายงานรวม_${today()}`);
   });
   $("btnRoomReport").addEventListener("click", () => showMany(roomResults(room.section), `รายงานทั้งห้อง Section ${room.section}`, roomList(room.section), `รายงานทั้งห้อง_Sec${cleanName(room.section)}`));
+
+  // ===== WHERE THE FILES ARE, APPROVAL, DOWNLOADS =====
+  const WAIT_DIR = "2_รออนุมัติ";
+  const isApproved = (r) => { const c = clips.get(r.take); return c ? Boolean(c.approved) : Boolean(r.approved); };
+  const lost = new Set(); // clips whose files are not in the folder that is chosen now
+  const sizeText = (n) => n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+  function saveAs(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+
+  // An approved video lies in 2_อนุมัติแล้ว, one that is still to be looked at in 2_รออนุมัติ. It is on the disk either way
+  const misplaced = (c) => c.status === "done" && queue.now !== c.key && !c.blob && !lost.has(c.key) && (c.approved ? doneDir(c) === WAIT_DIR : doneDir(c) !== WAIT_DIR);
+  const placing = new Set();
+  async function putInPlace(c) {
+    if (disk.state !== "ok" || placing.has(c.key) || !misplaced(c)) return true;
+    placing.add(c.key);
+    try {
+      const was = doneDir(c), dir = c.approved ? DONE_DIR : WAIT_DIR, from = `${c.folder}/${was}/${c.base}.mp4`;
+      const file = await readFile(from);
+      await writeFile(`${c.folder}/${dir}/${c.base}.mp4`, new Blob([await file.arrayBuffer()], { type: "video/mp4" }));
+      c.dir = dir;
+      await keepClip(c);
+      await removeFile(from);
+      try { await (await dirAt(c.folder, false)).removeEntry(WAIT_DIR); } catch (e) {} // goes away once it is empty
+      return true;
+    } catch (e) { console.warn("move", e.message); return false; }
+    finally { placing.delete(c.key); }
+  }
+  setInterval(() => { if (disk.state === "ok" && !disk.busy) clips.forEach(c => { if (misplaced(c)) putInPlace(c); }); }, 5000); // a player may have held the file
+  // The time belongs to the press of the button. The file follows, at once or as soon as it can
+  async function setApproved(r, on) {
+    const c = clips.get(r.take), list = loadHistory(), rec = list.find(x => x.id === r.id);
+    if (rec) { rec.approved = on; rec.okAt = on ? Date.now() : 0; saveHistoryList(list); }
+    if (!c) return true;
+    c.approved = on;
+    await keepClip(c);
+    return putInPlace(c);
+  }
+  async function approveOne(r, on) {
+    if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
+    if (!on && !confirm(`ยกเลิกการอนุมัติของ ${r.name} ใช่ไหมครับ? ไฟล์ยังอยู่ แค่ย้ายกลับไปที่ ${WAIT_DIR}`)) { paintRoom(); return; }
+    const moved = await setApproved(r, on);
+    showToast(!moved ? "บันทึกแล้ว แต่ยังย้ายไฟล์ไม่ได้ ถ้าเปิดวิดีโอในโปรแกรมอื่นอยู่ให้ปิด ระบบจะย้ายให้เอง" : on ? `อนุมัติ ${r.name} แล้ว` : "ยกเลิกการอนุมัติแล้ว");
+    wantReport(r.id);
+    saveRoomFiles(r.sec);
+    renderCompareAll();
+    paintRoom();
+  }
+  async function approveAll() {
+    if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
+    if (watching.touched) { showToast("captions ที่แก้ด้านล่างยังไม่ได้บันทึก บันทึกก่อนครับ"); return; }
+    const list = roomResults(room.section).filter(r => !isApproved(r));
+    if (!list.length) { showToast("ไม่มีรายการที่รออนุมัติครับ"); return; }
+    const busy = list.filter(r => { const c = clips.get(r.take); return c && c.status !== "done"; }).length;
+    if (!confirm(`อนุมัติ ${list.length} คนใน Section ${room.section} ใช่ไหมครับ?${busy ? ` มี ${busy} คลิปที่ยังทำ captions ไม่เสร็จ พอเสร็จจะลง ${DONE_DIR} ให้เอง` : ""}`)) return;
+    let late = 0;
+    for (const r of list) { if (!await setApproved(r, true)) late++; wantReport(r.id); }
+    saveRoomFiles(room.section);
+    paintRoom();
+    showToast(`อนุมัติครบ ${list.length} คนแล้ว${late ? ` · อีก ${late} ไฟล์กำลังรอย้าย` : ""}`);
+  }
+
+  // --- what is really in the folder, read from the disk each time ---
+  async function walk(dir, path, out) {
+    for await (const [name, h] of dir.entries()) {
+      if (h.kind === "directory") { if (path || /^Unit2_/.test(name)) await walk(h, `${path}${name}/`, out); }
+      else if (path || name === SYS_FILE) try { const f = await h.getFile(); out.push({ path: path + name, size: f.size }); } catch (e) {}
+    }
+    return out;
+  }
+  async function showFiles() {
+    if (disk.state !== "ok") { chooseFolder(); return; }
+    openSheet("กำลังอ่านโฟลเดอร์...", "", []);
+    let all = [];
+    try { all = await walk(disk.root, "", []); }
+    catch (e) { console.error(e); openSheet("อ่านโฟลเดอร์ไม่ได้", `<p>โฟลเดอร์ “${esc(disk.root.name)}” อาจถูกย้าย ลบ หรือเปลี่ยนชื่อ เลือกโฟลเดอร์ใหม่ได้เลย</p>`, [["เลือกโฟลเดอร์ใหม่", pickFolder, true], ["ปิด"]]); return; }
+    const groups = {};
+    all.forEach(f => { const i = f.path.lastIndexOf("/"), d = i < 0 ? "" : f.path.slice(0, i); (groups[d] = groups[d] || []).push(f); });
+    const names = Object.keys(groups).sort((a, b) => a.localeCompare(b, "th", { numeric: true })), mine = `Unit2_Sec${cleanName(room.section) || "ไม่ระบุ"}_`;
+    openSheet(`📁 ${disk.root.name}`, `<p>ตอนนี้มี <strong>${all.length} ไฟล์</strong> (${sizeText(all.reduce((a, f) => a + f.size, 0))}) อยู่ในโฟลเดอร์นี้จริง</p>
+      <p class="sheet-note"><strong>วิธีเปิดดูใน Windows:</strong> กดปุ่ม Windows + E แล้วค้นหา <strong>${esc(disk.root.name)}</strong> เปิดเข้าไปในโฟลเดอร์ที่ขึ้นต้นด้วย Unit2_ · หน้าต่าง “เลือกโฟลเดอร์” ของเบราว์เซอร์แสดงเฉพาะโฟลเดอร์ ไม่แสดงไฟล์ จึงดูเหมือนว่างเปล่า</p>
+      <div class="file-tree">${names.map(d => `<details ${d.startsWith(mine) || !d ? "open" : ""}><summary>${d ? `📂 ${esc(d.replace(/\//g, " › "))}` : `📁 ${esc(disk.root.name)}`} <span class="hist-sub">${groups[d].length} ไฟล์</span></summary>${groups[d].sort((a, b) => a.path.localeCompare(b.path, "th", { numeric: true })).map(f => `<div><span>${esc(f.path.split("/").pop())}</span><span class="hist-sub">${sizeText(f.size)}</span><button type="button" class="btn btn-sm" data-file="${esc(f.path)}">⬇</button></div>`).join("")}</details>`).join("") || "<p>ยังไม่มีไฟล์ จะเริ่มมีหลังอัดคลิปหรือบันทึกคะแนนคนแรก</p>"}</div>`,
+      [["ปิด", null, true], ["เปลี่ยนโฟลเดอร์", pickFolder]]);
+    $("sheetBody").querySelectorAll("[data-file]").forEach(b => b.addEventListener("click", async () => { try { saveAs(await readFile(b.dataset.file), b.dataset.file.split("/").pop()); } catch (e) { showToast("อ่านไฟล์นี้ไม่ได้"); } }));
+  }
+
+  // Holds the list on the page against the disk. What can be made again is made again; the rest is marked
+  async function auditFiles() {
+    if (disk.state !== "ok") return;
+    lost.clear();
+    let again = 0;
+    for (const c of [...clips.values()]) {
+      if (c.blob || keeping.has(c.key) || c.status === "work") continue;
+      const raw = await fileThere(`${c.folder}/${RAW_DIR}/${c.base}.${c.ext}`);
+      const made = c.status === "done" && await fileThere(`${c.folder}/${doneDir(c)}/${c.base}.mp4`);
+      if (c.status === "done" && !made && raw) { c.status = "wait"; again++; await keepClip(c); }
+      else if (!raw && !made) lost.add(c.key);
+    }
+    const list = loadHistory();
+    let changed = false;
+    for (const r of list) if (r.report && !(await fileThere(r.report))) { delete r.report; changed = true; reports.want.add(r.id); }
+    if (changed) { saveHistoryList(list); setTimeout(runReports, 500); }
+    if (again) runQueue();
+    paintRoom();
+  }
+
+  async function copyWork(from, to) { // everything of this app that the new folder does not have yet
+    const have = new Set((await walk(to, "", [])).map(f => f.path)), files = (await walk(from, "", [])).filter(f => !have.has(f.path) && f.path !== SYS_FILE);
+    if (!files.length || !confirm(`โฟลเดอร์เดิม “${from.name}” มีงานอยู่ ${files.length} ไฟล์ (${sizeText(files.reduce((a, f) => a + f.size, 0))}) คัดลอกมาโฟลเดอร์ใหม่ด้วยไหมครับ? ไฟล์ในโฟลเดอร์เดิมไม่ถูกลบ\n\nถ้าไม่คัดลอก ปุ่มดูและแก้คลิปเก่าจะใช้ไม่ได้จนกว่าจะเลือกโฟลเดอร์เดิม`)) return;
+    openSheet("กำลังคัดลอก อย่าเพิ่งปิดหน้านี้", `<p id="copyStep"></p>`, []);
+    let n = 0, bad = 0;
+    for (const f of files) {
+      const p = $("copyStep");
+      if (p) p.textContent = `${++n} จาก ${files.length} · ${f.path.split("/").pop()}`;
+      try {
+        const parts = f.path.split("/"), name = parts.pop();
+        let a = from, b = to;
+        for (const d of parts) { a = await a.getDirectoryHandle(d); b = await b.getDirectoryHandle(d, { create: true }); }
+        const file = await (await a.getFileHandle(name)).getFile(), w = await (await b.getFileHandle(name, { create: true })).createWritable();
+        await w.write(file);
+        await w.close();
+      } catch (e) { console.error(e); bad++; }
+    }
+    closeSheet();
+    if (bad) alert(`คัดลอกไม่สำเร็จ ${bad} ไฟล์ ไฟล์เหล่านั้นยังอยู่ในโฟลเดอร์เดิม “${from.name}”`);
+  }
+  async function pickFolder() {
+    if (!canUseFolder) { chooseFolder(); return; }
+    if (evalBusy() || queue.now || disk.busy) { showToast("รอให้คลิปที่กำลังทำเสร็จก่อนครับ"); return; }
+    try {
+      const next = await window.showDirectoryPicker({ id: "unit2exam", mode: "readwrite", startIn: "documents" });
+      if (/^Unit2_Sec|^[123]_/.test(next.name)) { openSheet("เลือกโฟลเดอร์ชั้นนอกครับ", `<p>“${esc(next.name)}” เป็นโฟลเดอร์ย่อยที่ระบบสร้างไว้ ให้เลือกโฟลเดอร์ที่อยู่ชั้นนอกของโฟลเดอร์นี้</p>`, [["เลือกใหม่", pickFolder, true], ["ยกเลิก"]]); return; }
+      const old = disk.state === "ok" ? disk.root : null;
+      if (old && !(old.isSameEntry && await old.isSameEntry(next))) try { await copyWork(old, next); } catch (e) { console.error(e); }
+      await useFolder(next, true);
+      showToast(`เก็บไฟล์ไว้ที่ “${next.name}” แล้ว`);
+    } catch (e) { if (e.name !== "AbortError") { console.error(e); openSheet("ใช้โฟลเดอร์นี้ไม่ได้", "<p>ลองสร้างโฟลเดอร์ใหม่ใน Documents เช่น “สอบพูด Unit2” แล้วเลือกโฟลเดอร์นั้น โฟลเดอร์ระบบของ Windows ใช้ไม่ได้</p>", [["เลือกใหม่", pickFolder, true], ["ปิด"]]); } }
+    paintRoom();
+  }
+
+  // --- ordinary downloads, whether or not a folder is chosen ---
+  async function downloadClip(r, original) {
+    const c = clips.get(r.take);
+    if (!c) return;
+    if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
+    try {
+      const file = original ? c.blob || await readFile(`${c.folder}/${RAW_DIR}/${c.base}.${c.ext}`) : await readFile(`${c.folder}/${doneDir(c)}/${c.base}.mp4`);
+      saveAs(file, original ? `${c.base}_ต้นฉบับ.${c.ext}` : `${c.base}.mp4`);
+      showToast("กำลังดาวน์โหลด ดูได้ในโฟลเดอร์ “ดาวน์โหลด” ของเครื่อง");
+    } catch (e) { console.error(e); lost.add(c.key); paintRoom(); showToast(`ไม่พบไฟล์นี้ในโฟลเดอร์ “${disk.root ? disk.root.name : "-"}”`); }
+  }
+  function zipFiles(files) { // plain storage, names in UTF-8
+    const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+    const crc = (u) => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = table[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    const enc = new TextEncoder(), parts = [], dirs = [], d = new Date();
+    const time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, date = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate();
+    let at = 0;
+    files.forEach(f => {
+      const name = enc.encode(f.name), data = enc.encode(f.text), sum = crc(data);
+      const head = (central) => {
+        const v = new DataView(new ArrayBuffer(central ? 46 : 30));
+        let p = 0;
+        const u16 = (x) => { v.setUint16(p, x, true); p += 2; }, u32 = (x) => { v.setUint32(p, x, true); p += 4; };
+        u32(central ? 0x02014b50 : 0x04034b50); if (central) u16(20);
+        [20, 0x0800, 0, time, date].forEach(u16); [sum, data.length, data.length].forEach(u32); [name.length, 0].forEach(u16);
+        if (central) { [0, 0, 0].forEach(u16); [0, at].forEach(u32); }
+        return new Uint8Array(v.buffer);
+      };
+      dirs.push(head(true), name);
+      parts.push(head(false), name, data);
+      at += 30 + name.length + data.length;
+    });
+    const size = dirs.reduce((a, x) => a + x.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, at, true);
+    return new Blob([...parts, ...dirs, end.buffer], { type: "application/zip" });
+  }
+  async function downloadReports() {
+    const records = roomResults(room.section), all = loadHistory(), files = [], used = new Set();
+    if (!records.length) { showToast("ยังไม่มีผลให้ทำรายงานครับ"); return; }
+    if (recordingNow() || ear.on) { showToast("รอให้พูดจบก่อนครับ"); return; }
+    openSheet("กำลังทำใบรายงาน", `<p id="repStep"></p>`, []);
+    try {
+      for (const r of records) {
+        const made = await buildReport(r, all), title = `ผลการพูด Unit 2 · ${[r.no, r.name].filter(Boolean).join(". ")}`;
+        let name = reportBase(r, nthOf(r, all)) || "report";
+        while (used.has(name)) name += "_";
+        used.add(name);
+        files.push({ name: `${name}.html`, text: reportDoc(title, [`<article class="rep">${made.body}</article>`]) });
+        const p = $("repStep");
+        if (p) p.textContent = `${files.length} จาก ${records.length}`;
+        await new Promise(breathe);
+      }
+      closeSheet();
+      saveAs(zipFiles(files), `ใบรายงาน_Sec${cleanName(room.section)}_${today()}.zip`);
+      showToast(`ดาวน์โหลดใบรายงาน ${files.length} คนเป็นไฟล์ zip แล้ว`);
+    } catch (e) { console.error(e); closeSheet(); showToast("ทำไฟล์ไม่สำเร็จ ลองอีกครั้ง"); }
+  }
+  async function finishAll() {
+    if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
+    let n = 0;
+    clips.forEach(c => { if (lost.has(c.key)) return; if (c.status === "fail" || (c.status === "done" && c.timed === "estimate")) { c.status = "wait"; c.note = ""; } if (c.status === "wait") n++; });
+    if (disk.state !== "ok") { showToast("เลือกโฟลเดอร์ก่อนครับ"); return; }
+    showToast(n ? `เริ่มทำ captions ${n} คลิป เปิดหน้านี้ค้างไว้ได้เลย` : queue.now ? "กำลังทำอยู่แล้วครับ" : "ไม่มี captions ค้างครับ");
+    runQueue();
+  }
+  $("btnRoomRedo").addEventListener("click", finishAll);
+  $("btnApproveAll").addEventListener("click", approveAll);
+  $("btnRoomCsv").addEventListener("click", () => { if (!roomResults(room.section).length) { showToast("ยังไม่มีคะแนนในห้องนี้ครับ"); return; } saveAs(new Blob([roomCsv(room.section)], { type: "text/csv;charset=utf-8" }), `คะแนน_Sec${cleanName(room.section)}_${today()}.csv`); showToast("ดาวน์โหลดคะแนนแล้ว"); });
+  $("btnRoomZip").addEventListener("click", downloadReports);
+  $("chkAuto").checked = Boolean(room.auto);
+  $("chkAuto").addEventListener("change", (e) => { room.auto = e.target.checked; saveRoom(); });
+
+  // ===== WATCHING ONE RESULT, AT THE FOOT OF THE PAGE =====
+  const watched = () => watching.id && loadHistory().find(r => r.id === watching.id);
+  function stopWatching(ask) {
+    if (!watching.id) return true;
+    if (ask && watching.touched && !confirm("captions ที่แก้ไว้ยังไม่ได้บันทึก ปิดเลยไหมครับ?")) return false;
+    const v = $("watchVideo");
+    v.pause(); v.removeAttribute("src"); v.load();
+    if (watching.url) URL.revokeObjectURL(watching.url);
+    Object.assign(watching, { id: null, key: null, url: "", cues: [], touched: false, made: 0, state: "" });
+    $("watchCard").style.display = "none";
+    renderCompareAll();
+    return true;
+  }
+  // The whole clip is read into memory, so that approving can move the file, on Windows too, while it is on the screen
+  async function readWatched(c) {
+    const done = c.status === "done";
+    const file = done ? await readFile(`${c.folder}/${doneDir(c)}/${c.base}.mp4`) : c.blob || await readFile(`${c.folder}/${RAW_DIR}/${c.base}.${c.ext}`);
+    return { done, blob: new Blob([await file.arrayBuffer()], { type: done ? "video/mp4" : file.type || "video/mp4" }) };
+  }
+  async function watch(r) {
+    const c = clips.get(r.take);
+    if (!c) return;
+    if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ เสียงคลิปจะได้ไม่เข้าไมค์"); return; }
+    if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
+    if (!stopWatching(true)) return;
+    let got;
+    try { got = await readWatched(c); }
+    catch (e) { lost.add(c.key); paintRoom(); openSheet("ไม่พบไฟล์นี้", `<p>โฟลเดอร์ที่เลือกอยู่คือ <strong>${esc(disk.root ? disk.root.name : "-")}</strong> แต่ไม่มีไฟล์ <strong>${esc(c.base)}</strong> มักเกิดจากเปลี่ยนโฟลเดอร์ หรือไฟล์ถูกย้ายหรือลบ</p><p>ถ้าจำได้ว่าเคยเลือกโฟลเดอร์ไหน ให้เลือกโฟลเดอร์นั้นอีกครั้ง</p>`, [["เลือกโฟลเดอร์เดิม", pickFolder, true], ["ปิด"]]); return; }
+    Object.assign(watching, { id: r.id, key: c.key, cues: c.cues.map(x => ({ ...x })), touched: false, made: got.done ? c.madeAt || 1 : 0, state: "" });
+    $("watchCard").style.display = "";
+    showWatched(got, 0);
+    paintWatchCues();
+    paintWatch();
+    renderCompareAll();
+    $("watchCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("watchVideo").play().catch(() => {});
+  }
+  function showWatched(got, at) {
+    if (watching.url) URL.revokeObjectURL(watching.url);
+    watching.url = URL.createObjectURL(got.blob);
+    const v = $("watchVideo");
+    v.src = watching.url;
+    if (at) v.addEventListener("loadedmetadata", () => { v.currentTime = Math.min(at, v.duration || at); }, { once: true });
+    $("watchKind").textContent = got.done ? "วิดีโอพร้อม captions" : "ต้นฉบับ (captions ยังทำไม่เสร็จ)";
+  }
+  function paintWatchCues() {
+    $("watchCues").innerHTML = watching.cues.length ? watching.cues.map((c, i) => `<div class="cue-row" data-row="${i}"><button type="button" class="speed-pill" data-at="${i}" title="เล่นจากตรงนี้">▶ ${formatTime(Math.floor(c.start))}</button><textarea class="en" rows="2" data-text="${i}" aria-label="คำบรรยายช่วง ${formatTime(Math.floor(c.start))}">${esc(c.text)}</textarea></div>`).join("") : `<div class="live-empty">ยังไม่มี captions จะขึ้นที่นี่เองเมื่อทำเสร็จ</div>`;
+  }
+  // Keeps the panel in step with the queue. Never touches text that is being corrected
+  let watchLoading = false;
+  async function paintWatch() {
+    if (!watching.id) return;
+    const r = watched(), c = clips.get(watching.key);
+    if (!r || !c) { stopWatching(false); return; }
+    const ok = isApproved(r);
+    const state = c.status === "work" ? `⚙️ กำลังทำคลิปใหม่ · ${queue.step} ${queue.pct ? `${Math.round(queue.pct * 100)}%` : ""}` : c.status === "wait" ? "⚪ รอคิวทำ captions" : c.status === "fail" ? `🔴 ${c.note || "ทำไม่สำเร็จ"}` : ok ? `🟢 บันทึกแล้ว · อนุมัติเมื่อ ${okText(r)}` : "🟡 คลิปพร้อมแล้ว รออนุมัติ";
+    const all = JSON.stringify([state, r.no, r.name, r.score, r.seconds, examText(r), ok, watching.touched]);
+    if (watching.state !== all) {
+      watching.state = all;
+      $("watchTitle").textContent = `${r.no ? `${r.no}. ` : ""}${r.name}`;
+      $("watchMeta").textContent = [`${topicNo(r) ? `${topicNo(r)}. ` : ""}${r.topic}`, r.seconds && `เวลาพูด ${formatTime(r.seconds)}`, examText(r) && (r.from ? `สอบ ${examText(r)}` : examText(r)), `คะแนน ${r.score}/10`].filter(Boolean).join(" · ");
+      $("watchState").textContent = state;
+      $("watchState").dataset.tone = c.status === "fail" ? "stop" : c.status !== "done" || !ok ? "warn" : "ok";
+      $("btnWatchSave").classList.toggle("btn-primary", watching.touched);
+      $("btnWatchOk").textContent = ok ? "✓ อนุมัติแล้ว" : "✅ อนุมัติ";
+      $("btnWatchOk").classList.toggle("is-ok", ok);
+      $("btnWatchOk").classList.toggle("btn-primary", !ok && !watching.touched);
+    }
+    if (c.status === "done" && (c.madeAt || 1) !== watching.made && !watchLoading) { // a newer clip is ready
+      watchLoading = true;
+      const id = watching.id, v = $("watchVideo");
+      try {
+        const got = await readWatched(c);
+        if (watching.id === id && got.done) {
+          watching.made = c.madeAt || 1;
+          showWatched(got, v.currentTime);
+          if (!watching.touched) { watching.cues = c.cues.map(x => ({ ...x })); paintWatchCues(); }
+        }
+      } catch (e) { console.warn(e); }
+      watchLoading = false;
+    }
+  }
+  $("watchCues").addEventListener("input", (e) => {
+    const i = e.target.dataset.text;
+    if (i === undefined) return;
+    watching.cues[i].text = e.target.value.replace(/\s+/g, " ").trim();
+    watching.touched = true;
+    paintWatch();
+  });
+  $("watchCues").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-at]");
+    if (!b) return;
+    if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ"); return; }
+    const v = $("watchVideo");
+    v.currentTime = watching.cues[b.dataset.at].start + 0.01;
+    v.play().catch(() => {});
+  });
+  $("watchVideo").addEventListener("timeupdate", () => {
+    const t = $("watchVideo").currentTime, now = watching.cues.findIndex(c => t >= c.start && t < c.end), box = $("watchCues");
+    [...box.children].forEach((el, i) => {
+      if (el.classList.contains("is-now") === (i === now)) return;
+      el.classList.toggle("is-now", i === now);
+      if (i === now && !box.contains(document.activeElement)) box.scrollTop = el.offsetTop - box.offsetTop - 60; // moves the list only, never the page
+    });
+  });
+  $("btnWatchClose").addEventListener("click", () => { if (stopWatching(true)) $("queueCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $("btnWatchSave").addEventListener("click", async () => {
+    const r = watched(), c = clips.get(watching.key);
+    if (!r || !c) return;
+    if (!watching.touched) { showToast("ยังไม่ได้แก้ captions ครับ แก้ในช่องข้อความก่อนแล้วค่อยกด"); return; }
+    if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
+    if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ"); return; }
+    if (sheet.savedId === r.id && (sheetUnsaved() || (clip && clip.cuesTouched))) { showToast("คนนี้เปิดแก้อยู่ในใบคะแนนด้านบน กดบันทึกตรงนั้นก่อนครับ"); return; }
+    const wasOk = isApproved(r);
+    c.cues = watching.cues.map(x => ({ ...x }));
+    Object.assign(c, { status: "wait", note: "" });
+    queue.redo.add(c.key);
+    const list = loadHistory(), rec = list.find(x => x.id === r.id), text = c.cues.map(x => x.text).filter(Boolean).join(" ");
+    rec.heard0 = rec.heard0 || rec.heard || text;
+    rec.heard = text;
+    saveHistoryList(list);
+    if (sheet.savedId === r.id) { // the same person is open on the sheet above
+      if (uploadUrl && sheet.take === c.key) { uploadCues = c.cues.map(x => ({ ...x })); clip.cuesTouched = false; clip.dirty = false; showCues(); }
+      showTalk({ ...talkNow(), heard: text, heard0: rec.heard0, spoke: sheet.spoke });
+      sheet.savedAs = sheetText();
+    }
+    await setApproved(rec, false);
+    watching.touched = false;
+    wantReport(r.id);
+    saveRoomFiles(r.sec);
+    renderHistory();
+    paintRoom();
+    showToast(wasOk ? "บันทึกแล้ว กำลังทำคลิปใหม่ เสร็จแล้วต้องอนุมัติอีกครั้ง" : "บันทึกแล้ว กำลังทำคลิปใหม่");
+    runQueue();
+  });
+  $("btnWatchOk").addEventListener("click", () => {
+    const r = watched();
+    if (!r) return;
+    if (watching.touched) { showToast("captions ที่แก้ยังไม่ได้บันทึก กด “บันทึก captions แล้วทำคลิปนี้ใหม่” ก่อนครับ"); return; }
+    approveOne(r, !isApproved(r));
+  });
+  window.addEventListener("beforeunload", (e) => { if (watching.touched) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ===== SELF, FRIENDS AND TEACHER SIDE BY SIDE (this device) =====
+  function compareAll() {
+    const groups = new Map();
+    loadHistory().forEach(r => {
+      const who = (r.sid || r.name || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (!who || !r.topic || r.score === "") return;
+      const key = `${who}|${r.topic}`;
+      if (!groups.has(key)) groups.set(key, { no: "", sid: "", sec: "", topic: r.topic, self: null, peer: new Map(), teacher: null });
+      const g = groups.get(key), m = modeOf(r);
+      ["no", "sid", "sec", "name"].forEach(k => { if (r[k] && (m === "teacher" || !g[k])) g[k] = r[k]; });
+      if (m === "peer") g.peer.set((r.evaluator || "").trim().toLowerCase(), r); else g[m] = r; // the latest of each
+    });
+    return [...groups.values()].map(g => ({ ...g, peer: [...g.peer.values()] })).sort((a, b) => String(a.sec).localeCompare(String(b.sec), undefined, { numeric: true }) || String(a.no).localeCompare(String(b.no), undefined, { numeric: true }));
+  }
+  const mean = (rows) => rows.length ? short(rows.reduce((a, r) => a + Number(r.score), 0) / rows.length) : "";
+  function renderCompareAll() {
+    const list = compareAll(), open = watched();
+    const cell = (rows) => !rows.length ? "<td>–</td>" : `<td><strong>${mean(rows)}</strong>${rows.length > 1 ? ` <span class="hist-sub">เฉลี่ย ${rows.length} คน</span>` : ""} ${rows.map(r => `<button type="button" class="btn btn-sm" data-report="${esc(r.id)}">📄 ${rows.length > 1 ? esc(r.evaluator || "รายงาน") : "รายงาน"}</button>`).join(" ")}${rows.length === 1 && rows[0].seconds ? `<br><span class="hist-sub">${formatTime(rows[0].seconds)}</span>` : ""}</td>`;
+    $("threeTable").innerHTML = list.length ? `<div class="overview-table-wrap room-scroll" style="margin:0;"><table class="data-table"><thead><tr><th>ชื่อ</th><th>Topic</th><th>🧑 ตนเอง</th><th>👥 เพื่อน</th><th>👩‍🏫 ผู้สอน</th></tr></thead><tbody>${list.map(g => `<tr class="${open && [g.self, g.teacher, ...g.peer].some(r => r && r.id === open.id) ? "is-now" : ""}"><td>${esc(g.name || g.sid)}${g.sec ? `<br><span class="hist-sub">${esc([g.no && `เลขที่ ${g.no}`, `Sec ${g.sec}`].filter(Boolean).join(" · "))}</span>` : ""}</td><td>${topicNo(g) ? `${topicNo(g)}. ` : ""}${esc(g.topic)}</td>${cell(g.self ? [g.self] : [])}${cell(g.peer)}${cell(g.teacher ? [g.teacher] : [])}</tr>`).join("")}</tbody></table></div>` : `<div class="live-empty">ยังไม่มีคะแนนในเครื่องนี้</div>`;
+  }
+  $("threeTable").addEventListener("click", (e) => { const b = e.target.closest("[data-report]"), r = b && loadHistory().find(x => x.id === b.dataset.report); if (r) showReport(r); });
+  $("btnThreeCsv").addEventListener("click", () => {
+    const list = compareAll();
+    if (!list.length) { showToast("ยังไม่มีข้อมูลให้ส่งออกครับ"); return; }
+    const head = ["Section", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Topic", "คะแนนตนเอง (10)", "คะแนนเพื่อนเฉลี่ย (10)", "จำนวนเพื่อนที่ประเมิน", "คะแนนผู้สอน (10)", "เวลาพูด ผู้สอน (วินาที)", ...TIME_HEAD];
+    const rows = list.map(g => [g.sec, g.no, g.sid, g.name, `${topicNo(g) ? `${topicNo(g)}. ` : ""}${g.topic}`, g.self ? g.self.score : "", mean(g.peer), g.peer.length || "", g.teacher ? g.teacher.score : "", g.teacher ? g.teacher.seconds : "", ...timeCells(g.teacher)]);
+    saveAs(new Blob(["\uFEFF" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `Unit2_เทียบ3แบบ_${today()}.csv`);
+    showToast("ดาวน์โหลดตารางเทียบแล้ว");
+  });
+  renderCompareAll();
 
   // ===== WITHOUT THE INTERNET =====
   // sw.js keeps the page itself, the listening tools and the fonts on this device; the voice model keeps itself.
@@ -8950,6 +9417,8 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
     ["#examSelectedBadge", "นาฬิกาจับเวลา", "เตรียม 30 วินาที แล้วพูดราว 1 นาที", ["กดสุ่มอาชีพ หรือกด “เริ่มเตรียม 30 วิ” เวลาจะเริ่มนับ", "ได้ยินเสียงเตือนแล้วกดเริ่มพูด", "พูดจบกด “หยุด” แล้วดูแถบเวลา"], "กดเริ่มใหม่ได้ตลอด เวลาจะเริ่มนับใหม่"],
     ["#evalHeading", "3 แบบประเมิน", "ใช้เกณฑ์เดียวกันทั้งหมด ต่างกันที่ใครเป็นคนให้คะแนน", ["ประเมินตนเอง: อัดแล้วฟังย้อนหลัง มีผลตรวจอัตโนมัติช่วย", "เพื่อนประเมิน: ฟังเพื่อนพูดสด แล้วเขียนจุดที่ดีและควรปรับ", "ผู้สอนประเมิน: ให้คะแนนสด แล้วกด “คนถัดไป”"], "สลับแบบได้ คะแนนที่กรอกค้างไว้ในแต่ละแบบยังอยู่จนกว่าจะปิดหน้านี้"],
     ["#roomHeading", "ห้องสอบ", "รายชื่อ โฟลเดอร์ และสถานะของทุกคนในห้อง", ["กด “ใส่รายชื่อ” เลือกไฟล์ Excel ได้ครบทุก section ในครั้งเดียว", "กด “เลือกโฟลเดอร์” แล้วเลือกโฟลเดอร์ในคอมที่จะเก็บคลิปและคะแนน", "กด “ทดสอบเครื่อง” ก่อนวันสอบ", "เลือก Section แล้วกด “สอบ” ที่ชื่อ หรือใช้ปุ่ม “คนถัดไป”"], "ให้คะแนนผิดกด “แก้” เรียกผิดคนกด “ย้าย” คนไม่มากด “ขาด” คลิปต้นฉบับไม่ถูกเขียนทับ"],
+    ["#queueHeading", "รายชื่อและคิว captions", "สถานะของทุกคนในห้อง และไฟล์ที่ทำได้", ["🟡 รออนุมัติ แปลว่าวิดีโอทำเสร็จและอยู่ในโฟลเดอร์ 2_รออนุมัติ แล้ว", "กด “▶ ดู” วิดีโอและ captions จะเปิดด้านล่างสุดของหน้า ตรวจแล้วกด “✅ อนุมัติ” ไฟล์จะย้ายไป 2_อนุมัติแล้ว พร้อมบันทึกเวลา", "กด “⬇” เพื่อดาวน์โหลดแบบปกติได้ทุกเมื่อ", "อยากดูว่ามีไฟล์อะไรบ้าง กด “📂 ดูไฟล์ในโฟลเดอร์” ด้านบน"], "อนุมัติผิดกด “✓ อนุมัติแล้ว” อีกครั้งเพื่อยกเลิก ไฟล์ไม่หาย คะแนนแก้ได้เสมอ"],
+    ["#threeHeading", "เทียบผลประเมิน 3 แบบ", "คะแนนของคนเดียวกันและหัวข้อเดียวกัน จากตนเอง เพื่อน และผู้สอน", ["เห็นเฉพาะผลที่บันทึกไว้ในเครื่องนี้", "เพื่อนหลายคน ระบบแสดงคะแนนเฉลี่ย", "กด “📄 รายงาน” เพื่อเปิดใบรายงานของแต่ละแบบ"], "ระบบแค่วางเทียบให้ดู ไม่เปลี่ยนคะแนน"],
     ["#afterHeading", "ผลลัพธ์หลังพูด", "ผลตรวจชุดเดียวกับโหมดประเมินตนเอง", ["ผลขึ้นเองหลังกด “พูดจบ” ไม่กี่วินาที หรือหลังอัปโหลดวิดีโอ", "คำที่ฟังผิด แก้ในช่องข้อความได้ ผลเปลี่ยนตาม", "เลือกบทที่ใช้เทียบได้ 3 แบบ", "กด “ใบรายงานผล” เพื่อดู พิมพ์ หรือบันทึกเป็น PDF"], "ไม่ต้องรอดูตรงนี้ ไปคนถัดไปได้เลย แล้วกลับมากด “📄 ผล” หรือ “แก้” ทีหลัง ระบบไม่เปลี่ยนคะแนนให้เอง"],
     ["#liveHeading", "หัวข้อและเวลา", "สุ่มหัวข้อและจับเวลาในหน้าเดียว", ["กด “สุ่ม 2 หัวข้อ” เวลาเตรียมจะเริ่มนับทันที แล้วแตะเลือก 1", "กด “เริ่มพูด” เมื่อผู้พูดพร้อม", "กด “พูดจบ” ระบบจดเวลาให้"], "กด “พูดใหม่” เพื่อจับเวลาใหม่ได้ คะแนนที่ให้ไว้ไม่หาย ถ้าไม่อยากอัด เลือก “ไม่อัด”"],
     ["#jobStep label", "เลือกอาชีพที่จะพูด", "บอกระบบว่าคุณพูดเรื่องอะไร จะได้วิเคราะห์ตรงเรื่อง", ["แตะช่องแล้วเลือก 1 อาชีพ", "ไม่มีในรายการให้เลือก “อาชีพอื่น” แล้วพิมพ์ชื่อภาษาอังกฤษ"], "เลือกผิดเปลี่ยนได้ แม้จะพูดเสร็จแล้ว"],
