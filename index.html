@@ -1564,6 +1564,29 @@
   @media (max-width: 820px) { .watch-grid { grid-template-columns: minmax(0, 1fr); } .watch-cues { max-height: 46vh; } }
   .rep-when { font-size: 0.78em; white-space: nowrap; line-height: 1.35; }
   .is-teacher #compareModes { display: none !important; }
+  /* Required grammar: pink solid = relative clause, gold dashed = Wh-clause, always with a word beside it */
+  .gx { padding: 2px 3px 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .3s; }
+  .gx-rel { background: #FDF2F6; border-bottom: 3px solid #D4537E; } .gx-wh { background: #FCF6EA; border-bottom: 3px dashed #BA7517; }
+  .gx.is-lit { background: #FEF08A; }
+  .gw { font-weight: 700; border-radius: 4px; padding: 0 3px; } .gw-rel { background: #F9D5E1; color: #72243E; } .gw-wh { background: #FAE0B0; color: #5A3204; text-decoration: underline dashed 1.5px; text-underline-offset: 3px; }
+  .g-tag { font: 700 0.7rem/1.3 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif; border: 0; border-radius: 6px; padding: 3px 7px; color: #fff; white-space: nowrap; vertical-align: 2px; } button.g-tag { cursor: pointer; } .g-tag-rel { background: #993556; } .g-tag-wh { background: #854F0B; }
+  .blank-pill.s-rel, .blank-pill.s-wh { --slot: #993556; border-color: #D4537E; color: #72243E; } .blank-pill.s-wh { border-color: #BA7517; color: #633806; } .blank-pill.s-rel .slot-circle { background: #993556; } .blank-pill.s-wh .slot-circle { background: #854F0B; }
+  .gram-cards { margin-bottom: 16px; } .gram-cards > p { margin: 2px 0 10px; font-size: 0.84rem; color: var(--ink-soft); } .gram-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 10px; align-items: start; }
+  .gram-card { border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface-soft); min-width: 0; } .gram-card summary { cursor: pointer; padding: 11px 13px; list-style: none; line-height: 1.7; } .gram-card summary::-webkit-details-marker { display: none; }
+  .gram-card summary::after { content: "กดดู ▾"; float: right; font-size: 0.78rem; font-weight: 700; color: var(--primary-dark); } .gram-card[open] summary::after { content: "พับ ▴"; } .gram-card summary small { display: block; color: var(--ink-soft); font-size: 0.84rem; } .lesson-box { padding: 0 13px 13px; }
+  .lesson { font-size: 0.88rem; line-height: 1.65; } .lesson h5 { margin: 13px 0 5px; font-size: 0.88rem; } .lesson h5 small { color: var(--ink-muted); font-weight: 500; } .lesson-rule { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; line-height: 2; }
+  .lesson-pick > div { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 0 8px; padding: 4px 0; border-bottom: 1px solid var(--line); } .lesson-pick em { grid-column: 2; color: var(--ink-soft); font-size: 0.82rem; }
+  .lesson-wrong { margin-bottom: 8px; } .lesson-wrong .no { color: #9F1239; } .lesson-wrong .yes { color: #065F46; font-weight: 600; } .lesson-wrong small { color: var(--ink-soft); }
+  .lesson-mine { margin: 0 0 7px; } .lesson-quiz { margin-bottom: 10px; } .lesson-quiz .btn { display: block; width: 100%; text-align: left; white-space: normal; margin-top: 5px; } .lesson-quiz .is-right { background: var(--ok-soft); border-color: var(--ok-border); color: #065F46; } .lesson-quiz .is-wrong { background: #FFF1F2; border-color: #FDA4AF; color: #9F1239; } .lesson-quiz p { margin: 5px 0 0; font-size: 0.82rem; color: var(--ink-soft); } .lesson-tip { margin: 8px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+  .chk-chip.part { background: #FEF9C3; border-color: #EAB308; color: #713F12; } button.chk-chip { cursor: pointer; font-family: inherit; }
+  .gram-block { margin-top: 12px; } .g-item { padding: 5px 0; line-height: 1.7; font-size: 0.86rem; overflow-wrap: anywhere; } .g-item .en { font-weight: 500; } .g-flag { font-size: 0.72rem; font-weight: 700; background: #FEF9C3; color: #713F12; border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+  .g-fix { font-size: 0.83rem; color: var(--ink-soft); border-left: 3px solid #EAB308; padding: 3px 0 3px 9px; margin: 4px 0 4px 2px; line-height: 1.7; } .g-fix .en { color: #065F46; font-weight: 600; }
+  .flow-gram { border: 1px solid var(--line-strong); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; background: #fff; } .g-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 18px; } .g-kinds > .hist-sub { grid-column: 1 / -1; } .g-head { margin-top: 6px; } .g-link { background: none; border: 0; color: var(--primary-dark); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.8rem; padding: 3px 4px; }
+  .gram-rate { border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; background: var(--surface-soft); margin-top: 8px; } .gram-rate .g-row { padding: 9px 0; border-bottom: 1px solid var(--line); } .g-asks { font-size: 0.84rem; margin: 4px 0; } .g-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .g-pick button { font: 600 0.84rem 'IBM Plex Sans Thai', sans-serif; border: 1px solid var(--line-strong); background: #fff; border-radius: 10px; padding: 8px 13px; cursor: pointer; min-height: 40px; } .g-pick .on[data-v=ok] { background: var(--ok-soft); border-color: #10B981; color: #065F46; } .g-pick .on[data-v=bad] { background: #FEF9C3; border-color: #EAB308; color: #713F12; } .g-pick .on[data-v=none] { background: #E2E8F0; border-color: #64748B; color: #1E293B; }
+  #gramNote > div { font-size: 0.83rem; margin-top: 8px; line-height: 1.6; } #gramNote .hot, .rubric-tip.hot { background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 9px; padding: 6px 10px; color: #78350F; font-weight: 600; } .rubric-tip { font-size: 0.8rem; color: var(--ink-soft); margin: 4px 2px 0; line-height: 1.5; }
+  .g-print { font-size: 0.86rem; line-height: 1.8; }
+  .rep-index .rep-table td:nth-child(3), .rep-index .rep-table th { white-space: nowrap; } .rep-gram { padding: 6px 12px 10px; margin-bottom: 4px; }
   /* Results after the talk, report viewer */
   .is-live #srcAppBox, .is-live #srcFreeBox { display: none !important; }
   .after-talk { margin-top: 18px; scroll-margin-top: 92px; }
@@ -1593,7 +1616,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v21</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v22</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -1651,6 +1674,14 @@
 
   <!-- TAB 1: STUDY & CONNECT -->
   <section class="panel active" id="panel-study">
+    <div class="card gram-cards" id="gramCards">
+      <strong id="gramHeading" style="font-size:1rem;">📘 ไวยากรณ์ที่ต้องใช้ในการสอบ</strong>
+      <p>ใช้ให้ได้ทั้ง 2 แบบ โจทย์ไม่ได้กำหนดจำนวนครั้ง กดดูก่อนเริ่มท่องบท</p>
+      <div class="gram-pair">
+        <details class="gram-card" id="gramCard-rel"><summary><span class="g-tag g-tag-rel">Relative clause</span><small>บอกว่าเป็นคนหรือสิ่งของแบบไหน</small><span class="en">people <b class="gw gw-rel">who</b> help sick people</span></summary><div class="lesson-box"></div></details>
+        <details class="gram-card" id="gramCard-wh"><summary><span class="g-tag g-tag-wh">Wh-clause</span><small>เอาคำ Wh- มาไว้กลางประโยค</small><span class="en">I want to explain <b class="gw gw-wh">why</b> this change is happening</span></summary><div class="lesson-box"></div></details>
+      </div>
+    </div>
     <div class="connector-stage" id="connectorStage">
       <svg class="connector-svg" id="connectorSvg" aria-hidden="true"></svg>
 
@@ -1706,6 +1737,7 @@
         <div class="script-tools">
           <button class="btn btn-sm btn-primary" id="btnClozeHideAll">ซ่อนคำทั้งหมด</button>
           <button class="btn btn-sm" id="btnClozeShowAll">เฉลยทั้งหมด</button>
+          <button type="button" class="btn btn-sm" data-lesson-open="rel">📘 ดูไวยากรณ์</button>
           <button class="btn btn-sm" id="btnToggleOverview">ตารางคีย์เวิร์ดทั้ง 15 อาชีพ</button>
         </div>
       </div>
@@ -1773,6 +1805,7 @@
         <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <strong style="font-size:0.93rem;">ตัวช่วยเปิดดูสคริปต์ขณะฝึกในหน้านี้</strong>
+            <button type="button" class="btn btn-sm" id="btnExamGram" data-lesson-open="rel">📘 ดูไวยากรณ์</button>
             <button class="btn btn-sm" id="btnExamPlayTts" disabled>▶ ฟังเสียงตัวอย่าง</button>
           </div>
           <div class="seg-bar" id="examScriptToggle">
@@ -1826,6 +1859,7 @@
             <li><strong>HOW:</strong> เครื่องมือใหม่ + งานเบาที่ทำแทน + งานที่คนทำมากขึ้น + สิ่งที่เทคโนโลยียังทำไม่ได้</li>
             <li><strong>WHY:</strong> เหตุผลที่ต้องใช้เครื่อง + สถานที่ทำงานจริงที่ใช้แล้ว</li>
             <li><strong>ENDING:</strong> สรุปการใช้เทคโนโลยีคู่กับทักษะมนุษย์ + Thank you</li>
+            <li><strong>ไวยากรณ์:</strong> <span class="en">people <b class="gw gw-rel">who</b>… · tools <b class="gw gw-rel">that</b>… · explain <b class="gw gw-wh">why</b>… · learn <b class="gw gw-wh">how to</b>…</span></li>
           </ul>
         </div>
 
@@ -2086,6 +2120,11 @@
             <strong style="font-size:0.86rem;">เช็กคำเชื่อม / องค์ประกอบสำคัญ</strong>
             <div class="check-list" id="connectorChecks"></div>
           </div>
+          <div class="gram-block" id="gramBlock" style="display:none;">
+            <strong style="font-size:0.86rem;">ไวยากรณ์ที่กำหนด</strong>
+            <div class="check-list" id="gramChips"></div>
+            <div id="gramDetail"></div>
+          </div>
 
           <div id="repeatDetails" style="margin-top:10px;font-size:0.8rem;color:var(--ink-soft);"></div>
 
@@ -2128,6 +2167,15 @@
               <label><input type="checkbox" data-qc="el_what"> WHAT</label><label><input type="checkbox" data-qc="el_how"> HOW</label><label><input type="checkbox" data-qc="el_why"> WHY</label><label><input type="checkbox" data-qc="el_end"> ENDING</label><label><input type="checkbox" data-qc="el_example"> มีตัวอย่างเจาะจง</label>
             </div>
           </div>
+        </div>
+        <div class="gram-rate" id="gramRate">
+          <strong id="gramRateHeading" style="font-size:0.9rem;">ไวยากรณ์ที่กำหนด</strong> <button type="button" class="g-link" data-lesson-open="rel">📘 ดูรูปแบบ</button>
+          <div class="hist-sub">เลือกตามที่ได้ยินจริง ใช้ถูกอย่างน้อย 1 ประโยค เลือก “ใช้ถูก” · ระบบไม่เปลี่ยนคะแนนให้</div>
+          <div class="g-row"><span class="g-tag g-tag-rel">Relative clause</span><div class="g-asks" id="grAsk-rel"></div><div id="grSys-rel"></div>
+            <div class="g-pick" role="group" aria-label="Relative clause"><button type="button" data-gr="rel" data-v="ok">✓ ใช้ถูก</button><button type="button" data-gr="rel" data-v="bad">◐ ใช้แต่ผิด</button><button type="button" data-gr="rel" data-v="none">✕ ไม่ได้ใช้</button></div></div>
+          <div class="g-row"><span class="g-tag g-tag-wh">Wh-clause</span><div class="g-asks" id="grAsk-wh"></div><div id="grSys-wh"></div>
+            <div class="g-pick" role="group" aria-label="Wh-clause"><button type="button" data-gr="wh" data-v="ok">✓ ใช้ถูก</button><button type="button" data-gr="wh" data-v="bad">◐ ใช้แต่ผิด</button><button type="button" data-gr="wh" data-v="none">✕ ไม่ได้ใช้</button></div></div>
+          <div id="gramNote" aria-live="polite"></div>
         </div>
         <div class="peer-notes peer-only" id="peerNotes">
           <label>👍 จุดที่ดี<textarea id="goodInput" maxlength="500" placeholder="เช่น พูดคล่อง สบตาผู้ฟัง"></textarea></label>
@@ -2233,6 +2281,7 @@
           </label>
         </div>
         <div class="rule-banner" id="flowNotice" role="status" style="display:none;margin-bottom:12px;"></div>
+        <div class="flow-gram" id="flowGram" style="display:none;"><strong id="flowGramHeading">ไวยากรณ์ที่กำหนด</strong><div class="g-kinds" id="flowGramBody"></div></div>
         <div class="flow-review">
           <details class="good" id="foldGood"><summary>👍 จุดที่ดี <span id="flowGoodCount"></span></summary><ul id="flowGood"></ul></details>
           <details class="fix" id="foldFix"><summary>🔧 จุดที่ควรเพิ่มหรือปรับ <span id="flowFixCount"></span></summary><ul id="flowFix"></ul></details>
@@ -2779,7 +2828,8 @@ mediabunny/dist/modules/src/index.js:
     lastRecordingSec: 0,
     lastPauseCount: 0,
     rubric: { fluency: null, accuracy: null, pronunciation: null, content: null },
-    offTopic: false
+    offTopic: false,
+    gr: { rel: "", wh: "" }
   };
 
   // Helpers
@@ -2805,17 +2855,24 @@ mediabunny/dist/modules/src/index.js:
     showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
   }
 
-  function buildSectionsText(job) {
-    return {
+  let talkVer = 2; // which script the talk on the page belongs to: 1 = before v22
+  function buildSectionsText(job, ver = 2) {
+    if (ver === 1) return {
       what: `First, I want to talk about ${job.A}. They play an important role in modern life. Their main job is to ${job.s1}. For example, they often ${job.s2}.`,
       how: `Next, this job will change over the next ten years. They will use smart tools, such as ${job.s3}, to ${job.s4}. So, they will have more time to ${job.s5}. But technology still cannot ${job.s6}. That means this job always needs real people.`,
       why: `Then, why is this change happening? One clear reason is that ${job.s7}. In fact, many ${job.s8} already use ${job.s3} to save time. So, ${job.A} must be ready for this.`,
       end: `Finally, I think ${job.A} will do best when they use new technology and keep their human skills. Thank you for listening.`
     };
+    return {
+      what: `First, I want to talk about ${job.A}. They are people who ${job.s1}. They play an important role in modern life. For example, they often ${job.s2}.`,
+      how: `Next, this job will change over the next ten years. They will use smart tools that can ${job.s4}, such as ${job.s3}. So, they will have more time to ${job.s5}. But technology still cannot ${job.s6}. That means this job always needs real people.`,
+      why: `Then, I want to explain why this change is happening. One clear reason is that ${job.s7}. In fact, many ${job.s8} already use ${job.s3} to save time. So, ${job.A} must be ready for this.`,
+      end: `Finally, I think ${job.A} should learn how to use new technology and keep their human skills. Thank you for listening.`
+    };
   }
 
-  function buildFullText(job) {
-    const s = buildSectionsText(job);
+  function buildFullText(job, ver = 2) {
+    const s = buildSectionsText(job, ver);
     return `${s.what} ${s.how} ${s.why} ${s.end}`;
   }
 
@@ -2845,6 +2902,10 @@ mediabunny/dist/modules/src/index.js:
       ? slotPillHtml(job, key, occ)
       : clozePillHtml(job, key, `${prefix}-${key}-${occ}`, revealedSet);
     const cw = (t) => `<span class="conn-word">${t}</span>`;
+    // the required grammar: the whole clause is underlined, the signal word stands out, a small label names it
+    const HINT = { who: "ขยายคน", that: "ขยายสิ่งของ", why: "เหตุผล", "how to": "วิธี" };
+    const gw = (kind, word) => { const id = `${prefix}-g-${word.split(" ")[0]}`; return mode === "study" ? `<b class="gw gw-${kind}">${word}</b>` : `<button type="button" class="blank-pill s-${kind} ${revealedSet.has(id) ? "revealed" : ""}" data-occ-id="${id}" title="${kind === "rel" ? "Relative clause" : "Wh-clause"}"><span class="slot-circle">${kind === "rel" ? "R" : "W"}</span>${revealedSet.has(id) ? `<span>${word}</span>` : `<span class="blank-hint">${HINT[word]}</span>`}</button>`; };
+    const gx = (kind, word, rest) => `<span class="gx gx-${kind}">${gw(kind, word)} ${rest}</span> <button type="button" class="g-tag g-tag-${kind}" data-lesson-open="${kind}" title="ดูรูปแบบ">${kind === "rel" ? "Relative" : "Wh"}</button>`;
     const playBtn = (secKey) => mode === "study"
       ? `<button type="button" class="btn btn-sm sec-play-btn" data-play-sec="${secKey}" style="padding:2px 8px;font-size:0.74rem;">🔊 ฟังส่วนนี้</button>`
       : "";
@@ -2853,22 +2914,22 @@ mediabunny/dist/modules/src/index.js:
       {
         key: "what", cls: "what", title: "WHAT", sub: "บอกชื่ออาชีพและหน้าที่ปัจจุบัน",
         wc: countWords(secText.what),
-        html: `${cw("First,")} I want to talk about ${makeP("A", 1)}. They play an important role in modern life. Their main job is to ${makeP("1", 1)}. ${cw("For example,")} they often ${makeP("2", 1)}.`
+        html: `${cw("First,")} I want to talk about ${makeP("A", 1)}. They are people ${gx("rel", "who", makeP("1", 1))}. They play an important role in modern life. ${cw("For example,")} they often ${makeP("2", 1)}.`
       },
       {
         key: "how", cls: "how", title: "HOW", sub: "จะเปลี่ยนอย่างไรใน 10 ปีข้างหน้า",
         wc: countWords(secText.how),
-        html: `${cw("Next,")} this job will change over the next ten years. They will use smart tools, ${cw("such as")} ${makeP("3", 1)}, to ${makeP("4", 1)}. ${cw("So,")} they will have more time to ${makeP("5", 1)}. ${cw("But")} technology still cannot ${makeP("6", 1)}. That means this job always needs real people.`
+        html: `${cw("Next,")} this job will change over the next ten years. They will use smart tools ${gx("rel", "that", `can ${makeP("4", 1)}`)}, ${cw("such as")} ${makeP("3", 1)}. ${cw("So,")} they will have more time to ${makeP("5", 1)}. ${cw("But")} technology still cannot ${makeP("6", 1)}. That means this job always needs real people.`
       },
       {
         key: "why", cls: "why", title: "WHY", sub: "ทำไมจึงเกิดการเปลี่ยนแปลงนี้",
         wc: countWords(secText.why),
-        html: `${cw("Then,")} why is this change happening? One clear reason is that ${makeP("7", 1)}. ${cw("In fact,")} many ${makeP("8", 1)} already use ${makeP("3", 2)} to save time. ${cw("So,")} ${makeP("A", 2)} must be ready for this.`
+        html: `${cw("Then,")} I want to explain ${gx("wh", "why", "this change is happening")}. One clear reason is that ${makeP("7", 1)}. ${cw("In fact,")} many ${makeP("8", 1)} already use ${makeP("3", 2)} to save time. ${cw("So,")} ${makeP("A", 2)} must be ready for this.`
       },
       {
         key: "end", cls: "end", title: "ENDING", sub: "ประโยคปิดท้าย",
         wc: countWords(secText.end),
-        html: `${cw("Finally,")} I think ${makeP("A", 3)} will do best when they use new technology and keep their human skills. ${cw("Thank you for listening.")}`
+        html: `${cw("Finally,")} I think ${makeP("A", 3)} should learn ${gx("wh", "how to", "use new technology")} and keep their human skills. ${cw("Thank you for listening.")}`
       }
     ];
 
@@ -2885,6 +2946,372 @@ mediabunny/dist/modules/src/index.js:
       </div>
     `).join("");
   }
+
+  // ===== REQUIRED GRAMMAR: relative clauses (who, which, that...) and Wh-clauses (how, why, what...) =====
+  // Reads the words around each signal word. Works on live text too, which has no punctuation.
+  const GSET = (s) => new Set(s.split(" "));
+  const G_SUBJ = GSET("i you he she it we they there everyone everybody someone somebody nobody one i'm you're he's she's it's we're they're i'll you'll he'll she'll it'll we'll they'll i've you've we've they've i'd you'd he'd she'd we'd they'd");
+  const G_DET = GSET("a an the my your his her its our their some many most every each no this these those all both any few several more other another much");
+  const G_BE = GSET("is are was were am be been isn't aren't wasn't weren't");
+  const G_DO = GSET("do does did don't doesn't didn't");
+  const G_MODAL = GSET("will would can could should may might must shall cannot can't won't wouldn't couldn't shouldn't");
+  const G_AUX = new Set([...G_BE, ...G_DO, ...G_MODAL, "have", "has", "had", "haven't", "hasn't"]);
+  const G_PREP = GSET("in at on of for with about by from to into over after before during between under through without within around near like than as per");
+  const G_JOIN = GSET("and or but so because then next first second third finally also if while although though however therefore yes no okay ok well now today tomorrow yesterday later here maybe perhaps already even just only still always often usually sometimes never really very too when where why how what who which that not");
+  const G_ADJ = GSET("sure happy glad sorry afraid important clear true possible impossible necessary good bad great nice easy hard difficult busy tired fast slow big small new old safe ready better best worse useful helpful popular different same right wrong expensive cheap strong weak hungry sick lonely proud late early careful interesting boring modern smart special special needed famous high low long short rich poor free full real simple basic convenient dangerous essential certain likely obvious amazing excited worried interested");
+  const G_VERB = GSET("help work use make do go get give take need want know think say tell ask show find feel love like enjoy hate keep start stop save build create design write read check fix grow sell buy teach learn study explain answer care treat drive deliver plan test hire manage serve cook clean play run live stay move change become look see hear speak talk listen understand believe hope try call send pay spend earn meet join lead support protect solve improve increase reduce replace control handle carry bring provide offer produce develop translate report cover choose decide remember forget focus depend include require allow cause mean seem happen come leave wait watch wear win lose hold open close cut draw paint edit post share plant water harvest feed raise train guide greet visit travel transport repair install program code analyze analyse calculate count record collect organize prepare arrange book order cooperate communicate interact interpret advise defend represent argue prove judge sign apply interview trust recruit select evaluate assess inspect measure operate monitor diagnose prescribe heal cure examine worry respond reply suggest recommend compare match adapt adjust follow finish end complete continue begin die eat drink sleep rest exercise walk sit stand turn put set let");
+  const G_NOUNVERB = GSET("work help care use change need show plan design study call test report start love hope end answer drive check order book focus support control offer result cause program record post cover interview judge train guide move look talk visit travel water plant code exercise rest walk");
+  const G_IRR = { go: "went", do: "did", have: "had", make: "made", get: "got", take: "took", give: "gave", say: "said", tell: "told", know: "knew", think: "thought", see: "saw", come: "came", become: "became", leave: "left", feel: "felt", find: "found", buy: "bought", teach: "taught", grow: "grew", write: "wrote", eat: "ate", meet: "met", begin: "began", choose: "chose", build: "built", spend: "spent", win: "won", lose: "lost", keep: "kept", run: "ran", drive: "drove", speak: "spoke", read: "read", sell: "sold", send: "sent", pay: "paid", bring: "brought", understand: "understood", put: "put", cut: "cut", mean: "meant" };
+  const G_SAY = GSET("think thinks thought believe believes believed say says said know knows knew hope hopes hoped feel feels felt see sees saw show shows showed shown mean means meant tell tells told me us you him them understand understands understood agree agrees agreed guess guesses suppose heard hear hears find finds found explain explains explained realize realise realized remember remembers sure ensure imagine suggest suggests argue argues claim claims notice noticed learned learn dream wish decide decided is are was were be");
+  const G_ASK = GSET("know knows knew understand understands understood explain explains explained tell tells told ask asks asked show shows showed learn learns learned see sees saw decide decides decided wonder wonders wondered remember remembers remembered forget forgot discuss discusses describe describes think thinks consider teach teaches taught study choose imagine find finds discover explaining understanding knowing learning telling asking showing teaching about");
+  const G_WHEN = GSET("know knows knew understand understood tell tells told ask asked decide decides decided wonder remember remembered choose forget me us you him them");
+  const G_PEOPLE = GSET("people persons workers doctors nurses teachers students farmers drivers developers designers accountants auditors agents translators interpreters journalists writers associates specialists engineers tellers lawyers advisors patients customers clients humans men women children kids friends employees staff experts professionals ones those owners users companies tools apps machines robots jobs things programs systems drones chatbots questions tasks places devices sensors skills problems");
+  const G_FACT = GSET("fact idea belief news chance hope feeling view opinion evidence sign doubt");
+  const G_NOTNOUN = GSET("me us you him them it he she we they i this too also here there everywhere online together well again soon later more less much fast faster hard quickly easily carefully only not so such");
+  const G_STOPS = GSET("so but because however next then finally thank first also");
+  const gThird = (v) => /(?:s|x|z|ch|sh|o)$/.test(v) ? v + "es" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ies" : v + "s";
+  const gPast = (v) => G_IRR[v] || (/e$/.test(v) ? v + "d" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ied" : v + "ed");
+  const gBase = (w) => { for (const b of [w, w.replace(/s$/, ""), w.replace(/es$/, ""), w.replace(/ies$/, "y")]) if (G_VERB.has(b) || b === "have") return b; return w === "has" ? "have" : ""; };
+
+  function scanGrammar(text) {
+    const T = [];
+    const re = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
+    for (let m = re.exec(text), end = 0; m; m = re.exec(text)) {
+      const gap = text.slice(end, m.index);
+      T.push({ raw: m[0], w: m[0].toLowerCase().replace(/’/g, "'"), at: m.index, to: m.index + m[0].length, brk: !T.length || /[.?!;:\n]/.test(gap), comma: /,/.test(gap) });
+      end = m.index + m[0].length;
+    }
+    const W = (i) => T[i] ? T[i].w : "";
+    const same = (i) => T[i] && !T[i].brk; // still in the sentence of the word before it
+    const isSubj = (i) => same(i) && (G_SUBJ.has(W(i)) || (G_DET.has(W(i)) && same(i + 1)));
+    const looksVerb = (i) => same(i) && (G_AUX.has(W(i)) || Boolean(gBase(W(i))));
+    const advb = (i) => /^(?:always|often|usually|also|never|really|already|still|sometimes|only|just|now|even|not)$/.test(W(i));
+    const skipAdv = (i) => { while (same(i) && advb(i)) i++; return i; };
+    const nounAt = (i) => { // can the word before a signal word be a noun?
+      const w = W(i);
+      if (!T[i] || G_JOIN.has(w) || G_PREP.has(w) || G_AUX.has(w) || G_DET.has(w) || G_NOTNOUN.has(w) || G_ADJ.has(w) || /ly$/.test(w)) return w === "those" || w === "all";
+      if (/^(?:something|anything|everything|nothing|someone|anyone|everyone|nobody|somewhere|people)$/.test(w)) return true;
+      if (G_VERB.has(w)) return G_NOUNVERB.has(w) && i > 0 && !T[i].brk && (G_DET.has(W(i - 1)) || G_ADJ.has(W(i - 1)) || G_PREP.has(W(i - 1)) && W(i - 1) !== "to" || W(i - 1) === "do");
+      return !G_SAY.has(w);
+    };
+    const clauseEnd = (i, most = 11) => { let j = i; while (T[j + 1] && !T[j + 1].brk && j - i < most && !(j - i === 2 && /^(?:who|that|which)$/.test(W(i)) && /^(?:they|we|he|she|it|i)$/.test(W(j + 1)) && !G_VERB.has(W(j)) && !G_JOIN.has(W(j)) && !G_PREP.has(W(j)) && looksVerb(j + 2)) && !(j - i > 2 && (G_STOPS.has(W(j + 1)) && !(W(j + 1) === "first") || W(j + 1) === "that" && /^(?:means|is)$/.test(W(j + 2)) || /^(?:they|we|he|she|it|i|you)$/.test(W(j + 1)) && !G_JOIN.has(W(j)) && !G_PREP.has(W(j)) && !G_VERB.has(W(j)) && !G_ADJ.has(W(j)) && looksVerb(j + 2) || /^(?:one|another|in|for|such)$/.test(W(j + 1)) && /^(?:clear|reason|fact|example|instance|as)$/.test(W(j + 2)) || T[j + 1].comma && /^(?:such|and|so|but|they|he|she|it|we|i)$/.test(W(j + 1))))) j++; return j; };
+    const cut = (i, j) => T[i] && T[j] ? text.slice(T[i].at, T[j].to) : "";
+    const phrase = (i) => { let j = i; while (j > 0 && !T[j].brk && i - j < 3 && !T[j].comma) { j--; if (G_AUX.has(W(j))) { j++; break; } if (G_DET.has(W(j))) break; if (G_JOIN.has(W(j)) || G_PREP.has(W(j))) { j++; break; } } return j; };
+    const out = { rel: [], wh: [], that: 0, asked: 0 };
+    const add = (kind, state, i, from, till, hint, say) => {
+      const last = W(i) === "how" && W(i + 1) === "to" && same(i + 1) ? i + 1 : i;
+      out[kind].push({ state, word: cut(i, last), at: T[i].at, to: T[last].to, lead: text.slice(T[from].at, T[i].at), rest: text.slice(T[last].to, T[till].to), hint: hint || "", say: say || "" });
+    };
+    const agree = (i) => { // who help / who helps
+      const p = W(i - 1), v = skipAdv(i + 1), w = W(v);
+      if (!same(v)) return null;
+      const plural = G_PEOPLE.has(p), single = !plural && !/s$/.test(p) && (/^(?:a|an|one|every)$/.test(W(i - 2)) || /^(?:a|an|one|every)$/.test(W(i - 3)) && G_ADJ.has(W(i - 2)) || /^(?:someone|everyone|something|person)$/.test(p));
+      const fix = plural ? w === "is" ? "are" : w === "was" ? "were" : w === "has" ? "have" : w === "does" ? "do" : w === "doesn't" ? "don't" : /s$/.test(w) && !/ss$/.test(w) && !G_VERB.has(w) && gBase(w) ? gBase(w) : ""
+        : single ? w === "are" ? "is" : w === "were" ? "was" : w === "have" ? "has" : w === "do" ? "does" : w === "don't" ? "doesn't" : G_VERB.has(w) && !G_MODAL.has(w) ? gThird(w) : "" : "";
+      if (fix) return { v, fix, why: `“${p}” ${plural ? "เป็นพหูพจน์" : "เป็นเอกพจน์"} กริยาข้างหลังต้องเป็น “${fix}”` };
+      if (/ing$/.test(w) && gBase(w.slice(0, -3)) + gBase(w.slice(0, -3) + "e")) return { v, fix: `${plural ? "are" : "is"} ${w}`, why: "ขาด verb to be หน้ากริยาที่ลงท้าย -ing" };
+      return null;
+    };
+    const replaced = (from, till, v, fix) => `${text.slice(T[from].at, T[v].at)}${fix}${text.slice(T[v].to, T[till].to)}`;
+
+    T.forEach((t, i) => {
+      const w = t.w, n = i + 1, start = t.brk || i === 0;
+      if (!/^(?:who|which|that|whose|where|when|what|why|how)$/.test(w)) return;
+      if (!same(n)) return; // nothing follows: not a clause
+      const p = i - 1, till = clauseEnd(i), askBy = !start && (G_ASK.has(W(p)) || /^(?:me|us|you|them|him|her|students|people|customers|patients)$/.test(W(p)) && G_ASK.has(W(p - 1)) || G_DET.has(W(p - 1)) && G_ASK.has(W(p - 2)));
+      const lead = () => Math.max(0, start ? i : (() => { let j = i; while (j > 0 && !T[j].brk && i - j < 5 && !G_STOPS.has(W(j - 1)) && !(T[j].comma)) j--; return j; })());
+
+      if (w === "that" || w === "who" || w === "which") {
+        if (w === "that") {
+          if (start || /^(?:means|is|was|will)$/.test(W(n)) && /^(?:why|how|what|because|where|when|this|the)$/.test(W(n + 1)) || W(n) === "means" && !/thing|word|sign/.test(W(p))) return;
+          if (G_SAY.has(W(p)) || W(p) === "so" || G_ADJ.has(W(p)) || G_FACT.has(W(p)) && !looksVerb(n)) { if (isSubj(n) || looksVerb(n + 1) || looksVerb(n + 2)) out.that++; return; }
+          if (W(p - 1) === "so" && !nounAt(p) || /^(?:years?|future|decades?|days?|time)$/.test(W(p)) && (G_PREP.has(W(p - 1)) || G_PREP.has(W(p - 2))) && G_AUX.has(W(n))) return;
+        } else if (start || G_JOIN.has(W(p)) && !G_ADJ.has(W(p))) { out.asked++; return; } // a question, or a new sentence
+        const prepWhich = w === "which" && G_PREP.has(W(p)) && nounAt(p - 1);
+        if (w !== "that" && !prepWhich && (askBy || G_PREP.has(W(p)) || /^(?:is|are|matter)$/.test(W(p)))) {
+          const s = skipAdv(n);
+          if (w === "who" && G_AUX.has(W(s)) && !G_MODAL.has(W(s)) && isSubj(s + 1) || w === "who" && G_MODAL.has(W(s)) && G_SUBJ.has(W(s + 1)) || w === "who" && G_DO.has(W(s)) && isSubj(s + 1)) return order(i, s, till, lead());
+          add("wh", "ok", i, lead(), till);
+          return;
+        }
+        if (!prepWhich && !nounAt(p)) return;
+        const from = phrase(prepWhich ? p - 1 : p), v = skipAdv(n);
+        if ((looksVerb(v) || same(v) && /ing$/.test(W(v)) && agree(i)) && !(isSubj(v))) {
+          const bad = agree(i);
+          if (bad) add("rel", "bad", i, from, till, bad.why, replaced(from, till, bad.v, bad.fix));
+          else if (w === "which" && /^(?:people|person|man|woman|men|women|workers|teachers|doctors|students)$/.test(W(p))) add("rel", "bad", i, from, till, "ขยายคนใช้ who หรือ that ไม่ใช้ which", `${text.slice(T[from].at, t.at)}who${text.slice(t.to, T[till].to)}`);
+          else if (w === "who" && /^(?:tools?|apps?|machines?|robots?|things?|jobs?|programs?|systems?|technology|software|drones?)$/.test(W(p))) add("rel", "bad", i, from, till, "ขยายสิ่งของใช้ which หรือ that ไม่ใช้ who", `${text.slice(T[from].at, t.at)}that${text.slice(t.to, T[till].to)}`);
+          else add("rel", "ok", i, from, till);
+          return;
+        }
+        if (isSubj(n) || looksVerb(n + 1) || looksVerb(n + 2)) {
+          const sub = /^(?:they|he|she|it)$/.test(W(n)), v2 = skipAdv(n + 1), after = v2 + 1;
+          const obj = same(after) && !T[after].comma && (G_DET.has(W(after)) && !/^(?:every|each|this|all)$/.test(W(after)) || G_ADJ.has(W(after)) && !/^(?:best|better|most|hard|late|early|fast)$/.test(W(after)) || G_PEOPLE.has(W(after)) || /^(?:food|money|english|homework|law|news|medicine|goods)$/.test(W(after)));
+          if (sub && G_VERB.has(gBase(W(v2))) && obj) { add("rel", "bad", i, from, till, `มีประธานซ้อน ตัด “${T[n].raw}” ออก`, `${text.slice(T[from].at, T[n].at)}${text.slice(T[n + 1].at, T[till].to)}`); return; }
+          if (looksVerb(v2) || looksVerb(n + 2) || looksVerb(n + 3)) add("rel", "ok", i, from, till);
+          else if (w !== "that") add("rel", "maybe", i, from, till, "ไม่แน่ใจว่ามีกริยาครบไหม ลองฟังซ้ำ");
+          return;
+        }
+        if (w !== "that" || /ed$/.test(W(n))) add("rel", /ed$/.test(W(n)) ? "ok" : "maybe", i, from, till, /ed$/.test(W(n)) ? "" : "ไม่แน่ใจว่ามีกริยาตามหลังไหม ลองฟังซ้ำ");
+        return;
+      }
+
+      if (w === "whose") {
+        if (askBy) add("wh", "ok", i, lead(), till);
+        else if (!start && nounAt(p)) add("rel", "ok", i, phrase(p), till);
+        else out.asked++;
+        return;
+      }
+      if (w === "where" || w === "when") {
+        if (!start && !askBy && (nounAt(p) && (w === "where" || /^(?:time|day|year|moment|days|times|period|age)$/.test(W(p))))) {
+          if (G_AUX.has(W(n))) { if (G_BE.has(W(n)) || G_DO.has(W(n)) || G_SUBJ.has(W(n + 1))) out.asked++; return; }
+          if (isSubj(n) || looksVerb(n + 1) || looksVerb(n + 2) || W(n) === "to") add("rel", "ok", i, phrase(p), till);
+          return;
+        }
+        if (w === "when" && !(askBy && (G_WHEN.has(W(p)) || W(n) === "to"))) return; // "do best when they use": time, not a noun clause
+        if (start || !askBy && !G_PREP.has(W(p)) && !G_BE.has(W(p))) { if (start && G_AUX.has(W(n))) out.asked++; return; }
+      }
+
+      // what, why, how, and where / when after "know", "tell"...
+      if (w === "what" && /^(?:a|an|about|else)$/.test(W(n)) || w === "how" && /^(?:about|are|do)$/.test(W(n)) && start || p >= 0 && W(p) === "so" && w === "what") return;
+      const open = askBy || !start && (G_PREP.has(W(p)) || /^(?:is|was|question)$/.test(W(p)));
+      let s = n; // step over "how much money", "what kind of job", "how fast"
+      if (w === "how" && !G_AUX.has(W(s)) && !G_SUBJ.has(W(s)) && !G_DET.has(W(s)) && (G_ADJ.has(W(s)) || /^(?:much|many|often|quickly|well|far)$/.test(W(s)))) { s++; }
+      if (/^(?:much|many)$/.test(W(n)) && w === "how" && same(n + 1) && !isSubj(n + 1) && !G_AUX.has(W(n + 1))) s = n + 2;
+      if (w === "how" && /^(?:much|many)$/.test(W(n))) s = isSubj(n + 1) || G_AUX.has(W(n + 1)) ? n + 1 : n + 2;
+      if (w === "what" && /^(?:kind|kinds|type|types|sort)$/.test(W(n)) && W(n + 1) === "of") { s = n + 2; while (same(s) && !G_AUX.has(W(s)) && !G_SUBJ.has(W(s)) && s < n + 5) s++; }
+      if (w === "what" && /^(?:time|job|jobs|tool|tools)$/.test(W(n))) s = n + 1;
+      s = skipAdv(s);
+      if (!same(s)) return;
+      if (W(s) === "to" && same(s + 1)) {
+        const v = W(s + 1);
+        if (w === "why") add("wh", "maybe", i, lead(), till, "why ไม่ค่อยใช้คู่กับ to ลองใช้ why + ประธาน + กริยา");
+        else if (/ing$|ed$/.test(v) && !G_VERB.has(v)) { const b = gBase(v.replace(/(?:ing|ed)$/, "")) || gBase(v.replace(/(?:ing|ed)$/, "e")); add("wh", "bad", i, lead(), till, "หลัง to ใช้กริยาไม่ผัน", b ? replaced(lead(), till, s + 1, b) : ""); }
+        else if (/s$/.test(v) && !/ss$/.test(v) && !G_VERB.has(v) && gBase(v)) add("wh", "bad", i, lead(), till, "หลัง to ใช้กริยาไม่ผัน", replaced(lead(), till, s + 1, gBase(v)));
+        else add("wh", "ok", i, lead(), till);
+        return;
+      }
+      if (G_AUX.has(W(s))) {
+        const own = w === "what" && !G_DO.has(W(s)) && !(isSubj(s + 1) || /^(?:this|that|these|those)$/.test(W(s + 1))); // "what is important": what is the subject
+        const plainBe = w === "what" && G_BE.has(W(s)) && G_DET.has(W(s + 1)) && !/^(?:this|these|those)$/.test(W(s + 1)) && !open;
+        if (!open || plainBe) { if (own && !start && p >= 0 && (G_VERB.has(gBase(W(p))) || G_AUX.has(W(p)))) add("wh", "ok", i, lead(), till); else out.asked++; return; } // a direct question
+        if (own) { add("wh", "ok", i, lead(), till); return; }
+        order(i, s, till, lead());
+        return;
+      }
+      if (start && !isSubj(s) && !looksVerb(s + 1)) return;
+      const wayHow = w === "how" && W(p) === "way";
+      if (wayHow) { add("wh", "bad", i, Math.max(0, p - 1), till, "ใช้ the way หรือ how อย่างใดอย่างหนึ่ง", text.slice(t.at, T[till].to)); return; }
+      if (isSubj(s) || looksVerb(s) || looksVerb(s + 1) || looksVerb(s + 2) || looksVerb(s + 3)) {
+        const v = skipAdv(s + 1), one = /^(?:he|she|it)$/.test(W(s)) || /^(?:this|that)$/.test(W(s));
+        if (/^(?:they|we|you|i|he|she|it)$/.test(W(s)) && G_ADJ.has(W(v)) && same(v)) { const be = W(s) === "i" ? "am" : one ? "is" : "are"; add("wh", "bad", i, lead(), till, `ขาด verb to be ใส่ “${be}” หลัง ${T[s].raw}`, `${text.slice(T[lead()].at, T[v].at)}${be} ${text.slice(T[v].at, T[till].to)}`); return; }
+        if (/^(?:he|she|it)$/.test(W(s)) && same(v) && G_VERB.has(W(v)) && !["put", "cut", "read", "set", "let"].includes(W(v))) { add("wh", "bad", i, lead(), till, `ประธาน ${T[s].raw} เป็นเอกพจน์ กริยาต้องเป็น “${gThird(W(v))}”`, replaced(lead(), till, v, gThird(W(v)))); return; }
+        if (same(s + 1)) add("wh", "ok", i, lead(), till);
+      } else if (open) add("wh", "maybe", i, lead(), till, "ไม่แน่ใจว่ามีกริยาครบไหม ลองฟังซ้ำ");
+    });
+
+    // question order inside a sentence: "explain why is this happening"
+    function order(i, a, till, from) {
+      const aux = T[a].w, s = a + 1;
+      let e = s; // last word of the subject
+      if (!G_SUBJ.has(W(s)) && !(/^(?:this|that|these|those)$/.test(W(s)) && (/ing$/.test(W(s + 1)) || G_ADJ.has(W(s + 1)) || !same(s + 1)))) {
+        while (same(e + 1) && e < till && e - s < 5) {
+          const x = W(e + 1);
+          if (e >= s + (G_DET.has(W(s)) ? 1 : 0) && (G_ADJ.has(x) || /(?:ing|ed)$/.test(x) || G_VERB.has(x) || G_PREP.has(x) || /^(?:so|very|really|important|not|always|often)$/.test(x))) break;
+          e++;
+        }
+      }
+      const head = text.slice(T[from].at, T[a].at), subj = text.slice(T[s].at, T[e].to), tail = e < till ? text.slice(T[e + 1].at, T[till].to) : "";
+      let say = "", hint = `หลัง ${T[i].raw} ใช้ ประธาน + กริยา ไม่ใช้รูปคำถาม`;
+      if (G_DO.has(aux) && !/n't$/.test(aux)) {
+        const v = W(e + 1);
+        hint = `ตัด “${aux}” ออก แล้วเรียง ประธาน + กริยา`;
+        if (G_VERB.has(v) || v === "have") say = `${head}${subj} ${aux === "does" ? (v === "have" ? "has" : gThird(v)) : aux === "did" ? gPast(v) : v}${text.slice(T[e + 1].to, T[till].to)}`;
+      } else if (!/n't$/.test(aux)) say = `${head}${subj} ${aux}${tail ? " " + tail : ""}`;
+      add("wh", "bad", i, from, till, hint, say);
+    }
+
+    // "a job they enjoy": who / that left out. Only a person can be sure
+    T.forEach((t, i) => {
+      if (!/^(?:they|we|you|he|she|i)$/.test(t.w) || t.brk || t.comma || i < 2 || !nounAt(i - 1)) return;
+      const d = G_DET.has(W(i - 2)) ? i - 2 : G_DET.has(W(i - 3)) && G_ADJ.has(W(i - 2)) ? i - 3 : /thing$|one$/.test(W(i - 1)) ? i - 1 : -1;
+      if (d < 0 || G_PREP.has(W(d - 1)) || T[i - 1].brk && d !== i - 1 || T[i - 1].comma || /^(?:future|time|year|years|day|days|life|world|people)$/.test(W(i - 1))) return;
+      const v = G_MODAL.has(W(i + 1)) ? i + 2 : i + 1;
+      if (!same(v) || !G_VERB.has(gBase(W(v))) || !(!T[v + 1] || T[v + 1].brk || G_AUX.has(W(v + 1)) || G_PREP.has(W(v + 1)) || /^(?:every|most|best|and|very)$/.test(W(v + 1)))) return;
+      const till = Math.min(clauseEnd(i, 4), T.length - 1);
+      out.rel.push({ state: "maybe", word: "", at: T[d].at, to: T[d].at, lead: "", rest: text.slice(T[d].at, T[till].to), hint: "น่าจะเป็น Relative clause ที่ละ who / that ไว้ ให้คนฟังยืนยัน", say: `${text.slice(T[d].at, t.at)}that ${text.slice(t.at, T[till].to)}` });
+    });
+    const state = (list) => list.some(x => x.state === "ok") ? "ok" : list.some(x => x.state === "bad") ? "bad" : list.length ? "maybe" : "none";
+    out.state = { rel: state(out.rel), wh: state(out.wh) };
+    return out;
+  }
+
+  const GRAM = {
+    rel: { name: "Relative clause", short: "Relative", words: "who, which, that", what: "บอกว่าเป็นคนหรือสิ่งของแบบไหน", eg: 'people <b class="gw gw-rel">who</b> help sick people',
+      ask: { self: "ฉันใช้ประโยคแบบ people who… / tools that…", peer: "ได้ยินประโยคแบบ people who… / tools that… ไหม", teacher: "who, which, that, whose, where" },
+      rule: 'คำนาม + <b class="gw gw-rel">who / which / that</b> + กริยา…<br>คำนาม + <b class="gw gw-rel">who / which / that</b> + ประธาน + กริยา…',
+      pick: [["คน", "who, that", "a doctor who treated my grandma"], ["สิ่งของ", "which, that", "a job that they enjoy"], ["สถานที่", "where", "the place where I work"], ["ความเป็นเจ้าของ", "whose + คำนาม", "a company whose values are good"]],
+      wrong: [["people who they help sick people", "people who help sick people", "who เป็นประธานแล้ว ไม่ต้องใส่ they ซ้ำ"], ["a person who help patients", "a person who helps patients", "คนเดียว กริยาเติม -s"], ["machines who can work fast", "machines that can work fast", "สิ่งของใช้ that หรือ which"]],
+      tip: "ถ้ามีประธานตัวใหม่ตามมา ละ who / which / that ได้ เช่น a job they enjoy แต่ตอนสอบพูดออกมาให้ครบ คนฟังจะได้ยินชัด",
+      quiz: [
+        { q: "Farmers are people. They grow food. → รวมเป็นประโยคเดียว", o: ["Farmers are people who grow food.", "Farmers are people who they grow food.", "Farmers are people which grow food."], a: 0, why: "ขยายคนใช้ who และตัด they ออก" },
+        { q: "They use smart tools. The tools can check numbers. → รวมเป็นประโยคเดียว", o: ["They use smart tools who can check numbers.", "They use smart tools that can check numbers.", "They use smart tools that they can check numbers."], a: 1, why: "ขยายสิ่งของใช้ that หรือ which" },
+        { q: "A teacher is a person who ___ students.", o: ["help", "helps", "helping"], a: 1, why: "a person มีคนเดียว กริยาเติม -s" }] },
+    wh: { name: "Wh-clause", short: "Wh", words: "how, why, what", what: "เอาคำ Wh- มาไว้กลางประโยค", eg: 'I want to explain <b class="gw gw-wh">why</b> this change is happening',
+      ask: { self: "ฉันใช้ประโยคแบบ explain why… / learn how to…", peer: "ได้ยินประโยคแบบ explain why… / learn how to… ไหม", teacher: "how, why, what, where, when, who" },
+      rule: '<b class="gw gw-wh">Wh-</b> + ประธาน + กริยา (เรียงแบบบอกเล่า)<br><b class="gw gw-wh">Wh-</b> + to + กริยาไม่ผัน',
+      pick: [["เหตุผล", "why", "I know why she left"], ["วิธี", "how", "how to solve a problem"], ["สิ่งของ เรื่อง", "what", "I don't know what to say"], ["คน", "who", "who you work with"], ["สถานที่ / เวลา", "where / when", "where to live · when we start"]],
+      wrong: [["I want to explain why is this happening", "I want to explain why this is happening", "กลางประโยค ใช้ ประธาน + กริยา ไม่ใช้รูปคำถาม"], ["I will explain how does AI help us", "I will explain how AI helps us", "ตัด do / does / did แล้วผันกริยา"], ["learn how to using AI", "learn how to use AI", "หลัง to ใช้กริยาไม่ผัน"]],
+      tip: "คำถามตรง เช่น “Why is this happening?” ยังไม่ใช่ Wh-clause ต้องมีส่วนนำข้างหน้า เช่น I want to explain why…",
+      quiz: [
+        { q: "Why is this job important? → I will explain ___", o: ["why is this job important.", "why this job is important.", "why does this job important."], a: 1, why: "สลับเป็น ประธาน (this job) + กริยา (is)" },
+        { q: "How does AI help doctors? → I want to talk about ___", o: ["how AI helps doctors.", "how does AI help doctors.", "how AI help doctors."], a: 0, why: "ตัด does แล้วเติม -s ที่ help" },
+        { q: "They should learn ___ new technology.", o: ["how use", "how to using", "how to use"], a: 2, why: "how + to + กริยาไม่ผัน" }] }
+  };
+  const KINDS = ["rel", "wh"];
+  const GR_WORDS = { ok: "ใช้ถูก", bad: "ใช้แต่ผิด", none: "ไม่ได้ใช้" };
+  const GR_MARK = { ok: "✓", bad: "◐", none: "✕", "": "–" };
+  const grOf = (r) => ({ rel: r && r.gr && r.gr.rel || "", wh: r && r.gr && r.gr.wh || "" });
+  const grShort = (r) => { const g = grOf(r); return g.rel || g.wh ? `Rel ${GR_MARK[g.rel]} · Wh ${GR_MARK[g.wh]}` : ""; };
+  const grLine = (r) => { const g = grOf(r); return KINDS.map(k => `${GRAM[k].name}: ${GR_WORDS[g[k]] || "ยังไม่ได้ตรวจ"}`).join(" · "); };
+  const GR_HEAD = ["Relative clause (ผู้ประเมิน)", "Wh-clause (ผู้ประเมิน)", "Relative clause ที่ระบบพบ", "Wh-clause ที่ระบบพบ"];
+  const grCells = (r) => {
+    if (!r) return GR_HEAD.map(() => "");
+    const g = grOf(r), now = (r.bv || 1) >= 2, found = now && r.heard ? scanGrammar(r.heard) : null;
+    const sys = (k) => !now ? "ไม่ได้ตรวจ (ก่อน v22)" : !found ? "" : found[k].length ? found[k].slice(0, 4).map(x => `${x.state === "bad" ? "[ควรแก้] " : x.state === "maybe" ? "[ให้คนยืนยัน] " : ""}${(x.lead + x.word + x.rest).trim()}`).join(" / ") : "ไม่พบในข้อความ";
+    return [...KINDS.map(k => GR_WORDS[g[k]] || (now ? "ยังไม่ได้ตรวจ" : "ไม่ได้ตรวจ (ก่อน v22)")), sys("rel"), sys("wh")];
+  };
+
+  // --- lessons: one text, shown on the first page and in a window from every other page ---
+  const lessonJob = () => state.tab === "exam" && state.examChosenId ? getJob(state.examChosenId) : state.tab === "practice" ? chosenJob().job || getJob() : getJob();
+  function lessonHtml(k) {
+    const g = GRAM[k], job = lessonJob(), mine = splitSentences(Object.values(buildSectionsText(job)).join(" ")).filter(x => { const f = scanGrammar(x); return f[k].length; });
+    const show = (t) => { const h = scanGrammar(t)[k][0]; return h ? `${esc(t.slice(0, h.at))}<b class="gw gw-${k}">${esc(t.slice(h.at, h.to))}</b>${esc(t.slice(h.to))}` : esc(t); };
+    return `<div class="lesson" data-lesson="${k}">
+      <h5>1. สูตร</h5><div class="lesson-rule">${g.rule}</div>
+      <h5>2. เลือกคำไหน</h5><div class="lesson-pick">${g.pick.map(([a, b, c]) => `<div><span>${a}</span><strong class="en">${b}</strong><em class="en">${c}</em></div>`).join("")}</div>
+      <h5>3. จุดที่ผิดบ่อย</h5>${g.wrong.map(([x, y, why]) => `<div class="lesson-wrong"><div class="en no">✕ ${esc(x)}</div><div class="en yes">✓ ${esc(y)}</div><small>${why}</small></div>`).join("")}
+      <h5>ในบทของ ${esc(job.title)}</h5>${mine.map(t => `<div class="lesson-mine"><span class="en">${show(t)}</span> <button type="button" class="speed-pill" data-gsay="${esc(t)}">🔊 ฟัง</button></div>`).join("")}
+      <button type="button" class="btn btn-sm" data-gjump="${k}">ดูในบทของอาชีพนี้ ↓</button>
+      <h5>4. ลองทำ <small>ไม่เก็บคะแนน</small></h5>${g.quiz.map((z, i) => `<div class="lesson-quiz" data-quiz="${i}"><div>${z.q}</div>${z.o.map((o, j) => `<button type="button" class="btn btn-sm en" data-gq="${j}">${esc(o)}</button>`).join("")}<p aria-live="polite"></p></div>`).join("")}
+      <p class="lesson-tip">💡 ${g.tip}</p></div>`;
+  }
+  function paintLessons() { KINDS.forEach(k => { $(`gramCard-${k}`).querySelector(".lesson-box").innerHTML = lessonHtml(k); }); }
+  function openLesson(k) {
+    if (state.tab === "exam" && state.examInterval) { showToast("ระหว่างเตรียมและพูดเปิดดูไม่ได้ เหมือนวันสอบจริง"); return; }
+    if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ"); return; }
+    openSheet(`📘 ${GRAM[k].name}`, lessonHtml(k), [["ปิด", null, true], [`ดู ${GRAM[k === "rel" ? "wh" : "rel"].name}`, () => openLesson(k === "rel" ? "wh" : "rel")]]);
+    $("sheetBody").scrollTop = 0;
+  }
+  document.addEventListener("click", (e) => {
+    const at = (s) => e.target.closest(s);
+    let b = at("[data-lesson-open]");
+    if (b) { e.preventDefault(); openLesson(b.dataset.lessonOpen); return; }
+    b = at("[data-gsay]");
+    if (b) { if (evalBusy()) showToast("รอให้พูดจบก่อนครับ"); else speakSegments([{ sec: "", text: b.dataset.gsay }]); return; }
+    b = at("[data-gplay]");
+    if (b) { if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ"); return; } const v = $("uploadPreviewVideo"); v.currentTime = Math.max(0, Number(b.dataset.gplay) - 0.4); v.play().catch(() => {}); return; }
+    b = at("[data-gjump]");
+    if (b) {
+      const k = b.dataset.gjump, job = lessonJob();
+      closeSheet();
+      if (state.jobId !== job.id) selectJob(job.id);
+      if (state.tab !== "study") switchTab("study");
+      setTimeout(() => { const all = [...$("studySections").querySelectorAll(`.gx-${k}`)]; if (!all.length) return; all[0].scrollIntoView({ behavior: "smooth", block: "center" }); all.forEach(x => { x.classList.add("is-lit"); setTimeout(() => x.classList.remove("is-lit"), 2600); }); }, 80);
+      return;
+    }
+    b = at("[data-gq]");
+    if (b) {
+      const box = b.closest(".lesson-quiz"), z = GRAM[b.closest(".lesson").dataset.lesson].quiz[box.dataset.quiz], right = Number(b.dataset.gq) === z.a;
+      box.querySelectorAll("[data-gq]").forEach(x => x.classList.remove("is-right", "is-wrong"));
+      b.classList.add(right ? "is-right" : "is-wrong");
+      box.querySelector("p").textContent = right ? `✓ ถูกต้อง ${z.why}` : `ยังไม่ใช่ ลองอีกครั้ง ใบ้ให้: ${z.why}`;
+    }
+  });
+  KINDS.forEach(k => $(`gramCard-${k}`).addEventListener("toggle", () => setTimeout(drawConnectors, 30)));
+  setInterval(() => { const d = state.examInterval ? "none" : ""; if ($("btnExamGram").style.display !== d) $("btnExamGram").style.display = d; }, 400);
+
+  // --- what was found in the talk ---
+  let gramNow = null, gramText = "", gramSay = {}; // result of the talk on the page
+  function gramTime(h) { // where in the clip, from the captions
+    if (REPORT || !uploadUrl || !uploadCues.length) return null;
+    const words = tokenize(gramText), at = tokenize(gramText.slice(0, h.at)).length, stream = [];
+    uploadCues.forEach(c => { const w = tokenize(c.text); w.forEach((x, i) => stream.push([x, c.start + (c.end - c.start) * i / w.length])); });
+    const near = (n) => { let best = -1; for (let i = 0; i + n <= stream.length; i++) if (words.slice(at, at + n).every((x, j) => stream[i + j][0] === x) && (best < 0 || Math.abs(i - at) < Math.abs(best - at))) best = i; return best; };
+    const hit = [4, 3, 2, 1].map(near).find(i => i >= 0);
+    return hit === undefined ? null : stream[hit][1];
+  }
+  const quoteOf = (k, h) => `<span class="en">${esc(h.lead)}${h.word ? `<b class="gw gw-${k}">${esc(h.word)}</b>` : ""}${esc(h.rest)}</span>`;
+  const STATE_WORD = { ok: "✓ พบ", bad: "◐ พบ แต่ควรแก้", maybe: "? ให้คนฟังยืนยัน", none: "– ไม่พบในข้อความ" };
+  function gramItems(k, most, full) {
+    const list = gramNow[k], rows = list.slice(0, most).map(h => {
+      const t = gramTime(h);
+      return `<div class="g-item">${t === null ? "" : `<button type="button" class="speed-pill" data-gplay="${t.toFixed(2)}" title="ฟังตรงนี้">▶ ${formatTime(Math.floor(t))}</button> `}${quoteOf(k, h)}${h.state === "ok" ? "" : ` <span class="g-flag">${h.state === "bad" ? "ควรแก้" : "ให้คนยืนยัน"}</span>`}
+        ${full && h.state !== "ok" ? `<div class="g-fix">${h.hint ? `<span>${esc(h.hint)}</span>` : ""}${h.say ? `<div>ลองพูดว่า: <span class="en">${esc(h.say)}</span> <button type="button" class="speed-pill" data-gsay="${esc(h.say)}">🔊 ฟัง</button></div>` : ""}</div>` : ""}</div>`;
+    }).join("");
+    return rows + (list.length > most ? `<div class="hist-sub">และอีก ${list.length - most} ประโยค</div>` : "");
+  }
+  const chipTone = (k) => { const s = gramNow.state[k]; return s === "ok" ? "pass" : s === "none" ? "" : "part"; };
+  const chipText = (k) => { const s = gramNow.state[k], bad = gramNow[k].filter(x => x.state === "bad").length, words = [...new Set(gramNow[k].map(x => x.word.toLowerCase()).filter(Boolean))].slice(0, 3).join(", "); return `${{ ok: "✓", bad: "◐", maybe: "?", none: "–" }[s]} ${GRAM[k].name}${words ? ` (${words})` : ""}${s === "none" ? " ไม่พบในข้อความ" : s === "bad" ? " พบ แต่ควรแก้" : s === "maybe" ? " ให้คนฟังยืนยัน" : bad ? ` มี ${bad} จุดควรแก้` : ""}`; };
+  const OLD_TALK = "ไม่ได้ตรวจ (พูดก่อน v22 ใช้บทเดิมที่ยังไม่มีข้อกำหนดนี้)";
+
+  // A sentence to add, made from the speaker's own words where that gives good English
+  function gramIdea(k, job, otherName, review) {
+    const said = (s) => review && review.points[s] && review.points[s][0].replace(/\s+/g, " ").trim();
+    const duty = said("1"), tool = said("3");
+    if (k === "rel" && duty && G_VERB.has(tokenize(duty)[0]) && tokenize(duty).length < 9) return `They are people who ${duty.toLowerCase()}.`;
+    if (k === "wh" && tool && !review.vague && tokenize(tool).length < 6 && /s$/i.test(tool)) return `They should learn how to use ${tool}.`;
+    const line = job && splitSentences(Object.values(buildSectionsText(job)).join(" ")).find(x => scanGrammar(x).state[k] === "ok");
+    return line || (k === "rel" ? "They are people who help others." : "I want to explain why this job will change.");
+  }
+  let gramOpen = false;
+  function paintGrammar(review) {
+    const text = gramText, old = Boolean(text) && !gramNow;
+    if (review && gramNow) { const { job, otherName } = chosenJob(); KINDS.forEach(k => { gramSay[k] = gramNow.state[k] === "none" ? gramIdea(k, job, otherName, review) : ""; }); }
+    $("gramBlock").style.display = text ? "" : "none";
+    $("flowGram").style.display = text ? "" : "none";
+    if (text) {
+      $("gramChips").innerHTML = old ? `<span class="chk-chip">– ${OLD_TALK}</span>` : KINDS.map(k => REPORT ? `<span class="chk-chip ${chipTone(k)}">${esc(chipText(k))}</span>` : `<button type="button" class="chk-chip ${chipTone(k)}" data-gchip="${k}" aria-expanded="${gramOpen}">${esc(chipText(k))} ${gramOpen ? "▴" : "▾"}</button>`).join("");
+      $("gramDetail").innerHTML = old || !gramOpen ? "" : KINDS.map(k => gramNow[k].length ? gramItems(k, 3, true) : "").join("");
+      $("flowGramBody").innerHTML = old ? `<p class="hist-sub">${OLD_TALK}</p>` : KINDS.map(k => { const s = gramNow.state[k]; return `<div class="g-kind g-kind-${k}"><div class="g-head"><span class="g-tag g-tag-${k}">${GRAM[k].name}</span> <span class="flow-tag ${{ ok: "pass", bad: "part", maybe: "part", none: "miss" }[s]}">${STATE_WORD[s]}</span>${REPORT ? "" : ` <button type="button" class="g-link" data-lesson-open="${k}">📘 ดูรูปแบบ</button>`}</div>
+        ${gramItems(k, 5, true)}${s === "none" ? `<div class="g-fix">ลองเพิ่มประโยคแบบนี้: <span class="en">${esc(gramSay[k])}</span> <button type="button" class="speed-pill" data-gsay="${esc(gramSay[k])}">🔊 ฟัง</button></div>` : ""}</div>`; }).join("") + (REPORT ? "" : (gramNow.that ? `<div class="hist-sub">พบประโยคแบบ I think that… / reason is that… ${gramNow.that} ประโยค เป็น Noun clause แต่ไม่ใช่ Wh-clause จึงไม่นับ</div>` : "") + `<div class="hist-sub">ระบบดูจากข้อความที่ถอดได้ คำสั้น ๆ อย่าง that อาจตกหล่น ถ้าไม่พบให้ลองฟังซ้ำ แก้ข้อความแล้วระบบจะตรวจใหม่ให้</div>`);
+    }
+    paintRate();
+  }
+  $("gramChips").addEventListener("click", (e) => { if (e.target.closest("[data-gchip]")) { gramOpen = !gramOpen; paintGrammar(); } });
+
+  // Colours the signal words in a piece of the talk. from = where that piece starts in the text
+  function gramMark(piece, from) {
+    if (!gramNow || from < 0) return esc(piece);
+    const hits = KINDS.flatMap(k => gramNow[k].filter(h => h.word && h.at >= from && h.to <= from + piece.length).map(h => [h.at - from, h.to - from, k])).sort((a, b) => a[0] - b[0]);
+    let out = "", at = 0;
+    hits.forEach(([a, b, k]) => { if (a < at) return; out += `${esc(piece.slice(at, a))}<b class="gw gw-${k}">${esc(piece.slice(a, b))}</b>`; at = b; });
+    return out + esc(piece.slice(at));
+  }
+
+  // --- the assessor decides: right, wrong, or not used ---
+  function gramAdvice() {
+    if (state.offTopic) return [];
+    const g = state.gr, out = [], none = KINDS.filter(k => g[k] === "none"), bad = KINDS.filter(k => g[k] === "bad");
+    if (none.length) out.push({ at: "content", hot: state.rubric.content === 2, text: `ไม่ได้ใช้ ${none.map(k => GRAM[k].name).join(" และ ")} องค์ประกอบยังไม่ครบ Content ไม่ควรเกิน 1.5` });
+    if (bad.length) out.push({ at: "accuracy", hot: false, text: `ใช้ ${bad.map(k => GRAM[k].name).join(" และ ")} ผิดรูป ดูประกอบใน Accuracy` });
+    return out;
+  }
+  function paintRate() {
+    KINDS.forEach(k => {
+      $("gramRate").querySelectorAll(`[data-gr="${k}"]`).forEach(b => { const on = state.gr[k] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      $(`grAsk-${k}`).textContent = GRAM[k].ask[evalMode];
+      $(`grSys-${k}`).innerHTML = !gramText ? `<span class="hist-sub">ระบบจะแสดงประโยคที่พบหลังพูดจบ</span>` : !gramNow ? `<span class="hist-sub">${OLD_TALK}</span>` : gramNow[k].length ? `<span class="hist-sub">ระบบพบ:</span>${gramItems(k, 2, false)}` : `<span class="hist-sub">ระบบไม่พบในข้อความ ถ้าได้ยินว่าใช้ เลือกตามที่ได้ยินได้เลย</span>`;
+    });
+    const left = KINDS.filter(k => !state.gr[k]), tips = gramAdvice();
+    $("gramNote").innerHTML = tips.map(t => `<div class="${t.hot ? "hot" : ""}">${t.hot ? "⚠️" : "ℹ️"} ${t.text}</div>`).join("") + (left.length ? `<div class="hist-sub">${left.length === 2 ? "ยังไม่ได้ตรวจไวยากรณ์" : `ยังไม่ได้ตรวจ ${GRAM[left[0]].name}`} · บันทึกคะแนนได้ตามปกติ</div>` : "");
+  }
+  $("gramRate").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-gr]");
+    if (!b) return;
+    state.gr = { ...state.gr, [b.dataset.gr]: state.gr[b.dataset.gr] === b.dataset.v ? "" : b.dataset.v };
+    renderRubric();
+  });
 
   // ===== TAB SWITCHING =====
   function switchTab(tab) {
@@ -3007,6 +3434,7 @@ mediabunny/dist/modules/src/index.js:
 
     applySlotHighlight();
     updateMobileInspector(state.activeSlot);
+    paintLessons();
   }
 
   function updateMobileInspector(slotKey) {
@@ -3166,18 +3594,18 @@ mediabunny/dist/modules/src/index.js:
 
   // ===== TAB 2: CLOZE & TEMPLATE =====
   const TEMPLATE_PLAIN = `WHAT
-First, I want to talk about [A] (ชื่ออาชีพ). They play an important role in modern life. Their main job is to [1] (หน้าที่หลักว่าอาชีพนี้ทำอะไร). For example, they often [2] (ตัวอย่างงานจริงที่อาชีพนี้ทำเป็นประจำ).
+First, I want to talk about [A] (ชื่ออาชีพ). They are people who [1] (หน้าที่หลักว่าอาชีพนี้ทำอะไร). They play an important role in modern life. For example, they often [2] (ตัวอย่างงานจริงที่อาชีพนี้ทำเป็นประจำ).
 
 HOW
-Next, this job will change over the next ten years. They will use smart tools, such as [3] (เครื่องมือหรือเทคโนโลยีใหม่), to [4] (งานเบา ๆ ที่ให้เครื่องมือหรือเทคโนโลยีใหม่ทำแทนได้). So, they will have more time to [5] (งานที่คนจะไปเน้นทำมากขึ้นเมื่อเทคโนโลยีใหม่มาช่วยแบ่งเบา). But technology still cannot [6] (สิ่งที่เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ยังทำไม่ได้). That means this job always needs real people.
+Next, this job will change over the next ten years. They will use smart tools that can [4] (งานเบา ๆ ที่ให้เครื่องมือหรือเทคโนโลยีใหม่ทำแทนได้), such as [3] (เครื่องมือหรือเทคโนโลยีใหม่). So, they will have more time to [5] (งานที่คนจะไปเน้นทำมากขึ้นเมื่อเทคโนโลยีใหม่มาช่วยแบ่งเบา). But technology still cannot [6] (สิ่งที่เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ยังทำไม่ได้). That means this job always needs real people.
 
 WHY
-Then, why is this change happening? One clear reason is that [7] (ทำไมอาชีพนี้ถึงต้องเริ่มใช้เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI เข้ามาช่วย). In fact, many [8] (สถานที่ทำงานจริงของอาชีพนี้) already use [3] (เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ที่เคยพูดในเลข 3) to save time. So, [A] (ชื่ออาชีพเดิม) must be ready for this.
+Then, I want to explain why this change is happening. One clear reason is that [7] (ทำไมอาชีพนี้ถึงต้องเริ่มใช้เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI เข้ามาช่วย). In fact, many [8] (สถานที่ทำงานจริงของอาชีพนี้) already use [3] (เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ที่เคยพูดในเลข 3) to save time. So, [A] (ชื่ออาชีพเดิม) must be ready for this.
 
 ENDING
-Finally, I think [A] (ชื่ออาชีพเดิม) will do best when they use new technology and keep their human skills. Thank you for listening.`;
+Finally, I think [A] (ชื่ออาชีพเดิม) should learn how to use new technology and keep their human skills. Thank you for listening.`;
 
-  const ALL_CLOZE_KEYS = ["c-A-1","c-1-1","c-2-1","c-3-1","c-4-1","c-5-1","c-6-1","c-7-1","c-8-1","c-3-2","c-A-2","c-A-3"];
+  const ALL_CLOZE_KEYS = ["c-A-1","c-1-1","c-2-1","c-3-1","c-4-1","c-5-1","c-6-1","c-7-1","c-8-1","c-3-2","c-A-2","c-A-3","c-g-who","c-g-that","c-g-why","c-g-how"];
 
   function renderCloze() {
     const job = getJob();
@@ -3196,15 +3624,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
 
   function renderTemplateBox() {
     const p = (k, th) => `<span class="slot-pill s-${k}" style="cursor:default;"><span class="slot-circle">${k}</span><span>${k}</span></span> <span class="th-cue">(${th})</span>`;
+    const g = (k, w) => `<b class="gw gw-${k}">${w}</b>`;
     $("templateBox").innerHTML = `
       <div style="margin-bottom:12px;"><strong style="color:var(--sec-what);">WHAT</strong><br>
-      First, I want to talk about ${p("A","ชื่ออาชีพ")}. They play an important role in modern life. Their main job is to ${p("1","หน้าที่หลักว่าอาชีพนี้ทำอะไร")}. For example, they often ${p("2","ตัวอย่างงานจริงที่อาชีพนี้ทำเป็นประจำ")}.</div>
+      First, I want to talk about ${p("A","ชื่ออาชีพ")}. They are people ${g("rel", "who")} ${p("1","หน้าที่หลักว่าอาชีพนี้ทำอะไร")}. They play an important role in modern life. For example, they often ${p("2","ตัวอย่างงานจริงที่อาชีพนี้ทำเป็นประจำ")}.</div>
       <div style="margin-bottom:12px;"><strong style="color:var(--sec-how);">HOW</strong><br>
-      Next, this job will change over the next ten years. They will use smart tools, such as ${p("3","เครื่องมือหรือเทคโนโลยีใหม่")}, to ${p("4","งานเบา ๆ ที่ให้เครื่องมือหรือเทคโนโลยีใหม่ทำแทนได้")}. So, they will have more time to ${p("5","งานที่คนจะไปเน้นทำมากขึ้นเมื่อเทคโนโลยีใหม่มาช่วยแบ่งเบา")}. But technology still cannot ${p("6","สิ่งที่เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ยังทำไม่ได้")}. That means this job always needs real people.</div>
+      Next, this job will change over the next ten years. They will use smart tools ${g("rel", "that")} can ${p("4","งานเบา ๆ ที่ให้เครื่องมือหรือเทคโนโลยีใหม่ทำแทนได้")}, such as ${p("3","เครื่องมือหรือเทคโนโลยีใหม่")}. So, they will have more time to ${p("5","งานที่คนจะไปเน้นทำมากขึ้นเมื่อเทคโนโลยีใหม่มาช่วยแบ่งเบา")}. But technology still cannot ${p("6","สิ่งที่เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ยังทำไม่ได้")}. That means this job always needs real people.</div>
       <div style="margin-bottom:12px;"><strong style="color:var(--sec-why);">WHY</strong><br>
-      Then, why is this change happening? One clear reason is that ${p("7","ทำไมอาชีพนี้ถึงต้องเริ่มใช้เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI เข้ามาช่วย")}. In fact, many ${p("8","สถานที่ทำงานจริงของอาชีพนี้")} already use ${p("3","เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ที่เคยพูดในเลข 3")} to save time. So, ${p("A","ชื่ออาชีพเดิม")} must be ready for this.</div>
+      Then, I want to explain ${g("wh", "why")} this change is happening. One clear reason is that ${p("7","ทำไมอาชีพนี้ถึงต้องเริ่มใช้เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI เข้ามาช่วย")}. In fact, many ${p("8","สถานที่ทำงานจริงของอาชีพนี้")} already use ${p("3","เครื่องมือ หรือเทคโนโลยีใหม่ หรือ AI ที่เคยพูดในเลข 3")} to save time. So, ${p("A","ชื่ออาชีพเดิม")} must be ready for this.</div>
       <div><strong style="color:var(--sec-end);">ENDING</strong><br>
-      Finally, I think ${p("A","ชื่ออาชีพเดิม")} will do best when they use new technology and keep their human skills. Thank you for listening.</div>
+      Finally, I think ${p("A","ชื่ออาชีพเดิม")} should learn ${g("wh", "how to")} use new technology and keep their human skills. Thank you for listening.</div>
     `;
   }
 
@@ -5417,6 +5846,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("uploadCueBox").style.display = "";
     showUploadCaption();
     captionHint();
+    if (gramText) paintGrammar();
   }
 
   // Opens a finished recording in the same editor an uploaded clip gets
@@ -6189,7 +6619,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   function toSentences(text) {
     const flat = text.replace(/\s+/g, " ").trim();
     const signal = /^(?:next(?! (?:ten|10|few|years?|decade))|so|but|then|finally|however|thank you|in fact|for example|for instance|they (?:will|often|are|play|have|can|help)|there will|their|that (?:means?|main)|one (?:\w+ )?reason|because of)\b/i;
-    const hold = /^(?:that|and|or|when|if|because|think|believe|reason|is|so|but|next|then|finally|because of|who|of|to|the)$/i;
+    const hold = /^(?:that|keep|and|or|when|if|because|think|believe|reason|is|so|but|next|then|finally|because of|who|of|to|the)$/i;
     const punctuated = /[.?!]/.test(flat);
     const out = [];
     let cur = [];
@@ -6243,8 +6673,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   function topicPatterns(job, otherName) {
     const src = { A: "\u0001A\u0001" };
     for (let i = 1; i <= 8; i++) src["s" + i] = `\u0001${i}\u0001`;
-    const text = buildSectionsText(src);
-    return FLOW_SECTIONS.flatMap(s => splitSentences(text[s.key])).map(line => {
+    const lines = [...new Set((talkVer === 1 ? [1] : [2, 1]).flatMap(v => { const text = buildSectionsText(src, v); return FLOW_SECTIONS.flatMap(s => splitSentences(text[s.key])); }))];
+    return lines.map(line => {
       const words = [];
       line.split("\u0001").forEach((part, i) => {
         const slot = i % 2 ? part : null;
@@ -6515,7 +6945,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     // compared with a correct way of saying the same thing. An app script is never used for a talk not based on it.
     const own = state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "";
     const against = own ? { kind: "custom", text: own, name: "บทของคุณเอง" }
-      : job && state.practiceSource === "app" ? { kind: "app", text: buildFullText(job), name: `บท ${job.title} ในแอป` } : null;
+      : job && state.practiceSource === "app" ? { kind: "app", text: buildFullText(job, talkVer), name: `บท ${job.title} ในแอป${talkVer === 1 ? " (บทเดิมก่อน v22)" : ""}` } : null;
     const rows = hyp.length ? coachTalk(transcript, job, otherName) : [];
     const better = rows.map(x => x.better).join(" ");
     const issues = rows.filter(x => x.notes.length).length;
@@ -6537,6 +6967,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (issues) { ops = lcsDiff(tokenize(better), hyp).ops; matchNote = `มี ${issues} ประโยคที่น่าจะปรับ`; }
     }
     renderCoach(rows);
+    gramText = hyp.length ? transcript : "";
+    gramNow = hyp.length && talkVer !== 1 ? scanGrammar(transcript) : null;
     const ctx = { mode: against ? against.kind : ops ? "suggest" : "free", job, otherName, refText: against ? against.text : better, transcript, ops, sec, pauses, fixes, issues,
       followsScript: Boolean(against) };
     const review = showFlow(ctx);
@@ -6548,6 +6980,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("connectorChecks").innerHTML = checkItems.map(c =>
       `<span class="chk-chip ${c.ok ? "pass" : ""}">${c.ok ? "✓" : "○"} ${esc(c.label)}</span>`
     ).join("");
+
+    paintGrammar(review);
 
     const detailBits = [];
     if (repeatsFound.length) detailBits.push(`คำที่พูดซ้ำติดกัน: <strong>${esc(repeatsFound.join(", "))}</strong>`);
@@ -6580,7 +7014,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   function docFromJob(job) {
     const marked = { A: "\u0001A\u0001" };
     for (let i = 1; i <= 8; i++) marked["s" + i] = `\u0001${i}\u0001`;
-    const text = buildSectionsText(marked);
+    const text = buildSectionsText(marked, talkVer);
     return FLOW_SECTIONS.map(s => ({
       key: s.key,
       pieces: text[s.key].split("\u0001").map((t, i) => i % 2 ? { slot: t, text: slotValue(job, t) } : { text: t }).filter(p => p.text)
@@ -6603,7 +7037,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   function findPoints(text, job, otherName) {
-    const end = `(?=\\s*(?:[.?!;]|$|,?\\s+(?:${TALK_STOP})\\b))`;
+    const end = `(?=\\s*(?:[.?!;]|$|,?\\s+(?:${TALK_STOP}|they play)\\b))`;
     const V = `([^.?!;]{2,90}?)${end}`;
     const tech = `(?:${TECH_NOUN}|they|it)`;
     const name = jobNamePattern(job, otherName);
@@ -6626,11 +7060,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         `(\\bevery ?day,?\\s+(?:they|he|she|we) )${V}`
       ],
       3: [
-        `(\\b(?:tools?|technolog(?:y|ies)|machines?|things|apps?|systems?),? (?:such as|like) )([^.?!;]{2,60}?)(?=,?\\s+(?:to|already|can|will|for|that|which)\\b|\\s*(?:[.?!;]|$)|,?\\s+(?:${TALK_STOP})\\b)`,
+        `(\\b(?:tools?|technolog(?:y|ies)|machines?|things|apps?|systems?),?(?: (?:that|which) [^.?!;]{2,70}?,?)? (?:such as|like) )([^.?!;]{2,60}?)(?=,?\\s+(?:to|already|can|will|for|that|which)\\b|\\s*(?:[.?!;]|$)|,?\\s+(?:${TALK_STOP})\\b)`,
         `(\\b)((?:(?!use|uses|using|used|the|with|of|and|or|to|by|will|that|than|from|in|on|have|has|a|an|this|these|but|so|new|their|our|do|is|are|many|help|because|save|some|more|already|like|as|also|when|if)[a-z-]+ ){0,2}(?:${TECH_NOUN}))(?=\\b)`
       ],
       4: [
-        `(\\bsuch as [^.?!;]{2,60}?,? to )${V}`,
+        `(\\bsuch as (?:(?!\\b(?:so|they|but|will)\\b)[^.?!;]){2,60}?,? to )${V}`,
+        `(\\b(?:tools?|technolog(?:y|ies)|machines?|apps?|systems?|robots?|programs?) (?:that|which) (?:can |will |could |help(?:s)? (?:them |us |people )?(?:to )?)?)(?!not\\b)([^.?!;]{2,90}?)(?=,? such as\\b|,? like\\b|\\s*(?:[.?!;]|$|,?\\s+(?:${TALK_STOP})\\b))`,
         `(\\b(?:use|uses|using) [^.?!;]{2,50}? to )(?!save time)${V}`,
         `(\\b(?:${TECH_NOUN}) (?:can|will|could|may|might|helps?)(?: help)?(?: them| us| people)?(?: to)? )(?!not\\b|never\\b|change\\b|be\\b)${V}`,
         `(\\b(?:replace|instead of) )${V}`
@@ -6887,7 +7322,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       <div>ผลนี้มาจากข้อความที่ระบบถอดได้ คำที่ขึ้นว่าไม่ได้ยินอาจเป็นเพราะระบบฟังผิด ลองฟังเสียงตัวเองประกอบ</div>`;
 
     if (job) $("flowSections").querySelectorAll("[data-flow-play]").forEach(b => b.addEventListener("click", () => {
-      speakSegments([{ sec: b.dataset.flowPlay, text: buildSectionsText(job)[b.dataset.flowPlay] }]);
+      speakSegments([{ sec: b.dataset.flowPlay, text: buildSectionsText(job, talkVer)[b.dataset.flowPlay] }]);
     }));
     $("flowTips").querySelectorAll("[data-flow-word]").forEach(b => b.addEventListener("click", () => {
       speakSegments([{ sec: "", text: flowPractice[Number(b.dataset.flowWord)] }]);
@@ -6903,7 +7338,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const marked = { ...src };
     const field = slot === "A" ? "A" : "s" + slot;
     marked[field] = `\u0001${src[field]}`;
-    const line = splitSentences(Object.values(buildSectionsText(marked)).join(" ").replace(/\.\.\./g, "\u2026")).find(x => x.includes("\u0001")) || "";
+    const line = splitSentences(Object.values(buildSectionsText(marked, talkVer)).join(" ").replace(/\.\.\./g, "\u2026")).find(x => x.includes("\u0001")) || "";
     return line.replace(/\u0001/g, "").replace(/\u2026/g, "...").trim();
   }
 
@@ -6952,6 +7387,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (has("6")) good.push(`เทียบคนกับเทคโนโลยีได้: “${points["6"][0]}”`);
     if (has("7")) good.push(`ให้เหตุผลของการเปลี่ยนแปลง: “${points["7"][0]}”`);
     if (links.length >= 5) good.push(`ใช้คำเชื่อมหลากหลาย (${links.slice(0, 7).join(", ")})`);
+    if (gramNow && gramNow.state.rel === "ok" && gramNow.state.wh === "ok") good.push("ใช้ไวยากรณ์ที่กำหนดครบทั้ง Relative clause และ Wh-clause");
     if (sec > 55 && sec <= 75) good.push(`คุมเวลาได้ดี (${formatTime(sec)} ใกล้ 1 นาที)`);
     if (wpm >= 100 && wpm <= 155) good.push(`ความเร็วกำลังดี (${wpm} คำ/นาที)`);
 
@@ -6965,7 +7401,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     need(has("6"), "6", "บอกสิ่งที่เทคโนโลยียังทำแทนคนไม่ได้");
     need(has("7"), "7", "เพิ่มเหตุผลว่าทำไมจึงเกิดการเปลี่ยนแปลง (ส่วน WHY)");
     need(has("8"), "8", "ยกสถานที่จริงที่ใช้เทคโนโลยีแล้ว ช่วยให้เหตุผลหนักแน่นขึ้น");
-    if (!closing) fix.push({ text: "เพิ่มประโยคปิดท้าย ให้ผู้ฟังรู้ว่าจบแล้ว", say: `Finally, I think ${job ? job.A : otherName || "this job"} will do best when they use new technology and keep their human skills. Thank you for listening.` });
+    if (!closing) fix.push({ text: "เพิ่มประโยคปิดท้าย ให้ผู้ฟังรู้ว่าจบแล้ว", say: buildSectionsText({ A: job ? job.A : otherName || "these workers" }, talkVer).end });
     if (ctx.issues) fix.push({ text: `มี ${ctx.issues} ประโยคที่น่าจะปรับไวยากรณ์หรือคำ ดูที่ “📝 ตรวจทีละประโยค” ใต้ประวัติการซ้อม` });
     if (links.length < 4) fix.push({ text: `ใช้คำเชื่อมน้อย (${links.length ? links.join(", ") : "ยังไม่พบ"}) ลองเพิ่ม First, Next, For example, But, Finally` });
     if (sec > 0 && sec <= 55) fix.push({ text: `พูดสั้นไป (${formatTime(sec)}) เติมรายละเอียดให้ใกล้ 1 นาที` });
@@ -6988,10 +7424,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("flowMeta").innerHTML = `
       <span class="meta-tag">โครงเรื่อง <strong>${Object.values(review.parts).filter(Boolean).length} / 4 ส่วน</strong></span>
       <span class="meta-tag">ประเด็นที่พูดถึง <strong>${review.found} / 9</strong></span>`;
+    let at = 0;
+    const marked = (t) => { const from = gramText.indexOf(t, at); if (from >= 0) at = from + t.length; return gramMark(t, from); };
     $("flowSections").innerHTML = FLOW_SECTIONS.map((s, i) => {
       const html = review.doc[i].pieces.map(p => p.slot
-        ? `<button type="button" class="slot-pill s-${p.slot}" data-slot="${p.slot}"><span class="slot-circle">${p.slot}</span><span>${esc(p.text.trim())}</span></button>${/\s$/.test(p.text) ? " " : ""}`
-        : esc(p.text)).join("");
+        ? `<button type="button" class="slot-pill s-${p.slot}" data-slot="${p.slot}"><span class="slot-circle">${p.slot}</span><span>${marked(p.text.trim())}</span></button>${/\s$/.test(p.text) ? " " : ""}`
+        : marked(p.text)).join("");
       const ok = review.parts[s.key];
       const empty = ok ? "พูดถึงแล้ว แต่ปนอยู่ในส่วนอื่น ลองแยกให้เป็นลำดับ" : "ยังไม่พบส่วนนี้ในสิ่งที่พูด";
       return `
@@ -7157,7 +7595,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("kpiWords").textContent = "0 คำ"; $("kpiWpm").textContent = "0 คำ/นาที";
     $("kpiPauses").textContent = "0 / 0"; $("kpiFillers").textContent = "คำติดปากที่จับได้: 0";
     $("kpiCoverage").textContent = "—"; $("kpiCovSub").textContent = "กดเริ่มอัดหรือกดวิเคราะห์";
-    $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = "";
+    $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = ""; gramNow = null; gramText = ""; paintGrammar();
     hideFlow();
     jobLocked = false;
     $("recStatusMsg").textContent = "ล้างข้อมูลรอบนี้แล้ว พร้อมอัดรอบใหม่";
@@ -7169,7 +7607,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   let rubricOpen = null; // one criterion unfolded at a time
 
   function renderRubric() {
-    const off = Boolean(state.offTopic);
+    const off = Boolean(state.offTopic), tips = gramAdvice();
     const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.rk : null;
     $("rubricMount").innerHTML = `<label class="off-topic"><input type="checkbox" id="chkOffTopic" data-rk="off" ${off ? "checked" : ""}> <span>นอกเรื่องแต่พยายามพูด: ได้ 1 จาก 10 คะแนน</span></label>` +
       RUBRIC_CRITERIA.map(c => {
@@ -7188,6 +7626,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
             <button type="button" class="rubric-pm" data-rk="p-${c.id}" data-crit="${c.id}" data-by="0.5" aria-label="เพิ่ม 0.5 ${c.name}" ${off || pt === c.max ? "disabled" : ""}>+</button>
           </div>
         </div>
+        ${tips.filter(t => t.at === c.id).map(t => `<div class="rubric-tip ${t.hot ? "hot" : ""}">${t.hot ? "⚠️" : "ℹ️"} ${t.text}</div>`).join("")}
         ${open ? `<div class="rubric-levels">${c.opts.map(o => `
           <button type="button" class="r-opt ${pt === o.pt ? "selected" : ""}" aria-pressed="${pt === o.pt}" data-rk="o-${c.id}-${o.pt}" data-crit="${c.id}" data-pt="${o.pt}">
             <span class="r-pt">${o.pt}</span><span class="r-desc">${esc(o.desc)}</span>
@@ -7214,6 +7653,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (again && !again.disabled) again.focus({ preventScroll: true });
     }
     updateRubricTotal();
+    paintRate();
   }
 
   function updateRubricTotal() {
@@ -7227,9 +7667,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   $("btnResetRubric").addEventListener("click", () => {
-    if ((rubricScored() || state.offTopic || $("selfNoteInput").value.trim()) && !confirm("ล้างคะแนนและโน้ตที่กรอกไว้ใช่ไหมครับ? (ประวัติที่บันทึกแล้วไม่หาย)")) return;
+    if ((rubricScored() || state.offTopic || state.gr.rel || state.gr.wh || $("selfNoteInput").value.trim()) && !confirm("ล้างคะแนนและโน้ตที่กรอกไว้ใช่ไหมครับ? (ประวัติที่บันทึกแล้วไม่หาย)")) return;
     state.rubric = { fluency: null, accuracy: null, pronunciation: null, content: null };
     state.offTopic = false;
+    state.gr = { rel: "", wh: "" };
     rubricOpen = null;
     document.querySelectorAll("[data-qc]").forEach(b => b.checked = false);
     ["selfNoteInput", "goodInput", "improveInput"].forEach(id => { $(id).value = ""; });
@@ -7247,7 +7688,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   const isLive = () => evalMode !== "self";
   const evaluators = { peer: "", teacher: "" };
   try { Object.assign(evaluators, JSON.parse(sessionStorage.getItem(EVAL_KEY) || "{}")); } catch (e) {}
-  const blankForm = (keep) => ({ no: "", sid: "", name: "", sec: "", topic: "", rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }, offTopic: false, ticks: [], note: "", good: "", improve: "", savedId: null, savedAs: "", spoke: 0, draw: [], take: null, heard: "", heard0: "", source: "free", script: "", pauses: null, alts: [], kept: [], from: 0, to: 0, up: 0, ...keep });
+  const blankForm = (keep) => ({ no: "", sid: "", name: "", sec: "", topic: "", rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }, offTopic: false, gr: { rel: "", wh: "" }, bv: 2, ticks: [], note: "", good: "", improve: "", savedId: null, savedAs: "", spoke: 0, draw: [], take: null, heard: "", heard0: "", source: "free", script: "", pauses: null, alts: [], kept: [], from: 0, to: 0, up: 0, ...keep });
   const forms = { peer: blankForm(), teacher: blankForm() }; // what was on the sheet when leaving that mode
   let sheet = { savedId: null, savedAs: "", spoke: 0, draw: [], take: null, from: 0, to: 0, up: 0 };
   let liveRec = "none", selfSource = "app", selfFold = false;
@@ -7255,7 +7696,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   const tickBoxes = () => [...document.querySelectorAll("[data-qc]")];
 
   function readForm() {
-    return { no: info.no, sid: info.sid, name: info.name, sec: info.sec, topic: info.topic, rubric: { ...state.rubric }, offTopic: state.offTopic,
+    return { no: info.no, sid: info.sid, name: info.name, sec: info.sec, topic: info.topic, rubric: { ...state.rubric }, offTopic: state.offTopic, gr: { ...state.gr },
       ticks: tickBoxes().filter(b => b.checked).map(b => b.dataset.qc), note: $("selfNoteInput").value, good: $("goodInput").value, improve: $("improveInput").value, ...sheet, ...talkNow() };
   }
   function writeForm(f) {
@@ -7263,6 +7704,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     INFO_FIELDS.forEach(([k]) => { info[k] = f[k]; });
     state.rubric = { ...f.rubric };
     state.offTopic = f.offTopic;
+    state.gr = grOf(f);
     rubricOpen = null;
     tickBoxes().forEach(b => { b.checked = f.ticks.includes(b.dataset.qc); });
     $("selfNoteInput").value = f.note; $("goodInput").value = f.good; $("improveInput").value = f.improve;
@@ -7322,6 +7764,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("rubricHeading").textContent = m.heading;
     $("rubricSub").textContent = m.sub;
     $("totalLabel").textContent = m.total;
+    paintRate();
     $("infoHeading").textContent = m.who;
     $("evaluatorLabel").textContent = m.by || "";
     $("evaluatorInput").value = evaluators[evalMode] || "";
@@ -7475,7 +7918,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       evaluator: isLive() ? evaluators[evalMode].trim() : "ตนเอง",
       topic, how, label: how ? `${how}: ${topic}` : topic, seconds: sec, time: sec ? formatTime(sec) : "-",
       words: isLive() || /^0 /.test($("kpiWords").textContent) ? "" : $("kpiWords").textContent, coverage: isLive() ? "" : $("kpiCoverage").textContent,
-      rubric: { ...state.rubric }, offTopic: Boolean(state.offTopic), score: state.offTopic || n ? rubricSum() : "",
+      rubric: { ...state.rubric }, offTopic: Boolean(state.offTopic), gr: { ...state.gr }, score: state.offTopic || n ? rubricSum() : "",
       ticks: tickBoxes().filter(b => b.checked).map(b => b.dataset.qc),
       good: $("goodInput").value.trim(), improve: $("improveInput").value.trim(), note: $("selfNoteInput").value.trim(),
       ...talkNow(), take: sheet.take || undefined
@@ -7490,7 +7933,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const rec = makeRecord(), list = loadHistory();
     let again = false;
     const old = isLive() && sheet.savedId ? list.findIndex(r => r.id === sheet.savedId) : -1; // correcting the same sheet replaces it
-    if (old >= 0) { Object.assign(rec, { id: list[old].id, date: list[old].date, heard: rec.heard || list[old].heard, heard0: rec.heard0 || list[old].heard0 || "", folder: list[old].folder, report: list[old].report, approved: list[old].approved, okAt: list[old].okAt || 0 }); again = isApproved(list[old]) && (JSON.stringify([rec.score, rec.rubric, Boolean(rec.offTopic), rec.no, rec.sid, rec.name, rec.sec, rec.topic, rec.take]) !== JSON.stringify([list[old].score, list[old].rubric, Boolean(list[old].offTopic), list[old].no, list[old].sid, list[old].name, list[old].sec, list[old].topic, list[old].take]) || Boolean(uploadUrl && clip && clip.cuesTouched)); list[old] = rec; } else list.push(rec);
+    if (old >= 0) { Object.assign(rec, { id: list[old].id, date: list[old].date, heard: rec.heard || list[old].heard, heard0: rec.heard0 || list[old].heard0 || "", folder: list[old].folder, report: list[old].report, approved: list[old].approved, okAt: list[old].okAt || 0 }); again = isApproved(list[old]) && (JSON.stringify([rec.score, rec.rubric, Boolean(rec.offTopic), grOf(rec), rec.no, rec.sid, rec.name, rec.sec, rec.topic, rec.take]) !== JSON.stringify([list[old].score, list[old].rubric, Boolean(list[old].offTopic), grOf(list[old]), list[old].no, list[old].sid, list[old].name, list[old].sec, list[old].topic, list[old].take]) || Boolean(uploadUrl && clip && clip.cuesTouched)); list[old] = rec; } else list.push(rec);
     if (!saveHistoryList(list)) { alert("บันทึกไม่สำเร็จ ที่เก็บข้อมูลของเบราว์เซอร์อาจเต็มหรือถูกปิดไว้\n\nกด “คัดลอกผลประเมิน” เก็บผลคนนี้ไว้ก่อน แล้วส่งออก CSV และล้างประวัติเก่า"); return false; }
     if (isLive()) { sheet.savedId = rec.id; sheet.savedAs = sheetText(); }
     renderHistory();
@@ -7501,7 +7944,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     }
     wantReport(rec.id);
     guide.saved++;
-    showToast(again && !room.auto && rec.mode === "teacher" ? "แก้ผลแล้ว ต้องกดอนุมัติใหม่" : old >= 0 ? "แก้ผลที่บันทึกไว้แล้ว" : "บันทึกผลลงเครื่องนี้แล้ว");
+    showToast(again && !room.auto && rec.mode === "teacher" ? "แก้ผลแล้ว ต้องกดอนุมัติใหม่" : old >= 0 ? "แก้ผลที่บันทึกไว้แล้ว" : `บันทึกผลลงเครื่องนี้แล้ว${rec.gr.rel && rec.gr.wh || rec.offTopic ? "" : " · ยังไม่ได้ตรวจไวยากรณ์"}`);
     return true;
   }
   // Words may arrive, or be corrected, after the score was saved: the saved result follows
@@ -7551,7 +7994,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       `ผู้ประเมิน: ${r.mode === "self" ? "ตนเอง" : `${r.evaluator || "-"} (${r.mode === "peer" ? "เพื่อน" : "ผู้สอน"})`}`, `วันที่: ${r.date}`, "",
       `คะแนนรวม: ${r.score === "" ? "ยังไม่ให้" : `${r.score}/10`}`,
       ...(r.offTopic ? ["• นอกเรื่องแต่พยายามพูด"] : RUBRIC_CRITERIA.map(line)), "",
-      tickNames(r, true) && `พูดครบ: ${tickNames(r, true)}`, tickNames(r, false) && `ที่สังเกตได้: ${tickNames(r, false)}`,
+      tickNames(r, true) && `พูดครบ: ${tickNames(r, true)}`, grShort(r) && `ไวยากรณ์ที่กำหนด: ${grLine(r)}`, tickNames(r, false) && `ที่สังเกตได้: ${tickNames(r, false)}`,
       r.good && `👍 จุดที่ดี: ${r.good}`, r.improve && `🔧 ควรปรับ: ${r.improve}`, r.note && `📝 หมายเหตุ: ${r.note}`]
       .filter((x, i, a) => x || (x === "" && a[i - 1])).join("\n").trim();
   }
@@ -7632,7 +8075,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       <thead><tr><th>คะแนน</th><th>ผู้พูด</th><th>หัวข้อ</th><th>แบบ / ผู้ประเมิน</th><th>เวลา</th><th>วันที่</th><th>ผลตรวจ / โน้ต</th><th></th></tr></thead>
       <tbody>${rows.map(([r, i]) => {
         const m = EVAL[modeOf(r)];
-        const notes = [r.offTopic && "นอกเรื่องแต่พยายามพูด", r.words || (r.sum && `${r.sum.words} คำ`), r.coverage && r.coverage !== "—" ? `ประเด็น ${r.coverage}` : r.sum && `ประเด็น ${r.sum.found} / 9`, r.good && `👍 ${r.good}`, r.improve && `🔧 ${r.improve}`, r.note].filter(Boolean).join(" · ");
+        const notes = [r.offTopic && "นอกเรื่องแต่พยายามพูด", r.words || (r.sum && `${r.sum.words} คำ`), r.coverage && r.coverage !== "—" ? `ประเด็น ${r.coverage}` : r.sum && `ประเด็น ${r.sum.found} / 9`, grShort(r), r.good && `👍 ${r.good}`, r.improve && `🔧 ${r.improve}`, r.note].filter(Boolean).join(" · ");
         return `<tr>
           <td style="white-space:nowrap;">${r.score === "" ? "ยังไม่ให้" : `<strong>${esc(r.score)}/10</strong>`}</td>
           <td>${esc([r.no && `${r.no}.`, r.name].filter(Boolean).join(" ") || "-")}${r.sec ? `<br><span class="hist-sub">Sec ${esc(r.sec)}</span>` : ""}</td>
@@ -7665,7 +8108,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (!rows.length) return "<td>-</td>";
       const parts = rows.filter(r => !r.offTopic);
       return `<td><strong>${mean(rows, r => Number(r.score))}</strong>${rows.length > 1 ? ` <span class="hist-sub">เฉลี่ย ${rows.length} คน</span>` : ""}
-        <br><span class="hist-sub">${parts.length ? RUBRIC_CRITERIA.map(c => `${c.id[0].toUpperCase()} ${mean(parts, r => r.rubric[c.id] ?? 0)}`).join(" · ") : "นอกเรื่อง"}</span></td>`;
+        <br><span class="hist-sub">${parts.length ? RUBRIC_CRITERIA.map(c => `${c.id[0].toUpperCase()} ${mean(parts, r => r.rubric[c.id] ?? 0)}`).join(" · ") : "นอกเรื่อง"}${rows.map(grShort).filter(Boolean).map(t => `<br>${t}`).join("")}</span></td>`;
     };
     $("compareTable").innerHTML = `<table class="data-table"><thead><tr><th>ผู้พูด / หัวข้อ</th><th>🧑 ตนเอง</th><th>👥 เพื่อน</th><th>👩‍🏫 ผู้สอน</th></tr></thead><tbody>${both.map(g =>
       `<tr><td>${esc(g.name)}<br><span class="hist-sub">${esc(g.topic)}</span></td>${cell(g.self ? [g.self] : [])}${cell([...g.peer.values()])}${cell(g.teacher ? [g.teacher] : [])}</tr>`).join("")}</tbody></table>`;
@@ -7705,12 +8148,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const list = loadHistory();
     if (!list.length) { showToast("ยังไม่มีข้อมูลให้ส่งออกครับ"); return; }
     const names = { self: "ตนเอง", peer: "เพื่อน", teacher: "ผู้สอน" };
-    const header = ["วันที่", "แบบประเมิน", "ผู้ประเมิน", "Section", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "จุดที่ดี", "ควรปรับ", "หมายเหตุ", ...SUM_HEAD, ...TIME_HEAD];
+    const header = ["วันที่", "แบบประเมิน", "ผู้ประเมิน", "Section", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "จุดที่ดี", "ควรปรับ", "หมายเหตุ", ...SUM_HEAD, ...GR_HEAD, ...TIME_HEAD];
     // a leading = + - @ would be run as a formula by a spreadsheet
     const q = (s) => { const t = String(s ?? ""); return `"${(/^[=+@]|^-./.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
     const pt = (r, k) => r.rubric && !r.offTopic ? r.rubric[k] ?? "" : "";
     const rows = list.map(r => [r.date, names[modeOf(r)], r.evaluator || "ตนเอง", r.sec, r.no, r.sid, r.name, r.topic || r.label, r.seconds || r.time, pt(r, "fluency"), pt(r, "accuracy"), pt(r, "pronunciation"), pt(r, "content"), r.score, r.offTopic ? "ใช่" : "",
-      tickNames(r, true), tickNames(r, false), r.good, r.improve, r.note, ...sumCells(r), ...timeCells(r)]);
+      tickNames(r, true), tickNames(r, false), r.good, r.improve, r.note, ...sumCells(r), ...grCells(r), ...timeCells(r)]);
     const csv = "\uFEFF" + [header, ...rows].map(r => r.map(q).join(",")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
@@ -7856,7 +8299,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     const line = (p, r, nth) => {
       const pt = (k) => r && r.rubric && !r.offTopic ? r.rubric[k] ?? "" : "", c = r && clips.get(r.take);
       rows.push([p.no, p.sid, p.name, sec, r ? "สอบแล้ว" : room.absent[p.sid] ? "ขาดสอบ" : "ยังไม่สอบ", r ? nth : "", r && r.topic, r && r.seconds, pt("fluency"), pt("accuracy"), pt("pronunciation"), pt("content"), r && r.score, r && r.offTopic ? "ใช่" : "",
-        r && tickNames(r, true), r && tickNames(r, false), r && r.note, r && r.evaluator, r && r.date, c ? `${c.base}.mp4` : "", c ? VIDEO_WORDS[c.status] : "", !r ? "" : isApproved(r) ? "อนุมัติแล้ว" : "รออนุมัติ", ...sumCells(r), ...timeCells(r)]);
+        r && tickNames(r, true), r && tickNames(r, false), r && r.note, r && r.evaluator, r && r.date, c ? `${c.base}.mp4` : "", c ? VIDEO_WORDS[c.status] : "", !r ? "" : isApproved(r) ? "อนุมัติแล้ว" : "รออนุมัติ", ...sumCells(r), ...grCells(r), ...timeCells(r)]);
     };
     const same = (r, p) => p.sid ? r.sid === p.sid : r.name === p.name;
     roomList(sec).forEach(p => {
@@ -7865,7 +8308,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       if (!mine.length) line(p, null);
     });
     results.filter(r => !seen.has(r)).forEach(r => line(r, r, 1)); // scored without being on the list
-    const head = ["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "สถานะ", "ครั้งที่", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "หมายเหตุ", "ผู้สอน", "วันที่", "ไฟล์วิดีโอ", "สถานะวิดีโอ", "การอนุมัติ", ...SUM_HEAD, ...TIME_HEAD];
+    const head = ["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "สถานะ", "ครั้งที่", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "หมายเหตุ", "ผู้สอน", "วันที่", "ไฟล์วิดีโอ", "สถานะวิดีโอ", "การอนุมัติ", ...SUM_HEAD, ...GR_HEAD, ...TIME_HEAD];
     return "\uFEFF" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
   }
   function saveRoomFiles(sec) {
@@ -8080,7 +8523,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   async function reopen(r) {
     if (!leaveSheet()) return;
     const job = JOBS.find(j => j.title === r.topic);
-    writeForm(blankForm({ no: r.no, sid: r.sid, name: r.name, sec: r.sec, topic: job ? String(job.id) : r.topic, rubric: { ...r.rubric }, offTopic: r.offTopic, ticks: r.ticks || [], note: r.note || "", good: r.good || "", improve: r.improve || "", savedId: r.id, spoke: r.seconds || 0, take: r.take || null, heard: r.heard || "", heard0: r.heard0 || "", from: r.from, to: r.to, up: r.up, source: sourceOf(r), script: r.script || "", pauses: r.pauses === undefined ? null : r.pauses, alts: r.alts || [], kept: r.kept || [] }));
+    writeForm(blankForm({ no: r.no, sid: r.sid, name: r.name, sec: r.sec, topic: job ? String(job.id) : r.topic, rubric: { ...r.rubric }, offTopic: r.offTopic, gr: grOf(r), bv: r.bv || 1, ticks: r.ticks || [], note: r.note || "", good: r.good || "", improve: r.improve || "", savedId: r.id, spoke: r.seconds || 0, take: r.take || null, heard: r.heard || "", heard0: r.heard0 || "", from: r.from, to: r.to, up: r.up, source: sourceOf(r), script: r.script || "", pauses: r.pauses === undefined ? null : r.pauses, alts: r.alts || [], kept: r.kept || [] }));
     evaluators.teacher = r.evaluator; $("evaluatorInput").value = r.evaluator;
     sheet.savedAs = sheetText();
     $("foldRubric").open = true;
@@ -8454,10 +8897,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     $("kpiWords").textContent = "0 คำ"; $("kpiWpm").textContent = "0 คำ/นาที";
     $("kpiPauses").textContent = "0 / 0"; $("kpiFillers").textContent = "คำติดปากที่จับได้: 0";
     $("kpiCoverage").textContent = "—"; $("kpiCovSub").textContent = "ผลจะขึ้นหลังพูดจบ";
-    $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = "";
+    $("connectorChecks").innerHTML = ""; $("repeatDetails").innerHTML = ""; gramNow = null; gramText = ""; paintGrammar();
   }
   // Puts a stored talk back on the page and works out its results again
   function showTalk(f) {
+    talkVer = f.bv === 1 ? 1 : 2;
     $("transcriptBox").value = f.heard || "";
     heardText = f.heard0 || null;
     altSeen = f.alts || [];
@@ -8470,7 +8914,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     if (f.heard) { jobLocked = true; runAnalysis(); } else clearResults();
     paintAfter();
   }
-  const talkNow = () => ({ heard: spokenText(), heard0: heardText || "", source: state.practiceSource, script: state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "", pauses: state.lastPauseCount, alts: altSeen.slice(0, 40), kept: [...coachChoice.keys()] });
+  const talkNow = () => ({ heard: spokenText(), heard0: heardText || "", source: state.practiceSource, script: state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "", pauses: state.lastPauseCount, alts: altSeen.slice(0, 40), kept: [...coachChoice.keys()], bv: talkVer });
 
   let retry = null;
   function analyseSoon() {
@@ -8559,6 +9003,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   });
   function uploadStarted(file) { // the clip is on the page, listening to it comes next
     state.lastTake = { sec: 0, from: 0, up: Date.now() };
+    talkVer = 2;
     if (!isLive()) return;
     Object.assign(sheet, { from: 0, to: 0, up: Date.now() });
     const ext = (/\.([a-z0-9]{2,4})$/i.exec(file.name || "") || [])[1];
@@ -8578,7 +9023,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
   }
 
   // ===== REPORT SHEETS =====
-  const REPORT_DIR = "3_ผลรายบุคคล", REPORT_V = 5;
+  const REPORT_DIR = "3_ผลรายบุคคล", REPORT_V = 6;
   const sourceName = { app: "บทตัวอย่างในแอป", custom: "บทที่เตรียมมา", free: "ประโยคที่ระบบแนะนำ" };
   const sourceOf = (r) => r.source || (r.how === "บทแอป" ? "app" : r.how === "บทของฉัน" ? "custom" : "free");
 
@@ -8604,7 +9049,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
     setPracticeJob(job ? String(job.id) : "other");
     flowView = "structure";
     const text = r.heard || "";
-    showTalk({ heard: text, heard0: r.heard0, alts: r.alts, kept: r.kept, source: sourceOf(r), script: r.script, spoke: r.seconds, pauses: r.pauses });
+    showTalk({ heard: text, heard0: r.heard0, alts: r.alts, kept: r.kept, source: sourceOf(r), script: r.script, spoke: r.seconds, pauses: r.pauses, bv: r.bv || 1 });
     const val = (id) => $(id).textContent.trim();
     const words = tokenize(text), fillers = Number((val("kpiFillers").match(/\d+$/) || [0])[0]), repeats = Number((val("kpiPauses").split("/")[1] || "0").trim());
     const sum = text ? { words: words.length, wpm: r.seconds ? Math.round(words.length / r.seconds * 60) : "", pauses: r.pauses === null || r.pauses === undefined ? "" : r.pauses, repeats, fillers, found: Number(val("kpiCoverage").split("/")[0]) || 0,
@@ -8630,10 +9075,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
       <div class="rep-ticks"><b>เวลา</b>${["time_short", "time_near", "time_target", "time_long"].map(box).join("")}</div>
       <div class="rep-ticks"><b>ที่สังเกตได้</b>${["fillers", "pauses", "repeat", "stress"].map(box).join("")}</div>
       ${modeOf(r) === "self" ? "" : `<div class="rep-ticks"><b>องค์ประกอบที่ได้ยิน</b>${["el_what", "el_how", "el_why", "el_end", "el_example"].map(box).join("")}</div>`}
+      <div class="rep-ticks"><b>ไวยากรณ์ที่กำหนด</b>${KINDS.map(k => { const v = grOf(r)[k]; return `<span class="rep-tick ${v === "ok" ? "on" : ""}">${GR_MARK[v]} ${GRAM[k].name}: ${GR_WORDS[v] || ((r.bv || 1) === 1 ? "ไม่ได้ตรวจ (ก่อน v22)" : "ยังไม่ได้ตรวจ")}</span>`; }).join("")}</div>
       ${r.good || r.improve || r.note ? `<h2>ความเห็น</h2><div class="rep-notes">${note("👍", "จุดที่ดี", r.good)}${note("🔧", "ควรปรับ", r.improve)}${note("📝", modeOf(r) === "self" ? "โน้ตเตือนตัวเอง" : "หมายเหตุ", r.note)}</div>` : ""}
       <h2>ผลตรวจเบื้องต้นอัตโนมัติ</h2>
       ${text ? `<div class="kpi-grid rep-kpi">${kpi("เวลาพูดจริง", r.seconds ? formatTime(r.seconds) : "-", esc(r.seconds ? val("kpiBracket") : "ไม่ได้จับเวลา"))}${kpi("จำนวนคำ / ความเร็ว", esc(val("kpiWords")), r.seconds ? esc(val("kpiWpm")) : "")}${kpi("หยุดเงียบ ≥1.8 วิ / พูดซ้ำ", esc(val("kpiPauses")), esc(val("kpiFillers")))}${kpi("ประเด็นที่พูดถึง", esc(val("kpiCoverage")), "จาก 9 ช่องของโครงเรื่อง")}</div>
-        <div class="check-list rep-checks">${plainHtml($("connectorChecks"))}</div>${$("repeatDetails").innerHTML ? `<div class="rep-small">${plainHtml($("repeatDetails"))}</div>` : ""}`
+        <div class="check-list rep-checks">${plainHtml($("connectorChecks"))}${plainHtml($("gramChips"))}</div>${$("repeatDetails").innerHTML ? `<div class="rep-small">${plainHtml($("repeatDetails"))}</div>` : ""}`
         : `<div class="rep-note warn">${r.take ? "ยังไม่ได้ข้อความจากคลิป ผลจะเพิ่มให้เองหลังทำ captions เสร็จ" : "ยังไม่มีข้อความที่พูด จึงยังไม่มีผลตรวจ เปิด “แก้” แล้วพิมพ์ข้อความได้"}</div>`}
       <div class="rep-foot">ผลตรวจอัตโนมัติทำจากข้อความที่ระบบได้ยิน อาจฟังผิดได้ ใช้ประกอบเท่านั้น คะแนนมาจากผู้ประเมิน ระบบไม่เปลี่ยนคะแนนให้เอง</div>`);
     if (text) {
@@ -8644,6 +9090,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) will do best when
         ${$("flowHeard").style.display === "none" || !$("flowHeard").innerHTML ? "" : `<div class="flow-heard-box">${plainHtml($("flowHeard"))}</div>`}`);
       const before = r.heard0 || text, edited = tokenize(before).join(" ") !== tokenize(text).join(" ");
       pages.push(`${head(3)}
+        <h2>ไวยากรณ์ที่กำหนด</h2><div class="flow-gram rep-gram"><div class="g-kinds">${plainHtml($("flowGramBody"))}</div></div>
         <h2>${esc(val("diffTitle"))} <small>เทียบกับ${sourceName[sourceOf(r)]}</small></h2>
         <div class="rep-small">${plainHtml($("diffSource"))} · <span class="tok-ok">${esc(val("legendOk"))}</span> <span class="tok-miss">${esc(val("legendMiss"))}</span> <span class="tok-extra">${esc(val("legendExtra"))}</span></div>
         <div class="diff-box en">${plainHtml($("diffBox"))}</div>
@@ -8666,7 +9113,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
 
   const reportCache = new Map();
   const hash = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36) + t.length; };
-  const reportSig = (r) => hash(JSON.stringify([REPORT_V, r.mode, r.no, r.sid, r.name, r.sec, r.evaluator, r.topic, r.date, r.seconds, r.rubric, r.offTopic, r.score, r.ticks, r.good, r.improve, r.note, r.heard, r.heard0, r.source, r.how, r.script, r.pauses, r.alts, r.kept, r.take, r.nth, r.from, r.to, r.up, r.exam, r.okd]));
+  const reportSig = (r) => hash(JSON.stringify([REPORT_V, r.mode, r.no, r.sid, r.name, r.sec, r.evaluator, r.topic, r.date, r.seconds, r.rubric, r.offTopic, r.score, r.ticks, r.good, r.improve, r.note, r.heard, r.heard0, r.source, r.how, r.script, r.pauses, r.alts, r.kept, r.take, r.nth, r.from, r.to, r.up, r.exam, r.okd, grOf(r), r.bv || 1]));
   let maker = null;
   function reportMaker() { // a second, invisible copy of this page that only does reports
     if (maker) return maker;
@@ -8706,7 +9153,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
       const id = `p${bodies.length + 1}`, nth = nthOf(r, all);
       bodies.push(`<article class="rep" id="${id}">${made.body}</article>`);
       const pt = (k) => r.offTopic ? "" : r.rubric ? r.rubric[k] ?? "–" : "–";
-      lines.push(`<tr><td>${esc(r.no || "")}</td><td><a href="#${id}">${esc(r.name || r.label)}</a>${nth > 1 ? ` (ครั้งที่ ${nth})` : ""}</td><td>${esc(r.sid || "")}</td><td>${esc(r.topic || r.label)}</td><td>${pt("fluency")}</td><td>${pt("accuracy")}</td><td>${pt("pronunciation")}</td><td>${pt("content")}</td><td><strong>${r.score === "" ? "–" : esc(r.score)}</strong></td><td class="rep-when">${r.from ? `${dayText(r.from)}<br>${clockText(r.from)}-${clockText(r.to)}` : r.up ? `อัปโหลด<br>${stampText(r.up)}` : "–"}</td><td class="rep-when">${modeOf(r) !== "teacher" ? "–" : isApproved(r) ? r.okAt ? `${dayText(r.okAt)}<br>${clockText(r.okAt)}` : "อนุมัติแล้ว" : "ยังไม่อนุมัติ"}</td></tr>`);
+      lines.push(`<tr><td>${esc(r.no || "")}</td><td><a href="#${id}">${esc(r.name || r.label)}</a>${nth > 1 ? ` (ครั้งที่ ${nth})` : ""}</td><td>${esc(r.sid || "")}</td><td>${esc(r.topic || r.label)}</td><td>${pt("fluency")}</td><td>${pt("accuracy")}</td><td>${pt("pronunciation")}</td><td>${pt("content")}</td><td><strong>${r.score === "" ? "–" : esc(r.score)}</strong></td><td class="rep-when">${GR_MARK[grOf(r).rel]} Rel<br>${GR_MARK[grOf(r).wh]} Wh</td><td class="rep-when">${r.from ? `${dayText(r.from)}<br>${clockText(r.from)}-${clockText(r.to)}` : r.up ? `อัปโหลด<br>${stampText(r.up)}` : "–"}</td><td class="rep-when">${modeOf(r) !== "teacher" ? "–" : isApproved(r) ? r.okAt ? `${dayText(r.okAt)}<br>${clockText(r.okAt)}` : "อนุมัติแล้ว" : "ยังไม่อนุมัติ"}</td></tr>`);
       if (step) step(++done, records.length);
       await new Promise(breathe);
     };
@@ -8714,12 +9161,12 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
     for (const p of people || []) {
       const mine = records.filter(r => p.sid ? r.sid === p.sid : r.name === p.name);
       for (const r of mine) { left.delete(r); await add(r); }
-      if (!mine.length) lines.push(`<tr class="none"><td>${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.sid)}</td><td colspan="8">${room.absent[p.sid || p.name] ? "ขาดสอบ" : "ยังไม่สอบ"}</td></tr>`);
+      if (!mine.length) lines.push(`<tr class="none"><td>${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.sid)}</td><td colspan="9">${room.absent[p.sid || p.name] ? "ขาดสอบ" : "ยังไม่สอบ"}</td></tr>`);
     }
     for (const r of [...left]) await add(r);
     const scores = records.map(r => Number(r.score)).filter((x, i) => records[i].score !== "");
     const index = `<section class="rep-page rep-index"><div class="rep-kind">Unit 2 Speaking Quiz · ENGLISH 2 (LI101002)</div><h1>${esc(title)}</h1><div class="rep-who">${records.length} รายงาน${scores.length ? ` · คะแนนเฉลี่ย ${short(scores.reduce((a, b) => a + b, 0) / scores.length)} · สูงสุด ${Math.max(...scores)} · ต่ำสุด ${Math.min(...scores)}` : ""} · ออกเมื่อ ${esc(new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }))}</div>
-      <table class="rep-table"><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>รหัส</th><th>หัวข้อ</th><th>F</th><th>A</th><th>P</th><th>C</th><th>รวม</th><th>วันและเวลาสอบ</th><th>เวลาอนุมัติ</th></tr></thead><tbody>${lines.join("")}</tbody></table><div class="rep-foot">F ความคล่อง (3) · A ความถูกต้อง (3) · P การออกเสียง (2) · C เนื้อหา (2)</div></section>`;
+      <table class="rep-table"><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>รหัส</th><th>หัวข้อ</th><th>F</th><th>A</th><th>P</th><th>C</th><th>รวม</th><th>ไวยากรณ์</th><th>วันและเวลาสอบ</th><th>เวลาอนุมัติ</th></tr></thead><tbody>${lines.join("")}</tbody></table><div class="rep-foot">F ความคล่อง (3) · A ความถูกต้อง (3) · P การออกเสียง (2) · C เนื้อหา (2) · ไวยากรณ์: Rel = Relative clause, Wh = Wh-clause, ✓ ใช้ถูก ◐ ใช้แต่ผิด ✕ ไม่ได้ใช้ – ยังไม่ได้ตรวจ</div></section>`;
     return reportDoc(title, bodies, index);
   }
 
@@ -9202,15 +9649,15 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
   const mean = (rows) => rows.length ? short(rows.reduce((a, r) => a + Number(r.score), 0) / rows.length) : "";
   function renderCompareAll() {
     const list = compareAll(), open = watched();
-    const cell = (rows) => !rows.length ? "<td>–</td>" : `<td><strong>${mean(rows)}</strong>${rows.length > 1 ? ` <span class="hist-sub">เฉลี่ย ${rows.length} คน</span>` : ""} ${rows.map(r => `<button type="button" class="btn btn-sm" data-report="${esc(r.id)}">📄 ${rows.length > 1 ? esc(r.evaluator || "รายงาน") : "รายงาน"}</button>`).join(" ")}${rows.length === 1 && rows[0].seconds ? `<br><span class="hist-sub">${formatTime(rows[0].seconds)}</span>` : ""}</td>`;
+    const cell = (rows) => !rows.length ? "<td>–</td>" : `<td><strong>${mean(rows)}</strong>${rows.length > 1 ? ` <span class="hist-sub">เฉลี่ย ${rows.length} คน</span>` : ""} ${rows.map(r => `<button type="button" class="btn btn-sm" data-report="${esc(r.id)}">📄 ${rows.length > 1 ? esc(r.evaluator || "รายงาน") : "รายงาน"}</button>`).join(" ")}${rows.length === 1 && rows[0].seconds ? `<br><span class="hist-sub">${formatTime(rows[0].seconds)}</span>` : ""}${rows.map(x => [grShort(x), rows.length > 1 ? x.evaluator : ""]).filter(x => x[0]).map(x => `<br><span class="hist-sub">${esc(x[1] ? `${x[1]}: ` : "")}${x[0]}</span>`).join("")}</td>`;
     $("threeTable").innerHTML = list.length ? `<div class="overview-table-wrap room-scroll" style="margin:0;"><table class="data-table"><thead><tr><th>ชื่อ</th><th>Topic</th><th>🧑 ตนเอง</th><th>👥 เพื่อน</th><th>👩‍🏫 ผู้สอน</th></tr></thead><tbody>${list.map(g => `<tr class="${open && [g.self, g.teacher, ...g.peer].some(r => r && r.id === open.id) ? "is-now" : ""}"><td>${esc(g.name || g.sid)}${g.sec ? `<br><span class="hist-sub">${esc([g.no && `เลขที่ ${g.no}`, `Sec ${g.sec}`].filter(Boolean).join(" · "))}</span>` : ""}</td><td>${topicNo(g) ? `${topicNo(g)}. ` : ""}${esc(g.topic)}</td>${cell(g.self ? [g.self] : [])}${cell(g.peer)}${cell(g.teacher ? [g.teacher] : [])}</tr>`).join("")}</tbody></table></div>` : `<div class="live-empty">ยังไม่มีคะแนนในเครื่องนี้</div>`;
   }
   $("threeTable").addEventListener("click", (e) => { const b = e.target.closest("[data-report]"), r = b && loadHistory().find(x => x.id === b.dataset.report); if (r) showReport(r); });
   $("btnThreeCsv").addEventListener("click", () => {
     const list = compareAll();
     if (!list.length) { showToast("ยังไม่มีข้อมูลให้ส่งออกครับ"); return; }
-    const head = ["Section", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Topic", "คะแนนตนเอง (10)", "คะแนนเพื่อนเฉลี่ย (10)", "จำนวนเพื่อนที่ประเมิน", "คะแนนผู้สอน (10)", "เวลาพูด ผู้สอน (วินาที)", ...TIME_HEAD];
-    const rows = list.map(g => [g.sec, g.no, g.sid, g.name, `${topicNo(g) ? `${topicNo(g)}. ` : ""}${g.topic}`, g.self ? g.self.score : "", mean(g.peer), g.peer.length || "", g.teacher ? g.teacher.score : "", g.teacher ? g.teacher.seconds : "", ...timeCells(g.teacher)]);
+    const head = ["Section", "เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Topic", "คะแนนตนเอง (10)", "คะแนนเพื่อนเฉลี่ย (10)", "จำนวนเพื่อนที่ประเมิน", "คะแนนผู้สอน (10)", "เวลาพูด ผู้สอน (วินาที)", "ไวยากรณ์ (ตนเอง)", "ไวยากรณ์ (เพื่อน)", "ไวยากรณ์ (ผู้สอน)", ...TIME_HEAD];
+    const rows = list.map(g => [g.sec, g.no, g.sid, g.name, `${topicNo(g) ? `${topicNo(g)}. ` : ""}${g.topic}`, g.self ? g.self.score : "", mean(g.peer), g.peer.length || "", g.teacher ? g.teacher.score : "", g.teacher ? g.teacher.seconds : "", g.self && grShort(g.self) ? grLine(g.self) : "", g.peer.filter(grShort).map(x => `${x.evaluator}: ${grLine(x)}`).join(" | "), g.teacher && grShort(g.teacher) ? grLine(g.teacher) : "", ...timeCells(g.teacher)]);
     saveAs(new Blob(["\uFEFF" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `Unit2_เทียบ3แบบ_${today()}.csv`);
     showToast("ดาวน์โหลดตารางเทียบแล้ว");
   });
@@ -9339,6 +9786,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
     study: [
       { id: "job", at: "#jobsGrid", tag: "แตะอาชีพ 1 อัน", title: "เลือกอาชีพที่อยากฝึก", text: "แตะการ์ดอาชีพได้เลย บทพูดด้านล่างจะเปลี่ยนตาม เปลี่ยนใหม่กี่ครั้งก็ได้", hit: ".job-chip", good: "เลือกแล้ว" },
       { id: "listen", at: "#btnPlayAll", tag: "กดฟัง", title: "ฟังทั้งบทก่อน 1 รอบ", text: "กด “ฟังทั้งบท” เสียงจะอ่านให้ฟัง เร็วไปเลื่อนแถบความเร็วได้ กดหยุดได้ตลอด", hit: "#btnPlayAll", good: "ดีมาก ฟังไปพร้อมอ่านตามได้เลย" },
+      { id: "gram", at: "#gramCards", tag: "กดดูก่อน", title: "ไวยากรณ์ 2 แบบที่ต้องใช้", text: "กดเปิดทีละใบ มีสูตร ตัวอย่าง และข้อให้ลองทำ ไม่เก็บคะแนน ดูพอแล้วกดถัดไป", hit: "#gramCards summary", good: "ดีมาก ในบทด้านล่างมีครบทั้ง 2 แบบ" },
       { id: "slots", at: "#studySections", tag: "แตะคำสี", title: "แตะคำสีในบท", text: "คำสีคือส่วนที่เปลี่ยนตามอาชีพ แตะแล้วจะเห็นว่าช่องนั้นคืออะไร ดูพอแล้วกดถัดไป" },
       { id: "next", at: '.nav-tab[data-tab="cloze"]', tag: "หน้าถัดไป", title: "พร้อมแล้ว ไปลองจำกัน", text: "หน้าถัดไปจะซ่อนคำสีไว้ให้ลองนึก กลับมาหน้านี้เมื่อไรก็ได้", go: "cloze", nextLabel: "ไปฝึกซ่อนคำตอบ ▶" }
     ],
@@ -9378,6 +9826,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
       { id: "flow", ph: 3, at: "#flowCard > .card", tag: "ดูตรงนี้", title: "ดูว่าพูดครบโครงสร้างไหม", text: "กด “จุดที่ดี” และ “จุดที่ควรเพิ่ม” เพื่อเปิดอ่าน เลื่อนลงจะเห็น WHAT → HOW → WHY → ENDING ของคุณ", ready: () => shown($("flowCard")) },
       { id: "diff", ph: 3, at: "#diffContainer", tag: "เทียบคำ", title: "ดูว่าคำไหนควรแก้", text: "ระบบเทียบสิ่งที่คุณพูดกับประโยคที่น่าจะถูก เป็นคำแนะนำ อาจผิดได้ คุณเลือกเองว่าจะใช้หรือไม่", ready: () => shown($("flowCard")) },
       { id: "score", ph: 3, at: "#foldRubric", tag: "ให้คะแนนตัวเอง", title: "ให้คะแนนตัวเอง 4 หัวข้อ", text: "กดชื่อหัวข้อเพื่ออ่านเกณฑ์ แล้วแตะข้อที่ตรงที่สุด หรือกด + − ทีละ 0.5 ครบแล้วกดถัดไป" },
+      { id: "gram", ph: 3, at: "#gramRate", tag: "เลือกตามที่ได้ยิน", title: "ใช้ไวยากรณ์ที่กำหนดหรือยัง", text: "ดูประโยคที่ระบบพบ แล้วเลือก ใช้ถูก ใช้แต่ผิด หรือไม่ได้ใช้ ทั้ง 2 แบบ ระบบไม่เปลี่ยนคะแนนให้" },
       { id: "save", ph: 3, at: "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผลรอบนี้", text: "เก็บไว้ในเครื่องนี้ ไว้ดูว่ารอบหน้าดีขึ้นแค่ไหน อยากส่งอาจารย์กด “ส่งออก CSV” ได้", done: () => guide.saved > guide.savedAt },
       { id: "end", ph: 3, at: "#historyWrap", tag: "ผลของคุณ", title: "ครบทุกขั้นแล้ว เก่งมากครับ 🎉", text: "อยากซ้อมอีกรอบกดปุ่มด้านขวา ผลที่บันทึกไว้ไม่หาย", nextLabel: "ซ้อมอีกรอบ ↻", restart: "job" }
     ],
@@ -9387,6 +9836,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
       { id: "speak", at: "#liveClock", tag: "กดเริ่มพูด", quiet: true, title: () => live.phase === "prep" ? "กำลังเตรียม" : "เริ่มพูด", text: "ผู้พูดพร้อมแล้วกด “เริ่มพูด” ถ้าอยากเก็บคลิป เลือก “เสียง” หรือ “วิดีโอ” ก่อนกด", done: () => live.phase === "speak", good: "เริ่มแล้ว" },
       { id: "stop", at: "#liveClock", tag: "พูดจบแล้วกด", quiet: true, title: "ฟัง และให้คะแนนไปด้วยได้", text: "พูดจบแล้วกด “พูดจบ” ระบบจดเวลาให้เอง เป้าหมายราว 1 นาที", ready: () => live.phase === "speak", done: () => live.phase === "done", good: "จดเวลาแล้ว" },
       { id: "score", at: "#foldRubric", tag: "ให้คะแนน", title: "ให้คะแนน 4 หัวข้อ", text: "กดชื่อหัวข้อเพื่ออ่านเกณฑ์ แล้วแตะข้อที่ตรงที่สุด หรือกด + − ทีละ 0.5 ครบแล้วกดถัดไป" },
+      { id: "gram", at: "#gramRate", tag: "เลือกตามที่ได้ยิน", title: "เพื่อนใช้ไวยากรณ์ที่กำหนดไหม", text: "ดูประโยคที่ระบบพบ แล้วเลือก ใช้ถูก ใช้แต่ผิด หรือไม่ได้ใช้ ทั้ง 2 แบบ ระบบไม่เปลี่ยนคะแนนให้" },
       { id: "notes", at: "#peerNotes", tag: "เขียนสั้น ๆ", title: "บอกจุดที่ดี และจุดที่ควรปรับ", text: "เขียนให้เจาะจง เช่น “ยกตัวอย่างชัด” ดีกว่า “ดีมาก” แล้วกดถัดไป" },
       { id: "after", at: "#afterTalk", tag: "ดูผล", title: "ดูผลลัพธ์หลังพูด", text: "ผลตรวจครบเหมือนหน้าซ้อม คำที่ฟังผิดแก้ในช่องข้อความได้ ผลเปลี่ยนตามเอง ใช้ประกอบเท่านั้น ระบบไม่เปลี่ยนคะแนนให้", ready: () => Boolean(spokenText()) },
       { id: "save", at: "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผล", text: "ให้ผิดแก้แล้วกดบันทึกซ้ำได้ ระบบจะแทนที่ผลเดิมของคนนี้ ไม่นับเป็น 2 ครั้ง", done: () => guide.saved > guide.savedAt, good: "บันทึกแล้ว" },
@@ -9399,6 +9849,7 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
       { id: "speak", at: "#liveClock", tag: "กดเริ่มพูด", quiet: true, title: () => live.phase === "prep" ? "กำลังเตรียม" : "เริ่มพูด", text: "ผู้พูดพร้อมแล้วกด “เริ่มพูด” ถ้าอยากเก็บคลิป เลือก “เสียง” หรือ “วิดีโอ” ก่อนกด", done: () => live.phase === "speak", good: "เริ่มแล้ว" },
       { id: "stop", at: "#liveClock", tag: "พูดจบแล้วกด", quiet: true, title: "ฟัง และให้คะแนนไปด้วยได้", text: "พูดจบแล้วกด “พูดจบ” ระบบจดเวลาให้เอง เป้าหมายราว 1 นาที", ready: () => live.phase === "speak", done: () => live.phase === "done", good: "จดเวลาแล้ว" },
       { id: "score", at: "#foldRubric", tag: "ให้คะแนน", title: "ให้คะแนน 4 หัวข้อ", text: "กดชื่อหัวข้อเพื่ออ่านเกณฑ์ แล้วแตะข้อที่ตรงที่สุด หรือกด + − ทีละ 0.5 ครบแล้วกดถัดไป" },
+      { id: "gram", at: "#gramRate", tag: "เลือกตามที่ได้ยิน", title: "ตรวจไวยากรณ์ที่กำหนด", text: "ดูประโยคที่ระบบพบ แล้วเลือก ใช้ถูก ใช้แต่ผิด หรือไม่ได้ใช้ ทั้ง 2 แบบ ระบบไม่เปลี่ยนคะแนนให้" },
       { id: "notes", at: "#qcChecks", tag: "ติ๊กที่ได้ยิน", title: "ติ๊กสิ่งที่สังเกตได้", text: "ติ๊กคำติดปาก หยุดนาน และองค์ประกอบที่พูดครบ ไม่ติ๊กก็บันทึกได้" },
       { id: "after", at: "#afterTalk", tag: "ดูผล", title: "ดูผลลัพธ์หลังพูด", text: "ผลตรวจครบเหมือนหน้าซ้อม คำที่ฟังผิดแก้ในช่องข้อความได้ ผลเปลี่ยนตามเอง ใช้ประกอบเท่านั้น ระบบไม่เปลี่ยนคะแนนให้", ready: () => Boolean(spokenText()) },
       { id: "save", at: "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผล", text: "ให้ผิดแก้แล้วกดบันทึกซ้ำได้ ระบบจะแทนที่ผลเดิมของคนนี้ ไม่นับเป็น 2 ครั้ง", done: () => guide.saved > guide.savedAt, good: "บันทึกแล้ว" },
@@ -9409,6 +9860,8 @@ ${index || ""}${bodies.join("\n")}</body></html>`;
 
   // "?" beside each section: [where the button goes, title, what it is, how to use it, what if I get it wrong]
   const HELP = [
+    ["#gramHeading", "ไวยากรณ์ที่ต้องใช้", "Relative clause และ Wh-clause ต้องมีในการพูด โจทย์ไม่ได้กำหนดจำนวน", ["กดเปิดทีละใบ อ่านสูตรและตัวอย่าง", "กด “ดูในบทของอาชีพนี้” เพื่อเห็นว่าอยู่ตรงไหนในบท", "ชมพูเส้นทึบ คือ Relative · เหลืองทองเส้นประ คือ Wh"], "ข้อให้ลองทำตอบผิดได้ ไม่เก็บคะแนน"],
+    ["#gramRateHeading", "ตรวจไวยากรณ์ที่กำหนด", "คนประเมินเลือกเองว่าใช้หรือไม่ ใช้ถูกหรือผิด", ["ดูประโยคที่ระบบพบ กด ▶ ฟังตรงนั้นได้ถ้ามีคลิป", "ใช้ถูกอย่างน้อย 1 ประโยค เลือก “ใช้ถูก”", "มีหรือไม่มีดูที่ Content · ใช้ถูกหรือผิดดูที่ Accuracy"], "กดซ้ำเพื่อยกเลิกได้ ระบบเตือนอย่างเดียว ไม่เปลี่ยนคะแนนให้"],
     ["#sharedJobPicker h2", "เลือกอาชีพ", "15 อาชีพที่ใช้สอบจริง", ["แตะการ์ดอาชีพ 1 อัน", "บทพูดและช่องคำด้านล่างจะเปลี่ยนตาม"], "แตะอาชีพอื่นได้ทันที ไม่มีอะไรหาย"],
     ["#sharedAudioBar .audio-group", "ฟังเสียงอ่าน", "ให้เครื่องอ่านบทให้ฟัง", ["กด “ฟังทั้งบท”", "เลือกเสียงผู้หญิงหรือผู้ชาย", "เลื่อนแถบความเร็วถ้าเร็วหรือช้าไป"], "กด “หยุด” ได้ตลอด ถ้าไม่ได้ยิน ลองเพิ่มเสียงเครื่อง หรือเลือกเสียงอื่นในรายการ"],
     ["#studyJobTitle", "บทพูดและคำสี", "บทเต็มของอาชีพที่เลือก คำสีคือส่วนที่เปลี่ยนตามอาชีพ", ["แตะคำสีเพื่อดูว่าช่องนั้นคืออะไร", "กด A− หรือ A+ เพื่อปรับขนาดตัวอักษร"], "แตะคำไหนก็ได้ บทไม่ถูกแก้"],
