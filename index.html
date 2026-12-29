@@ -1521,7 +1521,6 @@
   .cam-strip.is-on .cam-time { background: #BE123C; }
   /* Who gives the score */
   #panel-practice:not(.is-live) .live-only, .is-live .self-only { display: none !important; }
-  .uses-folder #btnRenderUpload { display: none; }
   .is-live:not(.has-rec) .rec-only, #panel-practice:not(.is-peer) .peer-only, .is-peer .not-peer { display: none !important; }
   .eval-head { display: inline-block; font-weight: 700; font-size: 0.95rem; margin: 0 0 6px; }
   .eval-seg button { font-size: 0.95rem; padding: 11px 12px; min-height: 46px; }
@@ -1579,7 +1578,7 @@
   .watch-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin: 10px 0; } .watch-grid video { width: 100%; max-height: 62vh; background: #0F172A; border-radius: 12px; display: block; margin-top: 6px; }
   .watch-cues { max-height: 62vh; margin: 0; } .watch-cues .is-now textarea { border-color: var(--primary); background: #EFF6FF; } .watch-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
   @media (max-width: 820px) { .watch-grid { grid-template-columns: minmax(0, 1fr); } .watch-cues { max-height: 46vh; } }
-  /* ===== EXAM DESK: the teacher's page on a computer, everything within one screen ===== */
+  /* ===== EXAM DESK: the teacher's page on a computer. One big button at a time, results one under the other ===== */
   .desk { display: none; }
   .desk-on { overflow: hidden; } .desk-on body { overflow: hidden; } .desk-on #panel-practice { animation: none; } .desk-on .guide-fab { display: none !important; }
   .desk-on .desk { position: fixed; inset: 0; padding-bottom: var(--dk-low, 0px); z-index: 60; display: flex; flex-direction: column; background: var(--bg); overflow: clip; font-size: 0.88rem; line-height: 1.45; text-align: left; }
@@ -1594,70 +1593,64 @@
   .dk-safe { flex: 1 1 120px; min-width: 0; } .dk-safe .room-safe { margin: 0; padding: 5px 11px; font-size: 0.8rem; line-height: 1.35; max-height: 38px; overflow: hidden; }
   .dk-by { font-size: 0.78rem; color: var(--ink-soft); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; background: none; padding: 4px; cursor: pointer; font-family: inherit; text-align: right; } .dk-by b { display: block; color: var(--ink); overflow: hidden; text-overflow: ellipsis; font-size: 0.86rem; } .dk-by.is-none b { color: var(--miss); }
   .dk-menu { position: relative; } .dk-pop { position: absolute; left: 0; top: calc(100% + 7px); z-index: 9; background: #fff; border: 1px solid var(--line-strong); border-radius: 13px; padding: 8px; box-shadow: 0 12px 34px rgba(15,23,42,.25); display: grid; gap: 4px; width: 250px; } .dk-pop button { text-align: left; border: 0; background: none; font: inherit; font-weight: 600; padding: 8px 11px; border-radius: 9px; cursor: pointer; color: var(--ink); } .dk-pop button:hover, .dk-pop button:focus-visible { background: var(--primary-soft); } .dk-pop hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 3px 0; }
-  .dk-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(400px, 1fr); gap: 12px; padding: 10px 14px; }
-  .dk-left { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
-  .dk-show { flex: 1; min-height: 0; display: flex; gap: 10px; }
-  .dk-stage { position: relative; flex: 1; min-width: 0; background: #0F172A; border-radius: 14px; overflow: hidden; }
   .dk-stage #cameraPreviewWrap, .dk-stage #uploadStage { position: absolute; inset: 0; margin: 0; border: 0; border-radius: 0; max-height: none; background: #0F172A; }
   .dk-stage #cameraPreviewWrap video, .dk-stage #uploadStage video { width: 100%; height: 100% !important; max-height: none; aspect-ratio: auto !important; object-fit: contain; display: block; }
   .dk-stage .cam-caption-text { font-size: 1.16rem; line-height: 1.5; }
-  .desk:not([data-film]) #uploadStage, .desk[data-film] #cameraPreviewWrap, .desk:not([data-film]) #uploadCueBox { display: none !important; }
-  .dk-blank { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px 26px; text-align: center; color: #E2E8F0; } .dk-blank b { font-size: 1.3rem; color: #fff; } .dk-blank .en { font-size: 1.25rem; line-height: 1.6; color: #fff; max-width: 90%; }
   .dk-cards { position: absolute; left: 14px; right: 14px; top: 50%; transform: translateY(-50%); z-index: 4; display: none; } .desk[data-draw] .dk-cards { display: block; }
   .dk-cards .draw-cards { margin: 0; } .dk-cards .draw-card { box-shadow: 0 10px 30px rgba(15,23,42,.4); }
   .desk[data-draw=chosen] .dk-cards { top: auto; transform: none; bottom: 12px; } .desk[data-draw=chosen] .dk-cards .draw-card { padding: 7px 10px; } .desk[data-draw=chosen] .dk-cards .dc-icon, .desk[data-draw=chosen] .dk-cards .dc-th { display: none; }
-  .dk-clip { display: none; } .desk[data-phase=done] .dk-clip { display: flex; }
-  .dk-clip { flex: 1 1 48%; min-width: 0; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 13px; overflow: auto; }
-  .dk-clip .status-note { margin: 0; padding: 6px 10px; font-size: 0.79rem; } .dk-clip #uploadFileName { font-size: 0.79rem; color: var(--ink-soft); overflow-wrap: anywhere; } .dk-clip .meter-bar { margin: 0; flex: none; } #dkNotes { display: grid; gap: 6px; } #dkNotes .status-note:empty, .desk[data-film] #dkNotes #recStatusMsg { display: none; } .dk-cliphead { display: flex; gap: 8px; align-items: center; } .dk-cliphead .btn { margin-left: auto; padding: 3px 9px; font-size: 0.76rem; } #dkFile { overflow: hidden; }
-  .dk-cliprow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; } .dk-chip { border-radius: 99px; padding: 2px 11px; font-size: 0.78rem; font-weight: 700; background: #E8EDF4; color: #334155; } .dk-chip.ok { background: #D1FAE5; color: #065F46; }
-  .dk-work { display: none; flex: 1.25 1 0; min-height: 0; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; } .desk[data-phase=done] .dk-work { display: flex; } .desk[data-phase=done] .dk-show { flex: 1 1 0; }
-  .desk[data-phase=done] .dk-stage { flex: none; height: 100%; aspect-ratio: 16 / 9; max-width: 56%; } .desk[data-phase=done] .cam-caption, .desk[data-phase=done] .cam-badge { display: none; } .desk:not([data-phase=speak]) .cam-caption-text { font-size: 0.92rem; min-height: 0; }
-  .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) .dk-show { flex: 0 0 96px; } .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #dkNotes, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #dkFile, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #talkTop > .talk-head, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #talkTop > .talk-views, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #talkTop > .hist-sub { display: none; }
-  .desk[data-big] .dk-show { display: none !important; }
-  .dk-tabs { flex: none; display: flex; border-bottom: 1px solid var(--line); background: var(--surface-soft); } .dk-tabs button { flex: 1 1 auto; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-weight: 700; font-size: 0.85rem; padding: 9px 6px 7px; cursor: pointer; color: #334155; white-space: nowrap; } .dk-tabs .on { background: #fff; border-color: var(--primary); color: var(--primary-dark); } .dk-tabs button:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; } .dk-tabs .dk-grow { flex: none; padding: 9px 12px 7px; }
-  .dk-pane { flex: 1; min-height: 0; overflow: auto; padding: 10px 13px; }
-  .desk .dk-pane #uploadCueBox { margin-top: 0 !important; }
-  .desk[data-work=cap] #infoEdit, .desk[data-work=cap] #uploadCueBox > .vidset, .desk[data-work=cap] #btnRenderUpload, .desk[data-work=mp4] #uploadCueBox > :not(.vidset):not(#btnRenderUpload), .desk[data-work=inf] #uploadCueBox > :not(#infoEdit) { display: none !important; }
-  .desk[data-work=ana] #uploadCueBox, .desk[data-work=nine] #uploadCueBox, .desk:not([data-work=ana]) #afterTalk, .desk:not([data-work=nine]) #flowCard, .desk:not([data-work=mp4]) .dk-mp4 { display: none !important; }
-  .desk[data-film] .dk-noclip, .desk[data-work=ana] .dk-noclip, .desk[data-work=nine] .dk-noclip { display: none; }
-  .desk .after-talk { margin-top: 0; } .desk .after-talk > .card, .desk .flow-card > .card { box-shadow: none; padding: 10px; } .desk .after-talk > h3, .desk .after-talk > h3 + .help-dot { display: none; } .desk .after-state { padding: 6px 11px; font-size: 0.82rem; margin: 0 0 8px; } .desk .flow-card { margin-top: 0; }
-  .desk .dk-pane .talk-card { margin: 0 0 10px; padding: 0; border: 0; } .desk .dk-pane .talk-lines { max-height: none; } .desk .info-edit { border: 0; padding: 0; margin: 0; }
-  .dk-bar { flex: none; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 9px 14px; display: grid; grid-template-columns: 126px minmax(0, 1fr) 186px; gap: 12px; align-items: center; min-height: 92px; position: relative; overflow: hidden; }
-  .dk-bar[data-tone=prep] { border-color: var(--primary); } .dk-bar[data-tone=soon], .dk-bar[data-tone=ready] { border-color: #D97706; background: var(--warn-soft); } .dk-bar[data-tone=speak], .dk-bar[data-tone=good] { border-color: #BE123C; } .dk-bar[data-tone=long] { border-color: #BE123C; background: var(--miss-soft); }
-  .dk-clock { text-align: center; min-width: 0; } .dk-clock .timer-digits { font-size: 2.35rem; line-height: 1.1; margin: 0; } .dk-clock .timer-phase { font-size: 0.76rem; margin: 0; line-height: 1.3; }
   .dk-row { display: flex; gap: 7px; align-items: center; min-width: 0; } .dk-row + .dk-row { margin-top: 7px; } .dk-row .btn { padding: 7px 11px; font-size: 0.83rem; white-space: nowrap; margin: 0 !important; } .dk-row #liveSelect { flex: 1 1 120px; min-width: 0; height: 36px; padding: 0 8px; font-size: 0.86rem; }
-  .dk-row .seg-bar { margin: 0; padding: 3px; width: auto; flex: 1 1 auto; } .dk-row .seg-bar { display: flex; flex-wrap: nowrap; } .dk-row .seg-bar button { flex: 1 1 auto; min-width: 0; padding: 5px 8px; font-size: 0.79rem; white-space: nowrap; }
-  .dk-talk, .dk-after { display: none; } .desk[data-phase=speak] .dk-set, .desk[data-phase=done] .dk-set { display: none; } .desk[data-phase=speak] .dk-talk { display: block; } .desk[data-phase=done] .dk-after { display: block; }
-  .dk-talk .bracket-bar { margin: 0; }
-  .dk-go .btn { width: 100%; height: 58px; font-size: 1.22rem; font-weight: 800; justify-content: center; margin: 0; } .dk-go #btnLiveStop { background: #BE123C; border-color: #BE123C; color: #fff; }
-  .desk[data-phase=speak] #btnLiveSpeak, .desk[data-phase=done] #btnLiveSpeak, .desk:not([data-phase=speak]) #btnLiveStop, .desk:not([data-phase=done]) #btnDkPlay { display: none !important; }
-  .dk-mic { position: absolute; left: 0; right: 0; bottom: 0; } .dk-mic .meter-bar { margin: 0; height: 4px; border-radius: 0; } .desk[data-phase=done] .dk-mic { display: none; }
-  .dk-right { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .dk-side { flex: 1; min-height: 0; overflow: auto; padding: 9px 12px; } .desk[data-side=list] #dkScore, .desk[data-side=score] #dkList { display: none; }
-  .desk #dkScore .rubric-fold { padding: 0; border: 0; background: none; margin: 0 0 6px; } .desk #dkScore .rubric-fold > summary { padding: 2px 0 5px; font-size: 0.86rem; } .desk #dkScore .off-topic { margin: 0 0 5px; min-height: 0; font-size: 0.8rem; }
-  .desk #dkScore .rubric-group { padding: 5px 9px; margin-bottom: 5px; } .desk #dkScore .rubric-now { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.74rem; line-height: 1.35; } .desk #dkScore .rubric-name { font-size: 0.88rem; line-height: 1.35; } .desk #dkScore .rubric-pm { width: 34px; height: 32px; min-height: 0; } .desk #dkScore .rubric-toggle { min-height: 0; padding: 0; min-width: 0; } .desk #dkScore .rubric-tip { font-size: 0.78rem; }
-  .desk #dkScore .gram-rate, .desk #dkScore #qcCard { padding: 8px 10px !important; margin-top: 7px !important; } .desk #dkScore .gram-rate > .hist-sub { display: none; } .desk #dkScore .g-row { padding: 6px 0; } .desk #dkScore .g-pick button { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; } .desk #dkScore .g-asks { display: inline; margin: 0 0 0 7px; font-size: 0.79rem; } .desk #dkScore [id^=grSys] { margin: 6px 0 5px; line-height: 1.6; }
-  .desk #dkScore #noteBox { margin-top: 8px !important; }
-  .dk-foot { flex: none; display: flex; align-items: center; gap: 7px; background: #0F1F4B; color: #fff; padding: 8px 12px; position: relative; } .dk-foot .total-score-big { font-size: 1.5rem; line-height: 1.1; } .dk-foot .total-score-big span:last-child { font-size: 0.9rem !important; } .dk-foot #totalLabel, .dk-foot #rubricBreakdown { display: none; } .dk-foot #totalScore { margin-right: auto; }
-  .dk-foot .btn { padding: 8px 11px; font-size: 0.84rem; white-space: nowrap; } .dk-foot #btnNextPerson { background: #0F9D8A; border-color: #0F9D8A; color: #fff; font-weight: 800; font-size: 0.92rem; padding: 10px 13px; }
-  .dk-foot .dk-dots, .dk-foot .dk-dots:hover { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); } .dk-more { position: absolute; right: 12px; bottom: calc(100% + 7px); z-index: 6; background: #0F1F4B; border-radius: 13px; padding: 9px; display: grid; gap: 6px; box-shadow: 0 10px 30px rgba(15,23,42,.4); } .dk-more .btn { justify-content: flex-start; }
-  .desk[data-phase=speak] .dk-foot .btn { opacity: 0.45; pointer-events: none; }
-  /* the room list as cards instead of eight columns */
-  .desk #dkList .room-line { margin: 0 0 6px; } .desk #dkList .room-scroll { max-height: none; overflow: visible; margin: 0; border: 0; } .desk #dkList table, .desk #dkList tbody { display: block; width: 100%; min-width: 0; } .desk #dkList thead { display: none; }
-  .desk #dkList tr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; border-top: 1px solid var(--line); padding: 6px 7px; } .desk #dkList td { display: block; border: 0; padding: 0; background: none; font-size: 0.86rem; min-width: 0; }
-  .desk #dkList tr.is-now { background: var(--primary-soft); outline: 2px solid var(--primary); outline-offset: -1px; border-radius: 10px; }
-  .desk #dkList td:nth-child(1) { font-weight: 800; font-size: 1rem; } .desk #dkList td:nth-child(2) { font-weight: 600; overflow-wrap: anywhere; } .desk #dkList td:nth-child(2) br { display: none; } .desk #dkList td:nth-child(2) .hist-sub { font-weight: 400; margin-left: 6px; white-space: nowrap; }
-  .desk #dkList tr:not(.has-res) td:nth-child(n+3):nth-child(-n+7) { display: none; } .desk #dkList tr:not(.has-res) td:nth-child(8) { grid-column: 3; }
-  .desk #dkList .has-res td:nth-child(6) { grid-column: 3; grid-row: 1; text-align: right; font-size: 1rem; } .desk #dkList .has-res td:nth-child(6) strong::after { content: "/10"; font-weight: 500; font-size: 0.8em; color: var(--ink-soft); } .desk #dkList .has-res td:nth-child(3) { grid-column: 2; grid-row: 2; font-size: 0.79rem; } .desk #dkList .has-res td:nth-child(4) { grid-column: 3; grid-row: 2; text-align: right; font-size: 0.79rem; } .desk #dkList td:nth-child(n+3):nth-child(-n+5) br { display: none; } .desk #dkList .is-away td:nth-child(2)::after { content: "ขาดสอบ"; margin-left: 7px; font-size: 0.76rem; color: #92400E; background: var(--warn-soft); border-radius: 99px; padding: 1px 8px; } .desk #dkList .has-res td:nth-child(7) { grid-column: 2 / 4; font-size: 0.79rem; } .desk #dkList .has-res td:nth-child(5) { grid-column: 2 / 4; font-size: 0.75rem; color: var(--ink-soft); } .desk #dkList .has-res td:nth-child(8) { grid-column: 2 / 4; white-space: normal; margin-top: 3px; }
-  .desk #dkList .live-empty { padding: 12px; } .dk-hand { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 0 11px; background: var(--surface-soft); } .dk-hand > summary { cursor: pointer; font-weight: 700; padding: 9px 0; } .dk-hand .info-step { box-shadow: none; border: 0; background: none; padding: 0 0 10px; margin: 0; } .dk-hand .info-fields { grid-template-columns: 0.7fr 1.5fr; } .dk-hand .info-name { grid-column: 1 / -1; order: 3; } .dk-hand .info-sec { order: 4; } .dk-hand .info-fields.is-off { opacity: 1; }
   .dk-over { position: absolute; inset: 0; z-index: 20; background: rgba(15,23,42,.5); display: flex; justify-content: flex-end; } .dk-drawer { width: min(1080px, 94%); height: 100%; overflow: auto; background: #fff; padding: 14px 20px 20px; } .dk-drawhead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; position: sticky; top: -14px; background: #fff; padding: 10px 0; z-index: 4; } .dk-drawhead b { font-size: 1.15rem; } .dk-drawhead .btn { margin-left: auto; }
   .dk-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .dk-col { border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; align-items: stretch; min-width: 0; } .dk-col h4 { margin: 0; font-size: 0.92rem; } .dk-col h4:not(:first-child) { margin-top: 7px; } .dk-col .btn { justify-content: flex-start; margin: 0 !important; text-align: left; white-space: normal; } .dk-col .listen-row, .dk-col .look-row { margin: 0; } .dk-col .room-where, .dk-col .room-line { margin: 0; }
   .dk-col .evaluator-row { margin: 0; display: block; } .dk-col .evaluator-row span { display: none; } .dk-col .evaluator-row input { width: 100%; }
   .dk-way { border: 2px solid var(--line-strong); border-radius: 11px; background: #fff; font: inherit; text-align: left; padding: 7px 11px; cursor: pointer; color: var(--ink); } .dk-way[aria-pressed=true] { border-color: var(--primary); background: var(--primary-soft); } .dk-way b { display: block; } .dk-way span { font-size: 0.79rem; color: var(--ink-soft); }
   .dk-fold { margin-top: 12px; border: 1px solid var(--line); border-radius: 13px; padding: 0 13px; } .dk-fold > summary { cursor: pointer; font-weight: 700; padding: 11px 0; } .dk-fold > .card, .dk-fold > div { box-shadow: none; border: 0; padding: 0 0 12px; margin: 0; } .dk-fold #histBox { margin: 0 !important; border: 0 !important; padding: 0 0 12px !important; }
-  .dk-left { position: relative; } .desk #watchCard { position: absolute; inset: 0; z-index: 15; margin: 0; overflow: auto; padding: 12px 15px; border: 2px solid var(--primary); } .desk #watchCard .talk-lines { max-height: 44vh; }
   .desk-back { display: none; } .is-teacher .desk-back.can { display: inline-flex; margin: 0 0 12px; }
-  @media (max-height: 580px) { .dk-bar { min-height: 78px; padding: 6px 12px; } .dk-main { padding: 7px 12px; } }
+  .dk-body { flex: 1; min-height: 0; position: relative; } .dk-main { position: absolute; inset: 0; overflow: auto; padding: 10px 14px 30px; scroll-behavior: auto; }
+  .dk-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; min-width: 0; } .dk-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .dk-title h3 { margin: 0; font-size: 1.08rem; } .dk-title > span { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; } .dk-title .btn { margin: 0; }
+  .dk-first { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(440px, 1fr); gap: 12px; align-items: start; max-width: 1560px; margin: 0 auto; } .dk-result, .dk-main > .dk-card, .dk-hint { max-width: 1560px; margin: 12px auto 0; }
+  /* left: person, topic, picture, the one button. Never higher than the window */
+  .dk-left { position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; height: calc(100vh - 72px - var(--dk-low, 0px)); max-height: min(860px, calc((min(100vw, 1590px) - 40px) * 0.297 + 292px)); min-height: 430px; }
+  .dk-head { flex: none; display: flex; align-items: center; gap: 7px; position: relative; } .dk-head .dk-who { flex: 1 1 auto; overflow: hidden; } .dk-head .dk-who span { display: block; overflow: hidden; text-overflow: ellipsis; } .dk-head .btn { flex: none; margin: 0; padding: 7px 10px; }
+  .dk-pickbox { position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; width: min(400px, 100%); background: #fff; border: 1px solid var(--line-strong); border-radius: 13px; padding: 9px; box-shadow: 0 12px 34px rgba(15,23,42,.28); } .dk-pickbox input { width: 100%; border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 11px; font: inherit; } #dkPickList { max-height: 46vh; overflow: auto; margin-top: 7px; position: relative; } #dkPickList button { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; text-align: left; border: 0; background: none; border-radius: 9px; padding: 7px 8px; font: inherit; cursor: pointer; color: var(--ink); } #dkPickList button:hover, #dkPickList button:focus-visible { background: var(--primary-soft); } #dkPickList .is-now { outline: 2px solid var(--primary); outline-offset: -2px; } #dkPickList small { color: var(--ink-soft); margin-left: 7px; } #dkPickList i { font-style: normal; font-size: 0.79rem; color: #065F46; font-weight: 700; }
+  .dk-more { position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; background: #fff; border: 1px solid var(--line-strong); border-radius: 13px; padding: 9px; display: grid; gap: 6px; box-shadow: 0 12px 34px rgba(15,23,42,.28); min-width: 210px; } .dk-more .btn { justify-content: flex-start; }
+  .dk-topic { flex: none; display: flex; gap: 7px; align-items: center; min-height: 38px; } .dk-topic .btn { margin: 0 !important; padding: 7px 12px; font-size: 0.85rem; white-space: nowrap; } .dk-topic #liveSelect { flex: 1 1 140px; min-width: 0; height: 38px; padding: 0 9px; font-size: 0.9rem; font-weight: 600; } .dk-chip { border-radius: 99px; padding: 3px 12px; font-size: 0.82rem; font-weight: 700; background: #E8EDF4; color: #334155; } .dk-chip.ok { background: #D1FAE5; color: #065F46; } #dkJob { background: var(--primary-soft); color: var(--primary-dark); font-size: 0.92rem; padding: 5px 14px; }
+  .desk[data-phase=idle] #dkJob, .desk:not([data-phase=idle]) .dk-topic > :not(#dkJob) { display: none; }
+  .dk-stage { position: relative; flex: 1 1 0; min-height: 120px; background: #0F172A; border-radius: 14px; overflow: hidden; }
+  .desk:not([data-film]) #uploadStage, .desk[data-film] #cameraPreviewWrap, .desk:not([data-film]) #uploadCueBox { display: none !important; }
+  .desk:not([data-phase=speak]) .cam-caption, .desk[data-phase=done] .cam-badge { display: none; }
+  .dk-blank { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px 26px; text-align: center; color: #E2E8F0; } .dk-blank b { font-size: 1.2rem; color: #fff; } .dk-blank .en { font-size: 1.2rem; line-height: 1.6; color: #fff; max-width: 90%; } .desk[data-how] .dk-blank { justify-content: flex-start; padding-top: 6%; }
+  .dk-how { display: none; } .desk[data-how] .dk-how { display: flex; position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 5; flex-direction: column; gap: 9px; align-items: center; background: rgba(255,255,255,.96); border-radius: 14px; padding: 11px 13px; width: min(440px, 92%); } .dk-how .seg-bar { margin: 0; width: 100%; display: flex; } .dk-how .seg-bar button { flex: 1 1 auto; font-size: 0.84rem; padding: 9px 8px; } .dk-how .btn { margin: 0 !important; font-size: 0.82rem; padding: 6px 12px; } .desk[data-how][data-draw] .dk-how { display: none; }
+  .dk-talk { flex: none; } .dk-talk .bracket-bar { margin: 0; } .dk-talk .bracket-step { padding: 4px 4px; font-size: 0.74rem; line-height: 1.25; }
+  .dk-bar { flex: none; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 11px; align-items: center; position: relative; } .dk-clock { text-align: center; min-width: 0; } .dk-clock .timer-digits { font-size: 2.05rem; line-height: 1.05; margin: 0; } .dk-clock .timer-phase { font-size: 0.74rem; margin: 0; line-height: 1.25; }
+  .dk-bar[data-tone=soon] .timer-digits, .dk-bar[data-tone=ready] .timer-digits { color: #B45309; } .dk-bar[data-tone=long] .timer-digits { color: #BE123C; }
+  .dk-go .btn { width: 100%; height: 60px; font-size: 1.24rem; font-weight: 800; justify-content: center; align-items: center; gap: 12px; margin: 0; } .dk-go .btn small { font-size: 0.8rem; font-weight: 600; opacity: 0.92; } .dk-go #btnLiveSpeak { background: #0F766E; border-color: #0F766E; color: #fff; } .dk-go #btnLiveStop { background: #BE123C; border-color: #BE123C; color: #fff; } .dk-go #btnNextPerson, .dk-top .dk-mini { background: #1D4ED8; border-color: #1D4ED8; color: #fff; } .dk-top .dk-mini small { display: block; font-size: 0.72rem; font-weight: 500; line-height: 1.1; } .dk-top .dk-mini { display: block; padding: 5px 14px; font-weight: 800; }
+  .dk-go #btnLiveSpeak::after, .dk-go #btnLiveStop::after { content: "หรือกด Space"; font-size: 0.78rem; font-weight: 600; opacity: 0.9; }
+  .desk:not([data-phase=idle]) #btnLiveSpeak, .desk:not([data-phase=speak]) #btnLiveStop, .desk:not([data-phase=done]) #btnNextPerson { display: none !important; }
+  .dk-mic { position: absolute; left: 0; right: 0; bottom: -5px; } .dk-mic .meter-bar { margin: 0; height: 4px; border-radius: 4px; } .desk:not([data-phase=speak]) .dk-mic { display: none; }
+  .dk-after { flex: none; min-height: 36px; } .dk-after .btn { padding: 7px 12px; } .dk-after .make-video { width: auto; margin: 0; } .desk:not([data-phase=done]) .dk-after > * { display: none !important; } .dk-upnext { flex: none; min-height: 22px; font-size: 0.85rem; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dk-upnext b { color: var(--ink); }
+  .desk:not([data-phase=done]) .dk-after { min-height: 0; height: 0; margin-top: -8px; } .desk:not([data-phase=done]) .dk-upnext { min-height: 66px; display: flex; align-items: center; justify-content: center; white-space: normal; text-align: center; }
+  /* right: points first, then what was heard, then time and manner */
+  #dkScore { display: flex; flex-direction: column; } #dkScore #qcCard { display: contents; } #dkScore #foldRubric { order: 1; } #dkScore #qcCard > .live-only { order: 2; } #dkScore #gramRate { order: 3; } #dkScore #qcCard > strong, #dkScore #autoNote { order: 4; } #dkScore #qcChecks { order: 5; } #dkScore #noteBox { order: 6; margin-top: 10px !important; } #dkScore #qcCard > strong { margin-top: 12px; }
+  .desk #dkScore .rubric-fold { padding: 0; border: 0; background: none; margin: 0 0 4px; } .desk #dkScore .rubric-fold > summary { padding: 4px 0 6px; font-size: 0.88rem; } #dkScore #rubricMount { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } #dkScore .off-topic { grid-column: 1 / -1; order: 9; margin: 0; min-height: 0; font-size: 0.8rem; }
+  .desk #dkScore .rubric-group { padding: 6px 9px; margin: 0; } #dkScore .rubric-group:has(.rubric-levels) { grid-column: 1 / -1; } .desk #dkScore .rubric-now { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.74rem; line-height: 1.35; } #dkScore .rubric-group:not(:has(.rubric-levels)):not(:has(.selected)) .rubric-now { max-width: 100%; } .desk #dkScore .rubric-name { font-size: 0.87rem; line-height: 1.35; } .desk #dkScore .rubric-pm { width: 32px; height: 32px; min-height: 0; } .desk #dkScore .rubric-toggle { min-height: 0; padding: 0; min-width: 0; } .desk #dkScore .rubric-row { gap: 6px; } .desk #dkScore .rubric-step { gap: 4px; } .desk #dkScore .rubric-score-badge { padding: 4px 8px; min-width: 0; } .desk #dkScore .rubric-tip { font-size: 0.78rem; }
+  #dkScore #qcCard > .live-only { margin-top: 8px !important; } #dkScore #elementChecks { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; margin-top: 5px; } #dkScore #qcChecks { gap: 4px !important; margin-top: 5px; }
+  #dkScore .qc-checks label { border: 1px solid var(--line); border-left: 5px solid #CBD5E1; border-radius: 9px; padding: 4px 10px; background: #fff; font-size: 0.86rem; } #dkScore #elementChecks label { flex-wrap: nowrap; align-items: baseline; } #dkScore #elementChecks .qc-why { padding-left: 6px; flex: 1 1 auto; } #dkScore .qc-checks label:has(input:checked) { background: #ECFDF5; border-color: #A7F3D0; border-left-color: #059669; } #dkScore #qcChecks label:has(input:checked):not(:has([data-qc=time_target])) { background: #FFFBEB; border-color: #FDE68A; border-left-color: #D97706; } #dkScore .qc-checks label:has(input:checked) .qc-why .en { background: #A7F3D0; border-radius: 6px; padding: 0 5px; } .desk[data-phase=done] #dkScore #elementChecks label:not(:has(input:checked)) { border-left-color: #FB923C; background: #FFF7ED; }
+  .desk #dkScore .gram-rate { padding: 8px 10px; margin-top: 9px; background: #fff; } .desk #dkScore .gram-rate > .hist-sub { display: none; } .desk #dkScore .g-row { padding: 6px 0; } .desk #dkScore .g-pick button { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; } .desk #dkScore .g-asks { display: inline; margin: 0 0 0 7px; font-size: 0.79rem; } .desk #dkScore [id^=grSys] { margin: 5px 0; line-height: 1.6; font-size: 0.86rem; } .g-hit mark { background: #A7F3D0; border-radius: 5px; padding: 0 4px; color: inherit; font-weight: 700; }
+  .dk-foot { display: flex; align-items: center; gap: 10px; background: #0F1F4B; color: #fff; padding: 10px 14px; border-radius: 12px; margin-top: 12px; } .dk-foot #totalLabel { display: none; } .dk-foot #totalScore { margin-right: auto; } .dk-foot .btn { margin: 0; }
+  /* below: everything about this talk, one block after the other */
+  .dk-hint { text-align: center; color: var(--ink-soft); padding: 14px; border: 1px dashed var(--line-strong); border-radius: 14px; } .dk-hint:empty { display: none; } .dk-result { display: none; } .desk[data-phase=done] .dk-result { display: grid; gap: 12px; }
+  .dk-cliprow { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 7px 0; } .dk-cliprow .btn { margin: 0; } #dkNotes { display: grid; gap: 7px; } #dkNotes .status-note { margin: 0; padding: 7px 11px; font-size: 0.82rem; } #dkNotes .status-note:empty, .desk[data-film] #dkNotes #recStatusMsg { display: none; } #dkFile { font-size: 0.8rem; color: var(--ink-soft); }
+  #dkPane #uploadCueBox { display: flex; flex-direction: column; } #dkPane #uploadCueBox > * { order: 3; } #dkPane #talkTop { order: 1; } #dkPane #infoEdit { order: 8; } #dkPane .vidset { order: 7; } .desk #btnRenderUpload { display: none !important; }
+  .dk-opens { display: flex; gap: 7px; flex-wrap: wrap; margin: 2px 0 8px; } .dk-opens .btn { margin: 0; } .dk-opens .btn[aria-pressed=true] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+  .desk:not([data-film]) .dk-opens, .desk:not([data-open=edit]) #uploadCueBox > :not(#talkTop):not(.vidset):not(#infoEdit), .desk:not([data-open=look]) #dkPane .vidset, .desk:not([data-open=bar]) #dkPane #infoEdit { display: none !important; } .desk .dk-card .talk-card { margin: 0 0 10px; padding: 0; border: 0; } .desk .talk-lines { max-height: 420px; }
+  .dk-first ~ .dk-result .talk-bar:not(:empty) { bottom: 4px; }
+  .desk .after-talk { margin-top: 6px; } .desk .after-talk > .card { box-shadow: none; padding: 0; border: 0; } .desk .after-talk > h3, .desk .after-talk > h3 + .help-dot { display: none; } .desk .flow-card { margin-top: 0; }
+  .desk #dkList .room-scroll { max-height: 60vh; } .dk-hand { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; background: var(--surface-soft); } .dk-hand > summary { cursor: pointer; font-weight: 700; padding: 9px 0; } .dk-hand .info-step { box-shadow: none; border: 0; background: none; padding: 0 0 10px; margin: 0; }
+  #dkWatch { display: contents; } .desk #watchCard { position: absolute; inset: 8px 14px; z-index: 15; margin: 0; overflow: auto; padding: 12px 15px; border: 2px solid var(--primary); }
+  @media (max-height: 620px) { .dk-left { gap: 6px; padding: 9px 12px; } .dk-go .btn { height: 52px; } .desk:not([data-phase=done]) .dk-upnext { min-height: 58px; } }
+  /* the make-video button and the note about missing words, in every mode */
+  .make-video { width: 100%; margin-top: 8px; } .gap-note { border: 1px solid #FDBA74; background: #FFF7ED; color: #7C2D12; border-radius: 12px; padding: 9px 13px; font-size: 0.86rem; line-height: 1.75; margin-top: 8px; } .gap-note[data-tone=fill] { border-color: #7DD3FC; background: #F0F9FF; color: #0C4A6E; } .dk-card .gap-note { margin: 0; } .tk-w.re { text-decoration: underline; text-decoration-color: #38BDF8; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   /* ticked by the app, decided by the teacher */
   .qc-why { display: none; } .is-teacher .qc-why:not(:empty) { display: block; flex-basis: 100%; padding-left: 22px; font-size: 0.79rem; font-weight: 400; color: var(--ink-soft); line-height: 1.5; } .qc-why .en { color: var(--ink); } .qc-why .speed-pill { padding: 0 7px; font-size: 0.72rem; min-height: 0; } .qc-eg { color: var(--ink-muted); }
   .is-teacher .qc-checks label { flex-wrap: wrap; font-weight: 600; } .is-teacher #qcChecks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; align-items: start; } .is-teacher #elementChecks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -1759,7 +1752,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.5</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.6</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -2178,6 +2171,8 @@
             <div class="meter-bar" id="uploadProgressWrap" style="display:none;"><div class="meter-fill" id="uploadProgress"></div></div>
             <div class="status-note" id="uploadStatus" role="status"></div>
             <button type="button" class="btn btn-sm" id="btnSkipTiming" style="display:none;margin-top:6px;">ข้ามการจับเวลา ใช้เวลาโดยประมาณ</button>
+            <button type="button" class="btn btn-primary make-video" id="btnMakeVideo" style="display:none;">🎬 สร้างวิดีโอ MP4 พร้อม captions</button>
+            <div class="gap-note" id="gapNote" style="display:none;" role="status"></div>
             <div id="uploadCueBox" style="display:none;margin-top:10px;">
               <div class="info-edit" id="infoEdit">
                 <div class="info-head"><strong style="font-size:0.86rem;">แถบข้อมูลด้านบน (แก้ได้ ไม่ต้องอัดใหม่)</strong>
@@ -2484,51 +2479,68 @@
       <div id="threeTable"></div>
     </div>
     <!-- EXAM DESK: an empty frame. The parts above are moved into it while the teacher examines on a computer -->
-    <div class="desk" id="desk" data-phase="idle" data-side="list" data-work="cap" aria-label="หน้าจอสอบ">
+    <div class="desk" id="desk" data-phase="idle" aria-label="หน้าจอสอบ">
       <div class="dk-top">
         <div class="dk-menu"><button type="button" class="btn" id="btnDkMenu" aria-expanded="false" aria-controls="dkMenu">☰ ผู้สอนประเมิน</button>
           <div class="dk-pop" id="dkMenu" hidden><button type="button" data-dkgo="study">1 เรียนรู้ &amp; เชื่อมโยง</button><button type="button" data-dkgo="cloze">2 ฝึกซ่อนคำตอบ</button><button type="button" data-dkgo="exam">3 พร้อมสอบพูด</button><hr><button type="button" data-dkmode="self">🧑 เปลี่ยนเป็นประเมินตนเอง</button><button type="button" data-dkmode="peer">👥 เปลี่ยนเป็นเพื่อนประเมิน</button><hr><button type="button" id="btnDkHelp">❓ วิธีใช้</button><button type="button" id="btnDkOld">↩ ใช้หน้าจอแบบเดิม</button></div></div>
         <span id="dkRoom"></span>
-        <label class="dk-no">เลขที่ <input type="text" id="dkNo" inputmode="numeric" maxlength="4" autocomplete="off" title="พิมพ์เลขที่แล้วกด Enter"></label>
-        <div class="dk-who" id="dkWho" aria-live="polite"></div>
         <div class="dk-safe" id="dkSafe"></div>
+        <button type="button" class="btn dk-mini" id="btnDkMini" hidden></button>
         <button type="button" class="dk-by" id="dkBy" title="เปลี่ยนชื่อผู้ประเมิน"></button>
         <button type="button" class="btn" id="btnDkRoom">⚙ ห้องสอบ</button>
       </div>
-      <div class="dk-main">
-        <div class="dk-left" id="dkLeft">
-          <div class="dk-show">
-            <div class="dk-stage" id="dkStage"><div class="dk-blank" id="dkBlank"></div><div class="dk-cards" id="dkCards"></div></div>
-            <div class="dk-clip" id="dkClip"><div class="dk-cliphead" id="dkClipTop"><strong id="dkClipHead"></strong></div><div id="dkFile"></div><div id="dkState" role="status"></div><div id="dkNotes"></div>
-              <div class="dk-cliprow"><span class="dk-chip" id="dkMode"></span><button type="button" class="btn btn-sm" id="btnDkMode">เปลี่ยน</button><button type="button" class="btn btn-sm" id="btnDkOk" style="margin-left:auto;">✅ อนุมัติ</button></div></div>
-          </div>
-          <div class="dk-work">
-            <div class="dk-tabs" id="dkTabs"><button type="button" data-dktab="cap">✏️ แก้ captions</button><button type="button" data-dktab="mp4">🎬 วิดีโอ MP4</button><button type="button" data-dktab="ana">📊 ผลวิเคราะห์</button><button type="button" data-dktab="nine">🧩 9 ช่อง</button><button type="button" data-dktab="inf">🏷 แถบชื่อ</button><button type="button" class="dk-grow" id="btnDkBig" aria-pressed="false">⤢ ขยาย</button></div>
-            <div class="dk-pane" id="dkPane"><div class="dk-noclip live-empty" id="dkNoClip"></div><div class="dk-mp4 hist-sub" id="dkMp4"></div></div>
-          </div>
-          <div class="dk-bar" id="dkBar">
-            <div class="dk-clock" id="dkClock"></div>
-            <div>
-              <div class="dk-set"><div class="dk-row" id="dkRow1"></div><div class="dk-row" id="dkRow2"></div></div>
-              <div class="dk-talk" id="dkTalk"></div>
-              <div class="dk-after"><div class="dk-row" id="dkRow3"></div><div class="dk-row" id="dkRow4"><button type="button" class="btn" id="btnDkAgain">🎙 พูดใหม่</button></div></div>
+      <div class="dk-body">
+      <div class="dk-main" id="dkMain">
+        <div class="dk-first">
+          <div class="dk-card dk-left" id="dkLeft">
+            <div class="dk-head">
+              <label class="dk-no">เลขที่ <input type="text" id="dkNo" inputmode="numeric" maxlength="4" autocomplete="off" title="พิมพ์เลขที่แล้วกด Enter"></label>
+              <div class="dk-who" id="dkWho" aria-live="polite"></div>
+              <button type="button" class="btn btn-sm" id="btnDkPick" aria-expanded="false" aria-controls="dkPick">🔍 เลือกคน</button>
+              <button type="button" class="btn btn-sm" id="btnDkPrev" aria-label="คนก่อนหน้า">◀</button><button type="button" class="btn btn-sm" id="btnDkNext" aria-label="คนถัดไป">▶</button>
+              <button type="button" class="btn btn-sm" id="btnDkMore" aria-expanded="false" aria-label="ปุ่มเพิ่มเติม">⋯</button>
+              <div class="dk-pickbox" id="dkPick" hidden><input type="search" id="dkSearch" placeholder="พิมพ์ชื่อ รหัส หรือเลขที่" autocomplete="off" aria-label="ค้นหาในห้อง"><div id="dkPickList"></div></div>
+              <div class="dk-more" id="dkMore" hidden><button type="button" class="btn" id="btnDkHow">🎥 เปลี่ยนวิธีอัด</button><button type="button" class="btn" id="btnDkAway">🚫 ขาดสอบ</button></div>
             </div>
-            <div class="dk-go" id="dkGo"><button type="button" class="btn" id="btnDkPlay">▶ ฟังอีกครั้ง</button></div>
-            <div class="dk-mic" id="dkMic"></div>
+            <div class="dk-topic" id="dkTopic"><span class="dk-chip" id="dkJob"></span></div>
+            <div class="dk-stage" id="dkStage"><div class="dk-blank" id="dkBlank"></div><div class="dk-how" id="dkHow"></div><div class="dk-cards" id="dkCards"></div></div>
+            <div class="dk-talk" id="dkTalk"></div>
+            <div class="dk-bar" id="dkBar">
+              <div class="dk-clock" id="dkClock"></div>
+              <div class="dk-go" id="dkGo"></div>
+              <div class="dk-mic" id="dkMic"></div>
+            </div>
+            <div class="dk-row dk-after" id="dkRow4"><button type="button" class="btn" id="btnDkPlay">▶ ฟังอีกครั้ง</button><button type="button" class="btn" id="btnDkAgain">↺ พูดใหม่</button></div>
+            <div class="dk-upnext" id="dkUpNext"></div>
+          </div>
+          <div class="dk-card dk-right">
+            <div class="dk-title"><h3>ใบให้คะแนน</h3></div>
+            <div id="dkScore"></div>
+            <div class="dk-foot total-bar-desk" id="dkFoot"></div>
           </div>
         </div>
-        <div class="dk-right">
-          <div class="dk-tabs" id="dkSide"><button type="button" data-dkside="list">👥 รายชื่อ</button><button type="button" data-dkside="score">⭐ ให้คะแนน</button></div>
-          <div class="dk-side" id="dkList"><details class="dk-hand" id="dkHand"><summary>ไม่มีในรายชื่อ? พิมพ์ชื่อเอง</summary></details></div>
-          <div class="dk-side" id="dkScore"></div>
-          <div class="dk-foot total-bar-desk" id="dkFoot"><button type="button" class="btn dk-dots" id="btnDkMore" aria-expanded="false" aria-label="ปุ่มเพิ่มเติม">⋯</button><div class="dk-more" id="dkMore" hidden></div></div>
+        <div class="dk-hint" id="dkWait"></div>
+        <div class="dk-result" id="dkResult">
+          <div class="dk-card" id="dkClip">
+            <div class="dk-title"><h3 id="dkClipHead">captions และวิดีโอ</h3><span id="dkClipTop"></span></div>
+            <div class="dk-cliprow"><span id="dkState" role="status"></span><span class="dk-chip" id="dkMode"></span><button type="button" class="btn btn-sm" id="btnDkMode">เปลี่ยน</button><button type="button" class="btn btn-sm btn-teal" id="btnDkOk">✅ อนุมัติ</button></div>
+            <div id="dkFile"></div><div id="dkNotes"></div>
+            <div class="dk-noclip live-empty" id="dkNoClip"></div>
+            <div class="dk-opens" id="dkOpens"><button type="button" class="btn btn-sm" data-dkopen="edit" aria-pressed="false">✎ พิมพ์แก้ทั้งบรรทัด · ฟังซ้ำ · เลื่อนเวลา</button><button type="button" class="btn btn-sm" data-dkopen="look" aria-pressed="false">🎨 แบบของวิดีโอ</button><button type="button" class="btn btn-sm" data-dkopen="bar" aria-pressed="false">🏷 แถบชื่อบนวิดีโอ</button></div>
+            <div id="dkPane"></div>
+          </div>
+          <div class="dk-card" id="dkAna"><div class="dk-title"><h3>ผลวิเคราะห์</h3></div></div>
+          <div id="dkNine"></div>
         </div>
+        <div class="dk-card" id="dkList"><div class="dk-title"><h3>รายชื่อและคิวทำวิดีโอ</h3><span id="dkListBtns"></span></div><details class="dk-hand" id="dkHand"><summary>ไม่มีในรายชื่อ? พิมพ์ชื่อเอง</summary></details></div>
+      </div>
+      <div id="dkWatch"></div>
       </div>
       <div class="dk-over" id="dkOver" hidden><div class="dk-drawer" id="dkDrawer" role="dialog" aria-label="ห้องสอบ">
         <div class="dk-drawhead"><b>⚙ ห้องสอบ</b><span class="hist-sub">ตั้งครั้งเดียวก่อนเริ่มสอบ แล้วปิดได้เลย</span><button type="button" class="btn btn-primary" id="btnDkClose">✕ ปิด</button></div>
         <div class="dk-cols">
           <div class="dk-col" id="dkCol1"><h4>ก่อนสอบ</h4></div>
-          <div class="dk-col" id="dkCol2"><h4>ชื่อผู้ประเมิน</h4><div class="hist-sub" id="dkByNote">จำไว้ในเบราว์เซอร์นี้ ครั้งหน้าไม่ต้องพิมพ์</div><h4>หลังพูดจบ ให้บันทึกแบบไหน</h4><button type="button" class="dk-way" data-dkway="0"><b>รออาจารย์อนุมัติ</b><span>วิดีโออยู่ในโฟลเดอร์ 2_รออนุมัติ จนกว่าจะกด</span></button><button type="button" class="dk-way" data-dkway="1"><b>อัตโนมัติ</b><span>ทำ captions เสร็จแล้วเข้า 2_อนุมัติแล้ว เลย</span></button><h4>ความแม่นของ captions</h4></div>
+          <div class="dk-col" id="dkCol2"><h4>ชื่อผู้ประเมิน</h4><div class="hist-sub" id="dkByNote">จำไว้ในเบราว์เซอร์นี้ ครั้งหน้าไม่ต้องพิมพ์</div><h4>หลังพูดจบ ให้ระบบ</h4><button type="button" class="dk-way" data-dkway="0"><b>ทำวิดีโอให้เลย แต่รอฉันอนุมัติ</b><span>วิดีโออยู่ใน 2_รออนุมัติ จนกว่าจะกด</span></button><button type="button" class="dk-way" data-dkway="1"><b>ทำให้เสร็จเลย ไม่ต้องอนุมัติ</b><span>ให้คะแนนแล้ว วิดีโอเข้า 2_อนุมัติแล้ว เอง</span></button><h4>ความแม่นของ captions</h4></div>
           <div class="dk-col" id="dkCol3"><h4>หลังสอบทั้งห้อง</h4></div>
         </div>
         <details class="dk-fold" id="dkThree"><summary>👥 เทียบผลประเมิน 3 แบบ</summary></details>
@@ -3272,8 +3284,8 @@ mediabunny/dist/modules/src/index.js:
       if (/^(?:they|we|you|i|he|she|it)$/.test(W(n)) && G_ADJ.has(W(v)) && same(v)) { const be = W(n) === "i" ? "am" : /^(?:he|she|it)$/.test(W(n)) ? "is" : "are"; add("wh", "bad", i, lead(), till, `ขาด verb to be ใส่ “${be}” หลัง ${T[n].raw}`, `${text.slice(T[lead()].at, T[v].at)}${be} ${text.slice(T[v].at, T[till].to)}`, { fx: swap(v, v, `${be} ${T[v].raw}`), hear: [`${T[n].raw} ${be} ${T[v].raw}`, `${T[n].raw} ${T[v].raw}`] }); lastThat(); return; }
       if (noBe(i, n, till, lead())) { lastThat(); return; }
       if (/^(?:he|she|it)$/.test(W(n)) && same(v) && G_VERB.has(W(v)) && !["put", "cut", "read", "set", "let"].includes(W(v))) { add("wh", "maybe", i, lead(), till, `เสียง -s ท้ายคำฟังพลาดง่าย ให้คนฟังยืนยัน หลัง ${T[n].raw} ควรเป็น “${gThird(W(v))}”`, replaced(lead(), till, v, gThird(W(v))), { fx: swap(v, v, gThird(W(v))), hear: [gThird(W(v)), T[v].raw], sure: `หลัง ${T[n].raw} กริยาต้องเป็น “${gThird(W(v))}”` }); lastThat(); return; }
-      for (let j = n + 1; same(j) && j <= till && j < n + 8 && !/^(?:who|which|whose|to)$/.test(W(j)); j++) if (looksVerb(j)) { add("wh", "ok", i, lead(), till); lastThat(); return; }
-      if (/^(?:is|was)$/.test(W(p)) && W(p - 1) === "reason") { add("wh", till - n >= 3 ? "ok" : "maybe", i, lead(), till, till - n >= 3 ? "" : "ไม่แน่ใจว่ามีกริยาครบไหม ลองฟังซ้ำ"); lastThat(); }
+      for (let j = n + 1; same(j) && j <= till && j < n + 8 && !/^(?:who|which|whose|to)$/.test(W(j)) && !(W(j) === "in" && W(j + 1) === "fact"); j++) if (looksVerb(j) && !G_DET.has(W(j - 1)) && !G_ADJ.has(W(j - 1)) && !/^(?:quick|quicker|fast|faster|easy|easier|cheap|cheaper|new|real|better|more|good|great|human)$/.test(W(j - 1))) { add("wh", "ok", i, lead(), till); lastThat(); return; }
+      if (/^(?:is|was)$/.test(W(p)) && W(p - 1) === "reason") { add("wh", "maybe", i, lead(), till, "ไม่พบกริยาหลัง that ลองฟังซ้ำ เช่น that customers want quick answers"); lastThat(); }
     }
     const replaced = (from, till, v, fix) => `${text.slice(T[from].at, T[v].at)}${fix}${text.slice(T[v].to, T[till].to)}`;
 
@@ -3641,7 +3653,7 @@ mediabunny/dist/modules/src/index.js:
     KINDS.forEach(k => {
       $("gramRate").querySelectorAll(`[data-gr="${k}"]`).forEach(b => { const name = (evalMode === "teacher" ? PICK_T : PICK)[b.dataset.v]; if (b.textContent !== name) b.textContent = name; const on = state.gr[k] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       $(`grAsk-${k}`).textContent = GRAM[k].ask[evalMode];
-      $(`grSys-${k}`).innerHTML = !gramText ? `<span class="hist-sub">ระบบจะแสดงประโยคที่พบหลังพูดจบ</span>` : !gramNow ? `<span class="hist-sub">${OLD_TALK}</span>` : gramNow[k].length ? `<span class="hist-sub">ระบบพบ:</span>${gramItems(k, 2, false)}` : `<span class="hist-sub">ระบบไม่พบในข้อความ ถ้าได้ยินว่าใช้ เลือกตามที่ได้ยินได้เลย</span>`;
+      $(`grSys-${k}`).innerHTML = !gramText ? `<span class="hist-sub">ประโยคที่พบจะขึ้นเองระหว่างพูด</span>` : !gramNow ? `<span class="hist-sub">${OLD_TALK}</span>` : gramNow[k].length ? `<span class="hist-sub">ระบบพบ:</span>${gramItems(k, 2, false)}` : `<span class="hist-sub">ระบบไม่พบในข้อความ ถ้าได้ยินว่าใช้ เลือกตามที่ได้ยินได้เลย</span>`;
     });
     const left = KINDS.filter(k => !state.gr[k]), tips = gramAdvice();
     $("gramNote").innerHTML = tips.map(t => `<div class="${t.hot ? "hot" : ""}">${t.hot ? "⚠️" : "ℹ️"} ${t.text}</div>`).join("") + (left.length ? `<div class="hist-sub">${left.length === 2 ? "ยังไม่ได้ตรวจไวยากรณ์" : `ยังไม่ได้ตรวจ ${GRAM[left[0]].name}`} · บันทึกคะแนนได้ตามปกติ</div>` : "");
@@ -5323,6 +5335,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         const rms = Math.sqrt(sum / data.length);
         const pct = Math.min(100, rms * 380);
         $("micMeter").style.width = `${pct}%`;
+        earWatch.tick(rms >= 0.022);
 
         const now = Date.now();
         const elapsed = (now - recStartMs) / 1000;
@@ -5362,9 +5375,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         recognition.continuous = true;
         recognition.interimResults = true;
         recognition.maxAlternatives = 4;
-        let netFails = 0;
+        let netFails = 0, open = "";
+        earWatch.start(recognition, () => netFails || recognitionFatalError);
         recognition.onresult = (event) => {
           netFails = 0;
+          earWatch.heard();
           if (takeId !== currentTake) return;
           let interim = "";
           for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -5378,7 +5393,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
             }
             else interim += res[0].transcript;
           }
-          const combined = [...finalTranscriptParts, interim.trim()].filter(Boolean).join(" ");
+          open = interim.trim();
+          const combined = [...finalTranscriptParts, open].filter(Boolean).join(" ");
           $("transcriptBox").value = combined;
           noteLiveWords(combined);
           if (isVideoMode) {
@@ -5398,6 +5414,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         };
         recognition.onend = () => {
           if (finishTake) { finishTake(700); return; }
+          earWatch.closed();
+          if (open && isRecording) { finalTranscriptParts.push(open); open = ""; } // said, but not finished when the service closed
           if (isRecording && !recognitionFatalError) {
             const mine = recognition, again = () => { if (isRecording && recognition === mine) try { mine.start(); } catch (err) {} };
             if (netFails) setTimeout(again, Math.min(8000, 1500 * netFails)); else again();
@@ -5423,6 +5441,21 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (isVideoMode) updateCamBadge(true, sec);
     }, 250);
   }
+
+  // Watches live listening: a voice for some seconds without a single word means the service has gone to sleep
+  const earWatch = { rec: null, voice: 0, last: 0, kick: null, off: null, n: 0,
+    start(rec, off) { Object.assign(this, { rec, off, voice: 0, last: Date.now(), n: 0 }); clearTimeout(this.kick); },
+    heard() { this.voice = 0; this.last = Date.now(); },
+    closed() { clearTimeout(this.kick); this.voice = 0; this.last = Date.now(); },
+    tick(loud) { // every 50 ms while recording
+      if (!this.rec || this.rec !== recognition || this.off()) return;
+      if (loud) this.voice += 50;
+      if (this.voice < 4500 || Date.now() - this.last < 5000) return;
+      this.closed(); this.n++;
+      const rec = this.rec;
+      try { rec.stop(); } catch (e) {}
+      this.kick = setTimeout(() => { if (isRecording && recognition === rec) try { rec.abort(); } catch (e) {} }, 1500); // it does not even answer
+    } };
 
   function stopRecording() {
     if (finishTake) { if (discardNextStop) finishTake(0); return; }
@@ -5680,7 +5713,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       }
       words = words.concat(got);
     }
-    return words;
+    return startWithVoice(noPhantom(words, rms), rms);
   }
 
   const voiceLevel = (rms) => { const s = Float32Array.from(rms).sort(); return Math.max(0.004, s[Math.floor(s.length * 0.9)] * 0.12); };
@@ -5697,6 +5730,92 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       }
       quiet = 0;
     }
+    return out;
+  }
+
+  // ===== WORDS THAT LIVE LISTENING LOST =====
+  // Live listening writes better words, but its service sometimes stops halfway through a talk. The second listening hears
+  // the whole clip. Where it has clearly more words between two places both agree on, its words are put in.
+  const PHANTOM = /^(?:thanks for watching|thank you for watching|please subscribe|subscribe to (?:my|the) channel|see you (?:in the )?next (?:video|time)|bye bye)$/;
+  // The model gives the first word the time 0:00 when a talk starts with silence
+  function startWithVoice(words, rms) {
+    if (!words.length || !rms) return words;
+    const on = voiceOnsets(rms)[0], w = words[0], next = words[1];
+    if (on === undefined || on - w.start < 0.3 || on > (next ? next.start : w.end + 3)) return words;
+    const start = Math.max(w.start, on - 0.05);
+    return [{ ...w, start, end: Math.max(start + 0.12, Math.min(w.end, next ? next.start : w.end)) }, ...words.slice(1)];
+  }
+  // Drops what the model makes up over silence or noise, such as the last words of web videos
+  function noPhantom(words, rms) {
+    let list = words;
+    for (let i = 0; i < list.length; i++) for (let n = 5; n >= 2; n--) if (i + n <= list.length && list.length > n && PHANTOM.test(list.slice(i, i + n).map(w => wordKey(w.text)).join(" "))) { list = list.slice(0, i).concat(list.slice(i + n)); i--; break; }
+    while (list.length > 3) { // words far outside the voice
+      const w = list[list.length - 1], a = Math.round(w.start * 50) - 15, b = Math.round(w.end * 50) + 15;
+      if (voiced(rms, a, b) >= 3) break;
+      list = list.slice(0, -1);
+    }
+    return list;
+  }
+  // Pairs [number in a, number in b] of the longest run of words both lists share, near misses such as call/calls included
+  function pairWords(a, b) {
+    const n = a.length, m = b.length, near = (x, y) => x === y ? 2 : x.length > 2 && y.length > 2 && editDistance(x, y) <= Math.max(1, Math.floor(Math.max(x.length, y.length) / 4)) ? 1 : 0;
+    if (!n || !m || n * m > 4e5) return [];
+    const pay = (i, j) => near(a[i], b[j]) * 3 + (i + 1 < n && j + 1 < m && near(a[i + 1], b[j + 1]) ? 1 : 0);
+    const best = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1)), out = [];
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) best[i][j] = Math.max(best[i + 1][j], best[i][j + 1], near(a[i], b[j]) ? best[i + 1][j + 1] + pay(i, j) : 0);
+    for (let i = 0, j = 0; i < n && j < m;) {
+      if (near(a[i], b[j]) && best[i][j] === best[i + 1][j + 1] + pay(i, j)) { out.push([i, j]); i++; j++; }
+      else if (best[i + 1][j] >= best[i][j + 1]) i++; else j++;
+    }
+    return out;
+  }
+  // cues: the live wording. heard: words with times from the second listening. null = nothing to put in
+  function fillLost(cues, heard, rms, duration, width = 72) {
+    const said = cues.flatMap(c => plainWords(c.text)).map(w => ({ text: w, key: tokenize(w).join("") })).filter(w => w.key);
+    const ear = heard.map(w => ({ ...w, text: w.text.trim(), key: tokenize(w.text).join("") })).filter(w => w.key);
+    if (ear.length < 4) return null;
+    const pairs = pairWords(said.map(w => w.key), ear.map(w => w.key));
+    const poor = pairs.length < Math.max(2, said.length * 0.35);
+    if (poor && !(said.length < 12 && ear.length >= said.length + 8)) return null; // the two do not agree well enough to be laid together
+    const marks = [[-1, -1], ...(poor ? [] : pairs), [said.length, ear.length]], list = [], added = [];
+    // One style for the whole talk: live words come without full stops, so the added ones lose theirs
+    const bare = !said.some(w => /[.?!]$/.test(w.text)), plain = (w) => { if (!bare) return w; const x = w.replace(/[.,?!;:]+$/, ""); return /^[A-Z][a-z']+$/.test(x) && !/^I(?:'|$)/.test(x) ? x.toLowerCase() : x; };
+    const real = (run) => run.filter(w => !FILL_RX.test(bareWord(w.text)));
+    const sound = (run) => { const a = run[0].start, b = run[run.length - 1].end, sec = Math.max(0.2, b - a); return run.length / sec <= 6.5 && voiced(rms, Math.round(a * 50), Math.round(b * 50)) >= sec * 50 * 0.35; };
+    const again = (run) => { const k = run.map(w => w.key).join(" "), before = list.slice(-run.length).map(w => w.key || tokenize(w.text).join("")).join(" "); return run.length >= 3 && k === before; }; // the model going round in circles
+    for (let q = 0; q + 1 < marks.length; q++) {
+      const [i, j] = marks[q], [ni, nj] = marks[q + 1], live = said.slice(i + 1, ni), run = real(ear.slice(j + 1, nj));
+      if (q) list.push({ text: said[i].text, key: said[i].key, start: ear[j].start, end: ear[j].end });
+      const more = run.length - live.length;
+      // "associates must" heard as "as soon as it might" has more words but not more sound: the live wording stays
+      const size = (l) => l.reduce((n, w) => n + w.key.length, 0), big = size(run), small = size(live);
+      if (more >= 2 && big >= small * 1.8 && big - small >= 6 && sound(run) && !again(run)) {
+        run.forEach(w => list.push({ text: plain(w.text), key: w.key, start: w.start, end: w.end }));
+        added.push([to2(run[0].start), to2(run[run.length - 1].end), run.length]);
+      } else live.forEach(w => list.push({ text: w.text, key: w.key }));
+    }
+    if (!added.length) return null;
+    for (let a = 0; a < list.length; a++) { // live words that the model wrote differently share the time between their neighbours
+      if (list[a].start !== undefined) continue;
+      let b = a; while (b < list.length && list[b].start === undefined) b++;
+      const from = a ? list[a - 1].end : Math.max(0, (list[b] ? list[b].start : 0) - 0.3 * (b - a)), to = Math.max(from + 0.06 * (b - a), b < list.length ? list[b].start : Math.min(duration, from + 0.32 * (b - a)));
+      for (let k = a; k < b; k++) { list[k].start = from + (to - from) * (k - a) / (b - a); list[k].end = from + (to - from) * (k - a + 1) / (b - a); }
+    }
+    const made = buildCues(list, width);
+    return { cues: retimeCues(made, heard, rms, duration) || made, added, n: added.reduce((s, x) => s + x[2], 0) };
+  }
+  // Stretches with a voice but no caption: [from, to, seconds of voice]
+  function untoldParts(cues, rms) {
+    if (!rms || !rms.length) return [];
+    const level = voiceLevel(rms), out = [], end = rms.length / 50, list = cues.filter(c => c.text.trim()).sort((a, b) => a.start - b.start);
+    if (!list.length) { const v = voiced(rms, 0, rms.length, level) / 50; return v >= 3 ? [[0, to2(end), to2(v)]] : []; }
+    let from = null;
+    list.forEach((c, i) => {
+      if (i) { const a = from + 0.7, b = c.start - 0.5, v = b > a ? voiced(rms, Math.round(a * 50), Math.round(b * 50), level) / 50 : 0; if (v >= 3.5) out.push([to2(a), to2(b), to2(v)]); }
+      const w = plainWords(c.text).length; from = Math.min(c.end, c.start + w * 0.55 + 0.6); // a line may stay on the screen longer than it was spoken
+    });
+    const a = from + 0.6, v = voiced(rms, Math.round(a * 50), rms.length, level) / 50;
+    if (v >= 2.5) out.push([to2(a), to2(end), to2(v)]);
     return out;
   }
 
@@ -6120,6 +6239,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (view === "all" && L.diff) p.dif = Array.from({ length: n }, (_, d) => L.diff.has(k + d)).some(Boolean);
       if (view === "all") p.plus = T.slice(k, k + n).some(x => x.m && x.m.add);
       if (p.unclear) p.text = "unclear";
+      if (!video && L.trk && L.trk.f && !L.trk.fok && t.s !== undefined) p.re = L.trk.f.some(f => t.s >= f[0] - 0.05 && t.s < f[1] - 0.02);
       k += n - 1;
       const stop = flow && L.pauseAt && L.pauseAt.get(k);
       if (stop) { p.pause = Math.min(3, stop.level); p.len = stop.len; p.level = stop.level; }
@@ -6131,7 +6251,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   const PAUSE_ICON = `<svg class="tk-ps" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><rect width="11" height="11" rx="2" fill="#FF9F1C"/><rect x="3" y="2.5" width="1.8" height="6" fill="#2C2C2C"/><rect x="6.2" y="2.5" width="1.8" height="6" fill="#2C2C2C"/></svg>`;
   function partsHtml(parts, opt = {}) {
     return parts.map(p => {
-      const cls = ["tk-w", p.flu && "flu", p.fill && "fil", p.rep && "rep", p.gram && `g-${p.gram}`, p.unclear && "unc", p.minor && "min"].filter(Boolean).join(" ");
+      const cls = ["tk-w", p.flu && "flu", p.fill && "fil", p.rep && "rep", p.gram && `g-${p.gram}`, p.unclear && "unc", p.minor && "min", p.re && opt.tap && "re"].filter(Boolean).join(" ");
       const top = `<span class="tk-top">${p.red ? '<i class="tk-dot r"></i>' : p.low ? '<i class="tk-dot"></i>' : ""}<span class="${cls}"${opt.tap || opt.words ? ` data-w="${p.k}"` : ""}>${esc(p.text)}</span></span>`;
       const body = p.low ? `<span class="tk-pair">${top}<span class="tk-low"><i class="tk-dot ${p.low.dot}"></i>${esc(p.low.text)}</span></span>` : top;
       const sign = opt.tap && p.gs ? `<i class="tk-gs ${p.gs}" aria-label="${{ ok: "ใช้ถูก", bad: "ยังไม่ถูก", maybe: "ไม่แน่ใจ", wait: "รอผู้สอนตรวจ" }[p.gs]}">${{ ok: "✓", bad: "✗", maybe: "?", wait: "?" }[p.gs]}</i>` : "";
@@ -6147,8 +6267,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   };
   // opt.air: room between a word and the word below it, so that the frame touches neither. opt.bare: letters without the box
   function paintedLine(parts, W, H, look = "dark", opt = {}) {
-    const ink = LOOK_INK[look], secs = look === "paper";
-    const px = Math.round(Math.max(Math.min(W, H) * 0.052, W * 0.03)), face = `"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`, small = Math.round(px * 0.8), sp = Math.round(px * (opt.air ? 0.46 : 0.3));
+    const ink = LOOK_INK[look], secs = opt.secs ?? look === "paper";
+    const px = Math.round(Math.max(Math.min(W, H) * 0.052, W * 0.03) * (opt.scale || 1)), face = `"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`, small = Math.round(px * 0.8), sp = Math.round(px * (opt.air ? 0.46 : 0.3));
     const c = document.createElement("canvas"), x = c.getContext("2d"), dot = Math.round(px * 0.44), gap = Math.round(px * 0.2), ico = Math.round(px * 0.56), padX = Math.round(px * 0.6), padY = Math.round(px * 0.4), lineH = Math.round(px * 1.35), lowH = Math.round(small * 1.3);
     const font = (p) => `${p.flu ? "italic " : ""}600 ${p.unclear ? small : px}px ${face}`;
     const tiny = `600 ${Math.round(px * 0.62)}px "IBM Plex Sans Thai", "Leelawadee UI", "Noto Sans Thai", Thonburi, sans-serif`;
@@ -6202,11 +6322,26 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const word = L.real ? opt.word || "line" : "line", plain = look === "plain", skin = plain ? "dark" : look;
     if (plain && word === "line") return null; // the simple painter does this
     const made = new Map();
-    const at = (i, W, H) => { if (!made.has(i)) { const p = lineParts(L, i, plain ? "none" : "all", opt.orange === undefined ? look !== "paper" : !opt.orange); made.set(i, p.length ? paintedLine(p, W, H, skin, { air: word === "frame", bare: word === "grow" }) : null); } return made.get(i); };
+    const paint = (i, W, H) => {
+      const p = lineParts(L, i, plain ? "none" : "all", opt.orange === undefined ? look !== "paper" : !opt.orange), how = { air: word === "frame", bare: word === "grow" };
+      if (!p.length) return null;
+      if (plain || !opt.note) return paintedLine(p, W, H, skin, how);
+      p.forEach(x => { if (x.low && x.low.dot === "o") x.low = { ...x.low, text: `${x.low.text} ?` }; });
+      const note = lineNote(L, i, Boolean(opt.orange)), most = H * (H > W ? 0.3 : 0.33); // captions and note stay below the face
+      let img = null;
+      for (const scale of [1, 0.9, 0.8, 0.7]) {
+        img = paintedLine(p, W, H, skin, { ...how, secs: true, scale });
+        img.note = paintedNote(note, W, H, skin, img.px);
+        if (img.height + (img.note ? img.note.height : 0) <= most) break;
+      }
+      return img;
+    };
+    const at = (i, W, H) => { if (!made.has(i)) made.set(i, paint(i, W, H)); return made.get(i); };
     const draw = (ctx, i, t, W, H) => {
       const img = at(i, W, H);
       if (!img) return;
-      const x = Math.round((W - img.width) / 2), y = H - img.height - Math.round(H * 0.05);
+      const low = img.note ? img.note.height : 0, x = Math.round((W - img.width) / 2), y = H - img.height - low - Math.round(H * (low ? 0.03 : 0.05));
+      if (low) ctx.drawImage(img.note, Math.round((W - img.note.width) / 2), y + img.height);
       if (word === "line") { ctx.drawImage(img, x, y); return; }
       const k = wordAt(L, i, t), now = img.cells.filter(c => c.k <= k).pop();
       if (word === "grow") {
@@ -6223,6 +6358,57 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       ctx.stroke();
     };
     return { at, draw, word };
+  }
+
+  // ===== WHAT STANDS UNDER A CAPTION LINE IN THE VIDEO =====
+  // Taken from the same findings as page 3 of the report, so the video and the report always say the same
+  function lineNote(L, ci, doubt = true) {
+    if (!L.told) { L.told = talkRows(L, {}).rows; if (!L.gram) L.gram = gramSpots(L.T, L.cues); }
+    const q = (t) => `“${t}”`, of = (t) => bareWord(t), rows = L.told.filter(r => r.line === ci), out = [];
+    rows.forEach(r => {
+      const t = L.T[r.k];
+      if (r.kind === "unsure") { if (doubt) out.push(`${r.text.replace("แต่อาจพูดว่า", "อาจพูดว่า").replace("ได้ยินเป็น", "ได้ยิน")} (ยังไม่ได้ตรวจ)`); }
+      else if (r.kind === "gap") { if (doubt) out.push("อาจมีเสียงคั่น (ยังไม่ได้ตรวจ)"); }
+      else if (r.kind === "pause") { if (r.level >= 2) out.push(r.level === 4 ? `ไม่ได้พูด ${secText(r.len)} วินาที` : `หยุด ${secText(r.len)} วินาที${/กลางประโยค/.test(r.text) ? "กลางประโยค" : ""}`); }
+      else if (r.kind === "um") out.push(`เสียงคั่น ${of(t.w).toLowerCase()}`);
+      else if (r.kind === "rep") out.push(r.text);
+      else if (r.kind === "pron" || r.kind === "word") out.push(`${r.kind === "pron" ? "ออกเสียงไม่ชัด" : "ใช้คำผิด"} ${q(of(L.T.slice(r.k, r.k + (t.m && t.m.n || 1)).map(x => x.w).join(" ")))}${t.m && t.m.to ? ` ควรเป็น ${q(t.m.to)}` : ""}`);
+      else if (r.kind === "unclear") out.push("ฟังไม่ออก");
+    });
+    [...L.gram.found].filter(([k, f]) => f.first === k && L.T[k].c === ci).forEach(([k, f]) => {
+      const x = f.x, name = x.kind === "rel" ? "Relative clause" : x.sub === "that" ? "Noun clause: that" : "Noun clause: Wh";
+      if (x.state === "ok") out.push(`${name} ✓ ${x.word}`);
+      else if (x.state === "bad" && x.by) out.push(`${name} ✗ ${x.word}`);
+      else if (doubt) out.push(`${name} ? ให้คนฟัง`);
+    });
+    if (out.length) return [...new Set(out)].join("  ·  ");
+    const flu = rows.find(r => r.kind === "fluent");
+    if (flu) return `พูดคล่อง ${flu.n} คำต่อเนื่อง`;
+    const words = L.T.filter(t => t.c === ci);
+    return words.length && words.every(t => t.flu) ? "พูดคล่อง ต่อจากบรรทัดก่อน" : "";
+  }
+  // The note as a small picture. Pieces that do not fit are counted
+  function paintedNote(text, W, H, look, px) {
+    if (!text) return null;
+    const c = document.createElement("canvas"), x = c.getContext("2d"), size = Math.max(Math.round(px * 0.6), Math.round(Math.min(W, H) * 0.026)), pad = Math.round(size * 0.7), gap = "  ·  ", wide = W * 0.92 - pad * 2;
+    const face = `600 ${size}px "IBM Plex Sans Thai", "Leelawadee UI", "Noto Sans Thai", Thonburi, sans-serif`;
+    x.font = face;
+    const rows = [[]]; let left = 0;
+    text.split(gap).forEach(it => {
+      if (left) { left++; return; }
+      const row = rows[rows.length - 1];
+      if (!row.length || x.measureText([...row, it].join(gap)).width <= wide) row.push(it);
+      else if (rows.length < (H > W ? 4 : 2)) rows.push([it]);
+      else left = 1;
+    });
+    const lines = rows.map(r => r.join(gap));
+    if (left) lines[lines.length - 1] += `  +${left}`;
+    const h = Math.round(size * 1.5), w = Math.min(wide, Math.max(...lines.map(l => x.measureText(l).width)));
+    c.width = Math.ceil(w + pad * 2); c.height = lines.length * h + Math.round(size * 0.35);
+    x.fillStyle = look === "dark" ? "rgba(255, 255, 255, 0.94)" : "rgba(15, 23, 42, 0.88)"; x.fillRect(0, 0, c.width, c.height);
+    x.font = face; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = look === "dark" ? "#5A3204" : "#FFE3B0";
+    lines.forEach((l, i) => x.fillText(l, c.width / 2, Math.round(size * 0.18) + h * (i + 0.5), wide));
+    return c;
   }
 
   // Same look as the live preview: bar on top, caption near the bottom
@@ -6630,6 +6816,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("uploadCueList").querySelectorAll("[data-cue-text]").forEach(t => t.addEventListener("input", () => {
       const c = uploadCues[Number(t.dataset.cueText)], now = t.value.replace(/\s+/g, " ").trim();
       c.m = moveMarks(c.m, c.text, now); c.text = now;
+      if (clip) clip.fixed = 1;
       captionsChanged();
       clearTimeout(talkSoon); talkSoon = setTimeout(() => talkTop.paint(), 350);
     }));
@@ -6771,12 +6958,38 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (gramText) paintGrammar();
   }
 
+  // Seconds of voice that have no words yet
+  const untoldSec = (cues, rms, done) => { const n = Math.round(untoldParts(cues, rms).reduce((s, x) => s + x[2], 0)); return done && n < 5 ? 0 : n; }; // done: the whole clip was listened to, small rests are breaths and noise
+  let talkGap = 0, storedGap = 0, told = "";
+  // Says so at once, and what is being done about it
+  function paintGap() {
+    const t = clip && clip.track, el = $("gapNote"), n = t && t.t || 0, f = t && t.f && !t.fok ? t.f : null, c = clips.get(sheet.take), at = (a, b) => `${formatTime(Math.floor(a))}–${formatTime(Math.ceil(b))}`;
+    const soon = c && (c.status === "wait" || c.status === "work") && c.timed !== "voice" && !c.touched;
+    const html = !uploadUrl || !clip ? "" : f ? `<b>ระบบเติม ${f.reduce((s, x) => s + x[2], 0)} คำที่ฟังสดตกไป</b> จากการฟังซ้ำ ${f.slice(0, 3).map(x => `<button type="button" class="speed-pill" data-gapgo="${Math.max(0, x[0] - 0.5)}">▶ ${at(x[0], x[1])}</button>`).join(" ")} คำที่ขีดเส้นสีฟ้า ช่วยฟังอีกครั้ง <button type="button" class="speed-pill" data-gapok>✓ ฟังแล้ว</button>`
+      : n >= 3 && t && !t.r ? `<b>มีเสียงอีกราว ${n} วินาทีที่ระบบฟังไม่ออก</b> แม้ฟังซ้ำแล้ว ช่วยเปิดคลิปฟัง แล้วพิมพ์คำที่ขาดเอง`
+      : n >= 3 ? `<b>มีเสียงพูดอีกราว ${n} วินาทีที่ยังไม่มีข้อความ</b> ${soon ? "ระบบกำลังฟังซ้ำ แล้วจะเติมให้เอง" : `จึงยังบอกไม่ได้ว่าพูดครบไหม <button type="button" class="speed-pill" data-gaphear ${uploadBusy ? "disabled" : ""}>🎧 ฟังซ้ำเพื่อเติมข้อความ</button>`}` : "";
+    if (el._v !== html) { el._v = html; el.innerHTML = html; el.style.display = html ? "" : "none"; el.dataset.tone = f ? "fill" : "gap"; }
+  }
+  $("gapNote").addEventListener("click", (e) => {
+    const go = e.target.closest("[data-gapgo]"), v = $("uploadPreviewVideo");
+    if (go) { v.currentTime = Number(go.dataset.gapgo); v.play().catch(() => {}); }
+    if (e.target.closest("[data-gaphear]")) hearAgain();
+    if (e.target.closest("[data-gapok]") && clip && clip.track) { // a person listened: the line under the words goes
+      clip.track.fok = 1;
+      const c = clips.get(sheet.take); if (c && c.track) { c.track.fok = 1; keepClip(c); }
+      const list = loadHistory(), rec = list.find(x => x.id === sheet.savedId); if (rec && rec.trk) { rec.trk.fok = 1; saveHistoryList(list); wantReport(rec.id); }
+      showCues(); paintGap();
+    }
+  });
+  setInterval(paintGap, 700);
+
   // Opens a finished recording in the same editor an uploaded clip gets
   async function openTake(file, type, audioOnly, stalledMs) {
     closeUpload();
     const token = uploadToken;
     const live = () => token === uploadToken;
     clip = { file, kind: "take", audioOnly, saved: false, dirty: false };
+    told = "";
     const ext = type.toLowerCase().includes("mp4") ? (audioOnly ? "m4a" : "mp4") : "webm";
     uploadName = "speaking-practice";
     $("uploadFileName").textContent = `${audioOnly ? "เสียง" : "วิดีโอ"}ที่เพิ่งอัด · ${formatBytes(file.size)}`;
@@ -6803,15 +7016,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (!live()) return;
     const words = timeLiveWords(heardText || "", rms, duration);
     uploadCues = words.length ? snapCues(buildCues(words, cueWidth()), words.onsets) : [];
-    if (clip && rms) clip.track = makeTrack(words, rms, null, true);
+    if (clip && rms) { clip.track = makeTrack(words, rms, null, true); clip.track.t = untoldSec(uploadCues, rms); }
     talkTop.forget();
     paintInfo();
     showCues();
     setUploadBusy(false);
+    if (isLive()) beginClip();
     uploadStatus(stalledMs > 1500
       ? `อัดเสร็จแล้ว แต่ภาพค้างช่วงหนึ่งราว ${Math.round(stalledMs / 1000)} วินาที (เช่น ล็อกหน้าจอ สลับแอป หรือกล้องถูกแอปอื่นใช้) — ลองเล่นดูก่อน ถ้าขาดมากควรอัดใหม่`
-      : words.length && usesFolder() ? "อัดเสร็จแล้ว ✓ ให้คะแนนแล้วกดบันทึก ระบบจะฝัง captions และเก็บลงโฟลเดอร์ให้เอง ถ้าเห็นคำผิดแก้ตรงนี้ก่อนได้"
-      : words.length ? "อัดเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่าง แล้วกด “สร้างวิดีโอ MP4”"
+      : words.length && usesFolder() ? "อัดเสร็จแล้ว ✓ กำลังทำวิดีโอพร้อม captions ให้ ให้คะแนนต่อได้เลย ถ้าเห็นคำผิดแก้ตรงนี้ก่อนได้"
+      : words.length ? "อัดเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่าง แล้วกด “🎬 สร้างวิดีโอ MP4” ใต้คลิป"
       : "อัดเสร็จแล้ว แต่ระบบไม่ได้ข้อความจากการพูดสด — กด “✨ ถอดเสียงใหม่” เพื่อสร้าง captions จากคลิปนี้");
   }
 
@@ -6820,6 +7034,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (!clip) return;
     clip.dirty = true;
     clip.cuesTouched = true;
+    remakeSoon();
     if ($("videoPlaybackWrap").style.display !== "none") {
       $("videoPlaybackWrap").style.display = "none";
       uploadStatus("captions เปลี่ยนแล้ว วิดีโอที่สร้างไว้จึงเป็นตัวเก่า — กด “สร้างวิดีโอ MP4” อีกครั้งเพื่อให้ได้ captions ล่าสุด");
@@ -7030,7 +7245,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       showCues();
       setUploadBusy(false);
       if (again) captionsChanged();
-      uploadStatus("ถอดเสียงเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่างได้ แล้วกด “สร้างวิดีโอ MP4”");
+      uploadStatus("ถอดเสียงเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่างได้ แล้วกด “🎬 สร้างวิดีโอ MP4” ใต้คลิป");
+      if (isLive()) setTimeout(beginClip, 0);
       state.lastRecordingSec = Math.max(1, Math.round(duration));
       state.lastPauseCount = longStops(clip.track);
       $("recClock").textContent = formatTime(state.lastRecordingSec);
@@ -7123,16 +7339,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
             worker = startAsrWorker((bytes) => { if (live() && !skipTiming) uploadStatus(`กำลังโหลดตัวจับเวลา ${formatBytes(bytes)} (ครั้งแรกครั้งเดียว)...`, 3 + Math.min(1, bytes / ASR_KINDS[asrKind].size) * 50); });
             await worker.call({ type: "load" }).catch(async e => { if (asrKind !== "small") throw e; worker.terminate(); useAsr("base", false); worker = startAsrWorker(() => {}); await worker.call({ type: "load" }); });
             const words = await hearWords(worker, audio, rms, () => live() && !skipTiming, (i, n) => { if (live() && !skipTiming) uploadStatus("กำลังฟังเสียงเพื่อจับเวลา captions...", 55 + i / n * 40); });
-            return { cues: retimeCues(uploadCues, words, rms, audio.length / 16000), track: makeTrack(words, rms, uploadCues.map(c => c.text).join(" "), false) };
+            return laidOut(words, rms, audio.length / 16000, mine);
           })().catch(e => { if (live() && !skipTiming) console.error(e); return null; });
           const next = await Promise.race([listen, (async () => { while (!skipTiming && live()) await nap(150); return null; })()]);
           $("btnSkipTiming").style.display = "none";
           if (worker) { worker.terminate(); worker = null; }
           if (!live()) return true;
-          if (next && next.cues) { uploadCues = next.cues; mine.track = next.track; mine.timed = "voice"; roughTimes = false; showCues(); setUploadBusy(true); }
+          if (next && next.cues) { uploadCues = next.cues; mine.track = next.track; mine.timed = "voice"; roughTimes = false; tookOver(next); showCues(); setUploadBusy(true); }
         }
       }
-      const made = await renderExact(mine.file, { cues: uploadCues, size: vid.size, rich: videoRich(uploadCues, mine.track, topicTitle(), withOrange), bar, title: mine.audioOnly ? topicTitle() || "Speaking practice" : undefined, alive: live,
+      const made = await renderExact(mine.file, { cues: uploadCues, size: vid.size, rich: videoRich(uploadCues, mine.track, topicTitle()), bar, title: mine.audioOnly ? topicTitle() || "Speaking practice" : undefined, alive: live,
         onProgress: p => { if (live()) uploadStatus(`กำลังสร้างวิดีโอ ${Math.round(p * 100)}%`, p * 100); } });
       if (!live()) return true;
       abortRender = null;
@@ -7151,6 +7367,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     } finally { $("btnSkipTiming").style.display = "none"; if (worker) worker.terminate(); if (live()) abortRender = null; }
   }
 
+  // The caption lines with the times of the sound, and with the words that live listening had lost
+  function laidOut(words, rms, sec, mine) {
+    const fill = mine.fixed ? null : fillLost(uploadCues, words, rms, sec, cueWidth()), cues = fill ? fill.cues : retimeCues(uploadCues, words, rms, sec), now = cues || uploadCues;
+    const track = makeTrack(words, rms, now.map(c => c.text).join(" "), false);
+    if (fill) track.f = fill.added;
+    track.t = untoldSec(now, rms, true);
+    return { cues, track, fill };
+  }
+  function tookOver(next) { if (next.fill) { heardText = captionText(); $("transcriptBox").value = heardText; if (!isLive() || evalMode !== "teacher") setTimeout(() => { if (clip) runAnalysis(); }, 0); } }
+
   // The second listening on its own, for a talk that was just recorded: better places for the silences, and words to check
   async function hearAgain() {
     if (!clip || uploadBusy || !uploadCues.length) return;
@@ -7163,9 +7389,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       worker = await loadAsr(make(), make);
       const words = await hearWords(worker, audio, rms, live, (i, n) => { if (live()) uploadStatus("กำลังฟังซ้ำ...", 55 + i / n * 40); });
       if (!live()) return;
-      const next = retimeCues(uploadCues, words, rms, audio.length / 16000);
-      if (next) { uploadCues = next; mine.timed = "voice"; }
-      mine.track = makeTrack(words, rms, uploadCues.map(c => c.text).join(" "), false);
+      const next = laidOut(words, rms, audio.length / 16000, mine);
+      if (next.cues) { uploadCues = next.cues; mine.timed = "voice"; }
+      mine.track = next.track;
+      tookOver(next);
       setUploadBusy(false);
       showCues(); captionsChanged(); runAnalysis();
       uploadStatus("ฟังซ้ำเสร็จแล้ว ✓ คำที่ได้ยินไม่ตรงกันขึ้นจุดส้มให้ฟัง");
@@ -7319,8 +7546,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     e.target.value = ""; // lets the same file be chosen again
     if (file) handleUpload(file);
   });
-  let withOrange = false;
-  $("btnRenderUpload").addEventListener("click", () => { if (uploadBusy || !uploadCues.length || !clip) { renderUpload(); return; } askOrange(talkTop.layout(), (x) => { withOrange = x; renderUpload(); }); });
+  $("btnRenderUpload").addEventListener("click", () => { if (uploadBusy || !uploadCues.length || !clip) { renderUpload(); return; } renderUpload(); });
   $("btnSkipTiming").addEventListener("click", () => { skipTiming = true; });
   $("btnCloseUpload").addEventListener("click", () => { if (okToDropClip()) closeUpload(); });
   ["timeupdate", "seeked"].forEach(ev => $("uploadPreviewVideo").addEventListener(ev, showUploadCaption));
@@ -7850,6 +8076,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   function runAnalysis(sec = state.lastRecordingSec, pauses = state.lastPauseCount) {
+    talkGap = clip && clip.track && uploadUrl ? clip.track.t || 0 : storedGap;
+    if (talkGap < 3) talkGap = 0;
     if (clip && clip.track && uploadCues.length) pauses = state.lastPauseCount = longStops(clip.track);
     const transcript = spokenText();
     const hyp = tokenize(transcript);
@@ -7942,7 +8170,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
 
     if (evalMode === "teacher" && !REPORT) {
       const spots = stressSpots();
-      autoNow = lookFor({ raw: transcript, review, gram: gramNow, job, sec: sheet.spoke || sec, pauses, trk: clip && clip.track || null, play: Boolean(uploadUrl), timeOf: (q) => { const at = gramText.toLowerCase().indexOf(q.toLowerCase()); return at < 0 ? null : gramTime({ at }); } });
+      autoNow = lookFor({ gap: talkGap, raw: transcript, review, gram: gramNow, job, sec: sheet.spoke || sec, pauses, trk: clip && clip.track || null, play: Boolean(uploadUrl), timeOf: (q) => { const at = gramText.toLowerCase().indexOf(q.toLowerCase()); return at < 0 ? null : gramTime({ at }); } });
       autoNow.ticks.stress = { on: false, skip: true, why: spots ? `มี ${spots} จุดที่ควรฟัง (เส้นประส้มใน captions) ระบบไม่ติ๊กให้` : "ระบบไม่ติ๊กให้ ต้องฟังเอง" };
       applyAuto();
     }
@@ -7979,11 +8207,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (o.pauses !== null && o.pauses !== undefined) {
       const at = o.trk ? o.trk.q.filter(q => q[1] >= 1.8).slice(0, 4) : [];
       put("pauses", o.pauses >= 3, o.pauses ? `หยุดนาน ${o.pauses} ครั้ง ${at.map(q => o.play ? playAt(Math.max(0, q[0] - 1)) : formatTime(Math.floor(q[0]))).join(" ")}` : "ไม่มีช่วงหยุดนาน");
-    } else if (raw.length) T.pauses = { on: false, why: "วัดไม่ได้ เพราะรอบนี้ไม่ได้อัดเสียง", skip: true };
+    } else if (raw.length && !o.live) T.pauses = { on: false, why: "วัดไม่ได้ เพราะรอบนี้ไม่ได้อัดเสียง", skip: true };
     if (raw.length < 12 || !o.review) return { ticks: T, gr: G, few: raw.length > 0 };
     const R = o.review, N = R.near || {}, P = R.points, eg = (k) => o.job ? k === "e" ? "Thank you for listening" : slotValue(o.job, k) : k === "e" ? "Thank you for listening" : NEAR_EG[k];
     const cite = (k) => `${o.timeOf ? playAt(o.timeOf(P[k][0])) : ""}<span class="en">“${esc(P[k][0])}”</span> ${N[k] ? `<span class="qc-near">≈ ใกล้เคียงกับ <span class="en">${esc(N[k])}</span></span>` : ""}`;
-    const lack = (what, k) => `ไม่พบ${what} <span class="qc-eg">เช่น <span class="en">${esc(eg(k))}</span></span>`;
+    const lack = (what, k) => o.gap ? `<span class="qc-eg">ยังบอกไม่ได้ ระบบยังได้ข้อความไม่ครบ</span>` : o.live ? "" : `ไม่พบ${what} <span class="qc-eg">เช่น <span class="en">${esc(eg(k))}</span></span>`;
     const one = (...ks) => ks.find(k => P[k] && !N[k]) || ks.find(k => P[k]);
     const w = one("1", "2"), hows = ["3", "4", "5", "6"].filter(k => P[k]).sort((a, b) => (N[a] ? 1 : 0) - (N[b] ? 1 : 0)), x = P["2"] ? "2" : "";
     put("el_what", R.parts.what, w ? cite(w) : lack("หน้าที่ของอาชีพ", "1"));
@@ -7991,7 +8219,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     put("el_why", R.parts.why, P["7"] ? cite("7") : lack("เหตุผล", "7"));
     put("el_end", R.parts.end, R.closing ? `${o.timeOf ? playAt(o.timeOf(R.closing)) : ""}<span class="en">“${esc(R.closing)}”</span> ${N.end ? `<span class="qc-near">≈ ใกล้เคียงกับ <span class="en">Thank you for listening</span></span>` : ""}` : lack("ประโยคปิดท้าย", "e"));
     put("el_example", x, x ? cite("2") : lack("ตัวอย่างงาน", "2"));
-    if (o.gram) KINDS.forEach(k => { const s = o.gram.state[k]; G[k] = { v: s === "none" ? "none" : s === "bad" ? "bad" : "ok", ask: s === "maybe" }; });
+    if (o.gap) ["el_what", "el_how", "el_why", "el_end", "el_example"].forEach(k => { if (!T[k].on) T[k].skip = true; });
+    if (o.gram) KINDS.forEach(k => { const s = o.gram.state[k]; if (s === "none" && (o.gap || o.live)) { G[k] = { v: "", ask: false }; return; } G[k] = { v: s === "none" ? "none" : s === "bad" ? "bad" : "ok", ask: s === "maybe" }; });
     return { ticks: T, gr: G };
   }
   const mineHas = (k) => sheet.mine === "all" || (sheet.mine || []).includes(k);
@@ -8024,7 +8253,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (el._v !== html) { el._v = html; el.innerHTML = html; }
     });
     const hand = on && !old && autoNow && AUTO_KEYS.some(k => mineHas(k));
-    const note = !on ? "" : old ? "ผลที่ตรวจไว้ก่อน v24.5 ระบบไม่ติ๊กแทน" : autoNow && autoNow.few ? "ข้อความสั้นมาก ระบบยังไม่ติ๊กองค์ประกอบให้" : autoNow ? `ระบบติ๊กให้ แก้ได้ ไม่เปลี่ยนคะแนน${hand ? ` <button type="button" class="g-link" data-auto="ticks">↩ ใช้ผลระบบ</button>` : ""}` : "ระบบจะติ๊กให้หลังพูดจบ";
+    const note = !on ? "" : old ? "ผลที่ตรวจไว้ก่อน v24.5 ระบบไม่ติ๊กแทน" : autoNow && autoNow.few ? "ข้อความสั้นมาก ระบบยังไม่ติ๊กองค์ประกอบให้" : autoNow ? `ระบบติ๊กให้ แก้ได้ ไม่เปลี่ยนคะแนน${hand ? ` <button type="button" class="g-link" data-auto="ticks">↩ ใช้ผลระบบ</button>` : ""}` : "ระบบติ๊กให้เองระหว่างพูด แก้ได้";
     if ($("autoNote")._v !== note) { $("autoNote")._v = note; $("autoNote").innerHTML = note; }
   }
   document.querySelectorAll("#qcCard [data-qc]").forEach(b => {
@@ -8063,7 +8292,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const gram = scanTagged(clean, unpackCues(r.cues));
       talkNear = true; gramNow = gram;
       const review = reviewTalk({ transcript: clean, job, otherName: job ? "" : r.topic, sec: r.seconds, pauses: r.pauses, issues: 0, ops: null, followsScript: false });
-      const A = lookFor({ raw: r.heard, review, gram, job, sec: r.seconds, pauses: r.pauses, trk: r.trk }), mine = r.mine || [];
+      const A = lookFor({ gap: r.trk && r.trk.t >= 3, raw: r.heard, review, gram, job, sec: r.seconds, pauses: r.pauses, trk: r.trk }), mine = r.mine || [];
       const ticks = new Set(r.ticks || []);
       Object.entries(A.ticks).forEach(([k, x]) => { if (x.skip || mine.includes(k)) return; if (x.on) ticks.add(k); else ticks.delete(k); });
       r.ticks = Object.keys(TICKS).filter(k => ticks.has(k)); r.nr = 1;
@@ -8653,13 +8882,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         ? `<button type="button" class="slot-pill s-${p.slot}" data-slot="${p.slot}"><span class="slot-circle">${p.slot}</span><span>${marked(p.text.trim())}</span></button>${/\s$/.test(p.text) ? " " : ""}`
         : marked(p.text)).join("");
       const ok = review.parts[s.key];
-      const empty = ok ? "พูดถึงแล้ว แต่ปนอยู่ในส่วนอื่น ลองแยกให้เป็นลำดับ" : "ยังไม่พบส่วนนี้ในสิ่งที่พูด";
+      const empty = ok ? "พูดถึงแล้ว แต่ปนอยู่ในส่วนอื่น ลองแยกให้เป็นลำดับ" : talkGap ? `ยังบอกไม่ได้ มีเสียงพูดอีกราว ${talkGap} วินาทีที่ระบบยังไม่ได้ข้อความ` : "ยังไม่พบส่วนนี้ในสิ่งที่พูด";
       return `
       <div class="script-section ${s.key}" data-sec-box="${s.key}">
         <div class="sec-top">
           <div class="sec-label">${s.title} <span class="sec-sub">· ${s.sub}</span></div>
           <div style="display:flex;align-items:center;gap:6px;">
-            <span class="flow-tag ${ok ? s.key === "end" && review.near.end ? "near" : "pass" : "miss"}">${ok ? s.key === "end" && review.near.end ? "≈ ใกล้เคียง" : "✓ มีแล้ว" : "✕ ควรเพิ่ม"}</span>
+            <span class="flow-tag ${ok ? s.key === "end" && review.near.end ? "near" : "pass" : "miss"}">${ok ? s.key === "end" && review.near.end ? "≈ ใกล้เคียง" : "✓ มีแล้ว" : talkGap ? "– ยังบอกไม่ได้" : "✕ ควรเพิ่ม"}</span>
             <span class="sec-wc">${review.words(s.key)} คำ</span>
           </div>
         </div>
@@ -8669,7 +8898,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("flowList").innerHTML = SLOTS.map(s => {
       const said = review.points[s.key];
       const grade = !said ? "miss" : s.key === "3" && review.vague ? "part" : review.near[s.key] ? "near" : "pass";
-      const label = { pass: "✓ มีแล้ว", near: "≈ ใกล้เคียง", part: "◐ ยังกว้าง", miss: "✕ ควรเพิ่ม" }[grade];
+      const label = { pass: "✓ มีแล้ว", near: "≈ ใกล้เคียง", part: "◐ ยังกว้าง", miss: talkGap ? "– ยังบอกไม่ได้" : "✕ ควรเพิ่ม" }[grade];
       const example = refPoints[s.key] || review.near[s.key] || (job && (ctx.followsScript || !said) ? slotValue(job, s.key) : "");
       return `
       <div class="explain-item s-${s.key}" data-slot="${s.key}">
@@ -9011,7 +9240,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
 
   // --- topic, clock and optional recording on one card ---
   function paintLive() {
-    if (!isLive()) return;
+    if (!isLive()) { $("panel-practice").classList.remove("uses-folder"); return; }
     const chosen = Number(info.topic);
     const list = sheet.draw.length ? sheet.draw.map(getJob) : chosen ? [getJob(chosen)] : [];
     $("liveCards").innerHTML = list.length ? list.map(j => `
@@ -9076,6 +9305,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (!navigator.onLine && listenOn && liveRec === "none") showToast("ไม่มีเน็ต ถ้าอยากได้ผลตรวจ ให้เลือกอัดเสียงหรือวิดีโอ");
     if (sheet.spoke && !confirm("เริ่มพูดใหม่ เวลาของรอบก่อนจะถูกแทนที่ คะแนนที่ให้ไว้ยังอยู่ ทำต่อไหมครับ?")) return;
     live.recording = liveRec !== "none" || soundOnly();
+    if (clip && sheet.take && clips.has(sheet.take)) { clip.saved = true; clip.dirty = false; } // the original is in the folder, nothing is lost
     if (live.recording) {
       if (liveRec === "video" && !camEnabled) { await openCamera(); if (!camEnabled) return; }
       if (liveRec === "video") { if (askSideways(startLiveSpeak)) return; enterWide(); }
@@ -9213,7 +9443,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function nextPerson() {
     if (evalBusy()) { showToast("กด “พูดจบ” และรอคลิปเสร็จก่อน"); return; }
     if (evalMode === "teacher" && roomList(room.section).length) {
-      if (!sheet.savedId && !hasScore() && sheet.spoke && !confirm("ยังไม่ได้ให้คะแนนคนนี้ ข้ามไปคนถัดไปเลยไหมครับ?")) return;
+      if (!sheet.savedId && !hasScore() && sheet.spoke && !clips.get(sheet.take) && !confirm("ยังไม่ได้ให้คะแนนคนนี้ ข้ามไปคนถัดไปเลยไหมครับ?")) return;
       const p = nextOnList();
       if (p) { callPerson(p); return; }
       if (!leaveSheet()) return;
@@ -9601,6 +9831,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const ext = fileExt || (type.toLowerCase().includes("mp4") ? (audioOnly ? "m4a" : "mp4") : "webm");
     const base = [cleanName(info.no).padStart(2, "0"), cleanName(info.sid), cleanName(info.name), cleanName(topicTitle())].filter(Boolean).join("_") || `clip_${Date.now()}`;
     const c = { key: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, folder: roomFolder(info.sec), base, ext, done: DONE_DIR, approved: false, audioOnly, blob, cues: [], bar: null, title: topicTitle(), timed: "live", status: "hold", note: "", sound: audioOnly && liveRec === "none" };
+    if (sheet.take) retireTake(sheet.take);
     sheet.take = c.key;
     clips.set(c.key, c);
     keeping.set(c.key, keepOriginal(c).then(ok => {
@@ -9609,28 +9840,66 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       paintRoom();
     }));
   }
+  // ===== THE VIDEO IS MADE AS SOON AS THE TALK IS OVER =====
+  const recOf = (key) => loadHistory().find(r => r.take === key);
+  // Takes what is on the page over to the clip and puts it in the queue. Nothing changed = nothing is made again
+  function beginClip() {
+    clearTimeout(remakeTimer); remakeTimer = null;
+    const c = clips.get(sheet.take);
+    if (!c || c.drop || !usesFolder()) return;
+    const first = c.status === "hold", touched = Boolean(uploadUrl && clip && clip.cuesTouched), bar = barInfo(), title = topicTitle();
+    if (!first && !touched && JSON.stringify([bar, title]) === JSON.stringify([c.bar, c.title])) return;
+    if (uploadUrl && (first || touched)) {
+      c.cues = uploadCues.map(x => ({ ...x }));
+      if (clip.track && !c.track) c.track = clip.track;
+      c.timed = clip.cuesShifted ? "edited" : clip.timed === "voice" && uploadCues.length ? "voice" : "live"; // times moved by hand are kept, everything else is lined up with the voice
+      if (touched) c.touched = 1; // words put right by a person are never filled in again
+      clip.cuesTouched = false;
+    }
+    Object.assign(c, { bar, title, status: "wait", note: "" });
+    queue.redo.add(c.key);
+    keepClip(c);
+    runQueue();
+  }
+  // Corrected words: the video follows a few seconds after the last change
+  let remakeTimer = null;
+  function remakeSoon(wait = 4000) {
+    clearTimeout(remakeTimer); remakeTimer = null;
+    const key = sheet.take, c = clips.get(key);
+    if (!c || c.status === "hold" || !usesFolder()) return;
+    remakeTimer = setTimeout(() => { if (sheet.take !== key) return; if (evalBusy()) remakeSoon(1500); else beginClip(); }, wait);
+  }
+  // A person who was passed over without a score: the talk waits, and opens again exactly as it was left
+  const leftOf = (p) => { let hit = null; clips.forEach(c => { if (c.form && !c.drop && c.who === (p.sid || p.name) && c.folder === roomFolder(room.section) && !recOf(c.key)) hit = c; }); return hit; };
+  function putAside(c) { c.who = info.sid.trim() || info.name.trim(); c.form = readForm(); keepClip(c); }
+  async function openLeft(p, c) {
+    if (!leaveSheet()) return;
+    const text = c.cues.map(x => x.text).join(" ") || c.form.heard, old = sameWords(text, c.form.heard || "");
+    writeForm({ ...blankForm({ no: p.no, sid: p.sid, name: p.name, sec: room.section }), ...c.form, savedId: null, savedAs: "", take: c.key, heard: text, heard0: old ? c.form.heard0 : text, cues: packCues(c.cues) });
+    try { await openStored(c, c.blob || await readFile(`${c.folder}/${RAW_DIR}/${c.base}.${c.ext}`)); } catch (e) { showToast("ไม่พบคลิปต้นฉบับ ให้คะแนนได้ตามปกติ"); }
+    paintLive(); paintRoom();
+    showToast(`${p.name} อัดไว้แล้ว ให้คะแนนได้เลย`);
+  }
+  // Another take replaces one that has no score: its original stays in the folder, its video goes
+  function retireTake(key) {
+    const c = clips.get(key);
+    if (!c || recOf(key)) return;
+    c.drop = 1;
+    if (c.status === "work") queue.redo.add(key);
+    else { if (c.status === "done" && !c.sound) removeFile(`${c.folder}/${doneDir(c)}/${c.base}.mp4`); c.status = "hold"; }
+    c.everDone = false;
+    keepClip(c);
+  }
+
   // called after a teacher's score is stored
   function scoreSaved(rec) {
     if (rec.mode !== "teacher") return;
     delete room.absent[rec.sid];
     if (!roomList(room.section).length) room.section = String(rec.sec || "");
     saveRoom();
+    beginClip();
     const c = clips.get(sheet.take);
-    if (c) {
-      const first = c.status === "hold", touched = Boolean(uploadUrl && clip && clip.cuesTouched), bar = barInfo(), title = topicTitle();
-      if (first || touched || JSON.stringify([bar, title]) !== JSON.stringify([c.bar, c.title])) {
-        if (uploadUrl && (first || touched)) {
-          c.cues = uploadCues.map(x => ({ ...x }));
-          if (clip.track && !c.track) c.track = clip.track;
-          c.timed = clip.cuesShifted ? "edited" : clip.timed === "voice" && uploadCues.length ? "voice" : "live"; // times moved by hand are kept, everything else is lined up with the voice
-          clip.cuesTouched = false;
-        }
-        Object.assign(c, { bar, title, status: "wait", note: "" });
-        queue.redo.add(c.key);
-        keepClip(c);
-        runQueue();
-      }
-    }
+    if (c && c.status === "done" && room.auto && !c.approved) setApproved(rec, true).then(() => { saveRoomFiles(rec.sec); wantReport(rec.id); paintRoom(); }); // made before the score was given
     saveRoomFiles(rec.sec);
   }
 
@@ -9655,21 +9924,23 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       queue.step = "ฟังเสียงเพื่อจับเวลา";
       paintQueue();
       const audio = await decodeTo16k(original), rms = loudness(audio), duration = audio.length / 16000;
-      const lowPower = (navigator.hardwareConcurrency || 4) < 8;
       for (let tries = 0; ; tries++) {
         let stopped = false;
-        const guard = lowPower ? setInterval(() => { if (recordingNow() && queue.worker && !stopped) { stopped = true; dropWorker(); queue.cut && queue.cut(); } }, 200) : null;
+        const guard = setInterval(() => { if (recordingNow() && queue.worker && !stopped) { stopped = true; dropWorker(); queue.cut && queue.cut(); } }, 200); // the person who speaks now always comes first
         try {
           if (!rms.some(x => x > 0.004)) { c.timed = "voice"; c.note = "ไม่มีเสียงพูดในคลิป"; break; }
           const work = (async () => hearWords(await modelReady(), audio, rms, () => !stopped, (i, n) => { queue.pct = i / n; paintQueue(); }))();
           const words = await Promise.race([work, new Promise((_, no) => { queue.cut = () => no(new Error("CUT")); })]);
-          const next = c.cues.length ? retimeCues(c.cues, words, rms, duration) : buildCues(words, 72);
+          const hadLive = c.cues.length > 0, fill = hadLive && !c.touched ? fillLost(c.cues, words, rms, duration) : null;
+          const next = fill ? fill.cues : hadLive ? retimeCues(c.cues, words, rms, duration) : buildCues(words, 72);
           if (next && next.length) {
-            const hadLive = c.cues.length > 0;
             if (!hadLive) heardLater(c.key, words.map(w => w.text).join(" "));
+            if (fill) heardLater(c.key, next.map(x => x.text).join(" "), true);
             c.track = makeTrack(words, rms, hadLive ? next.map(x => x.text).join(" ") : null, false);
+            if (fill) c.track.f = fill.added;
+            c.track.t = untoldSec(next, rms, true);
             c.cues = next; c.timed = "voice"; c.note = "";
-          } else { c.track = c.track || makeTrack([], rms, null, true); c.timed = "estimate"; c.note = "เวลา captions เป็นค่าประมาณ เพราะเสียงกับข้อความต่างกันมาก"; }
+          } else { c.track = c.track || makeTrack([], rms, null, true); c.track.t = untoldSec(c.cues, rms); c.timed = "estimate"; c.note = "เวลา captions เป็นค่าประมาณ เพราะเสียงกับข้อความต่างกันมาก"; }
           break;
         } catch (e) {
           if (e.message === "CUT") { await letRecordingGoFirst(); continue; }
@@ -9680,21 +9951,22 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     }
     storeTalk(c);
     if (c.sound) {
-      if (room.auto && !c.approved) { c.approved = true; const all = loadHistory(), rec = all.find(x => x.take === c.key); if (rec) { rec.approved = true; rec.okAt = Date.now(); saveHistoryList(all); wantReport(rec.id); } }
+      if (room.auto && !c.approved && recOf(c.key)) { c.approved = true; const all = loadHistory(), rec = all.find(x => x.take === c.key); if (rec) { rec.approved = true; rec.okAt = Date.now(); saveHistoryList(all); wantReport(rec.id); } }
       Object.assign(c, { everDone: true, madeAt: Date.now() });
       lost.delete(c.key);
       return;
     }
     queue.step = "ฝัง captions"; queue.pct = 0;
     paintQueue();
-    const made = await renderExact(original, { cues: c.cues, size: vid.size, rich: videoRich(c.cues, c.track, (loadHistory().find(x => x.take === c.key) || {}).topic || ""), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, alive: () => !queue.redo.has(c.key), onProgress: p => { queue.step = "ฝัง captions"; queue.pct = p; paintQueue(); } });
+    const made = await renderExact(original, { cues: c.cues, size: vid.size, rich: videoRich(c.cues, c.track, (loadHistory().find(x => x.take === c.key) || {}).topic || c.title || ""), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, alive: () => !queue.redo.has(c.key), onProgress: p => { queue.step = "ฝัง captions"; queue.pct = p; paintQueue(); } });
     if (made.report.gap > 0.5) c.note = [c.note, `ต้นฉบับมีภาพค้าง ${made.report.gap.toFixed(1)} วิ`].filter(Boolean).join(" · ");
     queue.step = "บันทึกไฟล์";
-    const before = c.dir || (c.everDone ? doneDir(c) : ""), self = room.auto && !c.approved;
+    const before = c.dir || (c.everDone ? doneDir(c) : ""), self = room.auto && !c.approved && recOf(c.key); // no score yet: it waits, and moves when the score is saved
     if (self) { c.approved = true; const all = loadHistory(), rec = all.find(x => x.take === c.key); if (rec) { rec.approved = true; rec.okAt = Date.now(); saveHistoryList(all); wantReport(rec.id); } }
     const dir = c.approved ? DONE_DIR : WAIT_DIR;
     await writeFile(`${c.folder}/${dir}/${c.base}.mp4`, made.blob);
     if (before && before !== dir) await removeFile(`${c.folder}/${before}/${c.base}.mp4`);
+    if (c.drop) { await removeFile(`${c.folder}/${dir}/${c.base}.mp4`); return; }
     Object.assign(c, { dir, everDone: true, madeAt: Date.now() });
     lost.delete(c.key);
   }
@@ -9709,14 +9981,19 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (late && sheet.savedId === r.id && evalMode === "teacher") { tickBoxes().forEach(b => { b.checked = r.ticks.includes(b.dataset.qc); }); state.gr = grOf(r); renderRubric(); sheet.savedAs = sheetText(); }
       wantReport(r.id);
     }
-    if (uploadUrl && clip && sheet.take === c.key && !clip.cuesTouched) { clip.track = c.track; clip.timed = c.timed; uploadCues = c.cues.map(x => ({ ...x })); showCues(); }
+    if (uploadUrl && clip && sheet.take === c.key && !clip.cuesTouched) {
+      clip.track = c.track; clip.timed = c.timed; uploadCues = c.cues.map(x => ({ ...x }));
+      if (c.track && c.track.f && !sameWords(captionText(), $("transcriptBox").value)) { heardText = captionText(); $("transcriptBox").value = heardText; }
+      showCues();
+      if (!uploadBusy && !recordingNow()) runAnalysis();
+    }
   }
-  function heardLater(key, text) {
+  function heardLater(key, text, more) { // more: words that live listening had lost
     const list = loadHistory(), r = list.find(x => x.take === key);
-    if (!r || r.heard) return;
+    if (!r || r.heard && !more) return;
     r.heard = r.heard0 = text; r.late = 1; // its ticks follow when the timing is known, see storeTalk
     saveHistoryList(list);
-    if (sheet.savedId === r.id && !$("transcriptBox").value.trim()) { showTalk({ ...talkNow(), heard: text, heard0: text, spoke: sheet.spoke, cues: r.cues }); sheet.savedAs = sheetText(); }
+    if (!more && sheet.savedId === r.id && !$("transcriptBox").value.trim()) { showTalk({ ...talkNow(), heard: text, heard0: text, spoke: sheet.spoke, cues: r.cues }); sheet.savedAs = sheetText(); }
     wantReport(r.id);
   }
   async function runQueue() {
@@ -9742,6 +10019,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         }
       }
       if (queue.redo.has(c.key)) c.status = "wait";
+      if (c.drop) { c.status = "hold"; queue.redo.delete(c.key); }
       queue.now = null;
       await keepClip(c);
       const r = loadHistory().find(x => x.take === c.key);
@@ -9758,13 +10036,18 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function resultOf(p, sec) { return roomResults(sec).filter(r => p.sid ? r.sid === p.sid : r.name === p.name).pop(); }
   function leaveSheet() { // stores what is on the sheet; false = stay
     if (evalBusy()) { showToast("กด “พูดจบ” และรอคลิปเสร็จก่อน"); return false; }
+    if (remakeTimer) beginClip();
     if ((sheetUnsaved() || (sheet.savedId && clip && clip.cuesTouched)) && !saveRecord()) return false;
     const c = clips.get(sheet.take);
+    if (c && !sheet.savedId && c.status !== "hold" && !confirm("ยังไม่ได้ให้คะแนนคนนี้ ข้ามไปก่อนไหมครับ? คลิปเก็บไว้ให้ กลับมาให้คะแนนทีหลังได้")) return false;
+    if (c && !sheet.savedId && c.status !== "hold") putAside(c);
     if (c && c.status === "hold") { if (!confirm("คลิปของคนนี้ยังไม่มีคะแนน ต้นฉบับยังอยู่ในโฟลเดอร์ แต่จะไม่ฝัง captions ให้ ไปต่อไหมครับ?")) return false; }
     if (sheet.take && clip) { clip.saved = true; clip.dirty = false; }
     return dropTake();
   }
   function callPerson(p) {
+    const left = leftOf(p);
+    if (left && sheet.take !== left.key) { openLeft(p, left); return; }
     if (!leaveSheet()) return;
     writeForm(blankForm({ no: p.no, sid: p.sid, name: p.name, sec: room.section }));
     $("foldRubric").open = true;
@@ -10124,8 +10407,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const extra = results.filter(r => !list.some(p => p.sid ? r.sid === p.sid : r.name === p.name));
     const people = list.map(p => [p, latest(p)]).concat(extra.map(r => [r, [r]]));
     $("roomTable").innerHTML = people.length ? `<div class="overview-table-wrap room-scroll"><table class="data-table"><thead><tr><th>เลขที่</th><th>ชื่อ-สกุล</th><th>Topic</th><th>เวลาพูด</th><th>วันและเวลาสอบ</th><th>คะแนน</th><th>วิดีโอ</th><th>ทำอะไรได้ / เวลาอนุมัติ</th></tr></thead><tbody>${people.map(([p, rs]) => {
-      const r = rs[rs.length - 1], c = r && clips.get(r.take), here = samePerson(p), missing = !r && room.absent[p.sid || p.name];
-      const video = here && recordingNow() ? "🔴 กำลังสอบ" : !c ? (r ? "ไม่ได้อัด" : "–") : lost.has(c.key) ? "🔴 ไม่พบไฟล์ในโฟลเดอร์นี้" : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}%` : c.status === "wait" ? "⚪ รอคิว" : c.status === "done" ? `${c.sound ? "🎧 เสียง · " : ""}${c.approved ? "🟢 บันทึกแล้ว" : "🟡 รออนุมัติ"}${c.note ? " *" : ""}` : c.status === "fail" ? "🔴 ไม่สำเร็จ" : "⚪ รอคะแนน";
+      const r = rs[rs.length - 1], c = r && clips.get(r.take), here = samePerson(p), left = !r && !here && leftOf(p), missing = !r && !left && room.absent[p.sid || p.name];
+      const video = here && recordingNow() ? "🔴 กำลังสอบ" : left ? "🎥 อัดแล้ว รอให้คะแนน" : !c ? (r ? "ไม่ได้อัด" : "–") : lost.has(c.key) ? "🔴 ไม่พบไฟล์ในโฟลเดอร์นี้" : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}%` : c.status === "wait" ? "⚪ รอคิว" : c.status === "done" ? `${c.sound ? "🎧 เสียง · " : ""}${c.approved ? "🟢 บันทึกแล้ว" : "🟡 รออนุมัติ"}${c.note ? " *" : ""}` : c.status === "fail" ? "🔴 ไม่สำเร็จ" : "⚪ รอคะแนน";
       const key = esc(p.sid || p.name), id = r ? esc(r.id) : "";
       return `<tr class="${here || (r && r.id === watching.id) ? "is-now" : ""}${r ? " has-res" : missing ? " is-away" : ""}"><td>${esc(p.no)}</td><td>${esc(p.name)}<br><span class="hist-sub">${esc(p.sid)}</span></td>
         <td>${r ? topicNo(r) ? `<strong>${topicNo(r)}</strong> <br><span class="hist-sub">${esc(r.topic)}</span>` : esc(r.topic) : ""}</td><td>${r && r.seconds ? formatTime(r.seconds) : ""}</td>
@@ -10135,7 +10418,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         <td class="room-act">${r ? `<button type="button" class="btn btn-sm" data-act="report" data-id="${id}">📄 รายงาน</button>${c ? `<button type="button" class="btn btn-sm" data-act="watch" data-id="${id}">▶ ดู</button>` : ""}<button type="button" class="btn btn-sm ${isApproved(r) ? "is-ok" : "btn-primary"}" data-act="${isApproved(r) ? "unapprove" : "approve"}" data-id="${id}">${isApproved(r) ? "✓ อนุมัติแล้ว" : "✓ อนุมัติ"}</button>
           ${isApproved(r) ? `<div class="ok-at">${esc(okText(r))}</div>` : ""}<div class="room-more">${c ? `${c.sound ? `<button type="button" data-act="makevideo" data-id="${id}">🎬 ทำวิดีโอ</button>` : c.status === "done" ? `<button type="button" data-act="getvideo" data-id="${id}">⬇ วิดีโอ</button>` : ""}<button type="button" data-act="getraw" data-id="${id}">⬇ ต้นฉบับ</button>` : ""}<button type="button" data-act="edit" data-id="${id}">แก้คะแนน/captions</button><button type="button" data-act="again" data-who="${key}">สอบซ้ำ</button>${list.length ? `<button type="button" data-act="move" data-id="${id}">ย้ายไปให้คนอื่น</button>` : ""}</div>`
         : missing ? `<button type="button" class="btn btn-sm" data-act="back" data-who="${key}">มาแล้ว</button>`
-        : `<button type="button" class="btn btn-sm ${here ? "" : "btn-primary"}" data-act="call" data-who="${key}">${here ? "คนนี้" : "สอบ"}</button><button type="button" class="btn btn-sm" data-act="absent" data-who="${key}">ขาด</button>`}</td></tr>`;
+        : `<button type="button" class="btn btn-sm ${here ? "" : "btn-primary"}" data-act="call" data-who="${key}">${here ? "คนนี้" : left ? "⭐ ให้คะแนน" : "สอบ"}</button><button type="button" class="btn btn-sm" data-act="absent" data-who="${key}">ขาด</button>`}</td></tr>`;
     }).join("")}</tbody></table></div>` : `<div class="live-empty">กด “ใส่รายชื่อ” เพื่ออัปโหลดรายชื่อทุก section ครั้งเดียว หรือพิมพ์ชื่อเองก็ได้</div>`;
     if ($("roomTable").firstElementChild) $("roomTable").firstElementChild.scrollTop = top;
   }
@@ -10185,7 +10468,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   // Puts a stored talk back on the page and works out its results again
   let tagCues = []; // the lines of a stored talk, for the labels on them
   function showTalk(f) {
-    tagCues = unpackCues(f.cues);
+    tagCues = unpackCues(f.cues); storedGap = f.gap || 0;
     talkVer = f.bv === 1 ? 1 : 2;
     talkNear = !f.heard || Boolean(f.nr);
     $("transcriptBox").value = f.heard || "";
@@ -10398,7 +10681,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     setPracticeJob(job ? String(job.id) : "other");
     flowView = "structure";
     const text = r.heard || "";
-    showTalk({ heard: text, heard0: r.heard0, alts: r.alts, kept: r.kept, source: sourceOf(r), script: r.script, spoke: r.seconds, pauses: r.pauses, bv: r.bv || 1, nr: r.nr, cues: r.cues });
+    showTalk({ heard: text, heard0: r.heard0, alts: r.alts, kept: r.kept, source: sourceOf(r), script: r.script, spoke: r.seconds, pauses: r.pauses, bv: r.bv || 1, nr: r.nr, cues: r.cues, gap: r.trk && r.trk.t });
     const val = (id) => $(id).textContent.trim(), m = EVAL[modeOf(r)], off = r.offTopic, old = (r.bv || 1) === 1;
     // --- how it was said ---
     const cues = r.cues && r.cues.length ? unpackCues(r.cues) : toSentences(text).map(t => ({ start: 0, end: 0, text: t }));
@@ -10473,7 +10756,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         ${F.notes.length ? `<div class="rep-note"><strong>ข้อสังเกตเพิ่ม</strong><ul>${F.notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
         ${extra}
         ${extra || !F.practise.length ? "" : `<div class="rp-todo"><b>ฝึก ${F.practise.length} อย่างนี้ก่อน</b><ol>${F.practise.map(t => `<li>${esc(t)}</li>`).join("")}</ol></div>`}
-        <div class="rep-foot">“ยังไม่แน่ใจ” และ “อาจมีเสียงคั่น” ยังไม่มีใครฟังยืนยัน จึงไม่ถือว่าผิด${S.noisy ? " · เสียงรอบข้างดัง การเว้นช่วงอาจคลาดเคลื่อน" : ""}${S.rough ? " · เวลาเป็นค่าประมาณ" : ""}</div>`, foot(3), { min, max: 1.25, lay: columnsByHeight });
+        <div class="rep-foot">“ยังไม่แน่ใจ” และ “อาจมีเสียงคั่น” ยังไม่มีใครฟังยืนยัน จึงไม่ถือว่าผิด${S.noisy ? " · เสียงรอบข้างดัง การเว้นช่วงอาจคลาดเคลื่อน" : ""}${S.rough ? " · เวลาเป็นค่าประมาณ" : ""}${r.trk && r.trk.t >= 3 ? ` · <b>ข้อความยังไม่ครบ มีเสียงพูดอีกราว ${r.trk.t} วินาทีที่ไม่มีข้อความ</b>` : ""}${r.trk && r.trk.f ? ` · เติม ${r.trk.f.reduce((s, x) => s + x[2], 0)} คำจากการฟังซ้ำ (${r.trk.f.slice(0, 3).map(x => `${clock1(x[0])}–${clock1(x[1])}`).join(", ")})${r.trk.fok ? " ผู้สอนฟังแล้ว" : ""}` : ""}</div>`, foot(3), { min, max: 1.25, lay: columnsByHeight });
       // --- 4 ---
       const cell = (a, b) => `<div><span>${a}</span><span>${b}</span></div>`, list = (l) => l.length ? `${l.length} คำ (${l.slice(0, 3).map(x => esc(x.heard)).join(", ")}${l.length > 3 ? "…" : ""})` : "0 คำ", gramN = (k) => { const w = gramNow && !old ? gramNow[k].map(x => x.word.toLowerCase()) : []; return old ? "ไม่ได้ตรวจ" : `${w.length}${w.length ? ` (${[...new Set(w)].join(", ")})` : ""}`; };
       const len = timed ? Math.max(60, Math.ceil(r.trk.z / 20) * 20) : 60, at = (t) => (t / len * 100).toFixed(2), seg = (a, b, c) => `<i style="left:${at(a)}%;width:${at(b)}%;background:${c}"></i>`, dotAt = (t, c) => `<i style="left:${at(t)}%;background:${c}"></i>`;
@@ -10834,7 +11117,7 @@ ask();})();</${""}script></body></html>`;
     if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
     if (!on && !confirm(`ยกเลิกการอนุมัติของ ${r.name} ใช่ไหมครับ? ไฟล์ยังอยู่ แค่ย้ายกลับไปที่ ${WAIT_DIR}`)) { paintRoom(); return; }
     const moved = await setApproved(r, on);
-    showToast(!moved ? "บันทึกแล้ว แต่ยังย้ายไฟล์ไม่ได้ ถ้าเปิดวิดีโอในโปรแกรมอื่นอยู่ให้ปิด ระบบจะย้ายให้เอง" : on ? `อนุมัติ ${r.name} แล้ว${r.sum && r.sum.unsure ? ` · ยังมี ${r.sum.unsure} จุดที่ไม่ได้ฟัง (ไม่ขึ้นในวิดีโอ)` : ""}` : "ยกเลิกการอนุมัติแล้ว");
+    showToast(!moved ? "บันทึกแล้ว แต่ยังย้ายไฟล์ไม่ได้ ถ้าเปิดวิดีโอในโปรแกรมอื่นอยู่ให้ปิด ระบบจะย้ายให้เอง" : on ? `อนุมัติ ${r.name} แล้ว${r.sum && r.sum.unsure ? ` · ยังมี ${r.sum.unsure} จุดที่ยังไม่ได้ฟัง${vid.doubt ? " (ขึ้นจุดส้มในวิดีโอ)" : ""}` : ""}` : "ยกเลิกการอนุมัติแล้ว");
     wantReport(r.id);
     saveRoomFiles(r.sec);
     renderCompareAll();
@@ -11155,14 +11438,14 @@ ask();})();</${""}script></body></html>`;
   // ===== CAPTIONS WITH THEIR MARKS ON THE PAGE: look, listen, decide =====
   const CAPVIEW_KEY = "unit2_speaking_capview_v1";
   // What a finished video looks like: all remarks or only the words, the background, how the words appear, the size
-  const VID_KEY = "unit2_speaking_video_v1", vid = { cap: "all", bg: "dark", word: "frame", size: 720 };
-  const VID_OK = { cap: ["all", "only"], bg: ["dark", "paper"], word: ["frame", "line", "grow"], size: [720, 1080] };
+  const VID_KEY = "unit2_speaking_video_v1", vid = { cap: "all", bg: "paper", word: "frame", size: 720, doubt: true };
+  const VID_OK = { cap: ["all", "only"], bg: ["dark", "paper"], word: ["frame", "line", "grow"], size: [720, 1080], doubt: [true, false] };
   let capViewNow = "all";
   try { const v = JSON.parse(localStorage.getItem(VID_KEY)) || {}; Object.keys(VID_OK).forEach(k => { if (VID_OK[k].includes(v[k])) vid[k] = v[k]; }); if (!localStorage.getItem(VID_KEY) && localStorage.getItem("unit2_speaking_look_v1") === "paper") vid.bg = "paper"; } catch (e) {}
   const lookNow = () => vid.cap === "only" ? "plain" : vid.bg;
   const vidFile = () => `${vid.cap === "only" ? "captions" : vid.bg === "paper" ? "พร้อมหมายเหตุ_พื้นขาว" : "พร้อมหมายเหตุ"}${vid.size === 1080 ? "_1080" : ""}`;
-  // orange: also show what nobody has listened to yet. Only when a person asked for it
-  const videoRich = (cues, trk, topic, orange) => richCaptions(cues, orange ? layTalk(cues, trk, hintsFor(cues.map(c => c.text).join(" "), topic), bookNow()) : layTalk(cues, trk, [], {}), lookNow(), { word: vid.word, orange: Boolean(orange) });
+  // orange: also show what nobody has listened to yet. On from v24.6, so that the video says the same as the report
+  const videoRich = (cues, trk, topic, orange = vid.doubt) => richCaptions(cues, orange ? layTalk(cues, trk, hintsFor(cues.map(c => c.text).join(" "), topic), bookNow()) : layTalk(cues, trk, [], {}), lookNow(), { word: vid.word, orange: Boolean(orange), note: vid.cap === "all" });
   try { const v = localStorage.getItem(CAPVIEW_KEY); if (VIEWS[v]) capViewNow = v; } catch (e) {}
   const longStops = (trk) => trk ? trk.q.filter(q => q[1] >= 1.8).length : null;
   const hintCache = new Map();
@@ -11236,7 +11519,7 @@ ask();})();</${""}script></body></html>`;
     const q = (n) => box.querySelector(`[data-${n}]`);
     const layout = () => {
       const cues = ctx.cues(), trk = ctx.track(), text = cues.map(c => c.text).join(" ");
-      const now = JSON.stringify([cues.map(c => [c.start, c.text, c.m]), trk && [trk.a, trk.z, trk.q.length, trk.w.length, trk.u.length], ctx.topic(), room && room.words]);
+      const now = JSON.stringify([cues.map(c => [c.start, c.text, c.m]), trk && [trk.a, trk.z, trk.q.length, trk.w.length, trk.u.length, trk.f, trk.fok], ctx.topic(), room && room.words]);
       if (now !== sig) { sig = now; lay = layTalk(cues, trk, hintsFor(text, ctx.topic()), bookNow()); }
       const sc = ctx.script ? ctx.script() : null, key = sc ? sc.text : "";
       if (lay.fitted !== key) { // words that differ from the script, only while the talk follows it
@@ -11516,15 +11799,15 @@ ask();})();</${""}script></body></html>`;
     const v = $("uploadPreviewVideo"), long = uploadUrl ? Math.max(v.videoWidth, v.videoHeight) : 0;
     document.querySelectorAll("[data-vidset]").forEach(box => {
       const own = box.dataset.vidset === "top" && long;
-      box.innerHTML = `<div class="vs-t">แบบของ captions ในวิดีโอ</div><div class="vs-cards" role="radiogroup" aria-label="แบบของ captions">${card("cap", "all", "Captions พร้อมหมายเหตุทั้งหมด", "สีไวยากรณ์ จุดแดงเขียว การหยุดพูด", true)}${card("cap", "only", "Captions อย่างเดียว", "ตัวหนังสือขาวล้วน ไม่มีหมายเหตุ")}</div>
-        ${vid.cap === "all" ? vidPills("bg", "พื้นหลัง", [["dark", "เข้ม"], ["paper", "ขาว เหมือนใบรายงาน"]]) : ""}${vidPills("word", "คำขึ้นแบบ", [["frame", "กรอบตามคำที่พูด"], ["line", "ทั้งบรรทัด"], ["grow", "ค่อย ๆ ขึ้นทีละคำ"]])}
+      box.innerHTML = `<div class="vs-t">แบบของ captions ในวิดีโอ</div><div class="vs-cards" role="radiogroup" aria-label="แบบของ captions">${card("cap", "all", "Captions พร้อมหมายเหตุทั้งหมด", "เหมือนใบรายงาน มีคำอธิบายใต้บรรทัด", true)}${card("cap", "only", "Captions อย่างเดียว", "ตัวหนังสือขาวล้วน ไม่มีหมายเหตุ")}</div>
+        ${vid.cap === "all" ? vidPills("bg", "พื้นหลัง", [["paper", "ขาว เหมือนใบรายงาน"], ["dark", "เข้ม"]]) + vidPills("doubt", "จุดที่ยังไม่มีใครฟัง", [[true, "แสดงจุดส้ม"], [false, "ซ่อน"]]) : ""}${vidPills("word", "คำขึ้นแบบ", [["frame", "กรอบตามคำที่พูด"], ["line", "ทั้งบรรทัด"], ["grow", "ค่อย ๆ ขึ้นทีละคำ"]])}
         <div class="vs-t">ความชัด</div><div class="vs-cards" role="radiogroup" aria-label="ความชัด">${card("size", 720, "720 (HD)", "ราว 35 MB ต่อนาที", true)}${card("size", 1080, "1080 (Full HD)", own && long < 1900 ? "คลิปนี้ถ่ายมาไม่ถึง 1080 ภาพจะไม่ชัดขึ้น" : "ราว 80 MB ต่อนาที ต้นฉบับต้องถ่ายที่ 1080")}</div>`;
     });
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-vs]");
     if (!b) return;
-    const [k, x] = b.dataset.vs.split(":"), v = k === "size" ? Number(x) : x;
+    const [k, x] = b.dataset.vs.split(":"), v = k === "size" ? Number(x) : k === "doubt" ? x === "true" : x;
     if (vid[k] === v) return;
     if (uploadBusy && b.closest('[data-vidset="top"]')) { showToast("รอให้วิดีโอที่กำลังทำเสร็จก่อนครับ"); return; }
     vid[k] = v;
@@ -11535,17 +11818,11 @@ ask();})();</${""}script></body></html>`;
     $("uploadCaption").dataset.now = "";
     showUploadCaption();
   });
-  // Points that nobody listened to: a viewer could take them for mistakes, so the choice comes first
-  function askOrange(L, go) {
-    const n = vid.cap === "all" ? talkRows(L, {}).sum.unsure : 0;
-    if (!n) { go(false); return; }
-    openSheet(`ยังมี ${n} จุดที่ไม่มีใครฟังยืนยัน`, `<p>จุดส้มแปลว่ายังไม่แน่ใจ ถ้าอยู่ในวิดีโอ คนดูอาจเข้าใจว่าผู้พูดพูดผิด</p>`, [["ซ่อนจุดส้มแล้วทำวิดีโอ", () => go(false), true], ["ไปฟังก่อน", null], ["แสดงจุดส้มด้วย", () => go(true)]]);
-  }
   const appScript = (title, ver) => { const j = JOBS.find(x => x.title === title); return j ? { name: "app", text: buildFullText(j, ver) } : null; };
   const talkTop = mountTalk($("talkTop"), { script: () => { const own = state.practiceSource === "custom" ? $("customScriptInput").value.trim() : ""; return own ? { name: "own", text: own } : appScript(chosenJob().job ? chosenJob().job.title : "", talkVer); },
     setScript: (x) => { $("customScriptInput").value = x; setPracticeSource("custom"); if (!uploadBusy) analyseCaptions(); }, cues: () => uploadCues, track: () => clip && clip.track || null, topic: () => topicTitle() || (chosenJob().job ? chosenJob().job.title : chosenJob().otherName) || "", video: () => $("uploadPreviewVideo"), by: () => evalMode, rated: () => state.gr, busy: () => uploadBusy,
     restore: (list) => { uploadCues = list; },
-    changed: (words) => { renderCueEditor(); captionsChanged(); if (words) analyseCaptions(); else paintLive(); } });
+    changed: (words) => { if (words && clip) clip.fixed = 1; renderCueEditor(); captionsChanged(); if (words) analyseCaptions(); else paintLive(); } });
   const talkWatch = mountTalk($("talkWatch"), { script: () => { const r = watched(); return !r ? null : r.source === "custom" && r.script ? { name: "own", text: r.script } : appScript(r.topic, r.bv || 1); },
     setScript: (x) => { const list = loadHistory(), r = list.find(y => y.id === watching.id); if (!r) return; r.script = x; r.source = "custom"; saveHistoryList(list); wantReport(r.id); }, cues: () => watching.cues, track: () => { const c = clips.get(watching.key); return c && c.track || null; }, topic: () => { const r = watched(); return r ? r.topic : ""; }, video: () => $("watchVideo"), by: () => "teacher", rated: () => grOf(watched()), busy: () => false,
     restore: (list) => { watching.cues = list; },
@@ -11555,17 +11832,16 @@ ask();})();</${""}script></body></html>`;
   paintVidSet();
   $("uploadPreviewVideo").addEventListener("loadedmetadata", paintVidSet);
   // Same clip, another look, straight to the download folder. The file in the exam folder stays as it is
-  async function downloadLook(sure) {
+  async function downloadLook() {
     const r = watched(), c = clips.get(watching.key), b = $("btnWatchLook");
     if (!r || !c || b.disabled) return;
     if (watching.touched) { showToast("บันทึก captions ก่อนครับ แล้วค่อยดาวน์โหลด"); return; }
     if (queue.now || recordingNow() || uploadBusy) { showToast("รอให้คลิปที่กำลังทำเสร็จก่อนครับ"); return; }
-    if (sure === undefined) { askOrange(talkWatch.layout(), (x) => downloadLook(x)); return; }
     b.disabled = true;
     const was = b.textContent, name = vidFile();
     try {
       const file = c.blob || await readFile(`${c.folder}/${RAW_DIR}/${c.base}.${c.ext}`);
-      const made = await renderExact(file, { cues: c.cues, size: vid.size, rich: videoRich(c.cues, c.track, r.topic, sure), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, onProgress: p => { b.textContent = `กำลังทำ ${Math.round(p * 100)}%`; } });
+      const made = await renderExact(file, { cues: c.cues, size: vid.size, rich: videoRich(c.cues, c.track, r.topic), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, onProgress: p => { b.textContent = `กำลังทำ ${Math.round(p * 100)}%`; } });
       saveAs(made.blob, `${c.base}_${name}.mp4`);
       showToast("ดาวน์โหลดแล้ว");
     } catch (e) { console.error(e); showToast("ทำไม่สำเร็จ ลองอีกครั้ง"); }
@@ -11834,8 +12110,8 @@ ask();})();</${""}script></body></html>`;
       { id: "gram", at: "#gramRate", tag: "เลือกตามที่ได้ยิน", title: "ตรวจไวยากรณ์ที่กำหนด", text: "ระบบเลือกให้แล้วจากคำที่ได้ยิน เขียวคือใช้ถูก แดงคือมีแต่น่าจะผิด ส้มคือไม่ได้ใช้ ถ้าไม่ตรงกับที่ได้ยินให้กดแก้ ระบบไม่เปลี่ยนคะแนนให้" },
       { id: "notes", at: "#qcChecks", tag: "ติ๊กที่ได้ยิน", title: "ติ๊กสิ่งที่สังเกตได้", text: "ระบบติ๊กให้พร้อมคำที่ได้ยิน แก้ได้ทุกข้อ ส่วนเสียงเน้นและเสียงท้ายคำต้องฟังเอง" },
       { id: "after", at: "#afterTalk", tag: "ดูผล", title: "ดูผลลัพธ์หลังพูด", text: "ผลตรวจครบเหมือนหน้าซ้อม คำที่ฟังผิดแก้ในช่องข้อความได้ ผลเปลี่ยนตามเอง ใช้ประกอบเท่านั้น ระบบไม่เปลี่ยนคะแนนให้", ready: () => Boolean(spokenText()) },
-      { id: "save", at: () => dk.on ? "#dkFoot" : "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผล", text: "ให้ผิดแก้แล้วกดบันทึกซ้ำได้ ระบบจะแทนที่ผลเดิมของคนนี้ ไม่นับเป็น 2 ครั้ง", done: () => guide.saved > guide.savedAt, good: "บันทึกแล้ว" },
-      { id: "next", at: () => dk.on ? "#dkFoot" : ".total-bar", tag: "เสร็จแล้ว", title: "ไปคนถัดไป", text: "กด “คนถัดไป” ระบบเรียกชื่อถัดไปในรายชื่อให้ และทำวิดีโอของคนก่อนให้เบื้องหลัง", press: "#btnNextPerson", nextLabel: "คนถัดไป ▶" }
+      { id: "save", at: () => dk.on ? "#dkGo" : "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผล", text: "ให้ผิดแก้แล้วกดบันทึกซ้ำได้ ระบบจะแทนที่ผลเดิมของคนนี้ ไม่นับเป็น 2 ครั้ง", done: () => guide.saved > guide.savedAt, good: "บันทึกแล้ว" },
+      { id: "next", at: () => dk.on ? "#dkGo" : ".total-bar", tag: "เสร็จแล้ว", title: "ไปคนถัดไป", text: "กด “คนถัดไป” ระบบเรียกชื่อถัดไปในรายชื่อให้ และทำวิดีโอของคนก่อนให้เบื้องหลัง", press: "#btnNextPerson", nextLabel: "คนถัดไป ▶" }
     ]
   };
   guide.saved = 0; guide.savedAt = 0;
@@ -12186,14 +12462,13 @@ ask();})();</${""}script></body></html>`;
   try { dk.old = localStorage.getItem(DESK_KEY) === "old"; } catch (e) {}
   const deskCan = () => evalMode === "teacher" && !onPhone && deskWide.matches;
   dk.seats = [["roomSelect", "dkRoom"], ["roomSafe", "dkSafe"], ["cameraPreviewWrap", "dkStage"], ["uploadStage", "dkStage"], ["liveCards", "dkCards"],
-    ["uploadFileName", "dkFile"], ["uploadProgressWrap", "dkNotes"], ["uploadStatus", "dkNotes"], ["btnSkipTiming", "dkNotes"], ["recStatusMsg", "dkNotes"], ["audioPlaybackWrap", "dkNotes"], ["videoPlaybackWrap", "dkNotes"],
-    ["uploadCueBox", "dkPane"], ["afterTalk", "dkPane"], ["flowCard", "dkPane"],
-    ["liveDigits", "dkClock"], ["livePhase", "dkClock"], ["btnLiveDraw", "dkRow1"], ["liveSelect", "dkRow1"], ["btnLivePrep", "dkRow1"], ["liveRecSeg", "dkRow2"], ["btnLiveUpload", "dkRow2"], ["liveBracket", "dkTalk"], ["btnDownloadClean", "dkRow4"], ["btnCloseUpload", "dkClipTop"], ["btnLiveSpeak", "dkGo"], ["btnLiveStop", "dkGo"], ["micRow", "dkMic"],
-    ["roomCountRow", "dkList", 1], ["roomTable", "dkList", 1], ["infoStep", "dkHand"], ["foldRubric", "dkScore"], ["gramRate", "dkScore"], ["qcCard", "dkScore"], ["noteBox", "dkScore"],
-    ["totalScore", "dkFoot", 1], ["btnReport", "dkFoot", 1], ["btnNextPerson", "dkFoot"], ["btnSaveHistory", "dkMore"], ["btnCopyResult", "dkMore"], ["btnResetRubric", "dkMore"],
+    ["btnLiveDraw", "dkTopic"], ["liveSelect", "dkTopic"], ["btnLivePrep", "dkTopic"], ["liveRecSeg", "dkHow"], ["btnLiveUpload", "dkHow"], ["liveBracket", "dkTalk"],
+    ["liveDigits", "dkClock"], ["livePhase", "dkClock"], ["btnLiveSpeak", "dkGo"], ["btnLiveStop", "dkGo"], ["btnNextPerson", "dkGo"], ["micRow", "dkMic"], ["btnMakeVideo", "dkRow4", 1], ["btnDownloadClean", "dkRow4"],
+    ["foldRubric", "dkScore"], ["gramRate", "dkScore"], ["qcCard", "dkScore"], ["noteBox", "dkScore"], ["totalScore", "dkFoot"], ["btnReport", "dkFoot"], ["btnSaveHistory", "dkMore"], ["btnCopyResult", "dkMore"], ["btnResetRubric", "dkMore"],
+    ["btnCloseUpload", "dkClipTop"], ["uploadFileName", "dkFile"], ["uploadProgressWrap", "dkNotes"], ["uploadStatus", "dkNotes"], ["btnSkipTiming", "dkNotes"], ["recStatusMsg", "dkNotes"], ["gapNote", "dkNotes"], ["audioPlaybackWrap", "dkNotes"], ["videoPlaybackWrap", "dkNotes"],
+    ["uploadCueBox", "dkPane"], ["afterTalk", "dkAna"], ["flowCard", "dkNine"], ["btnRoomRedo", "dkListBtns"], ["btnApproveAll", "dkListBtns"], ["btnRoomCsv", "dkListBtns"], ["btnRoomReport", "dkListBtns"], ["roomCountRow", "dkHand", 2], ["roomTable", "dkHand", 2], ["infoStep", "dkHand"],
     ["btnRoomLists", "dkCol1"], ["btnRoomEdit", "dkCol1"], ["btnRoomFolder", "dkCol1"], ["btnRoomTest", "dkCol1"], ["btnRoomOffline", "dkCol1"], ["roomWhere", "dkCol1"], ["roomNoteRow", "dkCol1"], ["btnLiveCam", "dkCol1"], ["roomListen", "dkCol1"], ["infoSwitch", "dkCol1"], ["keepRow", "dkCol1"],
-    ["evalRow", "dkByNote", 1], ["asrRow", "dkCol2"], ["btnBook", "dkCol2"],
-    ["btnRoomRedo", "dkCol3"], ["btnApproveAll", "dkCol3"], ["btnRoomCsv", "dkCol3"], ["btnRoomReport", "dkCol3"], ["btnRoomZip", "dkCol3"], ["threeCard", "dkThree"], ["histBox", "dkHist"], ["watchCard", "dkLeft"]]
+    ["evalRow", "dkByNote", 2], ["asrRow", "dkCol2"], ["btnBook", "dkCol2"], ["btnRoomZip", "dkCol3"], ["threeCard", "dkThree"], ["histBox", "dkHist"], ["watchCard", "dkWatch"]]
     .map(([id, spot, first]) => { const el = $(id), mark = document.createComment(id); el.before(mark); return { el, mark, spot, first }; });
   function seatDesk() {
     if (!dk.ready) return;
@@ -12202,13 +12477,14 @@ ask();})();</${""}script></body></html>`;
       dk.on = want;
       if (want) {
         const from = {}; // parts that come before what is already in the frame keep their order
-        dk.seats.forEach(({ el, spot, first }) => { const box = $(spot); if (spot === "dkByNote") box.before(el); else if (first) { const at = from[spot] = from[spot] || box.firstElementChild; box.insertBefore(el, at); } else box.appendChild(el); });
+        dk.seats.forEach(({ el, spot, first }) => { const box = $(spot); if (first === 2) box.before(el); else if (first) { const at = from[spot] = from[spot] || box.firstElementChild; box.insertBefore(el, at); } else box.appendChild(el); });
         $("dkHand").open = !roomList(room.section).length;
         dk.phase = "";
       } else {
         dk.seats.forEach(({ el, mark }) => mark.after(el));
-        $("recStatusMsg").style.display = $("btnCloseUpload").style.display = ""; $("btnLiveUpload").textContent = "📁 อัปโหลดวิดีโอที่มีแล้ว";
-        ["dkOver", "dkMenu", "dkMore"].forEach(id => { $(id).hidden = true; });
+        $("recStatusMsg").style.display = $("btnCloseUpload").style.display = ""; $("btnLiveUpload").textContent = "📁 อัปโหลดวิดีโอที่มีแล้ว"; $("btnDownloadClean").textContent = "⬇ ต้นฉบับ (ไม่มี captions)";
+        ["dkOver", "dkMenu", "dkMore", "dkPick"].forEach(id => { $(id).hidden = true; });
+        $("btnMakeVideo")._v = ""; paintMake();
         $("btnNextPerson").textContent = EVAL[evalMode].next || ""; paintLive();
       }
       if (camEnabled) $("camPreviewVideo").play().catch(() => {}); // moving a picture pauses it
@@ -12224,17 +12500,16 @@ ask();})();</${""}script></body></html>`;
     if (!dk.on) return;
     const D = $("desk"), clipOn = deskClip(), phase = live.phase === "speak" ? "speak" : sheet.spoke || clipOn ? "done" : "idle";
     if (phase !== dk.phase) {
-      if (phase === "idle" && dk.phase !== "" || phase === "speak") { delete D.dataset.big; $("btnDkBig").setAttribute("aria-pressed", "false"); }
       if (phase === "speak") { $("dkOver").hidden = true; stopWatching(false); }
-      if (phase === "done") deskTab(live.recording || clipOn || sheet.up ? "cap" : "ana");
-      dk.phase = phase;
-      deskSide(phase === "idle" ? "list" : "score");
-      $("dkMore").hidden = true;
+      dk.phase = phase; dk.how = false; deskOpen("");
+      $("dkMore").hidden = $("dkPick").hidden = true;
+      $("dkMain").scrollTop = 0; // the big button of this step is always the first thing in sight
     }
     const put = (k, v) => { if (v) { if (D.dataset[k] !== v) D.dataset[k] = v; } else delete D.dataset[k]; };
     put("phase", phase);
     const had = D.dataset.film;
     put("film", clipOn ? "1" : "");
+    put("how", phase === "idle" && !(sheet.draw.length && !Number(info.topic)) && (dk.how || !camEnabled) ? "1" : "");
     if (had && !clipOn && camEnabled) $("camPreviewVideo").play().catch(() => {});
     put("draw", phase === "idle" && sheet.draw.length ? (Number(info.topic) ? "chosen" : "ask") : "");
     const text = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; }, html = (id, v) => { if ($(id)._v !== v) { $(id)._v = v; $(id).innerHTML = v; } };
@@ -12243,7 +12518,11 @@ ask();})();</${""}script></body></html>`;
     if (document.activeElement !== $("dkNo") && $("dkNo").value !== info.no) $("dkNo").value = info.no;
     $("dkNo").disabled = busy; $("btnDkRoom").disabled = busy; $("dkBy").disabled = busy; $("btnDkMenu").disabled = busy;
     if ($("roomSelect").options.length > 1 || roomNames().length) $("roomSelect").disabled = busy;
-    if (!dk.typing) { $("dkWho").dataset.tone = ""; html("dkWho", now ? `<strong>${esc(info.name)}</strong><span>${esc([info.sid, info.sec && `Section ${info.sec}`].filter(Boolean).join(" · "))}${sheet.savedId ? " · บันทึกคะแนนแล้ว" : ""}</span>` : `<strong>ยังไม่ได้เลือกผู้พูด</strong><span>พิมพ์เลขที่ หรือเลือกจากรายชื่อ</span>`); }
+    const list = roomList(room.section), at = list.findIndex(samePerson);
+    ["btnDkPick", "btnDkPrev", "btnDkNext"].forEach(id => { $(id).disabled = busy || !list.length; }); if (!busy) { $("btnDkPrev").disabled = at < 1; $("btnDkNext").disabled = !list.length || at === list.length - 1; }
+    $("btnDkMore").disabled = busy; $("btnDkAway").disabled = at < 0 || phase !== "idle"; $("btnDkHow").disabled = phase !== "idle";
+    text("dkJob", `${topicTitle() || "ยังไม่ได้เลือกหัวข้อ"}`);
+    if (!dk.typing) { $("dkWho").dataset.tone = ""; html("dkWho", now ? `<strong>${esc(info.name)}</strong><span>${esc([info.sid, info.sec && `Section ${info.sec}`].filter(Boolean).join(" · "))}${sheet.savedId ? " · บันทึกคะแนนแล้ว" : ""}</span>` : `<strong>ยังไม่ได้เลือกผู้พูด</strong><span>พิมพ์เลขที่ หรือกด 🔍 เลือกคน</span>`); }
     const by = evaluators.teacher.trim();
     html("dkBy", `ผู้ประเมิน<b>${by ? esc(by) : "ยังไม่ได้ใส่ชื่อ"}</b>`); $("dkBy").classList.toggle("is-none", !by);
     if (phase !== "speak") { const a = $("recNone"), b = a.textContent.replace("🎧 ฟังสด + เก็บเสียง", "🎧 เก็บแค่เสียง").replace("🎧 ฟังสด ไม่เก็บเสียง", "🎧 ฟังสด"); if (a.textContent !== b) a.textContent = b; }
@@ -12254,48 +12533,49 @@ ask();})();</${""}script></body></html>`;
       const said = phase === "speak" ? $("transcriptBox").value.trim().split(/\s+/).slice(-26).join(" ") : "";
       if (phase !== "speak" || dk.said !== said) html("dkBlank", phase === "speak" ? `<span>${live.recording ? "🎙 กำลังเก็บเสียง" : "🎧 กำลังฟัง"} · คำบรรยาย real-time</span><span class="en">${esc(said) || "…"}</span>`
         : phase === "done" ? `<b>${esc(topicTitle() || "")}</b><span>${uploadBusy || recordingNow() ? "กำลังเตรียมคลิป" : "รอบนี้ไม่มีคลิป"}</span>`
-        : `<b>${esc(topicTitle() || "เลือกหัวข้อด้านล่าง")}</b><span>${liveRec === "audio" ? "อัดเสียงอย่างเดียว พร้อมแล้ว" : "ยังไม่ได้เปิดกล้อง กด “🎥 วิดีโอ” ด้านล่างถ้าจะอัดวิดีโอ"}</span>`); dk.said = said;
+        : `<b>${liveRec === "audio" ? "อัดเสียงอย่างเดียว พร้อมแล้ว" : "จะอัดแบบไหน"}</b>`); dk.said = said;
     }
     // the clip and its file
     const c = clips.get(sheet.take), rec = sheet.savedId && loadHistory().find(x => x.id === sheet.savedId), okd = rec && isApproved(rec);
     if (phase === "done") {
-      text("dkClipHead", c || clipOn ? "คลิปของคนนี้" : "ผลของคนนี้");
+      text("dkClipHead", c || clipOn ? "captions และวิดีโอ" : "ผลของคนนี้");
       text("dkState", !c ? (clipOn ? "ยังไม่ได้เลือกโฟลเดอร์ คลิปนี้จึงยังไม่ลงคอม" : rec ? "บันทึกคะแนนแล้ว" : "ให้คะแนน แล้วกดบันทึก")
         : lost.has(c.key) ? "🔴 ไม่พบไฟล์ในโฟลเดอร์นี้"
         : c.status === "hold" ? `✓ ${c.blob ? "มีต้นฉบับแล้ว กำลังลงโฟลเดอร์" : "เก็บต้นฉบับแล้ว"}`
-        : c.status === "wait" ? "⚪ รอคิวทำวิดีโอพร้อม captions ไปคนถัดไปได้เลย"
-        : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}% · ไปคนถัดไปได้เลย`
+        : c.status === "wait" ? "⚪ รอคิวทำวิดีโอ ให้คะแนนหรือไปคนถัดไปได้เลย"
+        : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}% · ให้คะแนนหรือไปคนถัดไปได้เลย`
         : c.status === "fail" ? `🔴 ทำวิดีโอไม่สำเร็จ ${c.note || ""} · กด “ทำ captions ที่ค้าง” ในห้องสอบ`
-        : c.sound ? "🎧 เก็บเสียงไว้แล้ว" : c.approved ? `🟢 วิดีโออยู่ใน ${DONE_DIR}` : `🟡 วิดีโอเสร็จแล้ว อยู่ใน ${WAIT_DIR}`);
+        : c.sound ? "🎧 เก็บเสียงไว้แล้ว" : !rec ? "🟢 วิดีโอเสร็จแล้ว รอคะแนน" : c.approved ? `🟢 วิดีโออยู่ใน ${DONE_DIR}` : `🟡 วิดีโอเสร็จแล้ว อยู่ใน ${WAIT_DIR}`);
     }
     $("recStatusMsg").style.display = phase === "done" && !clipOn && !evalBusy() ? "none" : ""; $("btnCloseUpload").style.display = clipOn ? "" : "none";
-    text("dkNoClip", evalBusy() ? "⏳ กำลังเตรียม captions" : "รอบนี้ไม่มีคลิป ดูผลตรวจได้ที่ “📊 ผลวิเคราะห์” และ “🧩 9 ช่อง”");
-    $("dkMode").classList.toggle("ok", Boolean(okd));
-    text("dkMode", okd ? "✓ อนุมัติแล้ว" : room.auto ? "อนุมัติอัตโนมัติ" : "รออาจารย์อนุมัติ");
+    text("dkNoClip", evalBusy() ? "⏳ กำลังเตรียม captions" : "รอบนี้ไม่มีคลิป ดูผลวิเคราะห์ด้านล่างได้เลย");
+    $("dkNoClip").style.display = clipOn ? "none" : ""; $("dkMode").classList.toggle("ok", Boolean(okd));
+    text("dkMode", okd ? "✓ อนุมัติแล้ว" : room.auto ? "ไม่ต้องอนุมัติ" : "รออาจารย์อนุมัติ");
     $("btnDkOk").style.display = okd ? "none" : ""; $("btnDkOk").disabled = !rec || busy; $("btnDkOk").title = rec ? "" : "บันทึกคะแนนก่อน";
     $("btnDkMode").style.display = okd ? "none" : "";
-    text("dkMp4", usesFolder() ? "ระบบทำวิดีโอให้เองหลังบันทึกคะแนน แบบที่เลือกด้านล่างใช้กับคลิปที่ยังไม่ได้ทำ ส่วนคลิปที่ทำแล้ว กด “▶ ดู” ในรายชื่อเพื่อดาวน์โหลดแบบอื่น" : "");
     // the bar
-    const v = $("uploadPreviewVideo"), sec = sheet.spoke, tone = !sec ? "" : sec < 40 ? "สั้นกว่า 40 วิ" : sec <= 55 ? "ใกล้เป้าหมาย" : sec <= 75 ? "✓ ตรงเป้าหมาย ~1 นาที" : "ยาวเกิน 1:15";
-    if (phase === "done") html("dkRow3", `<span class="dk-chip ${sec > 55 && sec <= 75 ? "ok" : ""}">${tone || "คลิปที่อัปโหลด"}</span><span class="hist-sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(topicTitle() || "")}</span>`);
+    const v = $("uploadPreviewVideo"), n = rubricScored(), away = sheetUnsaved();
+    const next = roomList(room.section).length ? nextOnList() : null;
+    html("btnNextPerson", `${away || !sheet.savedId && phase === "done" ? "💾 บันทึก &amp; คนถัดไป" : "คนถัดไป ▶"}<small>${sheet.savedId && !away ? "บันทึกแล้ว ✓" : state.offTopic ? "นอกเรื่อง 1 / 10" : `ให้คะแนนแล้ว ${n} / 4`}</small>`);
+    html("btnDkMini", $("btnNextPerson").innerHTML); $("btnDkMini").hidden = !(phase === "done" && dk.far);
+    html("dkUpNext", phase === "done" ? (next ? `คนถัดไป: <b>${esc(next.no)}. ${esc(next.name)}</b>` : list.length ? "คนนี้คือคนสุดท้ายที่ยังไม่ได้สอบ" : "") : phase === "speak" ? "🎧 กำลังฟัง รายการที่ได้ยินขึ้นด้านขวาเอง" : info.topic ? "พร้อมแล้ว กด “เริ่มพูด” หรือกด Space" : "สุ่มหรือเลือกหัวข้อก่อน");
+    html("dkWait", phase === "done" ? "" : "ผลวิเคราะห์ captions และวิดีโอ จะขึ้นตรงนี้หลังกด “พูดจบ”");
+    text("btnDownloadClean", "⬇ ต้นฉบับ");
+    paintMake();
     $("btnDkPlay").disabled = !clipOn || uploadBusy; text("btnDkPlay", v.paused ? "▶ ฟังอีกครั้ง" : "⏸ หยุดเล่น");
     $("btnDkAgain").disabled = busy;
-    // the score side
-    text("btnNextPerson", sheetUnsaved() ? "💾 บันทึก · คนถัดไป ▶" : "คนถัดไป ▶");
     document.querySelectorAll("[data-dkway]").forEach(b => { const on = (b.dataset.dkway === "1") === Boolean(room.auto); if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", on); });
     const low = `${$("guideBar").style.display === "none" ? 0 : $("guideBar").offsetHeight}px`;
     if (D.style.getPropertyValue("--dk-low") !== low) D.style.setProperty("--dk-low", low);
   }
-  function deskSide(k) { $("desk").dataset.side = k; $("dkSide").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.dkside === k); b.setAttribute("aria-pressed", b.dataset.dkside === k); }); if (k === "list") { const el = $("roomTable").querySelector(".is-now"); if (el) { const box = $("dkList"), a = el.getBoundingClientRect(), z = box.getBoundingClientRect(); box.scrollTop += a.top - z.top - z.height / 3; } } }
-  function deskTab(k) { $("desk").dataset.work = k; $("dkTabs").querySelectorAll("[data-dktab]").forEach(b => { b.classList.toggle("on", b.dataset.dktab === k); b.setAttribute("aria-pressed", b.dataset.dktab === k); }); $("dkPane").scrollTop = 0; if (k === "nine") requestAnimationFrame(paintFlow); }
   // Opens the part of the desk that holds this element, so that a warning never points at something hidden
   function deskShow(el) {
     if (!dk.on || !el) return;
     if ($("dkDrawer").contains(el)) $("dkOver").hidden = false; else $("dkOver").hidden = true;
-    if ($("dkList").contains(el)) deskSide("list"); if ($("dkScore").contains(el)) deskSide("score");
     if ($("dkMore").contains(el)) $("dkMore").hidden = false;
-    if ($("afterTalk").contains(el)) deskTab("ana"); else if ($("flowCard").contains(el)) deskTab("nine");
+    if ($("infoEdit").contains(el) && $("desk").dataset.open !== "bar") deskOpen("bar");
     for (let p = el; p && p !== $("desk"); p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+    if ($("dkMain").contains(el)) el.scrollIntoView({ block: "center" });
   }
   dk.ready = true;
   // --- choosing a student by number ---
@@ -12304,9 +12584,9 @@ ask();})();</${""}script></body></html>`;
     const v = $("dkNo").value.trim(), hit = deskFind(v), say = (tone, a, b) => { $("dkWho").dataset.tone = tone; $("dkWho")._v = `<strong>${a}</strong><span>${b}</span>`; $("dkWho").innerHTML = $("dkWho")._v; };
     dk.typing = 1; dk.pick = null;
     if (!v) { say("", "พิมพ์เลขที่", "แล้วกด Enter"); return; }
-    if (!roomList(room.section).length) { say("no", "ยังไม่มีรายชื่อห้องนี้", "กด “⚙ ห้องสอบ” แล้วใส่รายชื่อ หรือพิมพ์ชื่อเองด้านขวา"); return; }
+    if (!roomList(room.section).length) { say("no", "ยังไม่มีรายชื่อห้องนี้", "กด “⚙ ห้องสอบ” แล้วใส่รายชื่อ หรือพิมพ์ชื่อเองด้านล่างสุด"); return; }
     if (!hit.length) { say("no", `ไม่พบเลขที่ ${esc(v)}`, `ใน Section ${esc(room.section)}`); return; }
-    if (hit.length > 1) { say("no", `เลขที่ ${esc(v)} มี ${hit.length} คน`, "แตะเลือกจากรายชื่อด้านขวา"); return; }
+    if (hit.length > 1) { say("no", `เลขที่ ${esc(v)} มี ${hit.length} คน`, "กด 🔍 เลือกคน แล้วแตะชื่อ"); return; }
     const p = hit[0], old = resultOf(p, room.section);
     dk.pick = p;
     say("ask", esc(p.name), old ? `สอบแล้ว ${esc(old.score)}/10 · กด Enter ถ้าจะสอบซ้ำ` : samePerson(p) ? "คนนี้อยู่แล้ว" : "กด Enter เพื่อเรียกคนนี้");
@@ -12324,10 +12604,41 @@ ask();})();</${""}script></body></html>`;
   $("dkNo").addEventListener("mouseup", (e) => { if (!dk.typing) { e.preventDefault(); e.target.select(); } });
   $("dkNo").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (dk.typing) { deskLook(); if (dk.pick) { deskCall(); $("dkNo").blur(); } } } else if (e.key === "Escape") { dk.pick = null; deskCall(); $("dkNo").blur(); } });
   $("dkNo").addEventListener("blur", () => { clearTimeout(dk.soon); if (dk.typing) { dk.pick = null; deskCall(); } });
+  // --- choosing from the list, one before, one after ---
+  function deskGo(p) {
+    $("dkPick").hidden = true;
+    if (!p || samePerson(p)) return;
+    const r = resultOf(p, room.section);
+    if (r) reopen(r); else callPerson(p); // someone already examined opens with the saved result
+  }
+  function deskPick() {
+    const v = $("dkSearch").value.trim().toLowerCase(), list = roomList(room.section).filter(p => !v || String(p.no) === v || `${p.name} ${p.sid}`.toLowerCase().includes(v));
+    $("dkPickList").innerHTML = list.length ? list.map(p => { const r = resultOf(p, room.section); return `<button type="button" data-dkp="${esc(p.sid || p.name)}" class="${samePerson(p) ? "is-now" : ""}"><b>${esc(p.no)}</b><span>${esc(p.name)}<small>${esc(p.sid)}</small></span><i>${r ? `✓ ${esc(r.score)}/10` : leftOf(p) ? "รอคะแนน" : room.absent[p.sid || p.name] ? "ขาด" : ""}</i></button>`; }).join("") : `<div class="hist-sub" style="padding:10px;">ไม่พบในห้องนี้</div>`;
+  }
+  $("btnDkPick").addEventListener("click", (e) => { e.stopPropagation(); const on = $("dkPick").hidden; $("dkPick").hidden = !on; e.currentTarget.setAttribute("aria-expanded", on); if (on) { $("dkSearch").value = ""; deskPick(); $("dkSearch").focus(); const now = $("dkPickList").querySelector(".is-now"); if (now) $("dkPickList").scrollTop = now.offsetTop - 60; } });
+  $("dkSearch").addEventListener("input", deskPick);
+  $("dkSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") { const b = $("dkPickList").querySelector("[data-dkp]"); if (b) b.click(); } });
+  $("dkPick").addEventListener("click", (e) => { e.stopPropagation(); const b = e.target.closest("[data-dkp]"); if (b) deskGo(roomList(room.section).find(p => (p.sid || p.name) === b.dataset.dkp)); });
+  const deskStep = (n) => { const l = roomList(room.section), at = l.findIndex(samePerson); deskGo(l[at < 0 ? 0 : at + n]); };
+  $("btnDkPrev").addEventListener("click", () => deskStep(-1)); $("btnDkNext").addEventListener("click", () => deskStep(1));
+  $("btnDkHow").addEventListener("click", () => { dk.how = !dk.how; paintDesk(); });
+  $("btnDkAway").addEventListener("click", () => { const p = roomList(room.section).find(samePerson); if (p && confirm(`${p.name} ขาดสอบใช่ไหมครับ?`)) markAbsent(p, true); });
+  const deskOpen = (k) => { const D = $("desk"); if (k && D.dataset.open !== k) D.dataset.open = k; else delete D.dataset.open; $("dkOpens").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.dkopen === D.dataset.open)); };
+  $("dkOpens").addEventListener("click", (e) => { const b = e.target.closest("[data-dkopen]"); if (b) deskOpen(b.dataset.dkopen); });
+  // --- the big button when it is out of sight, and the space bar ---
+  new IntersectionObserver((l) => { dk.far = !l[l.length - 1].isIntersecting; paintDesk(); }, { root: $("dkMain"), threshold: 0.4 }).observe($("dkGo"));
+  $("btnDkMini").addEventListener("click", () => $("btnNextPerson").click());
+  document.addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || e.repeat || !dk.on || !document.documentElement.classList.contains("desk-on") || !$("dkOver").hidden || !$("dkPick").hidden || shown($("guideSheet")) || shown($("watchCard"))) return;
+    if (e.target && e.target !== document.body && e.target !== $("dkMain") && e.target.closest("input, textarea, select, button, summary, a, video, [contenteditable]")) return;
+    const b = dk.phase === "speak" ? $("btnLiveStop") : dk.phase === "idle" ? $("btnLiveSpeak") : null;
+    if (!b || b.disabled) return;
+    e.preventDefault(); b.click();
+  });
   // --- buttons of the frame ---
   $("btnDkMenu").addEventListener("click", (e) => { e.stopPropagation(); $("dkMenu").hidden = !$("dkMenu").hidden; e.currentTarget.setAttribute("aria-expanded", !$("dkMenu").hidden); });
   $("btnDkMore").addEventListener("click", (e) => { e.stopPropagation(); $("dkMore").hidden = !$("dkMore").hidden; e.currentTarget.setAttribute("aria-expanded", !$("dkMore").hidden); });
-  document.addEventListener("click", (e) => { ["dkMenu", "dkMore"].forEach(id => { const el = $(id); if (!el.hidden && !(id === "dkMore" && e.target.closest("#dkMore") && !e.target.closest(".btn"))) el.hidden = true; }); });
+  document.addEventListener("click", (e) => { ["dkMenu", "dkMore", "dkPick"].forEach(id => { const el = $(id); if (!el.hidden && !(id === "dkMore" && e.target.closest("#dkMore") && !e.target.closest(".btn"))) el.hidden = true; }); });
   $("dkMenu").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.dkgo) document.querySelector(`.nav-tab[data-tab="${b.dataset.dkgo}"]`).click(); if (b.dataset.dkmode) setEvalMode(b.dataset.dkmode); });
   $("btnDkHelp").addEventListener("click", () => $("guideFab").click());
   const deskWay = (old) => { if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ"); return; } dk.old = old; try { localStorage.setItem(DESK_KEY, old ? "old" : "new"); } catch (e) {} seatDesk(); window.scrollTo(0, 0); };
@@ -12338,28 +12649,87 @@ ask();})();</${""}script></body></html>`;
   $("dkBy").addEventListener("click", () => { $("dkOver").hidden = false; $("evaluatorInput").focus(); });
   $("btnDkClose").addEventListener("click", () => { $("dkOver").hidden = true; paintDesk(); });
   $("dkOver").addEventListener("click", (e) => { if (e.target === $("dkOver")) $("dkOver").hidden = true; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dk.on && !shown($("guideSheet"))) { $("dkOver").hidden = true; $("dkMenu").hidden = true; $("dkMore").hidden = true; } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dk.on && !shown($("guideSheet"))) { $("dkOver").hidden = true; $("dkMenu").hidden = $("dkMore").hidden = $("dkPick").hidden = true; } });
   document.querySelectorAll("[data-dkway]").forEach(b => b.addEventListener("click", () => { const on = b.dataset.dkway === "1"; if ($("chkAuto").checked !== on) $("chkAuto").click(); paintDesk(); }));
-  $("dkSide").addEventListener("click", (e) => { const b = e.target.closest("[data-dkside]"); if (b) deskSide(b.dataset.dkside); });
-  $("dkTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-dktab]"); if (b) deskTab(b.dataset.dktab); });
   // Editing a word: its line stays in sight above the panel
   $("talkTop").addEventListener("click", (e) => {
     const w = e.target.closest("[data-k]"), k = w && w.dataset.k;
     if (dk.on && k) requestAnimationFrame(() => {
-      const el = $("talkTop").querySelector(`[data-k="${k}"]`), bar = $("talkTop").querySelector(".talk-bar"), box = $("dkPane");
+      const el = $("talkTop").querySelector(`[data-k="${k}"]`), bar = $("talkTop").querySelector(".talk-bar"), box = $("dkMain");
       if (!el || !bar) return;
       const top = box.getBoundingClientRect().top + 8, low = bar.getBoundingClientRect().height ? box.getBoundingClientRect().bottom - bar.offsetHeight - 14 : box.getBoundingClientRect().bottom, q = el.getBoundingClientRect();
       if (q.bottom + 6 > low) box.scrollTop += q.bottom + 6 - low; else if (q.top < top) box.scrollTop -= top - q.top;
     });
   });
-  $("btnDkBig").addEventListener("click", (e) => { const on = !$("desk").dataset.big; if (on) $("desk").dataset.big = "1"; else delete $("desk").dataset.big; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "⤡ ย่อ" : "⤢ ขยาย"; if ($("desk").dataset.work === "nine") requestAnimationFrame(paintFlow); });
-  $("btnDkPlay").addEventListener("click", () => { const v = $("uploadPreviewVideo"); if (evalBusy()) return; if (v.paused) { if (v.ended) v.currentTime = 0; delete $("desk").dataset.big; v.play().catch(() => {}); } else v.pause(); });
+  $("btnDkPlay").addEventListener("click", () => { const v = $("uploadPreviewVideo"); if (evalBusy()) return; if (v.paused) { if (v.ended) v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
   ["play", "pause", "ended"].forEach(k => $("uploadPreviewVideo").addEventListener(k, paintDesk));
   $("btnDkAgain").addEventListener("click", startLiveSpeak);
   $("btnDkOk").addEventListener("click", async () => { const r = sheet.savedId && loadHistory().find(x => x.id === sheet.savedId); if (!r) return; $("btnDkOk").disabled = true; await approveOne(r, true); paintDesk(); });
   deskWide.addEventListener("change", seatDesk);
   new MutationObserver(paintDesk).observe($("uploadPanel"), { attributes: true, attributeFilter: ["style"] });
   setInterval(() => { if (dk.on || deskCan()) seatDesk(); }, 500);
+
+  // ===== ONE VIDEO BUTTON: make, how far, download =====
+  function paintMake() {
+    const b = $("btnMakeVideo"), folder = usesFolder(), c = folder ? clips.get(sheet.take) : null, desk = dk.on, on = desk ? dk.phase === "done" && Boolean(c || uploadUrl) : $("uploadCueBox").style.display !== "none" && Boolean(uploadUrl);
+    let t = "🎬 สร้างวิดีโอ MP4", off = false, go = "make";
+    if (c && !c.sound) {
+      if (c.status === "wait") { t = "⚪ รอทำวิดีโอ"; off = true; }
+      else if (c.status === "work") { t = `⚙️ ทำวิดีโอ ${queue.step === "ฝัง captions" ? `${Math.round(queue.pct * 100)}%` : "กำลังฟัง"}`; off = true; }
+      else if (c.status === "done") { t = lost.has(c.key) ? "🔴 ไม่พบไฟล์" : "⬇ ดาวน์โหลดวิดีโอ"; go = "get"; off = lost.has(c.key); }
+      else if (c.status === "fail") t = "🔁 ทำวิดีโออีกครั้ง";
+    } else if (!c) {
+      const made = $("videoPlaybackWrap").style.display !== "none" && /^blob:/.test($("btnDownloadVideo").href);
+      const run = uploadBusy && /กำลังสร้างวิดีโอ (\d+)%/.exec($("uploadStatus").textContent);
+      if (made) { t = "⬇ ดาวน์โหลดวิดีโอ MP4"; go = "save"; }
+      else if (run) { t = `⚙️ กำลังสร้างวิดีโอ ${run[1]}%`; off = true; }
+      else { if (!desk) t += " พร้อม captions"; off = uploadBusy; }
+    }
+    b.style.display = on ? "" : "none";
+    if (b._v !== t) { b._v = t; b.textContent = t; }
+    if (b.disabled !== off) b.disabled = off;
+    b.dataset.go = go;
+  }
+  $("btnMakeVideo").addEventListener("click", async (e) => {
+    const go = e.currentTarget.dataset.go, c = usesFolder() ? clips.get(sheet.take) : null;
+    if (go === "save") { $("btnDownloadVideo").click(); return; }
+    if (go === "get" && c) { downloadClip({ take: c.key }, false); return; }
+    if (c) {
+      if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
+      if (c.status === "hold") beginClip(); else { Object.assign(c, { sound: false, status: "wait", note: "" }); keepClip(c); runQueue(); }
+      paintMake();
+      return;
+    }
+    $("btnRenderUpload").click();
+  });
+  setInterval(paintMake, 500);
+
+  // ===== WHILE SOMEONE SPEAKS: the checklist fills by itself =====
+  let liveSaw = "";
+  function liveLook() {
+    if (evalMode !== "teacher" || live.phase !== "speak") { liveSaw = ""; return; }
+    const raw = $("transcriptBox").value.trim();
+    if (!raw || raw === liveSaw) return;
+    liveSaw = raw;
+    const job = Number(info.topic) ? getJob(Number(info.topic)) : null, clean = noFill(raw), was = [gramNow, talkNear, gramText];
+    let A = null;
+    try {
+      const gram = scanGrammar(clean);
+      talkNear = true; gramNow = gram; gramText = clean;
+      const review = reviewTalk({ transcript: clean, job, otherName: job ? "" : topicTitle(), sec: 0, pauses: null, issues: 0, ops: null, followsScript: false });
+      A = lookFor({ live: true, raw, review, gram, job, sec: 0, pauses: null });
+      KINDS.forEach(k => { const x = (gram[k] || []).filter(y => y.state !== "bad" || y.sure).slice(0, 2); $(`grSys-${k}`).innerHTML = x.map(y => `<div class="g-hit">▸ <span class="en">${esc(y.lead || "")}<mark>${esc(y.word)}</mark>${esc(y.rest || "")}</span></div>`).join(""); });
+    } catch (e) { console.warn("live look:", e.message); } finally { [gramNow, talkNear, gramText] = was; }
+    if (!A) return;
+    Object.values(A.ticks).forEach(x => { if (!x.on) x.why = ""; });
+    autoNow = A;
+    tickBoxes().forEach(b => { const x = A.ticks[b.dataset.qc]; if (x && !x.skip && !mineHas(b.dataset.qc)) b.checked = x.on; });
+    const gr = { ...state.gr };
+    KINDS.forEach(k => { if (A.gr[k] && !mineHas(`gr_${k}`)) gr[k] = A.gr[k].v; });
+    state.gr = gr;
+    paintRate();
+  }
+  setInterval(liveLook, 900);
   seatDesk();
   if (!guide.mode) openWelcome();
   guideTick();
