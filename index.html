@@ -1154,6 +1154,7 @@
   .flow-stage .slot-pill { text-align: left; font-family: inherit; font-size: inherit; }
   .flow-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
   .flow-tag.pass { background: var(--ok-soft); color: var(--ok); }
+  .flow-tag.near { background: #DBEAFE; color: #1E40AF; }
   .flow-tag.part { background: var(--warn-soft); color: var(--warn); }
   .flow-tag.miss { background: var(--miss-soft); color: var(--miss); }
   .flow-heard { font-size: 0.79rem; color: var(--ink-soft); margin-top: 2px; }
@@ -1578,6 +1579,92 @@
   .watch-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin: 10px 0; } .watch-grid video { width: 100%; max-height: 62vh; background: #0F172A; border-radius: 12px; display: block; margin-top: 6px; }
   .watch-cues { max-height: 62vh; margin: 0; } .watch-cues .is-now textarea { border-color: var(--primary); background: #EFF6FF; } .watch-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
   @media (max-width: 820px) { .watch-grid { grid-template-columns: minmax(0, 1fr); } .watch-cues { max-height: 46vh; } }
+  /* ===== EXAM DESK: the teacher's page on a computer, everything within one screen ===== */
+  .desk { display: none; }
+  .desk-on { overflow: hidden; } .desk-on body { overflow: hidden; } .desk-on #panel-practice { animation: none; } .desk-on .guide-fab { display: none !important; }
+  .desk-on .desk { position: fixed; inset: 0; padding-bottom: var(--dk-low, 0px); z-index: 60; display: flex; flex-direction: column; background: var(--bg); overflow: clip; font-size: 0.88rem; line-height: 1.45; text-align: left; }
+  .desk .btn { min-height: 0; } .desk [hidden] { display: none !important; }
+  .dk-top { flex: none; min-height: 50px; display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+  .dk-top .btn { padding: 7px 12px; font-size: 0.86rem; white-space: nowrap; }
+  .dk-top #roomSelect { height: 36px; padding: 0 8px; font-weight: 700; font-size: 0.92rem; max-width: 190px !important; }
+  .dk-no { display: flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; } .dk-no input { width: 62px; height: 36px; border: 2px solid #64748B; border-radius: 9px; padding: 0 8px; font: 800 1.12rem 'Plus Jakarta Sans', sans-serif; color: var(--ink); text-align: center; }
+  .dk-no input:focus { outline: 3px solid #93C5FD; border-color: var(--primary); }
+  .dk-who { min-width: 0; flex: 0 1 auto; line-height: 1.25; } .dk-who strong { display: block; font-size: 1.08rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dk-who span { font-size: 0.78rem; color: var(--ink-soft); white-space: nowrap; }
+  .dk-who[data-tone=ask] strong { color: var(--primary-dark); } .dk-who[data-tone=no] strong { color: var(--miss); }
+  .dk-safe { flex: 1 1 120px; min-width: 0; } .dk-safe .room-safe { margin: 0; padding: 5px 11px; font-size: 0.8rem; line-height: 1.35; max-height: 38px; overflow: hidden; }
+  .dk-by { font-size: 0.78rem; color: var(--ink-soft); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; background: none; padding: 4px; cursor: pointer; font-family: inherit; text-align: right; } .dk-by b { display: block; color: var(--ink); overflow: hidden; text-overflow: ellipsis; font-size: 0.86rem; } .dk-by.is-none b { color: var(--miss); }
+  .dk-menu { position: relative; } .dk-pop { position: absolute; left: 0; top: calc(100% + 7px); z-index: 9; background: #fff; border: 1px solid var(--line-strong); border-radius: 13px; padding: 8px; box-shadow: 0 12px 34px rgba(15,23,42,.25); display: grid; gap: 4px; width: 250px; } .dk-pop button { text-align: left; border: 0; background: none; font: inherit; font-weight: 600; padding: 8px 11px; border-radius: 9px; cursor: pointer; color: var(--ink); } .dk-pop button:hover, .dk-pop button:focus-visible { background: var(--primary-soft); } .dk-pop hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 3px 0; }
+  .dk-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(400px, 1fr); gap: 12px; padding: 10px 14px; }
+  .dk-left { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .dk-show { flex: 1; min-height: 0; display: flex; gap: 10px; }
+  .dk-stage { position: relative; flex: 1; min-width: 0; background: #0F172A; border-radius: 14px; overflow: hidden; }
+  .dk-stage #cameraPreviewWrap, .dk-stage #uploadStage { position: absolute; inset: 0; margin: 0; border: 0; border-radius: 0; max-height: none; background: #0F172A; }
+  .dk-stage #cameraPreviewWrap video, .dk-stage #uploadStage video { width: 100%; height: 100% !important; max-height: none; aspect-ratio: auto !important; object-fit: contain; display: block; }
+  .dk-stage .cam-caption-text { font-size: 1.16rem; line-height: 1.5; }
+  .desk:not([data-film]) #uploadStage, .desk[data-film] #cameraPreviewWrap, .desk:not([data-film]) #uploadCueBox { display: none !important; }
+  .dk-blank { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px 26px; text-align: center; color: #E2E8F0; } .dk-blank b { font-size: 1.3rem; color: #fff; } .dk-blank .en { font-size: 1.25rem; line-height: 1.6; color: #fff; max-width: 90%; }
+  .dk-cards { position: absolute; left: 14px; right: 14px; top: 50%; transform: translateY(-50%); z-index: 4; display: none; } .desk[data-draw] .dk-cards { display: block; }
+  .dk-cards .draw-cards { margin: 0; } .dk-cards .draw-card { box-shadow: 0 10px 30px rgba(15,23,42,.4); }
+  .desk[data-draw=chosen] .dk-cards { top: auto; transform: none; bottom: 12px; } .desk[data-draw=chosen] .dk-cards .draw-card { padding: 7px 10px; } .desk[data-draw=chosen] .dk-cards .dc-icon, .desk[data-draw=chosen] .dk-cards .dc-th { display: none; }
+  .dk-clip { display: none; } .desk[data-phase=done] .dk-clip { display: flex; }
+  .dk-clip { flex: 1 1 48%; min-width: 0; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 13px; overflow: auto; }
+  .dk-clip .status-note { margin: 0; padding: 6px 10px; font-size: 0.79rem; } .dk-clip #uploadFileName { font-size: 0.79rem; color: var(--ink-soft); overflow-wrap: anywhere; } .dk-clip .meter-bar { margin: 0; flex: none; } #dkNotes { display: grid; gap: 6px; } #dkNotes .status-note:empty, .desk[data-film] #dkNotes #recStatusMsg { display: none; } .dk-cliphead { display: flex; gap: 8px; align-items: center; } .dk-cliphead .btn { margin-left: auto; padding: 3px 9px; font-size: 0.76rem; } #dkFile { overflow: hidden; }
+  .dk-cliprow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; } .dk-chip { border-radius: 99px; padding: 2px 11px; font-size: 0.78rem; font-weight: 700; background: #E8EDF4; color: #334155; } .dk-chip.ok { background: #D1FAE5; color: #065F46; }
+  .dk-work { display: none; flex: 1.25 1 0; min-height: 0; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; } .desk[data-phase=done] .dk-work { display: flex; } .desk[data-phase=done] .dk-show { flex: 1 1 0; }
+  .desk[data-phase=done] .dk-stage { flex: none; height: 100%; aspect-ratio: 16 / 9; max-width: 56%; } .desk[data-phase=done] .cam-caption, .desk[data-phase=done] .cam-badge { display: none; } .desk:not([data-phase=speak]) .cam-caption-text { font-size: 0.92rem; min-height: 0; }
+  .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) .dk-show { flex: 0 0 96px; } .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #dkNotes, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #dkFile, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #talkTop > .talk-head, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #talkTop > .talk-views, .desk[data-film][data-phase=done][data-work=cap]:has(#talkTop .talk-bar:not(:empty)) #talkTop > .hist-sub { display: none; }
+  .desk[data-big] .dk-show { display: none !important; }
+  .dk-tabs { flex: none; display: flex; border-bottom: 1px solid var(--line); background: var(--surface-soft); } .dk-tabs button { flex: 1 1 auto; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-weight: 700; font-size: 0.85rem; padding: 9px 6px 7px; cursor: pointer; color: #334155; white-space: nowrap; } .dk-tabs .on { background: #fff; border-color: var(--primary); color: var(--primary-dark); } .dk-tabs button:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; } .dk-tabs .dk-grow { flex: none; padding: 9px 12px 7px; }
+  .dk-pane { flex: 1; min-height: 0; overflow: auto; padding: 10px 13px; }
+  .desk .dk-pane #uploadCueBox { margin-top: 0 !important; }
+  .desk[data-work=cap] #infoEdit, .desk[data-work=cap] #uploadCueBox > .vidset, .desk[data-work=cap] #btnRenderUpload, .desk[data-work=mp4] #uploadCueBox > :not(.vidset):not(#btnRenderUpload), .desk[data-work=inf] #uploadCueBox > :not(#infoEdit) { display: none !important; }
+  .desk[data-work=ana] #uploadCueBox, .desk[data-work=nine] #uploadCueBox, .desk:not([data-work=ana]) #afterTalk, .desk:not([data-work=nine]) #flowCard, .desk:not([data-work=mp4]) .dk-mp4 { display: none !important; }
+  .desk[data-film] .dk-noclip, .desk[data-work=ana] .dk-noclip, .desk[data-work=nine] .dk-noclip { display: none; }
+  .desk .after-talk { margin-top: 0; } .desk .after-talk > .card, .desk .flow-card > .card { box-shadow: none; padding: 10px; } .desk .after-talk > h3, .desk .after-talk > h3 + .help-dot { display: none; } .desk .after-state { padding: 6px 11px; font-size: 0.82rem; margin: 0 0 8px; } .desk .flow-card { margin-top: 0; }
+  .desk .dk-pane .talk-card { margin: 0 0 10px; padding: 0; border: 0; } .desk .dk-pane .talk-lines { max-height: none; } .desk .info-edit { border: 0; padding: 0; margin: 0; }
+  .dk-bar { flex: none; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 9px 14px; display: grid; grid-template-columns: 126px minmax(0, 1fr) 186px; gap: 12px; align-items: center; min-height: 92px; position: relative; overflow: hidden; }
+  .dk-bar[data-tone=prep] { border-color: var(--primary); } .dk-bar[data-tone=soon], .dk-bar[data-tone=ready] { border-color: #D97706; background: var(--warn-soft); } .dk-bar[data-tone=speak], .dk-bar[data-tone=good] { border-color: #BE123C; } .dk-bar[data-tone=long] { border-color: #BE123C; background: var(--miss-soft); }
+  .dk-clock { text-align: center; min-width: 0; } .dk-clock .timer-digits { font-size: 2.35rem; line-height: 1.1; margin: 0; } .dk-clock .timer-phase { font-size: 0.76rem; margin: 0; line-height: 1.3; }
+  .dk-row { display: flex; gap: 7px; align-items: center; min-width: 0; } .dk-row + .dk-row { margin-top: 7px; } .dk-row .btn { padding: 7px 11px; font-size: 0.83rem; white-space: nowrap; margin: 0 !important; } .dk-row #liveSelect { flex: 1 1 120px; min-width: 0; height: 36px; padding: 0 8px; font-size: 0.86rem; }
+  .dk-row .seg-bar { margin: 0; padding: 3px; width: auto; flex: 1 1 auto; } .dk-row .seg-bar { display: flex; flex-wrap: nowrap; } .dk-row .seg-bar button { flex: 1 1 auto; min-width: 0; padding: 5px 8px; font-size: 0.79rem; white-space: nowrap; }
+  .dk-talk, .dk-after { display: none; } .desk[data-phase=speak] .dk-set, .desk[data-phase=done] .dk-set { display: none; } .desk[data-phase=speak] .dk-talk { display: block; } .desk[data-phase=done] .dk-after { display: block; }
+  .dk-talk .bracket-bar { margin: 0; }
+  .dk-go .btn { width: 100%; height: 58px; font-size: 1.22rem; font-weight: 800; justify-content: center; margin: 0; } .dk-go #btnLiveStop { background: #BE123C; border-color: #BE123C; color: #fff; }
+  .desk[data-phase=speak] #btnLiveSpeak, .desk[data-phase=done] #btnLiveSpeak, .desk:not([data-phase=speak]) #btnLiveStop, .desk:not([data-phase=done]) #btnDkPlay { display: none !important; }
+  .dk-mic { position: absolute; left: 0; right: 0; bottom: 0; } .dk-mic .meter-bar { margin: 0; height: 4px; border-radius: 0; } .desk[data-phase=done] .dk-mic { display: none; }
+  .dk-right { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .dk-side { flex: 1; min-height: 0; overflow: auto; padding: 9px 12px; } .desk[data-side=list] #dkScore, .desk[data-side=score] #dkList { display: none; }
+  .desk #dkScore .rubric-fold { padding: 0; border: 0; background: none; margin: 0 0 6px; } .desk #dkScore .rubric-fold > summary { padding: 2px 0 5px; font-size: 0.86rem; } .desk #dkScore .off-topic { margin: 0 0 5px; min-height: 0; font-size: 0.8rem; }
+  .desk #dkScore .rubric-group { padding: 5px 9px; margin-bottom: 5px; } .desk #dkScore .rubric-now { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.74rem; line-height: 1.35; } .desk #dkScore .rubric-name { font-size: 0.88rem; line-height: 1.35; } .desk #dkScore .rubric-pm { width: 34px; height: 32px; min-height: 0; } .desk #dkScore .rubric-toggle { min-height: 0; padding: 0; min-width: 0; } .desk #dkScore .rubric-tip { font-size: 0.78rem; }
+  .desk #dkScore .gram-rate, .desk #dkScore #qcCard { padding: 8px 10px !important; margin-top: 7px !important; } .desk #dkScore .gram-rate > .hist-sub { display: none; } .desk #dkScore .g-row { padding: 6px 0; } .desk #dkScore .g-pick button { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; } .desk #dkScore .g-asks { display: inline; margin: 0 0 0 7px; font-size: 0.79rem; } .desk #dkScore [id^=grSys] { margin: 6px 0 5px; line-height: 1.6; }
+  .desk #dkScore #noteBox { margin-top: 8px !important; }
+  .dk-foot { flex: none; display: flex; align-items: center; gap: 7px; background: #0F1F4B; color: #fff; padding: 8px 12px; position: relative; } .dk-foot .total-score-big { font-size: 1.5rem; line-height: 1.1; } .dk-foot .total-score-big span:last-child { font-size: 0.9rem !important; } .dk-foot #totalLabel, .dk-foot #rubricBreakdown { display: none; } .dk-foot #totalScore { margin-right: auto; }
+  .dk-foot .btn { padding: 8px 11px; font-size: 0.84rem; white-space: nowrap; } .dk-foot #btnNextPerson { background: #0F9D8A; border-color: #0F9D8A; color: #fff; font-weight: 800; font-size: 0.92rem; padding: 10px 13px; }
+  .dk-foot .dk-dots, .dk-foot .dk-dots:hover { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); } .dk-more { position: absolute; right: 12px; bottom: calc(100% + 7px); z-index: 6; background: #0F1F4B; border-radius: 13px; padding: 9px; display: grid; gap: 6px; box-shadow: 0 10px 30px rgba(15,23,42,.4); } .dk-more .btn { justify-content: flex-start; }
+  .desk[data-phase=speak] .dk-foot .btn { opacity: 0.45; pointer-events: none; }
+  /* the room list as cards instead of eight columns */
+  .desk #dkList .room-line { margin: 0 0 6px; } .desk #dkList .room-scroll { max-height: none; overflow: visible; margin: 0; border: 0; } .desk #dkList table, .desk #dkList tbody { display: block; width: 100%; min-width: 0; } .desk #dkList thead { display: none; }
+  .desk #dkList tr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; border-top: 1px solid var(--line); padding: 6px 7px; } .desk #dkList td { display: block; border: 0; padding: 0; background: none; font-size: 0.86rem; min-width: 0; }
+  .desk #dkList tr.is-now { background: var(--primary-soft); outline: 2px solid var(--primary); outline-offset: -1px; border-radius: 10px; }
+  .desk #dkList td:nth-child(1) { font-weight: 800; font-size: 1rem; } .desk #dkList td:nth-child(2) { font-weight: 600; overflow-wrap: anywhere; } .desk #dkList td:nth-child(2) br { display: none; } .desk #dkList td:nth-child(2) .hist-sub { font-weight: 400; margin-left: 6px; white-space: nowrap; }
+  .desk #dkList tr:not(.has-res) td:nth-child(n+3):nth-child(-n+7) { display: none; } .desk #dkList tr:not(.has-res) td:nth-child(8) { grid-column: 3; }
+  .desk #dkList .has-res td:nth-child(6) { grid-column: 3; grid-row: 1; text-align: right; font-size: 1rem; } .desk #dkList .has-res td:nth-child(6) strong::after { content: "/10"; font-weight: 500; font-size: 0.8em; color: var(--ink-soft); } .desk #dkList .has-res td:nth-child(3) { grid-column: 2; grid-row: 2; font-size: 0.79rem; } .desk #dkList .has-res td:nth-child(4) { grid-column: 3; grid-row: 2; text-align: right; font-size: 0.79rem; } .desk #dkList td:nth-child(n+3):nth-child(-n+5) br { display: none; } .desk #dkList .is-away td:nth-child(2)::after { content: "ขาดสอบ"; margin-left: 7px; font-size: 0.76rem; color: #92400E; background: var(--warn-soft); border-radius: 99px; padding: 1px 8px; } .desk #dkList .has-res td:nth-child(7) { grid-column: 2 / 4; font-size: 0.79rem; } .desk #dkList .has-res td:nth-child(5) { grid-column: 2 / 4; font-size: 0.75rem; color: var(--ink-soft); } .desk #dkList .has-res td:nth-child(8) { grid-column: 2 / 4; white-space: normal; margin-top: 3px; }
+  .desk #dkList .live-empty { padding: 12px; } .dk-hand { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 0 11px; background: var(--surface-soft); } .dk-hand > summary { cursor: pointer; font-weight: 700; padding: 9px 0; } .dk-hand .info-step { box-shadow: none; border: 0; background: none; padding: 0 0 10px; margin: 0; } .dk-hand .info-fields { grid-template-columns: 0.7fr 1.5fr; } .dk-hand .info-name { grid-column: 1 / -1; order: 3; } .dk-hand .info-sec { order: 4; } .dk-hand .info-fields.is-off { opacity: 1; }
+  .dk-over { position: absolute; inset: 0; z-index: 20; background: rgba(15,23,42,.5); display: flex; justify-content: flex-end; } .dk-drawer { width: min(1080px, 94%); height: 100%; overflow: auto; background: #fff; padding: 14px 20px 20px; } .dk-drawhead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; position: sticky; top: -14px; background: #fff; padding: 10px 0; z-index: 4; } .dk-drawhead b { font-size: 1.15rem; } .dk-drawhead .btn { margin-left: auto; }
+  .dk-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .dk-col { border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; align-items: stretch; min-width: 0; } .dk-col h4 { margin: 0; font-size: 0.92rem; } .dk-col h4:not(:first-child) { margin-top: 7px; } .dk-col .btn { justify-content: flex-start; margin: 0 !important; text-align: left; white-space: normal; } .dk-col .listen-row, .dk-col .look-row { margin: 0; } .dk-col .room-where, .dk-col .room-line { margin: 0; }
+  .dk-col .evaluator-row { margin: 0; display: block; } .dk-col .evaluator-row span { display: none; } .dk-col .evaluator-row input { width: 100%; }
+  .dk-way { border: 2px solid var(--line-strong); border-radius: 11px; background: #fff; font: inherit; text-align: left; padding: 7px 11px; cursor: pointer; color: var(--ink); } .dk-way[aria-pressed=true] { border-color: var(--primary); background: var(--primary-soft); } .dk-way b { display: block; } .dk-way span { font-size: 0.79rem; color: var(--ink-soft); }
+  .dk-fold { margin-top: 12px; border: 1px solid var(--line); border-radius: 13px; padding: 0 13px; } .dk-fold > summary { cursor: pointer; font-weight: 700; padding: 11px 0; } .dk-fold > .card, .dk-fold > div { box-shadow: none; border: 0; padding: 0 0 12px; margin: 0; } .dk-fold #histBox { margin: 0 !important; border: 0 !important; padding: 0 0 12px !important; }
+  .dk-left { position: relative; } .desk #watchCard { position: absolute; inset: 0; z-index: 15; margin: 0; overflow: auto; padding: 12px 15px; border: 2px solid var(--primary); } .desk #watchCard .talk-lines { max-height: 44vh; }
+  .desk-back { display: none; } .is-teacher .desk-back.can { display: inline-flex; margin: 0 0 12px; }
+  @media (max-height: 580px) { .dk-bar { min-height: 78px; padding: 6px 12px; } .dk-main { padding: 7px 12px; } }
+  /* ticked by the app, decided by the teacher */
+  .qc-why { display: none; } .is-teacher .qc-why:not(:empty) { display: block; flex-basis: 100%; padding-left: 22px; font-size: 0.79rem; font-weight: 400; color: var(--ink-soft); line-height: 1.5; } .qc-why .en { color: var(--ink); } .qc-why .speed-pill { padding: 0 7px; font-size: 0.72rem; min-height: 0; } .qc-eg { color: var(--ink-muted); }
+  .is-teacher .qc-checks label { flex-wrap: wrap; font-weight: 600; } .is-teacher #qcChecks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; align-items: start; } .is-teacher #elementChecks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .qc-near { color: #1E40AF; background: #DBEAFE; border-radius: 99px; padding: 0 8px; } .qc-near .en { color: inherit; } .qc-by, .qc-mine, .qc-ask { border-radius: 99px; padding: 1px 9px; font-size: 0.74rem; font-weight: 700; background: #E8EDF4; color: #334155; white-space: nowrap; } .qc-mine { background: #EDE9FE; color: #5B21B6; } .qc-ask { background: #FFEDD5; color: #7C2D12; }
+  @media (max-width: 720px) { .is-teacher #qcChecks { grid-template-columns: minmax(0, 1fr); } }
+  .is-teacher .qc-checks input:checked { accent-color: #047857; } .g-by { margin-left: 6px; }
+  .is-teacher .g-pick .on[data-v=bad] { background: #FFE4E6; border-color: #BE123C; color: #9F1239; } .is-teacher .g-pick .on[data-v=none] { background: #FFEDD5; border-color: #C2410C; color: #7C2D12; }
   .rep-when { font-size: 0.78em; white-space: nowrap; line-height: 1.35; }
   .is-teacher #compareModes { display: none !important; }
   /* Required grammar: pink solid = relative clause, gold dashed = Wh-clause, always with a word beside it */
@@ -1672,7 +1759,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.3</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.5</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -1932,6 +2019,7 @@
       <button type="button" data-eval="peer">👥 เพื่อนประเมิน</button>
       <button type="button" data-eval="teacher">👩‍🏫 ผู้สอนประเมิน</button>
     </div>
+    <button type="button" class="btn btn-sm desk-back" id="btnDeskBack">🖥 ใช้หน้าจอสอบแบบจอเดียว</button>
     <div class="card job-step self-only" id="jobStep">
       <label for="practiceJobSelect" style="font-weight:700;font-size:1rem;">ขั้นที่ 1 · เลือกอาชีพที่จะพูด</label>
       <select id="practiceJobSelect"></select>
@@ -1948,10 +2036,10 @@
         <button type="button" class="btn" id="btnRoomTest">🧪 ทดสอบเครื่อง</button>
         <button type="button" class="btn" id="btnRoomOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
-      <label class="listen-row"><input type="checkbox" data-listen checked><span>ฟังสดระหว่างสอบ เพื่อให้ผลตรวจขึ้นทันทีหลังพูดจบ (ปิดได้ ผลจะขึ้นหลังทำ captions แทน)</span></label>
+      <label class="listen-row" id="roomListen"><input type="checkbox" data-listen checked><span>ฟังสดระหว่างสอบ เพื่อให้ผลตรวจขึ้นทันทีหลังพูดจบ (ปิดได้ ผลจะขึ้นหลังทำ captions แทน)</span></label>
       <div class="room-safe" id="roomSafe" role="status"></div>
       <div class="room-where" id="roomWhere"></div>
-      <div class="room-line"><span id="roomNote"></span></div>
+      <div class="room-line" id="roomNoteRow"><span id="roomNote"></span></div>
     </div>
 
     <div class="card teacher-only" id="queueCard" style="margin-bottom:14px;">
@@ -1965,17 +2053,17 @@
         <button type="button" class="btn" id="btnBook">📒 สมุดคำ</button>
       </div>
       <label class="listen-row"><input type="checkbox" id="chkAuto"><span>อนุมัติให้เองเมื่อทำ captions เสร็จ (ไม่ต้องกดทีละคน)</span></label>
-      <label class="look-row">ตัวฟังซ้ำหลังพูด <select class="voice-select" id="asrPick"><option value="base">เร็ว (โหลดครั้งแรก 81 MB)</option><option value="small">แม่นขึ้น แต่ช้ากว่าหลายเท่า (253 MB) · ทดลอง</option></select></label>
-      <div class="room-line"><strong id="roomCount"></strong></div>
+      <label class="look-row" id="asrRow">ตัวฟังซ้ำหลังพูด <select class="voice-select" id="asrPick"><option value="base">เร็ว (โหลดครั้งแรก 81 MB)</option><option value="small">แม่นขึ้น แต่ช้ากว่าหลายเท่า (253 MB) · ทดลอง</option></select></label>
+      <div class="room-line" id="roomCountRow"><strong id="roomCount"></strong></div>
       <div id="roomTable"></div>
       <div class="time-help"><strong>เวลาสอบ</strong> นับจากตอนกดเริ่มพูดถึงตอนกดหยุด จึงตรงกับช่องเวลาพูด<br><strong>เวลาอนุมัติ</strong> บันทึกตอนกดอนุมัติ ถ้าแก้คะแนนหรือ captions ทีหลัง ต้องอนุมัติใหม่ และเวลาจะเปลี่ยนตาม</div>
     </div>
 
     <div class="card info-step" id="infoStep">
       <div class="info-head"><strong id="infoHeading">ขั้นที่ 2 · ข้อมูลผู้พูด (ขึ้นบนวิดีโอ)</strong>
-        <label class="info-switch rec-only"><input type="checkbox" data-info-on checked> แสดงแถบข้อมูลบนวิดีโอ</label></div>
+        <label class="info-switch rec-only" id="infoSwitch"><input type="checkbox" data-info-on checked> แสดงแถบข้อมูลบนวิดีโอ</label></div>
       <div class="info-fields"></div>
-      <label class="evaluator-row live-only"><span id="evaluatorLabel"></span><input type="text" id="evaluatorInput" maxlength="60" autocomplete="off"></label>
+      <label class="evaluator-row live-only" id="evalRow"><span id="evaluatorLabel"></span><input type="text" id="evaluatorInput" maxlength="60" autocomplete="off"></label>
       <div class="info-foot self-only"><span>หัวข้อ: <strong id="infoTopic" class="en"></strong></span>
         <label><input type="checkbox" id="infoKeep"> จำไว้ในเครื่องนี้ (อย่าติ๊กถ้าใช้เครื่องร่วมกัน)</label>
         <button type="button" class="btn btn-sm" id="btnInfoClear">ล้างข้อมูล</button></div>
@@ -2015,7 +2103,7 @@
           <div class="live-rec">อัดไว้ด้วยไหม (ไม่จำเป็น)
             <div class="seg-bar" id="liveRecSeg"><button type="button" class="active" data-rec="none" id="recNone">ไม่อัด</button><button type="button" data-rec="audio">🎙 เสียง</button><button type="button" data-rec="video">🎥 วิดีโอ</button></div>
             <label class="listen-row teacher-only" id="keepRow"><input type="checkbox" id="chkKeep" checked><span><strong>เก็บเสียงไว้ฟังซ้ำ</strong> เมื่อเลือก “ฟังสด” (ราว 1 MB ต่อคน เก็บในโฟลเดอร์ ไม่ทำวิดีโอ) ผู้พูดไม่ยินยอมให้เอาติ๊กออก</span></label>
-            <button type="button" class="btn btn-sm" data-camsize style="margin-top:8px;"></button>
+            <button type="button" class="btn btn-sm" id="btnLiveCam" data-camsize style="margin-top:8px;"></button>
             <button type="button" class="btn btn-sm" id="btnLiveUpload" style="margin-top:8px;">📁 อัปโหลดวิดีโอที่มีแล้ว</button>
             <label class="listen-row"><input type="checkbox" data-listen checked><span>ฟังสดเพื่อทำผลตรวจ · เสียงถูกส่งไปถอดคำที่บริการของเบราว์เซอร์ (เช่น Google) ควรแจ้งผู้พูดก่อน</span></label>
           </div>
@@ -2122,7 +2210,7 @@
             <span style="margin-left:auto;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.35rem;" id="recClock">00:00</span>
           </div>
 
-          <div class="meter-bar" title="ระดับเสียงไมโครโฟน"><div class="meter-fill" id="micMeter"></div></div>
+          <div class="meter-bar" id="micRow" title="ระดับเสียงไมโครโฟน"><div class="meter-fill" id="micMeter"></div></div>
           <div id="recStatusMsg" class="status-note">พร้อมใช้งาน · แนะนำเปิดใน Chrome หรือ Edge เพื่อถอดข้อความภาษาอังกฤษอัตโนมัติ</div>
 
           <div id="audioPlaybackWrap" style="display:none;margin-top:12px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line);">
@@ -2215,8 +2303,8 @@
           <div id="rubricMount"></div>
         </details>
 
-        <div style="border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--surface-soft);margin-top:8px;">
-          <strong style="font-size:0.85rem;">Quick Check — Time &amp; Delivery (สังเกตเวลาและอาการติดขัด)</strong>
+        <div id="qcCard" style="border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--surface-soft);margin-top:8px;">
+          <strong style="font-size:0.85rem;">Quick Check — Time &amp; Delivery (สังเกตเวลาและอาการติดขัด)</strong> <span class="hist-sub teacher-only" id="autoNote"></span>
           <div class="qc-checks" id="qcChecks" >
             <label><input type="checkbox" data-qc="time_short"> &lt; 40 sec</label>
             <label><input type="checkbox" data-qc="time_near"> 40–55 sec</label>
@@ -2237,9 +2325,9 @@
         <div class="gram-rate" id="gramRate">
           <strong id="gramRateHeading" style="font-size:0.9rem;">ไวยากรณ์ที่กำหนด</strong> <button type="button" class="g-link" data-lesson-open="rel">📘 ดูรูปแบบ</button>
           <div class="hist-sub">เลือกตามที่ได้ยินจริง ใช้ถูกอย่างน้อย 1 ประโยค เลือก “ใช้ถูก” · ระบบไม่เปลี่ยนคะแนนให้</div>
-          <div class="g-row"><span class="g-tag g-tag-rel">Relative clause</span><div class="g-asks" id="grAsk-rel"></div><div id="grSys-rel"></div>
+          <div class="g-row"><span class="g-tag g-tag-rel">Relative clause</span><div class="g-asks" id="grAsk-rel"></div><span class="g-by" id="grBy-rel"></span><div id="grSys-rel"></div>
             <div class="g-pick" role="group" aria-label="Relative clause"><button type="button" data-gr="rel" data-v="ok">✓ ใช้ถูก</button><button type="button" data-gr="rel" data-v="bad">◐ ใช้แต่ผิด</button><button type="button" data-gr="rel" data-v="none">✕ ไม่ได้ใช้</button></div></div>
-          <div class="g-row"><span class="g-tag g-tag-wh">Noun clause</span><div class="g-asks" id="grAsk-wh"></div><div id="grSys-wh"></div>
+          <div class="g-row"><span class="g-tag g-tag-wh">Noun clause</span><div class="g-asks" id="grAsk-wh"></div><span class="g-by" id="grBy-wh"></span><div id="grSys-wh"></div>
             <div class="g-pick" role="group" aria-label="Noun clause"><button type="button" data-gr="wh" data-v="ok">✓ ใช้ถูก</button><button type="button" data-gr="wh" data-v="bad">◐ ใช้แต่ผิด</button><button type="button" data-gr="wh" data-v="none">✕ ไม่ได้ใช้</button></div></div>
           <div id="gramNote" aria-live="polite"></div>
         </div>
@@ -2248,13 +2336,13 @@
           <label>🔧 ควรปรับ<textarea id="improveInput" maxlength="500" placeholder="เช่น ออกเสียงท้ายคำ -s ให้ชัดขึ้น"></textarea></label>
         </div>
 
-        <div class="not-peer" style="margin-top:11px;">
+        <div class="not-peer" id="noteBox" style="margin-top:11px;">
           <label id="noteLabel" for="selfNoteInput" style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px;">โน้ตเตือนตัวเองรอบหน้า:</label>
           <input type="text" id="selfNoteInput" style="width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:8px 11px;font-size:0.85rem;" placeholder="เช่น ระวังออกเสียง patients และหยุดหายใจก่อน But">
         </div>
 
         <div class="total-bar">
-          <div>
+          <div id="totalScore">
             <div style="font-size:0.78rem;color:#CBD5E1;" id="totalLabel">คะแนนประเมินตนเองรวม</div>
             <div class="total-score-big"><span id="rubricTotal">0</span> <span style="font-size:1.1rem;font-weight:500;color:#94A3B8;">/ 10</span></div>
             <div style="font-size:0.76rem;color:#CBD5E1;margin-top:2px;" id="rubricBreakdown">Fluency -/3 · Accuracy -/3 · Pronun. -/2 · Content -/2</div>
@@ -2271,7 +2359,7 @@
         <button type="button" class="btn live-only" id="btnGoAfter" style="width:100%;margin-top:10px;justify-content:center;">📊 ผลลัพธ์หลังพูด ↓</button>
 
         <!-- Local History -->
-        <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px;">
+        <div id="histBox" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <strong style="font-size:0.9rem;">ผลที่บันทึกในเครื่องนี้</strong>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -2394,6 +2482,58 @@
     <div class="card teacher-only" id="threeCard">
       <div class="watch-head" style="margin-bottom:10px;"><strong class="eval-head" id="threeHeading" style="margin:0;">เทียบผลประเมิน 3 แบบ (ในเครื่องนี้)</strong><button type="button" class="btn btn-sm" id="btnThreeCsv">ส่งออก CSV</button></div>
       <div id="threeTable"></div>
+    </div>
+    <!-- EXAM DESK: an empty frame. The parts above are moved into it while the teacher examines on a computer -->
+    <div class="desk" id="desk" data-phase="idle" data-side="list" data-work="cap" aria-label="หน้าจอสอบ">
+      <div class="dk-top">
+        <div class="dk-menu"><button type="button" class="btn" id="btnDkMenu" aria-expanded="false" aria-controls="dkMenu">☰ ผู้สอนประเมิน</button>
+          <div class="dk-pop" id="dkMenu" hidden><button type="button" data-dkgo="study">1 เรียนรู้ &amp; เชื่อมโยง</button><button type="button" data-dkgo="cloze">2 ฝึกซ่อนคำตอบ</button><button type="button" data-dkgo="exam">3 พร้อมสอบพูด</button><hr><button type="button" data-dkmode="self">🧑 เปลี่ยนเป็นประเมินตนเอง</button><button type="button" data-dkmode="peer">👥 เปลี่ยนเป็นเพื่อนประเมิน</button><hr><button type="button" id="btnDkHelp">❓ วิธีใช้</button><button type="button" id="btnDkOld">↩ ใช้หน้าจอแบบเดิม</button></div></div>
+        <span id="dkRoom"></span>
+        <label class="dk-no">เลขที่ <input type="text" id="dkNo" inputmode="numeric" maxlength="4" autocomplete="off" title="พิมพ์เลขที่แล้วกด Enter"></label>
+        <div class="dk-who" id="dkWho" aria-live="polite"></div>
+        <div class="dk-safe" id="dkSafe"></div>
+        <button type="button" class="dk-by" id="dkBy" title="เปลี่ยนชื่อผู้ประเมิน"></button>
+        <button type="button" class="btn" id="btnDkRoom">⚙ ห้องสอบ</button>
+      </div>
+      <div class="dk-main">
+        <div class="dk-left" id="dkLeft">
+          <div class="dk-show">
+            <div class="dk-stage" id="dkStage"><div class="dk-blank" id="dkBlank"></div><div class="dk-cards" id="dkCards"></div></div>
+            <div class="dk-clip" id="dkClip"><div class="dk-cliphead" id="dkClipTop"><strong id="dkClipHead"></strong></div><div id="dkFile"></div><div id="dkState" role="status"></div><div id="dkNotes"></div>
+              <div class="dk-cliprow"><span class="dk-chip" id="dkMode"></span><button type="button" class="btn btn-sm" id="btnDkMode">เปลี่ยน</button><button type="button" class="btn btn-sm" id="btnDkOk" style="margin-left:auto;">✅ อนุมัติ</button></div></div>
+          </div>
+          <div class="dk-work">
+            <div class="dk-tabs" id="dkTabs"><button type="button" data-dktab="cap">✏️ แก้ captions</button><button type="button" data-dktab="mp4">🎬 วิดีโอ MP4</button><button type="button" data-dktab="ana">📊 ผลวิเคราะห์</button><button type="button" data-dktab="nine">🧩 9 ช่อง</button><button type="button" data-dktab="inf">🏷 แถบชื่อ</button><button type="button" class="dk-grow" id="btnDkBig" aria-pressed="false">⤢ ขยาย</button></div>
+            <div class="dk-pane" id="dkPane"><div class="dk-noclip live-empty" id="dkNoClip"></div><div class="dk-mp4 hist-sub" id="dkMp4"></div></div>
+          </div>
+          <div class="dk-bar" id="dkBar">
+            <div class="dk-clock" id="dkClock"></div>
+            <div>
+              <div class="dk-set"><div class="dk-row" id="dkRow1"></div><div class="dk-row" id="dkRow2"></div></div>
+              <div class="dk-talk" id="dkTalk"></div>
+              <div class="dk-after"><div class="dk-row" id="dkRow3"></div><div class="dk-row" id="dkRow4"><button type="button" class="btn" id="btnDkAgain">🎙 พูดใหม่</button></div></div>
+            </div>
+            <div class="dk-go" id="dkGo"><button type="button" class="btn" id="btnDkPlay">▶ ฟังอีกครั้ง</button></div>
+            <div class="dk-mic" id="dkMic"></div>
+          </div>
+        </div>
+        <div class="dk-right">
+          <div class="dk-tabs" id="dkSide"><button type="button" data-dkside="list">👥 รายชื่อ</button><button type="button" data-dkside="score">⭐ ให้คะแนน</button></div>
+          <div class="dk-side" id="dkList"><details class="dk-hand" id="dkHand"><summary>ไม่มีในรายชื่อ? พิมพ์ชื่อเอง</summary></details></div>
+          <div class="dk-side" id="dkScore"></div>
+          <div class="dk-foot total-bar-desk" id="dkFoot"><button type="button" class="btn dk-dots" id="btnDkMore" aria-expanded="false" aria-label="ปุ่มเพิ่มเติม">⋯</button><div class="dk-more" id="dkMore" hidden></div></div>
+        </div>
+      </div>
+      <div class="dk-over" id="dkOver" hidden><div class="dk-drawer" id="dkDrawer" role="dialog" aria-label="ห้องสอบ">
+        <div class="dk-drawhead"><b>⚙ ห้องสอบ</b><span class="hist-sub">ตั้งครั้งเดียวก่อนเริ่มสอบ แล้วปิดได้เลย</span><button type="button" class="btn btn-primary" id="btnDkClose">✕ ปิด</button></div>
+        <div class="dk-cols">
+          <div class="dk-col" id="dkCol1"><h4>ก่อนสอบ</h4></div>
+          <div class="dk-col" id="dkCol2"><h4>ชื่อผู้ประเมิน</h4><div class="hist-sub" id="dkByNote">จำไว้ในเบราว์เซอร์นี้ ครั้งหน้าไม่ต้องพิมพ์</div><h4>หลังพูดจบ ให้บันทึกแบบไหน</h4><button type="button" class="dk-way" data-dkway="0"><b>รออาจารย์อนุมัติ</b><span>วิดีโออยู่ในโฟลเดอร์ 2_รออนุมัติ จนกว่าจะกด</span></button><button type="button" class="dk-way" data-dkway="1"><b>อัตโนมัติ</b><span>ทำ captions เสร็จแล้วเข้า 2_อนุมัติแล้ว เลย</span></button><h4>ความแม่นของ captions</h4></div>
+          <div class="dk-col" id="dkCol3"><h4>หลังสอบทั้งห้อง</h4></div>
+        </div>
+        <details class="dk-fold" id="dkThree"><summary>👥 เทียบผลประเมิน 3 แบบ</summary></details>
+        <details class="dk-fold" id="dkHist"><summary>🗂 ผลที่บันทึกในเครื่องนี้ และส่งออก</summary></details>
+      </div></div>
     </div>
   </section>
 
@@ -3495,9 +3635,11 @@ mediabunny/dist/modules/src/index.js:
     if (bad.length) out.push({ at: "accuracy", hot: false, text: `ใช้ ${bad.map(k => GRAM[k].name).join(" และ ")} ผิดรูป ดูประกอบใน Accuracy` });
     return out;
   }
+  const PICK = { ok: "✓ ใช้ถูก", bad: "◐ ใช้แต่ผิด", none: "✕ ไม่ได้ใช้" }, PICK_T = { ok: "✓ ใช้ถูก", bad: "✗ มี แต่น่าจะใช้ผิด", none: "– ไม่ได้ใช้" };
   function paintRate() {
+    paintAuto();
     KINDS.forEach(k => {
-      $("gramRate").querySelectorAll(`[data-gr="${k}"]`).forEach(b => { const on = state.gr[k] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      $("gramRate").querySelectorAll(`[data-gr="${k}"]`).forEach(b => { const name = (evalMode === "teacher" ? PICK_T : PICK)[b.dataset.v]; if (b.textContent !== name) b.textContent = name; const on = state.gr[k] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       $(`grAsk-${k}`).textContent = GRAM[k].ask[evalMode];
       $(`grSys-${k}`).innerHTML = !gramText ? `<span class="hist-sub">ระบบจะแสดงประโยคที่พบหลังพูดจบ</span>` : !gramNow ? `<span class="hist-sub">${OLD_TALK}</span>` : gramNow[k].length ? `<span class="hist-sub">ระบบพบ:</span>${gramItems(k, 2, false)}` : `<span class="hist-sub">ระบบไม่พบในข้อความ ถ้าได้ยินว่าใช้ เลือกตามที่ได้ยินได้เลย</span>`;
     });
@@ -3507,7 +3649,12 @@ mediabunny/dist/modules/src/index.js:
   $("gramRate").addEventListener("click", (e) => {
     const b = e.target.closest("[data-gr]");
     if (!b) return;
-    state.gr = { ...state.gr, [b.dataset.gr]: state.gr[b.dataset.gr] === b.dataset.v ? "" : b.dataset.v };
+    const same = state.gr[b.dataset.gr] === b.dataset.v, hand = `gr_${b.dataset.gr}`;
+    if (evalMode === "teacher" && sheet.mine !== "all") { // pressing what the app chose confirms it
+      const mine = (sheet.mine || []).includes(hand);
+      state.gr = { ...state.gr, [b.dataset.gr]: same && mine ? "" : b.dataset.v };
+      sheet.mine = [...new Set([...(sheet.mine || []), hand])];
+    } else state.gr = { ...state.gr, [b.dataset.gr]: same ? "" : b.dataset.v };
     renderRubric();
   });
 
@@ -3524,6 +3671,7 @@ mediabunny/dist/modules/src/index.js:
     }
     if (tab === "cloze") renderCloze();
     if (tab === "exam") renderExamScriptBox();
+    if (typeof seatDesk === "function") seatDesk();
     if (tab === "practice") { syncPracticeSelectors(); requestAnimationFrame(() => setTimeout(paintFlow, 30)); }
     else if (typeof stopCamera === "function" && typeof camEnabled !== "undefined" && camEnabled && !isRecording && !startPending && !finishTake) {
       stopCamera(true);
@@ -5464,6 +5612,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const form = $(formId);
     for (let p = form; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
     form.querySelectorAll("[data-info]").forEach(el => el.classList.toggle("is-missing", !el.value.trim()));
+    deskShow(form);
     form.scrollIntoView({ behavior: "smooth", block: "center" });
     const first = form.querySelector(".is-missing");
     if (first) first.focus({ preventScroll: true });
@@ -7791,6 +7940,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (fillersFound.length) detailBits.push(`คำติดปากที่พบ: <strong>${esc(fillersFound.join(", "))}</strong>`);
     $("repeatDetails").innerHTML = detailBits.join(" · ");
 
+    if (evalMode === "teacher" && !REPORT) {
+      const spots = stressSpots();
+      autoNow = lookFor({ raw: transcript, review, gram: gramNow, job, sec: sheet.spoke || sec, pauses, trk: clip && clip.track || null, play: Boolean(uploadUrl), timeOf: (q) => { const at = gramText.toLowerCase().indexOf(q.toLowerCase()); return at < 0 ? null : gramTime({ at }); } });
+      autoNow.ticks.stress = { on: false, skip: true, why: spots ? `มี ${spots} จุดที่ควรฟัง (เส้นประส้มใน captions) ระบบไม่ติ๊กให้` : "ระบบไม่ติ๊กให้ ต้องฟังเอง" };
+      applyAuto();
+    }
     addHeardToRecord();
     if (isLive()) return; // the assessor ticks what they heard
     if (pauses >= 3) {
@@ -7801,6 +7956,120 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const box = document.querySelector(`[data-qc="repeat"]`);
       if (box) box.checked = true;
     }
+  }
+
+  // ===== TICKED BY THE APP, DECIDED BY THE TEACHER =====
+  // After a talk the app fills the grammar, the quick check and the parts heard, each with the words it goes by.
+  // What the teacher has touched (sheet.mine) is never changed again, and the 10 points are never filled in.
+  const TIME_KEYS = ["time_short", "time_near", "time_target", "time_long"], AUTO_KEYS = [...TIME_KEYS, "fillers", "pauses", "repeat", "el_what", "el_how", "el_why", "el_end", "el_example"];
+  const ALL_MINE = [...AUTO_KEYS, "stress", "gr_rel", "gr_wh"];
+  let autoNow = null; // what the app found in the talk on the page
+  const timeKey = (sec) => sec < 40 ? "time_short" : sec <= 55 ? "time_near" : sec <= 75 ? "time_target" : "time_long";
+  const playAt = (t) => t === null || t === undefined ? "" : `<button type="button" class="speed-pill" data-gplay="${t.toFixed(2)}" title="ฟังตรงนี้">▶ ${formatTime(Math.floor(t))}</button> `;
+  // o: raw text, clean text, review of the nine points, grammar found, seconds, long pauses, track, timeOf(quote)
+  function lookFor(o) {
+    const T = {}, G = {}, raw = tokenize(o.raw), put = (k, on, why) => { T[k] = { on: Boolean(on), why }; };
+    if (o.sec > 0) TIME_KEYS.forEach(k => put(k, k === timeKey(o.sec), k === timeKey(o.sec) ? `พูดจริง ${formatTime(o.sec)}` : ""));
+    const um = raw.filter(w => FILL_RX.test(w)).length;
+    if (raw.length) {
+      put("fillers", um >= 3, `ได้ยิน um / uh ${um} ครั้ง <small>(ตัวถอดเสียงอาจตัดทิ้งบางครั้ง)</small>`);
+      const again = raw.filter(w => !FILL_RX.test(w)).filter((w, i, l) => i && w === l[i - 1]);
+      put("repeat", again.length >= 2, again.length ? `พูดซ้ำ ${again.length} ครั้ง: <span class="en">${esc([...new Set(again)].slice(0, 4).map(w => `${w} ${w}`).join(", "))}</span>` : "ไม่พบคำซ้ำติดกัน");
+    }
+    if (o.pauses !== null && o.pauses !== undefined) {
+      const at = o.trk ? o.trk.q.filter(q => q[1] >= 1.8).slice(0, 4) : [];
+      put("pauses", o.pauses >= 3, o.pauses ? `หยุดนาน ${o.pauses} ครั้ง ${at.map(q => o.play ? playAt(Math.max(0, q[0] - 1)) : formatTime(Math.floor(q[0]))).join(" ")}` : "ไม่มีช่วงหยุดนาน");
+    } else if (raw.length) T.pauses = { on: false, why: "วัดไม่ได้ เพราะรอบนี้ไม่ได้อัดเสียง", skip: true };
+    if (raw.length < 12 || !o.review) return { ticks: T, gr: G, few: raw.length > 0 };
+    const R = o.review, N = R.near || {}, P = R.points, eg = (k) => o.job ? k === "e" ? "Thank you for listening" : slotValue(o.job, k) : k === "e" ? "Thank you for listening" : NEAR_EG[k];
+    const cite = (k) => `${o.timeOf ? playAt(o.timeOf(P[k][0])) : ""}<span class="en">“${esc(P[k][0])}”</span> ${N[k] ? `<span class="qc-near">≈ ใกล้เคียงกับ <span class="en">${esc(N[k])}</span></span>` : ""}`;
+    const lack = (what, k) => `ไม่พบ${what} <span class="qc-eg">เช่น <span class="en">${esc(eg(k))}</span></span>`;
+    const one = (...ks) => ks.find(k => P[k] && !N[k]) || ks.find(k => P[k]);
+    const w = one("1", "2"), hows = ["3", "4", "5", "6"].filter(k => P[k]).sort((a, b) => (N[a] ? 1 : 0) - (N[b] ? 1 : 0)), x = P["2"] ? "2" : "";
+    put("el_what", R.parts.what, w ? cite(w) : lack("หน้าที่ของอาชีพ", "1"));
+    put("el_how", R.parts.how, hows.length ? `${hows.length < 2 ? "พบแค่ 1 จุด ยังไม่ครบ: " : ""}${hows.slice(0, 2).map(cite).join("<br>")}` : lack("เทคโนโลยีและสิ่งที่จะเปลี่ยน", "4"));
+    put("el_why", R.parts.why, P["7"] ? cite("7") : lack("เหตุผล", "7"));
+    put("el_end", R.parts.end, R.closing ? `${o.timeOf ? playAt(o.timeOf(R.closing)) : ""}<span class="en">“${esc(R.closing)}”</span> ${N.end ? `<span class="qc-near">≈ ใกล้เคียงกับ <span class="en">Thank you for listening</span></span>` : ""}` : lack("ประโยคปิดท้าย", "e"));
+    put("el_example", x, x ? cite("2") : lack("ตัวอย่างงาน", "2"));
+    if (o.gram) KINDS.forEach(k => { const s = o.gram.state[k]; G[k] = { v: s === "none" ? "none" : s === "bad" ? "bad" : "ok", ask: s === "maybe" }; });
+    return { ticks: T, gr: G };
+  }
+  const mineHas = (k) => sheet.mine === "all" || (sheet.mine || []).includes(k);
+  // A saved result keeps what was saved. Only words the teacher corrects afterwards are looked at again
+  function autoFrozen() {
+    if (!sheet.savedId) return false;
+    const rec = loadHistory().find(r => r.id === sheet.savedId);
+    return Boolean(rec) && (rec.heard || "") === spokenText();
+  }
+  function applyAuto() {
+    if (evalMode !== "teacher" || !autoNow) return;
+    if (!autoFrozen()) {
+      tickBoxes().forEach(b => { const x = autoNow.ticks[b.dataset.qc]; if (x && !x.skip && !mineHas(b.dataset.qc)) b.checked = x.on; });
+      const gr = { ...state.gr };
+      KINDS.forEach(k => { if (autoNow.gr[k] && !mineHas(`gr_${k}`)) gr[k] = autoNow.gr[k].v; });
+      state.gr = gr;
+    }
+    renderRubric();
+  }
+  function paintAuto() {
+    const on = evalMode === "teacher", old = Boolean(sheet.savedId) && sheet.mine === "all";
+    document.querySelectorAll("[data-why]").forEach(el => {
+      const k = el.dataset.why, x = on && !old && autoNow && autoNow.ticks[k], box = el.parentElement.querySelector("input");
+      const html = !x ? "" : `${x.why || ""}${!x.skip && mineHas(k) && box.checked !== x.on ? ` <span class="qc-mine">อาจารย์แก้</span>` : ""}`;
+      if (el._v !== html) { el._v = html; el.innerHTML = html; }
+    });
+    KINDS.forEach(k => {
+      const g = on && !old && autoNow && autoNow.gr[k], hand = mineHas(`gr_${k}`), el = $(`grBy-${k}`);
+      const html = !g ? "" : hand ? state.gr[k] === g.v ? `<span class="qc-mine">อาจารย์ยืนยัน</span>` : `<span class="qc-mine">อาจารย์แก้</span> <button type="button" class="g-link" data-auto="gr_${k}">↩ ใช้ผลระบบ</button>` : state.gr[k] ? `<span class="qc-by">ระบบติ๊กให้</span>${g.ask ? ` <span class="qc-ask">ควรฟัง</span>` : ""}` : "";
+      if (el._v !== html) { el._v = html; el.innerHTML = html; }
+    });
+    const hand = on && !old && autoNow && AUTO_KEYS.some(k => mineHas(k));
+    const note = !on ? "" : old ? "ผลที่ตรวจไว้ก่อน v24.5 ระบบไม่ติ๊กแทน" : autoNow && autoNow.few ? "ข้อความสั้นมาก ระบบยังไม่ติ๊กองค์ประกอบให้" : autoNow ? `ระบบติ๊กให้ แก้ได้ ไม่เปลี่ยนคะแนน${hand ? ` <button type="button" class="g-link" data-auto="ticks">↩ ใช้ผลระบบ</button>` : ""}` : "ระบบจะติ๊กให้หลังพูดจบ";
+    if ($("autoNote")._v !== note) { $("autoNote")._v = note; $("autoNote").innerHTML = note; }
+  }
+  document.querySelectorAll("#qcCard [data-qc]").forEach(b => {
+    const s = document.createElement("span");
+    s.className = "qc-why"; s.dataset.why = b.dataset.qc;
+    b.closest("label").appendChild(s);
+    b.addEventListener("change", () => {
+      if (evalMode !== "teacher") return;
+      const ks = TIME_KEYS.includes(b.dataset.qc) ? TIME_KEYS : [b.dataset.qc];
+      if (ks.length > 1 && b.checked) tickBoxes().forEach(x => { if (ks.includes(x.dataset.qc)) x.checked = x === b; });
+      if (sheet.mine !== "all") sheet.mine = [...new Set([...(sheet.mine || []), ...ks])];
+      paintAuto();
+    });
+  });
+  $("qcCard").addEventListener("click", (e) => { // inside a label: listening must not tick the box
+    const play = e.target.closest("[data-gplay]"), back = e.target.closest("[data-auto]");
+    if (play) e.preventDefault();
+    if (back && sheet.mine !== "all") { sheet.mine = (sheet.mine || []).filter(k => !AUTO_KEYS.includes(k)); reAuto(); }
+  });
+  $("gramRate").addEventListener("click", (e) => { const b = e.target.closest("[data-auto]"); if (b) { sheet.mine = (sheet.mine || []).filter(k => k !== b.dataset.auto); reAuto(); } });
+  // the app's own ticks again, for what the teacher gave back
+  function reAuto() {
+    if (!autoNow) return;
+    tickBoxes().forEach(b => { const x = autoNow.ticks[b.dataset.qc]; if (x && !x.skip && !mineHas(b.dataset.qc)) b.checked = x.on; });
+    KINDS.forEach(k => { if (autoNow.gr[k] && !mineHas(`gr_${k}`)) state.gr = { ...state.gr, [k]: autoNow.gr[k].v }; });
+    renderRubric();
+  }
+  const stressSpots = () => { try { return uploadUrl && uploadCues.length ? talkRows(layTalk(uploadCues, clip && clip.track || null, hintsFor(uploadCues.map(c => c.text).join(" "), topicTitle()), {}), {}).sum.unsure : 0; } catch (e) { return 0; } };
+  // A talk that had no words when it was saved gets its ticks when they arrive. They go to that person's result, whoever is on the page now
+  function lateAuto(r) {
+    if (!r || !r.late || r.mode !== "teacher") return false;
+    delete r.late;
+    if (r.mine === "all" || !r.heard) return false;
+    const job = JOBS.find(j => j.title === r.topic) || null, clean = noFill(r.heard), was = [gramNow, talkNear];
+    try {
+      const gram = scanTagged(clean, unpackCues(r.cues));
+      talkNear = true; gramNow = gram;
+      const review = reviewTalk({ transcript: clean, job, otherName: job ? "" : r.topic, sec: r.seconds, pauses: r.pauses, issues: 0, ops: null, followsScript: false });
+      const A = lookFor({ raw: r.heard, review, gram, job, sec: r.seconds, pauses: r.pauses, trk: r.trk }), mine = r.mine || [];
+      const ticks = new Set(r.ticks || []);
+      Object.entries(A.ticks).forEach(([k, x]) => { if (x.skip || mine.includes(k)) return; if (x.on) ticks.add(k); else ticks.delete(k); });
+      r.ticks = Object.keys(TICKS).filter(k => ticks.has(k)); r.nr = 1;
+      r.gr = { ...grOf(r) }; KINDS.forEach(k => { if (A.gr[k] && !mine.includes(`gr_${k}`)) r.gr[k] = A.gr[k].v; });
+      return true;
+    } catch (e) { console.error(e); return false; } finally { [gramNow, talkNear] = was; }
   }
 
   // ===== SPEECH LAID OUT LIKE "LEARN & CONNECT" =====
@@ -7931,6 +8200,147 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     return hits.sort((a, b) => a.start - b.start);
   }
 
+  // ===== SAID IN ANOTHER WAY: what the exact frames above missed, found by meaning. Never counted silently: it carries what it is close to =====
+  // For each job: other names | things they do | what they do it to | places | tools
+  const NEAR = {
+    1: ["physicians?|docs?|surgeons?|medical doctors?", "treat|heal|cure|save|examine|diagnose|check|care|look after|operate|prescribe|give|help|see", "patients?|sick|ill|illness(?:es)?|disease|diseases|health|lives|medicine|people|pain|symptoms?", "clinics?|health cent(?:er|re)s?|emergency rooms?", "scanners?|x-?rays?|telemedicine|surgery robots?|medical devices?|health apps?"],
+    2: ["educators?|instructors?|lecturers?|professors?|tutors?", "teach|educate|explain|train|guide|prepare|give|check|grade|help|share|plan", "students?|children|kids|learners?|lessons?|knowledge|homework|class|classes|exams?|subjects?|skills?", "classrooms?|colleges?|universit(?:y|ies)|kindergartens?|online class(?:es)?", "tablets?|smart boards?|e-?learning|online lessons?|zoom|google classroom|videos?"],
+    3: ["programmers?|coders?|developers?|software engineers?|app developers?", "write|build|create|make|develop|design|fix|test|code|update|program", "code|codes|programs?|apps?|applications?|websites?|bugs?|software|systems?|games?", "it companies|tech(?:nology)? compan(?:y|ies)|startups?|offices?|home", "copilot|code generators?|chatgpt|coding (?:tools?|assistants?|bots?)|cloud"],
+    4: ["auditors?|bookkeepers?|accounting staff", "check|count|record|calculate|prepare|manage|make|keep|do|audit|report", "money|numbers?|accounts?|tax|taxes|reports?|budgets?|records?|cash|bills?|payments?|documents?|finances?", "accounting (?:firms?|offices?|compan(?:y|ies))|businesses", "excel|spreadsheets?|accounting (?:software|programs?|apps?)|calculators?"],
+    5: ["designers?|artists?|graphic artists?", "design|draw|create|make|edit|choose|paint|produce", "pictures?|logos?|posters?|images?|photos?|websites?|brands?|colou?rs?|ads?|advertisements?|designs?|graphics", "studios?|agenc(?:y|ies)|advertising compan(?:y|ies)", "photoshop|canva|illustrator|midjourney|image generators?|design (?:software|programs?|tools?)|tablets?"],
+    6: ["customer (?:support|service|care)(?: (?:staff|workers?|agents?|people|team))?|call cent(?:er|re) (?:staff|agents?|workers?|operators?)|service agents?|service staff", "help|answer|talk|solve|reply|listen|support|assist|take|respond|serve", "customers?|clients?|callers?|calls?|phones?|questions?|problems?|chats?|emails?|messages?|complaints?", "call cent(?:er|re)s?|online stores?|shops?|service cent(?:er|re)s?", "chat ?bots?|chat ?boxe?s?|voice bots?|auto(?:matic)? replies|answering machines?"],
+    7: ["interpreters?|language experts?", "translate|interpret|change|explain|speak|write|help|read", "languages?|words?|texts?|documents?|books?|meanings?|emails?|sentences?|foreigners?|people|meetings?|movies|subtitles", "embass(?:y|ies)|international compan(?:y|ies)|conferences?|meetings?", "google translate|translation (?:apps?|software|tools?|programs?)|translator apps?|deepl"],
+    8: ["growers?|planters?|agricultur(?:ists?|al workers?)", "grow|plant|water|feed|raise|harvest|produce|take care|sell|pick", "rice|vegetables?|fruits?|crops?|food|plants?|animals?|cows?|chickens?|pigs?|fields?|land|trees?", "fields?|villages?|countryside|gardens?|greenhouses?|markets?|farms?", "tractors?|sensors?|sprinklers?|harvesters?|automatic (?:watering|machines?)|satellites?|smart farm(?:ing|s)?"],
+    9: ["(?:delivery|truck|lorry|van) drivers?|drivers?|couriers?|riders?|delivery (?:men|man|people|staff|workers?)", "drive|deliver|send|bring|carry|transport|move|take|pick", "goods|boxes|packages?|parcels?|products?|items?|food|trucks?|things|orders?|customers?", "warehouses?|roads?|post offices?|transport compan(?:y|ies)|logistics compan(?:y|ies)", "gps|maps?|navigation|google maps|self-?driving (?:cars?|trucks?)|electric (?:cars?|trucks?)|delivery robots?|tracking"],
+    10: ["reporters?|writers?|news writers?|editors?", "write|report|interview|find|publish|tell|share|collect|ask|record", "news|stor(?:y|ies)|articles?|information|people|events?|facts?|reports?|truth|readers?", "newspapers?|news (?:offices?|rooms?|compan(?:y|ies)|agenc(?:y|ies))|tv stations?|newsrooms?|websites?", "chatgpt|writing (?:tools?|apps?|assistants?)|voice recorders?|transcription|social media|grammarly"],
+    11: ["sales ?(?:persons?|people|men|man|women|woman|staff|workers?|associates?|assistants?)|sellers?|shop (?:assistants?|staff|workers?)|store (?:staff|workers?|clerks?)|cashiers?|retail (?:staff|workers?)", "sell|help|show|recommend|serve|arrange|take|find|welcome|give|answer", "products?|items?|clothes|customers?|shoppers?|goods|payments?|money|shelves|prices?|things|questions?", "supermarkets?|shopping (?:malls?|cent(?:er|re)s?)|department stores?|convenience stores?|shops?|malls?", "self ?-?check ?-?outs?|scanners?|barcodes?|qr codes?|online (?:shops?|stores?|shopping)|vending machines?|mobile payments?"],
+    12: ["human resources?(?: (?:staff|officers?|workers?|people|managers?|specialists?))?|hr (?:staff|officers?|workers?|people|managers?|teams?)|recruiters?", "hire|recruit|interview|choose|find|train|select|manage|take care|help|pay|support|read", "workers?|employees?|staff|people|candidates?|applicants?|resumes?|cvs?|teams?|salar(?:y|ies)|jobs?|applications?", "offices?|compan(?:y|ies)|organi[sz]ations?", "resume (?:scanners?|screening)|online interviews?|zoom|linkedin|hiring (?:software|platforms?|tools?)"],
+    13: ["engineers?|construction engineers?|builders?", "design|build|plan|check|draw|construct|control|calculate|test|make|inspect|visit", "roads?|bridges?|buildings?|houses?|plans?|sites?|dams?|structures?|safety|tunnels?|projects?", "construction (?:sites?|compan(?:y|ies))|building sites?|sites?|cities", "autocad|bim|3d (?:printers?|models?|printing)|design (?:software|programs?)|cranes?|virtual reality|vr"],
+    14: ["bank (?:staff|clerks?|workers?|officers?|employees?|assistants?)|tellers?|bankers?|cashiers?", "help|count|open|give|serve|transfer|deposit|receive|check|explain|take|exchange|answer", "money|accounts?|cash|customers?|clients?|deposits?|loans?|transactions?|cards?|questions?|documents?", "bank (?:branches?|offices?)|branches|banks?", "atms?|mobile banking|online banking|bank(?:ing)? apps?|qr codes?|cash machines?|face scans?"],
+    15: ["attorneys?|legal advis[oe]rs?|legal (?:staff|workers?|experts?)|solicitors?", "help|protect|defend|explain|advise|fight|read|prepare|write|give|represent|win|solve", "clients?|people|laws?|cases?|contracts?|documents?|rights|court|justice|legal|problems?|advice", "courts?|law (?:firms?|offices?)|legal offices?|courtrooms?", "legal (?:software|apps?|databases?|tools?)|document (?:search|scanners?)|chatgpt|search engines?"]
+  };
+  const NEAR_TOOL = "gps|maps?|scanners?|chatgpt|gemini|siri|robot arms?|self-?driving (?:cars?|trucks?)|internet|social media|algorithms?|cloud|big data|virtual reality|vr|3d printers?|smart watch(?:es)?|digital (?:systems?|platforms?)|automatic (?:systems?|tools?)|electronic (?:systems?|devices?)|devices?|bots?|artificial intelligence";
+  const NEAR_PLACE = "japan|china|korea|south korea|singapore|america|the us|the usa|europe|england|india|vietnam|laos|thailand|bangkok|khon kaen|big cit(?:y|ies)|cit(?:y|ies)|villages?|markets?|many countries|other countries|supermarkets?|warehouses?|laborator(?:y|ies)|labs?|librar(?:y|ies)";
+  const NEAR_HUMAN = "feelings?|emotions?|heart|empathy|kindness|kind|creativ(?:e|ity)|imagination|judg?ments?|experience|trust|culture|love|care|warm(?:th)?|smile|understand|decisions?|decide|think|human";
+  const NEAR_END = /\b(?:that(?:'s| is| was) (?:all|it|the end)|this is the end|the end of my|lastly|overall|all in all|in the end|to summari[sz]e|for all these reasons|so that is why i|i hope you|have a (?:good|nice) day|thanks|i (?:will |want to )?(?:end|finish|stop) (?:my |here)|bye(?: bye)?|good ?bye)\b|\b(?:the end|finish(?:ed)?)[\s.!]*$/i;
+  const NEAR_EG = { A: "", 1: "They are people who …", 2: "For example, they often …", 3: "smart tools, such as …", 4: "AI can check …", 5: "They will have more time to …", 6: "Technology still cannot …", 7: "One clear reason is that …", 8: "Many offices already use …" };
+
+  // Live text has no full stops. A new subject with its verb starts a new sentence: the space before it becomes a ";" (same length)
+  function softStops(text, names, tools) {
+    const subj = `(?:they|it|we|i|he|she|(?:the |a |an |many |some |every |only |then |so |but |because )?(?:${names ? names + "|" : ""}people|humans?|customers|clients|patients|students|companies|businesses|everyone|staff|${tools})|there|(?:the |their |one |main |another |my )+(?:main |first |clear |big )?(?:job|work|duty|duties|role|causes?|problems?|reasons?|topic))`;
+    const re = new RegExp(`([a-z']+)( )(?=${subj}(?: also| often| usually| always| still| now| just| then)? ([a-z']+))`, "gi");
+    const tie = /^(?:who|that|which|when|where|why|how|what|if|as|since|and|or|to|for|of|in|on|at|with|by|from|than|like|let|lets|help|helps|make|makes|while|think|believe|say|know|hope|the|a|an|their|our|my|many|some|more|most|every|only|new|smart|use|uses|using|used|because|so|but|then|about|not|no|are|is|be|being|these|those|this|serve|online)$/i;
+    let out = text;
+    for (let m = re.exec(text); m; m = re.exec(text)) {
+      const v = m[3].toLowerCase(), base = v.replace(/(?:ies)$/, "y").replace(/(?:es|s)$/, "");
+      if (!tie.test(m[1]) && (/^(?:is|are|was|were|will|can|could|should|may|must|do|does|don't|doesn't|has|have|cannot|can't|also|be)$/.test(v) || G_VERB.has(v) || G_VERB.has(base) || G_VERB.has(base + "e"))) out = out.slice(0, m.index + m[1].length) + ";" + out.slice(m.index + m[1].length + 1);
+      re.lastIndex = m.index + m[1].length + 1;
+    }
+    return out.replace(/ (?=(?:in the future|every ?day|overall|lastly|thanks|that is all|that's all|today my|hello)\b)/gi, ";");
+  }
+  const verbForms = (list) => list.split("|").map(v => /^[a-z]+$/.test(v) ? /e$/.test(v) ? `${v.slice(0, -1)}(?:e|es|ing|ed)` : /[^aeiou]y$/.test(v) ? `${v.slice(0, -1)}(?:y|ies|ying|ied)` : `${v}(?:s|es|ing|ed|ting|ning|ging)?` : v).join("|");
+
+  function nearPoints(said, job, otherName, hits) {
+    let text = said;
+    const out = [], has = (k) => hits.some(h => h.slot === k) || out.some(h => h.slot === k), J = job && NEAR[job.id] || ["", "", "", "", ""];
+    const names = [jobNamePattern(job, otherName), J[0]].filter(Boolean).join("|"), HUMAN = `(?:${[names, "they|people|humans?|workers?|staff|employees|we"].filter(Boolean).join("|")})`;
+    const tools = [J[4], NEAR_TOOL, TECH_NOUN, "phones?"].filter(Boolean).join("|"), TECH = `(?:${tools})`;
+    const end = `(?=\\s*(?:[.?!;]|$|,?\\s+(?:${TALK_STOP}|they play|i (?:think|believe)|every ?day|a robot|robots|machines)\\b))`, V = `([^.?!;]{2,80}?)${end}`;
+    if ((said.match(/[.?!]/g) || []).length < tokenize(said).length / 25) text = softStops(said, names, tools);
+    const ANY = `(?:${verbForms([...G_VERB].filter(v => /^[a-z]{2,}$/.test(v) && !/^(?:be|do|go|get|like|love|want|need|have|know|see|wear|feel|think|use)$/.test(v)).join("|"))})`;
+    const free = (a, b) => ![...hits, ...out].some(h => a < h.end && b > h.start);
+    const like = (k) => job ? slotValue(job, k) : NEAR_EG[k];
+    const put = (slot, a, b, whole) => {
+      while (a < b && /[\s,]/.test(text[a])) a++; while (b > a && /[\s,]/.test(text[b - 1])) b--;
+      const cut = [...hits, ...out].filter(h => (h.slot === "A" || h.slot === "3") && h.start > a + 6 && h.start < b).map(h => h.start);
+      if (cut.length && whole) return false;
+      if (cut.length) { b = Math.min(...cut); b = a + said.slice(a, b).replace(/\s+(?:a|an|the|and|like|of|to|by|with|for|in)\s*$/i, "").trimEnd().length; }
+      if (b - a < 2 || !free(a, b)) return false;
+      out.push({ slot, start: a, end: b, near: like(slot) });
+      return true;
+    };
+    const tryAll = (slot, list, ok) => { for (const src of list) { if (has(slot)) return; const re = new RegExp(src, "gi"); for (let m = re.exec(text); m; m = re.exec(text)) { const a = m.index + m[1].length, b = a + m[2].length; if ((!ok || ok(m[2], m)) && put(slot, a, b)) break; re.lastIndex = m.index + 1; } } };
+    // clauses, for looking at the subject before the words
+    const cuts = [0], re = new RegExp(`[.?!;]+\\s*|,\\s+|\\s+(?=(?:${TALK_STOP}|i (?:think|believe)|every ?day|a robot|robots|machines|${names || "\\u0002"})\\b)`, "gi");
+    for (let m = re.exec(text); m; m = re.exec(text)) { cuts.push(m.index + m[0].length); if (!m[0]) re.lastIndex++; }
+    const parts = cuts.map((a, i) => { const b = i + 1 < cuts.length ? cuts[i + 1] : text.length; return { a, b, t: text.slice(a, b) }; }).filter(c => c.t.trim());
+    const word = (list) => new RegExp(`\\b(?:${list})\\b`, "i"), techRx = word(tools);
+
+    if (!has("A")) {
+      if (J[0]) tryAll("A", [`(\\b)(${J[0]})(?=\\b)`]);
+      if (!has("A") && job) { // heard wrongly, but it sounds like the job
+        const n = tokenize(job.A).length, w = [...text.matchAll(/[A-Za-z']+/g)];
+        let best = null;
+        for (let i = 0; i + n <= w.length; i++) { const a = w[i].index, b = w[i + n - 1].index + w[i + n - 1][0].length, s = soundsLike(text.slice(a, b), job.A); if (s >= 0.74 && (!best || s > best.s) && !NEAR_COMMON.has(text.slice(a, b).toLowerCase())) best = { a, b, s }; }
+        if (best) put("A", best.a, best.b);
+      }
+    }
+    if (!has("3")) tryAll("3", [J[4] && `(\\b)((?:(?:new|smart|digital|modern|automatic|ai) )?(?:${J[4]}))(?=\\b)`, `(\\b)((?:(?:new|smart|digital|modern) )?(?:${NEAR_TOOL}))(?=\\b)`].filter(Boolean));
+    const firstTech = text.search(techRx), techAt = firstTech < 0 ? Infinity : firstTech;
+    // 6 before 4 and 5: what technology cannot do looks like both
+    if (!has("6")) tryAll("6", [
+      `(\\b${TECH}\\b(?:(?!\\b(?:and|but|so|she|he|they|we|i|who|when)\\b)[^.?!;]){0,24}?\\b(?:does not|do not|don't|doesn't|has no|have no|lacks?|without|are not|is not|aren't|isn't|is never|are never|not|never) )(?!have to|need to|only)${V}`,
+      `(\\bonly )((?:a |real )?(?:${names ? names + "|" : ""}humans?|people|person)s? (?:can|could|know|understand)[^.?!;]{2,60}?)${end}`,
+      `(\\b)((?:${names ? names + "|" : ""}people|humans?) (?:are|is|will be) (?:still )?(?:very )?(?:better|important|needed|necessary)[^.?!;]{0,50}?)${end}`,
+      `(\\b)((?:nothing|no machine|no robot|no one|nobody) can (?:replace|do)[^.?!;]{2,50}?)${end}`,
+      `(\\b(?:still )?needs? )((?:the |a |our )?(?:human|real|personal) (?:touch|feelings?|emotions?|heart|kindness|judg?ment|experience|skills?|people)[^.?!;]{0,40}?)${end}`,
+      `(\\b)((?:cannot|can't|can not|never|not) (?:be )?replaced?[^.?!;]{0,50}?)${end}`]);
+    if (!has("4")) tryAll("4", [
+      `(\\b${TECH} (?:are|is|will be) (?:going to|able to) )(?!be\\b)${V}`,
+      `(\\b${TECH}\\b(?: [a-z]+){0,2}? (?:to )?helps? (?:them |us |people |workers? |the \\w+ )?(?:to |with |in )?)${V}`,
+      `(\\b${TECH} (?:do|does|makes?|checks?|works?|answers?|finds?|counts?|writes?|reads?|carr(?:y|ies)|translates?|waters?|drives?|scans?|saves?|gives?) )(?!not\\b)${V}`,
+      `(\\b${TECH} )((?!can|will|cannot|needs?|uses?|changes?|helps?|likes?|wants?)${ANY}\\b[^.?!;]{2,70}?)${end}`,
+      `(\\b(?:done|checked|made|written|answered|controlled) )(by (?:${tools})[^.?!;]{0,40}?)${end}`,
+      `(\\b(?:do not|don't|no longer) (?:have|need) to )(?!use|be\\b)${V}`,
+      `(\\b(?:easier|faster|quicker|quickly) (?:to|for) )${V}`], (c) => !/^(?:them|people|us)?\s*(?:not|n't)/i.test(c) && !/save time/i.test(c) && !techRx.test(c.split(/\s+/).slice(0, 2).join(" ")));
+    if (!has("1")) tryAll("1", [`(\\b(?:someone|somebody|anyone|a person|the one) (?:who|that) )(?!will\\b)${V}`, `(\\b(?:jobs?|dut(?:y|ies)|roles?|responsibilit(?:y|ies)|work) (?:is|are) )([a-z]+ing [^.?!;]{2,70}?)${end}`]);
+    const mine = J[1] && word(verbForms(J[1])), theirs = J[2] && word(J[2]);
+    if (mine) for (const c of parts) { // a duty said in plain words: they + do + to what, about now
+      if (has("1") && has("2")) break;
+      if (/\b(?:will|cannot|can't|not|don't|never|future|if|would|should)\b/i.test(c.t) || c.a > techAt && techRx.test(c.t)) continue;
+      if (techRx.test(c.t.split(/\s+/).slice(0, 3).join(" "))) continue;
+      const v = mine.exec(c.t) || new RegExp(`\\b${ANY}\\b`, "i").exec(c.t);
+      if (!v) continue;
+      const rest = c.t.slice(v.index + v[0].length), o = theirs.exec(rest);
+      if (!o || rest.slice(0, o.index).trim().split(/\s+/).length > 5) continue;
+      if (!new RegExp(`\\b(?:${HUMAN}|he|she|you|to|is|who|job|work|duty|duties|and|can|must|also|have|every ?day)\\b`, "i").test(c.t.slice(0, v.index) + " ") && v.index > 0) continue;
+      const a = c.a + v.index, text2 = c.t.replace(/[\s.?!;,]+$/, ""), b = c.a + text2.length;
+      put(has("1") ? "2" : "1", a, b);
+    }
+    if (!has("5")) {
+      const soft = new RegExp(`\\b(?:${[J[1], NEAR_HUMAN, "relax|rest|focus|talk|sell|advise|teach|spend|enjoy|customers?|patients?|students?|clients?|family|new ideas?|difficult|hard|important|complex"].filter(Boolean).join("|")})\\b`, "i");
+      const human = (c, m) => soft.test(c) && !techRx.test(c.split(/\s+/).slice(0, 4).join(" ")) && !/^(?:use|be|not|need|have to use|learn|lose|change)\b/i.test(c) && m.index > techAt;
+      tryAll("5", [
+        `(\\b(?:have|has|get|gets|with) (?:enough |free |a lot of |much )?time (?:to|for|and) )${V}`,
+        `(\\b(?:saves?|saving) (?:their |more |the )?time (?:to|for|and) )${V}`], (c, m) => m.index > techAt);
+      tryAll("5", [`(\\b${HUMAN} (?:can|will|could|should|may)(?: also| then| just)? )(?!not\\b)${V}`, `(\\b${HUMAN} (?:be|are|will be) able to )${V}`], human);
+    }
+    if (!has("7")) tryAll("7", [
+      `(\\b(?:the |one |main |another |this |biggest |big )?(?:causes?|problems?) (?:of this (?:change )?)?(?:is|are) (?:that )?)${V}`,
+      `(\\b(?:caused by|comes? from|happen(?:s|ing)? (?:from|when|since)) )${V}`,
+      `(\\b(?:since|as) )((?:people|customers|there|many|more|the|every|clients|students|patients|young|old|technology|companies)[^.?!;]{6,70}?)${end}`,
+      `(\\b(?:in order to|so that|because of) )${V}`,
+      `(\\b)([^.?!;]{6,60}?)(?=,? (?:that|this|it) is (?:the (?:main )?reason|why)\\b)`,
+      `(\\b)((?:[a-z]+ ){3,8}so (?:we|they|people|everyone|customers) (?:need|want|must)[^.?!;]{2,50}?)${end}`,
+      `(\\b)(there (?:is|are) (?:not enough|fewer|less|too many|too much|more and more|a lot of|many more)[^.?!;]{2,60}?)${end}`,
+      `(\\b)((?:people|customers|clients|everyone|companies|businesses|patients|students|the world|many people) (?:now |today )?(?:want|wants|need|needs|like|prefer)s? (?:[a-z]+ ){0,4}?(?:fast|faster|quick|quicker|quickly|more|better|cheap|cheaper|less|save|online|easy|easier|safer|time)\\b[^.?!;]{0,40}?)${end}`]);
+    if (!has("8")) tryAll("8", [
+      `(\\b(?:in|at|from|to) (?:a |an |the |their |many |big |some |local |my )?)((?:[a-z]+ )?(?:${[J[3], NEAR_PLACE].filter(Boolean).join("|")}))(?=\\b)`,
+      J[3] && `(\\b(?:many|some|most|big|every|local|modern) )((?:[a-z]+ )?(?:${J[3]}))(?=\\b)`].filter(Boolean));
+    // the app's own words in another frame, or heard a little wrong
+    if (job) ["1", "2", "4", "5", "6", "7", "8"].forEach(k => {
+      if (has(k)) return;
+      const want = tokenize(slotValue(job, k)).filter(w => !SMALL_WORDS.has(w));
+      if (want.length < 2) return;
+      for (const c of parts) {
+        const w = tokenize(c.t), got = want.filter(x => w.some(y => y === x || sameStem(x, y) || x.length > 4 && y.length > 4 && soundsLike(x, y) >= 0.8));
+        if (got.length >= 2 && got.length / want.length >= 0.66) { const b = c.a + c.t.replace(/[\s.?!;,]+$/, "").length; if (put(k, c.a, b, true)) return; }
+      }
+    });
+    return out;
+  }
+  const NEAR_COMMON = new Set("others|letters|better|matters|years|users|papers|workers|numbers|members|customers|orders|laws|offers|answers".split("|"));
+
   // Scores each clause for each section and picks the best WHAT → HOW → WHY → ENDING split
   function splitTalk(text) {
     const cuts = [0];
@@ -7946,6 +8356,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       [[/\bwhy\b/i, 3], [/\breasons?\b/i, 3], [/\bbecause\b/i, 2], [/\bin fact\b/i, 2], [/\b(?:due to|as a result)\b/i, 2], [/\balready\b/i, 1.5], [/\bthen\b/i, 1]],
       [[/\bfinally\b/i, 4], [/\b(?:in conclusion|to sum up|in short|in summary|to conclude)\b/i, 4], [/\bthank you|thanks for\b/i, 4], [/\bi (?:think|believe|hope)\b/i, 1]]
     ];
+    if (talkNear) { clues[2].push([/\b(?:(?:main |the |one )?causes? (?:is|are)|problem is|caused by|happens? (?:because|since))\b/i, 2.5]); clues[3].push([NEAR_END, 3]); }
     const n = cuts.length;
     const score = cuts.map((at, i) => {
       const t = text.slice(at, i + 1 < n ? cuts[i + 1] : text.length);
@@ -7973,8 +8384,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     });
   }
 
-  function docFromText(text, job, otherName) {
-    const hits = findPoints(text, job, otherName);
+  let talkNear = true; // results saved before v24.5 are read again without the related words, so that they stay as they were
+  function docFromText(text, job, otherName, more) {
+    const hits = findPoints(text, job, otherName).concat(more || []).sort((a, b) => a.start - b.start);
     return splitTalk(text).map(({ key, from, to }) => {
       const pieces = [];
       let p = from;
@@ -7982,7 +8394,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         const a = Math.max(h.start, from), b = Math.min(h.end, to);
         if (b <= a) return;
         if (a > p) pieces.push({ text: text.slice(p, a) });
-        pieces.push({ slot: h.slot, text: text.slice(a, b) });
+        pieces.push({ slot: h.slot, text: text.slice(a, b), near: h.near });
         p = b;
       });
       if (p < to) pieces.push({ text: text.slice(p, to) });
@@ -8147,8 +8559,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
 
   function reviewTalk(ctx) {
     const { transcript, job, otherName } = ctx;
-    const doc = docFromText(transcript, job, otherName);
-    const points = {};
+    let doc = docFromText(transcript, job, otherName);
+    const points = {}, near = {};
     doc.forEach(s => s.pieces.forEach(p => { if (p.slot) (points[p.slot] = points[p.slot] || []).push(p.text.trim()); }));
     // A misheard word can hide a point that was clearly in the learner's script; the word-by-word match recovers it
     if (ctx.ops && ctx.followsScript) {
@@ -8162,15 +8574,22 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         points[p.slot] = [toks.map(t => [t.heard, ...t.extra].filter(Boolean).join(" ")).filter(Boolean).join(" ")];
       }));
     }
+    if (talkNear) {
+      const more = nearPoints(transcript, job, otherName, findPoints(transcript, job, otherName)).filter(h => !points[h.slot]);
+      if (more.length) { doc = docFromText(transcript, job, otherName, more); more.forEach(h => { points[h.slot] = [transcript.slice(h.start, h.end).trim()]; near[h.slot] = h.near; }); }
+    }
     const has = (k) => Boolean(points[k]);
     const vague = has("3") && points["3"].every(t => VAGUE_TECH.test(t));
     const words = (key) => tokenize(doc.find(s => s.key === key).pieces.map(p => p.text).join(" ")).length;
-    const closing = /\b(?:finally|in conclusion|to sum up|in short|in summary|to conclude|thank you|thanks for)\b/i.test(transcript);
+    const shut = /\b(?:finally|in conclusion|to sum up|in short|in summary|to conclude|thank you|thanks for)\b/gi, enders = [...transcript.matchAll(shut)];
+    let ender = enders[enders.length - 1] || null;
+    if (!ender && talkNear) { ender = NEAR_END.exec(transcript); if (ender) near.end = "Thank you for listening"; }
+    const closing = ender ? transcript.slice(ender.index).split(/[.?!;]/)[0].split(/\s+/).slice(0, 8).join(" ") : "";
     const parts = {
       what: has("1") || has("2"),
       how: ["3", "4", "5", "6"].filter(has).length >= 2,
       why: has("7"),
-      end: closing
+      end: Boolean(closing)
     };
     const low = transcript.toLowerCase();
     const links = ["first", "next", "then", "for example", "for instance", "such as", "so", "but", "because", "however", "also", "in fact", "that means", "finally"]
@@ -8213,7 +8632,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (wpm && wpm < 100) fix.push({ text: `พูดช้าหรือหยุดบ่อย (${wpm} คำ/นาที) ลองซ้อมให้ต่อเนื่องขึ้น` });
     if (ctx.pauses >= 3) fix.push({ text: `มีช่วงเงียบนาน ${ctx.pauses} ครั้ง` });
     if (repeats >= 2) fix.push({ text: `พูดคำซ้ำติดกัน ${repeats} ครั้ง` });
-    return { doc, points, parts, vague, good, fix, words, found: SLOTS.filter(s => has(s.key)).length };
+    return { doc, points, parts, vague, good, fix, words, near, closing, found: SLOTS.filter(s => has(s.key)).length };
   }
 
   // What the learner said, in their own words. It is never marked down for differing from a script.
@@ -8240,7 +8659,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         <div class="sec-top">
           <div class="sec-label">${s.title} <span class="sec-sub">· ${s.sub}</span></div>
           <div style="display:flex;align-items:center;gap:6px;">
-            <span class="flow-tag ${ok ? "pass" : "miss"}">${ok ? "✓ มีแล้ว" : "✕ ควรเพิ่ม"}</span>
+            <span class="flow-tag ${ok ? s.key === "end" && review.near.end ? "near" : "pass" : "miss"}">${ok ? s.key === "end" && review.near.end ? "≈ ใกล้เคียง" : "✓ มีแล้ว" : "✕ ควรเพิ่ม"}</span>
             <span class="sec-wc">${review.words(s.key)} คำ</span>
           </div>
         </div>
@@ -8249,16 +8668,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     }).join("");
     $("flowList").innerHTML = SLOTS.map(s => {
       const said = review.points[s.key];
-      const grade = !said ? "miss" : s.key === "3" && review.vague ? "part" : "pass";
-      const label = { pass: "✓ มีแล้ว", part: "◐ ยังกว้าง", miss: "✕ ควรเพิ่ม" }[grade];
-      const example = refPoints[s.key] || (job && (ctx.followsScript || !said) ? slotValue(job, s.key) : "");
+      const grade = !said ? "miss" : s.key === "3" && review.vague ? "part" : review.near[s.key] ? "near" : "pass";
+      const label = { pass: "✓ มีแล้ว", near: "≈ ใกล้เคียง", part: "◐ ยังกว้าง", miss: "✕ ควรเพิ่ม" }[grade];
+      const example = refPoints[s.key] || review.near[s.key] || (job && (ctx.followsScript || !said) ? slotValue(job, s.key) : "");
       return `
       <div class="explain-item s-${s.key}" data-slot="${s.key}">
         <span class="slot-circle">${s.key}</span>
         <div class="explain-body">
           <div class="explain-th">${esc(s.desc)} <span class="flow-tag ${grade}">${label}</span></div>
           ${said ? `<div class="explain-val">คุณพูดว่า: ${esc([...new Set(said.map(x => x.toLowerCase()))].slice(0, 2).join(" / "))}</div>` : ""}
-          ${example ? `<div class="flow-heard">${refPoints[s.key] ? "ในบทของคุณ" : ctx.followsScript ? "ตัวอย่างเทียบ" : "ไอเดียที่เพิ่มได้"}: <span class="en">${esc(example)}</span></div>` : ""}
+          ${example ? `<div class="flow-heard">${refPoints[s.key] ? "ในบทของคุณ" : review.near[s.key] ? "ใกล้เคียงกับ" : ctx.followsScript ? "ตัวอย่างเทียบ" : "ไอเดียที่เพิ่มได้"}: <span class="en">${esc(example)}</span></div>` : ""}
         </div>
       </div>`;
     }).join("");
@@ -8301,7 +8720,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (flowView === "compare") renderCompare(ctx.mode, job, ctx.refText, ctx.transcript, ctx.ops, otherName);
     else renderStructure(ctx, review);
     const list = [...$("flowList").querySelectorAll(".explain-item")];
-    const weak = list.find(x => !x.querySelector(".flow-tag.pass"));
+    const weak = list.find(x => !x.querySelector(".flow-tag.pass, .flow-tag.near"));
     flowActive = weak ? weak.dataset.slot : "A";
     $("flowStage").querySelectorAll("[data-slot]").forEach(el => ["mouseenter", "click"].forEach(ev => el.addEventListener(ev, () => {
       flowActive = el.dataset.slot;
@@ -8471,13 +8890,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   $("btnResetRubric").addEventListener("click", () => {
-    if ((rubricScored() || state.offTopic || state.gr.rel || state.gr.wh || $("selfNoteInput").value.trim()) && !confirm("ล้างคะแนนและโน้ตที่กรอกไว้ใช่ไหมครับ? (ประวัติที่บันทึกแล้วไม่หาย)")) return;
+    if ((rubricScored() || state.offTopic || (evalMode === "teacher" ? KINDS.some(k => mineHas(`gr_${k}`)) : state.gr.rel || state.gr.wh) || $("selfNoteInput").value.trim()) && !confirm("ล้างคะแนนและโน้ตที่กรอกไว้ใช่ไหมครับ? (ประวัติที่บันทึกแล้วไม่หาย)")) return;
     state.rubric = { fluency: null, accuracy: null, pronunciation: null, content: null };
     state.offTopic = false;
     state.gr = { rel: "", wh: "" };
     rubricOpen = null;
     document.querySelectorAll("[data-qc]").forEach(b => b.checked = false);
     ["selfNoteInput", "goodInput", "improveInput"].forEach(id => { $(id).value = ""; });
+    if (evalMode === "teacher") { sheet.mine = []; reAuto(); }
     renderRubric();
   });
 
@@ -8492,9 +8912,15 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   const isLive = () => evalMode !== "self";
   const evaluators = { peer: "", teacher: "" };
   try { Object.assign(evaluators, JSON.parse(sessionStorage.getItem(EVAL_KEY) || "{}")); } catch (e) {}
-  const blankForm = (keep) => ({ no: "", sid: "", name: "", sec: "", topic: "", rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }, offTopic: false, gr: { rel: "", wh: "" }, bv: 2, ticks: [], note: "", good: "", improve: "", savedId: null, savedAs: "", spoke: 0, draw: [], take: null, heard: "", heard0: "", source: "free", script: "", pauses: null, alts: [], kept: [], from: 0, to: 0, up: 0, ...keep });
+  const TEACHER_KEY = "unit2_speaking_teacher_v1";
+  let myName = "";
+  try { myName = localStorage.getItem(TEACHER_KEY) || evaluators.teacher || ""; } catch (e) {}
+  evaluators.teacher = myName;
+  const DESK_KEY = "unit2_speaking_desk_v1", deskWide = window.matchMedia("(min-width: 960px) and (min-height: 460px)");
+  const dk = { ready: false, on: false, old: false, phase: "", seats: [], pick: null, typing: 0 }; // the exam desk, see the end of this script
+  const blankForm = (keep) => ({ no: "", sid: "", name: "", sec: "", topic: "", rubric: { fluency: null, accuracy: null, pronunciation: null, content: null }, offTopic: false, gr: { rel: "", wh: "" }, bv: 2, ticks: [], mine: [], note: "", good: "", improve: "", savedId: null, savedAs: "", spoke: 0, draw: [], take: null, heard: "", heard0: "", source: "free", script: "", pauses: null, alts: [], kept: [], from: 0, to: 0, up: 0, ...keep });
   const forms = { peer: blankForm(), teacher: blankForm() }; // what was on the sheet when leaving that mode
-  let sheet = { savedId: null, savedAs: "", spoke: 0, draw: [], take: null, from: 0, to: 0, up: 0 };
+  let sheet = { savedId: null, savedAs: "", spoke: 0, draw: [], take: null, from: 0, to: 0, up: 0, mine: [] };
   let liveRec = "none", selfSource = "app", selfFold = false, keepSound = true;
   try { keepSound = localStorage.getItem("unit2_speaking_keep_v1") !== "off"; } catch (e) {}
   const soundOnly = () => liveRec === "none" && keepSound && usesFolder() && typeof MediaRecorder !== "undefined";
@@ -8514,7 +8940,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     rubricOpen = null;
     tickBoxes().forEach(b => { b.checked = f.ticks.includes(b.dataset.qc); });
     $("selfNoteInput").value = f.note; $("goodInput").value = f.good; $("improveInput").value = f.improve;
-    sheet = { savedId: f.savedId, savedAs: f.savedAs, spoke: f.spoke, draw: f.draw, take: f.take, from: f.from || 0, to: f.to || 0, up: f.up || 0 };
+    if (evalMode === "teacher" && !f.savedId && evaluators.teacher !== myName) { evaluators.teacher = myName; $("evaluatorInput").value = myName; } // after looking at another teacher's result
+    sheet = { savedId: f.savedId, savedAs: f.savedAs, spoke: f.spoke, draw: f.draw, take: f.take, from: f.from || 0, to: f.to || 0, up: f.up || 0, mine: f.mine || [] };
+    autoNow = null;
     if (Number(f.topic)) selectJob(Number(f.topic));
     else { $("otherJobInput").value = f.topic || ""; setPracticeJob(f.topic ? "other" : ""); }
     infoChanged(before);
@@ -8524,7 +8952,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
   // The part of the sheet that is worth saving, to tell whether it changed since the last save
   function sheetText() {
-    const { savedId, savedAs, draw, take, heard0, alts, pauses, up, ...rest } = readForm();
+    const { savedId, savedAs, draw, take, heard0, alts, pauses, up, mine, nr, ...rest } = readForm();
     return JSON.stringify([rest, evaluators[evalMode], uploadUrl ? uploadCues.filter(c => c.m && Object.keys(c.m).length).map(c => c.m) : []]);
   }
   const hasScore = () => Boolean(state.offTopic) || rubricScored() > 0;
@@ -8576,6 +9004,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("evaluatorInput").value = evaluators[evalMode] || "";
     $("btnNextPerson").textContent = m.next || "";
     if (evalMode === "teacher") paintRoom();
+    seatDesk();
     $("noteLabel").textContent = evalMode === "teacher" ? "หมายเหตุถึงผู้พูด:" : "โน้ตเตือนตัวเองรอบหน้า:";
     paintLive();
   }
@@ -8602,11 +9031,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("chkKeep").checked = keepSound; $("chkKeep").disabled = locked || evalBusy();
     $("recNone").textContent = soundOnly() ? "🎧 ฟังสด + เก็บเสียง" : evalMode === "teacher" && usesFolder() ? "🎧 ฟังสด ไม่เก็บเสียง" : "ไม่อัด";
     $("btnLiveSpeak").textContent = live.phase === "done" || sheet.spoke ? "🎙 พูดใหม่" : "🎙 เริ่มพูด";
+    paintDesk();
   }
   function showClock(sec, label, tone) {
     $("liveDigits").textContent = formatTime(sec);
     $("livePhase").textContent = label;
-    $("liveClock").dataset.tone = tone;
+    $("liveClock").dataset.tone = tone; $("dkBar").dataset.tone = tone;
   }
   function paintBracket(sec) {
     const hit = !sec ? "" : sec < 40 ? "short" : sec <= 55 ? "near" : sec <= 75 ? "target" : "long";
@@ -8653,6 +9083,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (!isRecording) { paintLive(); return; }
     }
     else { if (!dropTake()) return; sheet.take = null; startEar(); }
+    if (evalMode === "teacher") { autoNow = null; sheet.mine = []; tickBoxes().forEach(b => { b.checked = false; }); state.gr = { rel: "", wh: "" }; renderRubric(); }
     clearInterval(live.timer);
     Object.assign(live, { phase: "speak", t0: Date.now() });
     let rang = false;
@@ -8681,6 +9112,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     paintLive();
   }
   function tickTime(sec) {
+    if (evalMode === "teacher" && TIME_KEYS.some(mineHas)) return;
     const key = sec < 40 ? "time_short" : sec <= 55 ? "time_near" : sec <= 75 ? "time_target" : "time_long";
     tickBoxes().filter(b => b.dataset.qc.startsWith("time_")).forEach(b => { b.checked = b.dataset.qc === key; });
   }
@@ -8704,6 +9136,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const need = evalMode === "teacher" ? INFO_FIELDS.map(f => f[0]) : ["name"];
       $("infoStep").querySelectorAll("[data-info]").forEach(el => el.classList.toggle("is-missing", need.includes(el.dataset.info) && !el.value.trim()));
       $("evaluatorInput").classList.toggle("is-missing", !$("evaluatorInput").value.trim());
+      if (dk.on) { const el = $("infoStep").querySelector("input.is-missing") || $("evaluatorInput"); deskShow(el); el.focus({ preventScroll: true }); showToast(`กรอก ${missing.join(", ")} ก่อนบันทึก`); return true; }
       $("infoStep").scrollIntoView({ behavior: "smooth", block: "center" });
       const first = $("infoStep").querySelector("input.is-missing");
       if (first) first.focus({ preventScroll: true });
@@ -8711,7 +9144,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       return true;
     }
     if (!info.topic) { $("liveCard").scrollIntoView({ behavior: "smooth", block: "center" }); showToast("เลือกหัวข้อที่พูดก่อนบันทึก"); return true; }
-    if (!hasScore()) { $("foldRubric").open = true; $("foldRubric").scrollIntoView({ behavior: "smooth", block: "center" }); showToast("ยังไม่ได้ให้คะแนนครับ"); return true; }
+    if (!hasScore()) { deskShow($("foldRubric")); $("foldRubric").open = true; $("foldRubric").scrollIntoView({ behavior: "smooth", block: "center" }); showToast("ยังไม่ได้ให้คะแนนครับ"); return true; }
     return false;
   }
   function makeRecord() {
@@ -8728,7 +9161,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       evaluator: isLive() ? evaluators[evalMode].trim() : "ตนเอง",
       topic, how, label: how ? `${how}: ${topic}` : topic, seconds: sec, time: sec ? formatTime(sec) : "-",
       words: isLive() || /^0 /.test($("kpiWords").textContent) ? "" : $("kpiWords").textContent, coverage: isLive() ? "" : $("kpiCoverage").textContent,
-      rubric: { ...state.rubric }, offTopic: Boolean(state.offTopic), gr: { ...state.gr }, nc: 1, score: state.offTopic || n ? rubricSum() : "",
+      rubric: { ...state.rubric }, offTopic: Boolean(state.offTopic), gr: { ...state.gr }, nc: 1, mine: isLive() ? sheet.mine : undefined, score: state.offTopic || n ? rubricSum() : "",
       ticks: tickBoxes().filter(b => b.checked).map(b => b.dataset.qc),
       good: $("goodInput").value.trim(), improve: $("improveInput").value.trim(), note: $("selfNoteInput").value.trim(),
       ...talkNow(), take: sheet.take || undefined, cues: uploadUrl ? packCues(uploadCues) : undefined, trk: uploadUrl && clip && clip.track || undefined
@@ -8763,9 +9196,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const list = loadHistory(), rec = list.find(r => r.id === sheet.savedId), t = talkNow();
     if (!rec || !["heard", "source", "script", "kept"].some(k => JSON.stringify(rec[k] || "") !== JSON.stringify(t[k].length ? t[k] : ""))) return;
     const same = sheet.savedAs === sheetText(), clean = JSON.stringify([rec.rubric, rec.note, rec.good, rec.improve]) === JSON.stringify([state.rubric, $("selfNoteInput").value.trim(), $("goodInput").value.trim(), $("improveInput").value.trim()]);
+    let even = true;
+    if (evalMode === "teacher" && autoNow && sheet.mine !== "all") {
+      const now = tickBoxes().filter(b => b.checked).map(b => b.dataset.qc), was = rec.ticks || [];
+      rec.ticks = Object.keys(TICKS).filter(k => (mineHas(k) || !AUTO_KEYS.includes(k) ? was : now).includes(k));
+      rec.gr = { ...grOf(rec) }; KINDS.forEach(k => { if (!mineHas(`gr_${k}`)) rec.gr[k] = state.gr[k]; });
+      even = JSON.stringify([rec.ticks, rec.gr]) === JSON.stringify([Object.keys(TICKS).filter(k => now.includes(k)), { ...grOf(rec), ...state.gr }]);
+    }
     Object.assign(rec, t, { heard0: t.heard0 || rec.heard0 || "" }, uploadUrl && uploadCues.length ? { cues: packCues(uploadCues), trk: clip && clip.track || rec.trk } : {});
     saveHistoryList(list);
-    if (!same && clean) sheet.savedAs = sheetText();
+    if (!same && clean && even) sheet.savedAs = sheetText();
     if (rec.mode === "teacher") saveRoomFiles(rec.sec);
     wantReport(rec.id);
   }
@@ -8788,6 +9228,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const no = evalMode === "teacher" && /^\d+$/.test(info.no.trim()) ? String(Number(info.no) + 1) : "";
     writeForm(blankForm({ no, sec: info.sec }));
     $("foldRubric").open = true;
+    deskShow($("infoStep"));
     $("infoStep").scrollIntoView({ behavior: "smooth", block: "center" });
     if (guide.mode === "on") { guide.at[evalMode] = 0; guide.tab = ""; guideTick(); }
     const first = $("infoStep").querySelector(no ? "[data-info=sid]" : "[data-info=no]");
@@ -8831,6 +9272,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }));
   $("evaluatorInput").addEventListener("input", (e) => {
     evaluators[evalMode] = e.target.value;
+    if (evalMode === "teacher") { myName = e.target.value; try { localStorage.setItem(TEACHER_KEY, myName); } catch (err) {} }
     e.target.classList.remove("is-missing");
     try { sessionStorage.setItem(EVAL_KEY, JSON.stringify(evaluators)); } catch (err) {}
   });
@@ -8842,6 +9284,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   });
   window.addEventListener("beforeunload", (e) => { if (sheetUnsaved()) { e.preventDefault(); e.returnValue = ""; } });
 
+  // (the exam desk is at the end of this script, once every part exists)
   // ===== WHEN THE TALK AND THE APPROVAL HAPPENED =====
   const two = (n) => String(n).padStart(2, "0");
   const dayText = (ms) => { const d = new Date(ms); return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear() + 543}`; };
@@ -9261,7 +9704,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (r) {
       r.cues = packCues(c.cues); r.trk = c.track || r.trk;
       if (c.track) r.pauses = longStops(c.track);
+      const late = lateAuto(r);
       saveHistoryList(list);
+      if (late && sheet.savedId === r.id && evalMode === "teacher") { tickBoxes().forEach(b => { b.checked = r.ticks.includes(b.dataset.qc); }); state.gr = grOf(r); renderRubric(); sheet.savedAs = sheetText(); }
       wantReport(r.id);
     }
     if (uploadUrl && clip && sheet.take === c.key && !clip.cuesTouched) { clip.track = c.track; clip.timed = c.timed; uploadCues = c.cues.map(x => ({ ...x })); showCues(); }
@@ -9269,7 +9714,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function heardLater(key, text) {
     const list = loadHistory(), r = list.find(x => x.take === key);
     if (!r || r.heard) return;
-    r.heard = r.heard0 = text;
+    r.heard = r.heard0 = text; r.late = 1; // its ticks follow when the timing is known, see storeTalk
     saveHistoryList(list);
     if (sheet.savedId === r.id && !$("transcriptBox").value.trim()) { showTalk({ ...talkNow(), heard: text, heard0: text, spoke: sheet.spoke, cues: r.cues }); sheet.savedAs = sheetText(); }
     wantReport(r.id);
@@ -9359,7 +9804,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   async function reopen(r) {
     if (!leaveSheet()) return;
     const job = JOBS.find(j => j.title === r.topic);
-    writeForm(blankForm({ no: r.no, sid: r.sid, name: r.name, sec: r.sec, topic: job ? String(job.id) : r.topic, rubric: { ...r.rubric }, offTopic: r.offTopic, gr: grOf(r), cues: r.cues, bv: r.bv || 1, ticks: r.ticks || [], note: r.note || "", good: r.good || "", improve: r.improve || "", savedId: r.id, spoke: r.seconds || 0, take: r.take || null, heard: r.heard || "", heard0: r.heard0 || "", from: r.from, to: r.to, up: r.up, source: sourceOf(r), script: r.script || "", pauses: r.pauses === undefined ? null : r.pauses, alts: r.alts || [], kept: r.kept || [] }));
+    writeForm(blankForm({ no: r.no, sid: r.sid, name: r.name, sec: r.sec, topic: job ? String(job.id) : r.topic, rubric: { ...r.rubric }, offTopic: r.offTopic, gr: grOf(r), cues: r.cues, bv: r.bv || 1, nr: r.nr || 0, mine: r.mine || (r.nr ? [] : "all"), ticks: r.ticks || [], note: r.note || "", good: r.good || "", improve: r.improve || "", savedId: r.id, spoke: r.seconds || 0, take: r.take || null, heard: r.heard || "", heard0: r.heard0 || "", from: r.from, to: r.to, up: r.up, source: sourceOf(r), script: r.script || "", pauses: r.pauses === undefined ? null : r.pauses, alts: r.alts || [], kept: r.kept || [] }));
     evaluators.teacher = r.evaluator; $("evaluatorInput").value = r.evaluator;
     sheet.savedAs = sheetText();
     $("foldRubric").open = true;
@@ -9682,16 +10127,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const r = rs[rs.length - 1], c = r && clips.get(r.take), here = samePerson(p), missing = !r && room.absent[p.sid || p.name];
       const video = here && recordingNow() ? "🔴 กำลังสอบ" : !c ? (r ? "ไม่ได้อัด" : "–") : lost.has(c.key) ? "🔴 ไม่พบไฟล์ในโฟลเดอร์นี้" : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}%` : c.status === "wait" ? "⚪ รอคิว" : c.status === "done" ? `${c.sound ? "🎧 เสียง · " : ""}${c.approved ? "🟢 บันทึกแล้ว" : "🟡 รออนุมัติ"}${c.note ? " *" : ""}` : c.status === "fail" ? "🔴 ไม่สำเร็จ" : "⚪ รอคะแนน";
       const key = esc(p.sid || p.name), id = r ? esc(r.id) : "";
-      return `<tr class="${here || (r && r.id === watching.id) ? "is-now" : ""}"><td>${esc(p.no)}</td><td>${esc(p.name)}<br><span class="hist-sub">${esc(p.sid)}</span></td>
-        <td>${r ? topicNo(r) ? `<strong>${topicNo(r)}</strong><br><span class="hist-sub">${esc(r.topic)}</span>` : esc(r.topic) : ""}</td><td>${r && r.seconds ? formatTime(r.seconds) : ""}</td>
-        <td class="when">${!r ? "" : r.from ? `${dayText(r.from)}<br>${clockText(r.from)}-${clockText(r.to)}` : r.up ? `${stampText(r.up)}<br><span class="hist-sub">อัปโหลดคลิป</span>` : `–<br><span class="hist-sub">บันทึกผล ${esc(r.date)}</span>`}</td>
+      return `<tr class="${here || (r && r.id === watching.id) ? "is-now" : ""}${r ? " has-res" : missing ? " is-away" : ""}"><td>${esc(p.no)}</td><td>${esc(p.name)}<br><span class="hist-sub">${esc(p.sid)}</span></td>
+        <td>${r ? topicNo(r) ? `<strong>${topicNo(r)}</strong> <br><span class="hist-sub">${esc(r.topic)}</span>` : esc(r.topic) : ""}</td><td>${r && r.seconds ? formatTime(r.seconds) : ""}</td>
+        <td class="when">${!r ? "" : r.from ? `${dayText(r.from)} <br>${clockText(r.from)}-${clockText(r.to)}` : r.up ? `${stampText(r.up)} <br><span class="hist-sub">อัปโหลดคลิป</span>` : `– <br><span class="hist-sub">บันทึกผล ${esc(r.date)}</span>`}</td>
         <td>${r ? `<strong>${esc(r.score)}</strong>${rs.length > 1 ? `<br><span class="hist-sub">ครั้งที่ ${rs.length}</span>` : ""}` : missing ? "ขาดสอบ" : "–"}</td>
         <td><span data-clip="${c ? c.key : ""}" title="${esc(c && c.note || "")}">${video}</span>${r && r.sum && r.sum.unsure ? `<br><span class="hist-sub">🟠 ควรฟัง ${r.sum.unsure} จุด</span>` : ""}</td>
         <td class="room-act">${r ? `<button type="button" class="btn btn-sm" data-act="report" data-id="${id}">📄 รายงาน</button>${c ? `<button type="button" class="btn btn-sm" data-act="watch" data-id="${id}">▶ ดู</button>` : ""}<button type="button" class="btn btn-sm ${isApproved(r) ? "is-ok" : "btn-primary"}" data-act="${isApproved(r) ? "unapprove" : "approve"}" data-id="${id}">${isApproved(r) ? "✓ อนุมัติแล้ว" : "✓ อนุมัติ"}</button>
           ${isApproved(r) ? `<div class="ok-at">${esc(okText(r))}</div>` : ""}<div class="room-more">${c ? `${c.sound ? `<button type="button" data-act="makevideo" data-id="${id}">🎬 ทำวิดีโอ</button>` : c.status === "done" ? `<button type="button" data-act="getvideo" data-id="${id}">⬇ วิดีโอ</button>` : ""}<button type="button" data-act="getraw" data-id="${id}">⬇ ต้นฉบับ</button>` : ""}<button type="button" data-act="edit" data-id="${id}">แก้คะแนน/captions</button><button type="button" data-act="again" data-who="${key}">สอบซ้ำ</button>${list.length ? `<button type="button" data-act="move" data-id="${id}">ย้ายไปให้คนอื่น</button>` : ""}</div>`
         : missing ? `<button type="button" class="btn btn-sm" data-act="back" data-who="${key}">มาแล้ว</button>`
         : `<button type="button" class="btn btn-sm ${here ? "" : "btn-primary"}" data-act="call" data-who="${key}">${here ? "คนนี้" : "สอบ"}</button><button type="button" class="btn btn-sm" data-act="absent" data-who="${key}">ขาด</button>`}</td></tr>`;
-    }).join("")}</tbody></table></div>` : `<div class="live-empty">กด “ใส่รายชื่อ” เพื่ออัปโหลดรายชื่อทุก section ครั้งเดียว หรือพิมพ์ชื่อเองในขั้นที่ 1 ก็ได้</div>`;
+    }).join("")}</tbody></table></div>` : `<div class="live-empty">กด “ใส่รายชื่อ” เพื่ออัปโหลดรายชื่อทุก section ครั้งเดียว หรือพิมพ์ชื่อเองก็ได้</div>`;
     if ($("roomTable").firstElementChild) $("roomTable").firstElementChild.scrollTop = top;
   }
   $("roomTable").addEventListener("click", (e) => {
@@ -9742,6 +10187,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function showTalk(f) {
     tagCues = unpackCues(f.cues);
     talkVer = f.bv === 1 ? 1 : 2;
+    talkNear = !f.heard || Boolean(f.nr);
     $("transcriptBox").value = f.heard || "";
     heardText = f.heard0 || null;
     altSeen = f.alts || [];
@@ -9754,7 +10200,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (f.heard) { jobLocked = true; runAnalysis(); } else clearResults();
     paintAfter();
   }
-  const talkNow = () => ({ heard: spokenText(), heard0: heardText || "", source: state.practiceSource, script: state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "", pauses: state.lastPauseCount, alts: altSeen.slice(0, 40), kept: [...coachChoice.keys()], bv: talkVer });
+  const talkNow = () => ({ nr: talkNear ? 1 : 0, heard: spokenText(), heard0: heardText || "", source: state.practiceSource, script: state.practiceSource === "custom" ? $("customScriptInput").value.trim() : "", pauses: state.lastPauseCount, alts: altSeen.slice(0, 40), kept: [...coachChoice.keys()], bv: talkVer });
 
   let retry = null;
   function analyseSoon() {
@@ -9952,7 +10398,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     setPracticeJob(job ? String(job.id) : "other");
     flowView = "structure";
     const text = r.heard || "";
-    showTalk({ heard: text, heard0: r.heard0, alts: r.alts, kept: r.kept, source: sourceOf(r), script: r.script, spoke: r.seconds, pauses: r.pauses, bv: r.bv || 1, cues: r.cues });
+    showTalk({ heard: text, heard0: r.heard0, alts: r.alts, kept: r.kept, source: sourceOf(r), script: r.script, spoke: r.seconds, pauses: r.pauses, bv: r.bv || 1, nr: r.nr, cues: r.cues });
     const val = (id) => $(id).textContent.trim(), m = EVAL[modeOf(r)], off = r.offTopic, old = (r.bv || 1) === 1;
     // --- how it was said ---
     const cues = r.cues && r.cues.length ? unpackCues(r.cues) : toSentences(text).map(t => ({ start: 0, end: 0, text: t }));
@@ -11379,17 +11825,17 @@ ask();})();</${""}script></body></html>`;
       { id: "next", at: ".total-bar", tag: "เสร็จแล้ว", title: "ส่งผลให้เพื่อน", text: "กด “คัดลอกผลประเมิน” แล้ววางใน LINE ให้เพื่อน เสร็จแล้วสลับกันหรือประเมินคนใหม่", press: "#btnNextPerson", nextLabel: "ประเมินคนใหม่ ▶" }
     ],
     teacher: [
-      { id: "room", at: "#roomCard", tag: "ทำครั้งเดียว", title: "เตรียมห้องสอบก่อน", text: "กด “ใส่รายชื่อ” ให้ครบทุก section แล้วกด “เลือกโฟลเดอร์” ทำครั้งเดียว วันต่อไปเลือกแค่ section ก่อนสอบจริงกด “ทดสอบเครื่อง” และ “เตรียมใช้แบบไม่มีเน็ต” ด้วย", done: () => disk.state === "ok" && roomNames().length > 0, good: "พร้อมสอบแล้ว" },
-      { id: "people", at: "#infoStep", tag: "กรอกชื่อ", title: "ใส่ข้อมูลผู้พูดและชื่อผู้สอน", text: "ชื่อผู้สอนและ Section ใส่ครั้งเดียว คนถัดไประบบจำให้ และเลขที่จะบวกเพิ่มให้เอง", done: () => !liveMissing().length && !$("infoStep").contains(document.activeElement), good: "ครบแล้ว" },
-      { id: "topic", at: "#liveCard", tag: "สุ่มหรือเลือก", title: () => sheet.draw.length ? "แตะเลือก 1 หัวข้อ" : "สุ่ม 2 หัวข้อ แล้วเลือก 1", text: "กดสุ่มแล้วเวลาเตรียม 30 วินาทีจะเริ่มนับทันที ถ้ามีหัวข้ออยู่แล้วเลือกเองจากรายการได้", done: () => Boolean(info.topic), need: "สุ่มหรือเลือกหัวข้อก่อนครับ", good: "ได้หัวข้อแล้ว" },
-      { id: "speak", at: "#liveClock", tag: "กดเริ่มพูด", quiet: true, title: () => live.phase === "prep" ? "กำลังเตรียม" : "เริ่มพูด", text: "ผู้พูดพร้อมแล้วกด “เริ่มพูด” ถ้าอยากเก็บคลิป เลือก “เสียง” หรือ “วิดีโอ” ก่อนกด", done: () => live.phase === "speak", good: "เริ่มแล้ว" },
-      { id: "stop", at: "#liveClock", tag: "พูดจบแล้วกด", quiet: true, title: "ฟัง และให้คะแนนไปด้วยได้", text: "พูดจบแล้วกด “พูดจบ” ระบบจดเวลาให้เอง เป้าหมายราว 1 นาที", ready: () => live.phase === "speak", done: () => live.phase === "done", good: "จดเวลาแล้ว" },
+      { id: "room", at: () => dk.on ? "#btnDkRoom" : "#roomCard", tag: "ทำครั้งเดียว", title: "เตรียมห้องสอบก่อน", text: () => (dk.on ? "กดปุ่ม “⚙ ห้องสอบ” มุมขวาบน แล้ว" : "") + "กด “ใส่รายชื่อ” ให้ครบทุก section แล้วกด “เลือกโฟลเดอร์” ทำครั้งเดียว วันต่อไปเลือกแค่ section ก่อนสอบจริงกด “ทดสอบเครื่อง” และ “เตรียมใช้แบบไม่มีเน็ต” ด้วย", done: () => disk.state === "ok" && roomNames().length > 0, good: "พร้อมสอบแล้ว" },
+      { id: "people", at: () => dk.on ? "#dkNo" : "#infoStep", tag: "กรอกชื่อ", title: "ใส่ข้อมูลผู้พูดและชื่อผู้สอน", text: "ชื่อผู้สอนและ Section ใส่ครั้งเดียว คนถัดไประบบจำให้ และเลขที่จะบวกเพิ่มให้เอง", done: () => !liveMissing().length && !$("infoStep").contains(document.activeElement), good: "ครบแล้ว" },
+      { id: "topic", at: () => dk.on ? "#dkBar" : "#liveCard", tag: "สุ่มหรือเลือก", title: () => sheet.draw.length ? "แตะเลือก 1 หัวข้อ" : "สุ่ม 2 หัวข้อ แล้วเลือก 1", text: "กดสุ่มแล้วเวลาเตรียม 30 วินาทีจะเริ่มนับทันที ถ้ามีหัวข้ออยู่แล้วเลือกเองจากรายการได้", done: () => Boolean(info.topic), need: "สุ่มหรือเลือกหัวข้อก่อนครับ", good: "ได้หัวข้อแล้ว" },
+      { id: "speak", at: () => dk.on ? "#dkBar" : "#liveClock", tag: "กดเริ่มพูด", quiet: true, title: () => live.phase === "prep" ? "กำลังเตรียม" : "เริ่มพูด", text: "ผู้พูดพร้อมแล้วกด “เริ่มพูด” ถ้าอยากเก็บคลิป เลือก “เสียง” หรือ “วิดีโอ” ก่อนกด", done: () => live.phase === "speak", good: "เริ่มแล้ว" },
+      { id: "stop", at: () => dk.on ? "#dkBar" : "#liveClock", tag: "พูดจบแล้วกด", quiet: true, title: "ฟัง และให้คะแนนไปด้วยได้", text: "พูดจบแล้วกด “พูดจบ” ระบบจดเวลาให้เอง เป้าหมายราว 1 นาที", ready: () => live.phase === "speak", done: () => live.phase === "done", good: "จดเวลาแล้ว" },
       { id: "score", at: "#foldRubric", tag: "ให้คะแนน", title: "ให้คะแนน 4 หัวข้อ", text: "กดชื่อหัวข้อเพื่ออ่านเกณฑ์ แล้วแตะข้อที่ตรงที่สุด หรือกด + − ทีละ 0.5 ครบแล้วกดถัดไป" },
-      { id: "gram", at: "#gramRate", tag: "เลือกตามที่ได้ยิน", title: "ตรวจไวยากรณ์ที่กำหนด", text: "ดูประโยคที่ระบบพบ แล้วเลือก ใช้ถูก ใช้แต่ผิด หรือไม่ได้ใช้ ทั้ง 2 แบบ ระบบไม่เปลี่ยนคะแนนให้" },
-      { id: "notes", at: "#qcChecks", tag: "ติ๊กที่ได้ยิน", title: "ติ๊กสิ่งที่สังเกตได้", text: "ติ๊กคำติดปาก หยุดนาน และองค์ประกอบที่พูดครบ ไม่ติ๊กก็บันทึกได้" },
+      { id: "gram", at: "#gramRate", tag: "เลือกตามที่ได้ยิน", title: "ตรวจไวยากรณ์ที่กำหนด", text: "ระบบเลือกให้แล้วจากคำที่ได้ยิน เขียวคือใช้ถูก แดงคือมีแต่น่าจะผิด ส้มคือไม่ได้ใช้ ถ้าไม่ตรงกับที่ได้ยินให้กดแก้ ระบบไม่เปลี่ยนคะแนนให้" },
+      { id: "notes", at: "#qcChecks", tag: "ติ๊กที่ได้ยิน", title: "ติ๊กสิ่งที่สังเกตได้", text: "ระบบติ๊กให้พร้อมคำที่ได้ยิน แก้ได้ทุกข้อ ส่วนเสียงเน้นและเสียงท้ายคำต้องฟังเอง" },
       { id: "after", at: "#afterTalk", tag: "ดูผล", title: "ดูผลลัพธ์หลังพูด", text: "ผลตรวจครบเหมือนหน้าซ้อม คำที่ฟังผิดแก้ในช่องข้อความได้ ผลเปลี่ยนตามเอง ใช้ประกอบเท่านั้น ระบบไม่เปลี่ยนคะแนนให้", ready: () => Boolean(spokenText()) },
-      { id: "save", at: "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผล", text: "ให้ผิดแก้แล้วกดบันทึกซ้ำได้ ระบบจะแทนที่ผลเดิมของคนนี้ ไม่นับเป็น 2 ครั้ง", done: () => guide.saved > guide.savedAt, good: "บันทึกแล้ว" },
-      { id: "next", at: ".total-bar", tag: "เสร็จแล้ว", title: "ไปคนถัดไป", text: "กด “คนถัดไป” ระบบเรียกชื่อถัดไปในรายชื่อให้ และทำวิดีโอของคนก่อนให้เบื้องหลัง", press: "#btnNextPerson", nextLabel: "คนถัดไป ▶" }
+      { id: "save", at: () => dk.on ? "#dkFoot" : "#btnSaveHistory", tag: "กดบันทึก", title: "บันทึกผล", text: "ให้ผิดแก้แล้วกดบันทึกซ้ำได้ ระบบจะแทนที่ผลเดิมของคนนี้ ไม่นับเป็น 2 ครั้ง", done: () => guide.saved > guide.savedAt, good: "บันทึกแล้ว" },
+      { id: "next", at: () => dk.on ? "#dkFoot" : ".total-bar", tag: "เสร็จแล้ว", title: "ไปคนถัดไป", text: "กด “คนถัดไป” ระบบเรียกชื่อถัดไปในรายชื่อให้ และทำวิดีโอของคนก่อนให้เบื้องหลัง", press: "#btnNextPerson", nextLabel: "คนถัดไป ▶" }
     ]
   };
   guide.saved = 0; guide.savedAt = 0;
@@ -11517,6 +11963,7 @@ ask();})();</${""}script></body></html>`;
   }
   const praiseOnly = () => { const el = targetOf(stepNow()), q = shown(el) && el.getBoundingClientRect(); return Boolean(q) && q.top >= 0 && q.top < innerHeight - $("guideBar").offsetHeight - 80; };
   function enterStep() {
+    if (dk.on && gtab() === "teacher") deskShow(targetOf(stepNow()));
     const s = stepNow(), key = `${gtab()}.${s.id}`;
     guide.since = guide.since || Date.now();
     guide.was = Boolean(s.done && s.done()); // already finished earlier, so wait for the learner to press next
@@ -11733,6 +12180,187 @@ ask();})();</${""}script></body></html>`;
   paintInfo();
   startHelper().then(() => setTimeout(checkOffline, 1500));
   checkOffline();
+  // ===== EXAM DESK: the teacher's page on a computer, everything within one screen =====
+  // Nothing is drawn twice. The parts of the page are moved into the frame and go back to their places on leaving.
+  // Never while someone is speaking, and never on a phone (a phone films through the picture on the page).
+  try { dk.old = localStorage.getItem(DESK_KEY) === "old"; } catch (e) {}
+  const deskCan = () => evalMode === "teacher" && !onPhone && deskWide.matches;
+  dk.seats = [["roomSelect", "dkRoom"], ["roomSafe", "dkSafe"], ["cameraPreviewWrap", "dkStage"], ["uploadStage", "dkStage"], ["liveCards", "dkCards"],
+    ["uploadFileName", "dkFile"], ["uploadProgressWrap", "dkNotes"], ["uploadStatus", "dkNotes"], ["btnSkipTiming", "dkNotes"], ["recStatusMsg", "dkNotes"], ["audioPlaybackWrap", "dkNotes"], ["videoPlaybackWrap", "dkNotes"],
+    ["uploadCueBox", "dkPane"], ["afterTalk", "dkPane"], ["flowCard", "dkPane"],
+    ["liveDigits", "dkClock"], ["livePhase", "dkClock"], ["btnLiveDraw", "dkRow1"], ["liveSelect", "dkRow1"], ["btnLivePrep", "dkRow1"], ["liveRecSeg", "dkRow2"], ["btnLiveUpload", "dkRow2"], ["liveBracket", "dkTalk"], ["btnDownloadClean", "dkRow4"], ["btnCloseUpload", "dkClipTop"], ["btnLiveSpeak", "dkGo"], ["btnLiveStop", "dkGo"], ["micRow", "dkMic"],
+    ["roomCountRow", "dkList", 1], ["roomTable", "dkList", 1], ["infoStep", "dkHand"], ["foldRubric", "dkScore"], ["gramRate", "dkScore"], ["qcCard", "dkScore"], ["noteBox", "dkScore"],
+    ["totalScore", "dkFoot", 1], ["btnReport", "dkFoot", 1], ["btnNextPerson", "dkFoot"], ["btnSaveHistory", "dkMore"], ["btnCopyResult", "dkMore"], ["btnResetRubric", "dkMore"],
+    ["btnRoomLists", "dkCol1"], ["btnRoomEdit", "dkCol1"], ["btnRoomFolder", "dkCol1"], ["btnRoomTest", "dkCol1"], ["btnRoomOffline", "dkCol1"], ["roomWhere", "dkCol1"], ["roomNoteRow", "dkCol1"], ["btnLiveCam", "dkCol1"], ["roomListen", "dkCol1"], ["infoSwitch", "dkCol1"], ["keepRow", "dkCol1"],
+    ["evalRow", "dkByNote", 1], ["asrRow", "dkCol2"], ["btnBook", "dkCol2"],
+    ["btnRoomRedo", "dkCol3"], ["btnApproveAll", "dkCol3"], ["btnRoomCsv", "dkCol3"], ["btnRoomReport", "dkCol3"], ["btnRoomZip", "dkCol3"], ["threeCard", "dkThree"], ["histBox", "dkHist"], ["watchCard", "dkLeft"]]
+    .map(([id, spot, first]) => { const el = $(id), mark = document.createComment(id); el.before(mark); return { el, mark, spot, first }; });
+  function seatDesk() {
+    if (!dk.ready) return;
+    const want = deskCan() && !dk.old;
+    if (want !== dk.on && !evalBusy()) {
+      dk.on = want;
+      if (want) {
+        const from = {}; // parts that come before what is already in the frame keep their order
+        dk.seats.forEach(({ el, spot, first }) => { const box = $(spot); if (spot === "dkByNote") box.before(el); else if (first) { const at = from[spot] = from[spot] || box.firstElementChild; box.insertBefore(el, at); } else box.appendChild(el); });
+        $("dkHand").open = !roomList(room.section).length;
+        dk.phase = "";
+      } else {
+        dk.seats.forEach(({ el, mark }) => mark.after(el));
+        $("recStatusMsg").style.display = $("btnCloseUpload").style.display = ""; $("btnLiveUpload").textContent = "📁 อัปโหลดวิดีโอที่มีแล้ว";
+        ["dkOver", "dkMenu", "dkMore"].forEach(id => { $(id).hidden = true; });
+        $("btnNextPerson").textContent = EVAL[evalMode].next || ""; paintLive();
+      }
+      if (camEnabled) $("camPreviewVideo").play().catch(() => {}); // moving a picture pauses it
+      requestAnimationFrame(() => { placeInfoBars(); paintFlow(); });
+    }
+    const show = dk.on && state.tab === "practice";
+    if (document.documentElement.classList.contains("desk-on") !== show) document.documentElement.classList.toggle("desk-on", show);
+    $("btnDeskBack").classList.toggle("can", deskCan() && dk.old);
+    paintDesk();
+  }
+  const deskClip = () => $("uploadPanel").style.display !== "none" && $("uploadStage").style.display !== "none";
+  function paintDesk() {
+    if (!dk.on) return;
+    const D = $("desk"), clipOn = deskClip(), phase = live.phase === "speak" ? "speak" : sheet.spoke || clipOn ? "done" : "idle";
+    if (phase !== dk.phase) {
+      if (phase === "idle" && dk.phase !== "" || phase === "speak") { delete D.dataset.big; $("btnDkBig").setAttribute("aria-pressed", "false"); }
+      if (phase === "speak") { $("dkOver").hidden = true; stopWatching(false); }
+      if (phase === "done") deskTab(live.recording || clipOn || sheet.up ? "cap" : "ana");
+      dk.phase = phase;
+      deskSide(phase === "idle" ? "list" : "score");
+      $("dkMore").hidden = true;
+    }
+    const put = (k, v) => { if (v) { if (D.dataset[k] !== v) D.dataset[k] = v; } else delete D.dataset[k]; };
+    put("phase", phase);
+    const had = D.dataset.film;
+    put("film", clipOn ? "1" : "");
+    if (had && !clipOn && camEnabled) $("camPreviewVideo").play().catch(() => {});
+    put("draw", phase === "idle" && sheet.draw.length ? (Number(info.topic) ? "chosen" : "ask") : "");
+    const text = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; }, html = (id, v) => { if ($(id)._v !== v) { $(id)._v = v; $(id).innerHTML = v; } };
+    // who
+    const now = info.name.trim(), busy = phase === "speak" || evalBusy();
+    if (document.activeElement !== $("dkNo") && $("dkNo").value !== info.no) $("dkNo").value = info.no;
+    $("dkNo").disabled = busy; $("btnDkRoom").disabled = busy; $("dkBy").disabled = busy; $("btnDkMenu").disabled = busy;
+    if ($("roomSelect").options.length > 1 || roomNames().length) $("roomSelect").disabled = busy;
+    if (!dk.typing) { $("dkWho").dataset.tone = ""; html("dkWho", now ? `<strong>${esc(info.name)}</strong><span>${esc([info.sid, info.sec && `Section ${info.sec}`].filter(Boolean).join(" · "))}${sheet.savedId ? " · บันทึกคะแนนแล้ว" : ""}</span>` : `<strong>ยังไม่ได้เลือกผู้พูด</strong><span>พิมพ์เลขที่ หรือเลือกจากรายชื่อ</span>`); }
+    const by = evaluators.teacher.trim();
+    html("dkBy", `ผู้ประเมิน<b>${by ? esc(by) : "ยังไม่ได้ใส่ชื่อ"}</b>`); $("dkBy").classList.toggle("is-none", !by);
+    if (phase !== "speak") { const a = $("recNone"), b = a.textContent.replace("🎧 ฟังสด + เก็บเสียง", "🎧 เก็บแค่เสียง").replace("🎧 ฟังสด ไม่เก็บเสียง", "🎧 ฟังสด"); if (a.textContent !== b) a.textContent = b; }
+    text("btnLiveUpload", "📁 อัปโหลดคลิป");
+    // the picture
+    $("dkBlank").style.display = clipOn || camEnabled ? "none" : "";
+    if (!clipOn && !camEnabled) {
+      const said = phase === "speak" ? $("transcriptBox").value.trim().split(/\s+/).slice(-26).join(" ") : "";
+      if (phase !== "speak" || dk.said !== said) html("dkBlank", phase === "speak" ? `<span>${live.recording ? "🎙 กำลังเก็บเสียง" : "🎧 กำลังฟัง"} · คำบรรยาย real-time</span><span class="en">${esc(said) || "…"}</span>`
+        : phase === "done" ? `<b>${esc(topicTitle() || "")}</b><span>${uploadBusy || recordingNow() ? "กำลังเตรียมคลิป" : "รอบนี้ไม่มีคลิป"}</span>`
+        : `<b>${esc(topicTitle() || "เลือกหัวข้อด้านล่าง")}</b><span>${liveRec === "audio" ? "อัดเสียงอย่างเดียว พร้อมแล้ว" : "ยังไม่ได้เปิดกล้อง กด “🎥 วิดีโอ” ด้านล่างถ้าจะอัดวิดีโอ"}</span>`); dk.said = said;
+    }
+    // the clip and its file
+    const c = clips.get(sheet.take), rec = sheet.savedId && loadHistory().find(x => x.id === sheet.savedId), okd = rec && isApproved(rec);
+    if (phase === "done") {
+      text("dkClipHead", c || clipOn ? "คลิปของคนนี้" : "ผลของคนนี้");
+      text("dkState", !c ? (clipOn ? "ยังไม่ได้เลือกโฟลเดอร์ คลิปนี้จึงยังไม่ลงคอม" : rec ? "บันทึกคะแนนแล้ว" : "ให้คะแนน แล้วกดบันทึก")
+        : lost.has(c.key) ? "🔴 ไม่พบไฟล์ในโฟลเดอร์นี้"
+        : c.status === "hold" ? `✓ ${c.blob ? "มีต้นฉบับแล้ว กำลังลงโฟลเดอร์" : "เก็บต้นฉบับแล้ว"}`
+        : c.status === "wait" ? "⚪ รอคิวทำวิดีโอพร้อม captions ไปคนถัดไปได้เลย"
+        : c.status === "work" ? `⚙️ ${queue.step} ${Math.round(queue.pct * 100)}% · ไปคนถัดไปได้เลย`
+        : c.status === "fail" ? `🔴 ทำวิดีโอไม่สำเร็จ ${c.note || ""} · กด “ทำ captions ที่ค้าง” ในห้องสอบ`
+        : c.sound ? "🎧 เก็บเสียงไว้แล้ว" : c.approved ? `🟢 วิดีโออยู่ใน ${DONE_DIR}` : `🟡 วิดีโอเสร็จแล้ว อยู่ใน ${WAIT_DIR}`);
+    }
+    $("recStatusMsg").style.display = phase === "done" && !clipOn && !evalBusy() ? "none" : ""; $("btnCloseUpload").style.display = clipOn ? "" : "none";
+    text("dkNoClip", evalBusy() ? "⏳ กำลังเตรียม captions" : "รอบนี้ไม่มีคลิป ดูผลตรวจได้ที่ “📊 ผลวิเคราะห์” และ “🧩 9 ช่อง”");
+    $("dkMode").classList.toggle("ok", Boolean(okd));
+    text("dkMode", okd ? "✓ อนุมัติแล้ว" : room.auto ? "อนุมัติอัตโนมัติ" : "รออาจารย์อนุมัติ");
+    $("btnDkOk").style.display = okd ? "none" : ""; $("btnDkOk").disabled = !rec || busy; $("btnDkOk").title = rec ? "" : "บันทึกคะแนนก่อน";
+    $("btnDkMode").style.display = okd ? "none" : "";
+    text("dkMp4", usesFolder() ? "ระบบทำวิดีโอให้เองหลังบันทึกคะแนน แบบที่เลือกด้านล่างใช้กับคลิปที่ยังไม่ได้ทำ ส่วนคลิปที่ทำแล้ว กด “▶ ดู” ในรายชื่อเพื่อดาวน์โหลดแบบอื่น" : "");
+    // the bar
+    const v = $("uploadPreviewVideo"), sec = sheet.spoke, tone = !sec ? "" : sec < 40 ? "สั้นกว่า 40 วิ" : sec <= 55 ? "ใกล้เป้าหมาย" : sec <= 75 ? "✓ ตรงเป้าหมาย ~1 นาที" : "ยาวเกิน 1:15";
+    if (phase === "done") html("dkRow3", `<span class="dk-chip ${sec > 55 && sec <= 75 ? "ok" : ""}">${tone || "คลิปที่อัปโหลด"}</span><span class="hist-sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(topicTitle() || "")}</span>`);
+    $("btnDkPlay").disabled = !clipOn || uploadBusy; text("btnDkPlay", v.paused ? "▶ ฟังอีกครั้ง" : "⏸ หยุดเล่น");
+    $("btnDkAgain").disabled = busy;
+    // the score side
+    text("btnNextPerson", sheetUnsaved() ? "💾 บันทึก · คนถัดไป ▶" : "คนถัดไป ▶");
+    document.querySelectorAll("[data-dkway]").forEach(b => { const on = (b.dataset.dkway === "1") === Boolean(room.auto); if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", on); });
+    const low = `${$("guideBar").style.display === "none" ? 0 : $("guideBar").offsetHeight}px`;
+    if (D.style.getPropertyValue("--dk-low") !== low) D.style.setProperty("--dk-low", low);
+  }
+  function deskSide(k) { $("desk").dataset.side = k; $("dkSide").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.dkside === k); b.setAttribute("aria-pressed", b.dataset.dkside === k); }); if (k === "list") { const el = $("roomTable").querySelector(".is-now"); if (el) { const box = $("dkList"), a = el.getBoundingClientRect(), z = box.getBoundingClientRect(); box.scrollTop += a.top - z.top - z.height / 3; } } }
+  function deskTab(k) { $("desk").dataset.work = k; $("dkTabs").querySelectorAll("[data-dktab]").forEach(b => { b.classList.toggle("on", b.dataset.dktab === k); b.setAttribute("aria-pressed", b.dataset.dktab === k); }); $("dkPane").scrollTop = 0; if (k === "nine") requestAnimationFrame(paintFlow); }
+  // Opens the part of the desk that holds this element, so that a warning never points at something hidden
+  function deskShow(el) {
+    if (!dk.on || !el) return;
+    if ($("dkDrawer").contains(el)) $("dkOver").hidden = false; else $("dkOver").hidden = true;
+    if ($("dkList").contains(el)) deskSide("list"); if ($("dkScore").contains(el)) deskSide("score");
+    if ($("dkMore").contains(el)) $("dkMore").hidden = false;
+    if ($("afterTalk").contains(el)) deskTab("ana"); else if ($("flowCard").contains(el)) deskTab("nine");
+    for (let p = el; p && p !== $("desk"); p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+  }
+  dk.ready = true;
+  // --- choosing a student by number ---
+  const deskFind = (no) => { const n = no.trim().replace(/^0+(?=\d)/, ""); return n ? roomList(room.section).filter(p => String(p.no).trim().replace(/^0+(?=\d)/, "") === n) : []; };
+  function deskLook() {
+    const v = $("dkNo").value.trim(), hit = deskFind(v), say = (tone, a, b) => { $("dkWho").dataset.tone = tone; $("dkWho")._v = `<strong>${a}</strong><span>${b}</span>`; $("dkWho").innerHTML = $("dkWho")._v; };
+    dk.typing = 1; dk.pick = null;
+    if (!v) { say("", "พิมพ์เลขที่", "แล้วกด Enter"); return; }
+    if (!roomList(room.section).length) { say("no", "ยังไม่มีรายชื่อห้องนี้", "กด “⚙ ห้องสอบ” แล้วใส่รายชื่อ หรือพิมพ์ชื่อเองด้านขวา"); return; }
+    if (!hit.length) { say("no", `ไม่พบเลขที่ ${esc(v)}`, `ใน Section ${esc(room.section)}`); return; }
+    if (hit.length > 1) { say("no", `เลขที่ ${esc(v)} มี ${hit.length} คน`, "แตะเลือกจากรายชื่อด้านขวา"); return; }
+    const p = hit[0], old = resultOf(p, room.section);
+    dk.pick = p;
+    say("ask", esc(p.name), old ? `สอบแล้ว ${esc(old.score)}/10 · กด Enter ถ้าจะสอบซ้ำ` : samePerson(p) ? "คนนี้อยู่แล้ว" : "กด Enter เพื่อเรียกคนนี้");
+  }
+  function deskCall() {
+    const p = dk.pick; dk.typing = 0; dk.pick = null; clearTimeout(dk.soon);
+    if (p && !samePerson(p)) {
+      if (!resultOf(p, room.section) || confirm(`สอบซ้ำ ${p.name} ใช่ไหมครับ? คะแนนและคลิปครั้งก่อนยังอยู่ ไม่ถูกทับ`)) callPerson(p);
+    }
+    $("dkNo").value = info.no; paintDesk();
+  }
+  // A clean sheet follows the number by itself. Once there is a score, a clip or an earlier result, it waits for Enter
+  $("dkNo").addEventListener("input", () => { deskLook(); clearTimeout(dk.soon); const p = dk.pick; if (p && !hasScore() && !sheet.spoke && !uploadUrl && !sheet.savedId && !resultOf(p, room.section)) dk.soon = setTimeout(() => { if (dk.pick === p && !evalBusy()) deskCall(); }, 900); });
+  $("dkNo").addEventListener("focus", (e) => e.target.select());
+  $("dkNo").addEventListener("mouseup", (e) => { if (!dk.typing) { e.preventDefault(); e.target.select(); } });
+  $("dkNo").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (dk.typing) { deskLook(); if (dk.pick) { deskCall(); $("dkNo").blur(); } } } else if (e.key === "Escape") { dk.pick = null; deskCall(); $("dkNo").blur(); } });
+  $("dkNo").addEventListener("blur", () => { clearTimeout(dk.soon); if (dk.typing) { dk.pick = null; deskCall(); } });
+  // --- buttons of the frame ---
+  $("btnDkMenu").addEventListener("click", (e) => { e.stopPropagation(); $("dkMenu").hidden = !$("dkMenu").hidden; e.currentTarget.setAttribute("aria-expanded", !$("dkMenu").hidden); });
+  $("btnDkMore").addEventListener("click", (e) => { e.stopPropagation(); $("dkMore").hidden = !$("dkMore").hidden; e.currentTarget.setAttribute("aria-expanded", !$("dkMore").hidden); });
+  document.addEventListener("click", (e) => { ["dkMenu", "dkMore"].forEach(id => { const el = $(id); if (!el.hidden && !(id === "dkMore" && e.target.closest("#dkMore") && !e.target.closest(".btn"))) el.hidden = true; }); });
+  $("dkMenu").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.dkgo) document.querySelector(`.nav-tab[data-tab="${b.dataset.dkgo}"]`).click(); if (b.dataset.dkmode) setEvalMode(b.dataset.dkmode); });
+  $("btnDkHelp").addEventListener("click", () => $("guideFab").click());
+  const deskWay = (old) => { if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ"); return; } dk.old = old; try { localStorage.setItem(DESK_KEY, old ? "old" : "new"); } catch (e) {} seatDesk(); window.scrollTo(0, 0); };
+  $("btnDkOld").addEventListener("click", () => { deskWay(true); showToast("กลับไปหน้าจอแบบเดิมแล้ว ข้อมูลอยู่ครบ"); });
+  $("btnDeskBack").addEventListener("click", () => deskWay(false));
+  $("btnDkRoom").addEventListener("click", () => { $("dkOver").hidden = false; $("btnDkClose").focus({ preventScroll: true }); });
+  $("btnDkMode").addEventListener("click", () => { $("dkOver").hidden = false; const b = document.querySelector(`[data-dkway="${room.auto ? 1 : 0}"]`); if (b) b.focus(); });
+  $("dkBy").addEventListener("click", () => { $("dkOver").hidden = false; $("evaluatorInput").focus(); });
+  $("btnDkClose").addEventListener("click", () => { $("dkOver").hidden = true; paintDesk(); });
+  $("dkOver").addEventListener("click", (e) => { if (e.target === $("dkOver")) $("dkOver").hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dk.on && !shown($("guideSheet"))) { $("dkOver").hidden = true; $("dkMenu").hidden = true; $("dkMore").hidden = true; } });
+  document.querySelectorAll("[data-dkway]").forEach(b => b.addEventListener("click", () => { const on = b.dataset.dkway === "1"; if ($("chkAuto").checked !== on) $("chkAuto").click(); paintDesk(); }));
+  $("dkSide").addEventListener("click", (e) => { const b = e.target.closest("[data-dkside]"); if (b) deskSide(b.dataset.dkside); });
+  $("dkTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-dktab]"); if (b) deskTab(b.dataset.dktab); });
+  // Editing a word: its line stays in sight above the panel
+  $("talkTop").addEventListener("click", (e) => {
+    const w = e.target.closest("[data-k]"), k = w && w.dataset.k;
+    if (dk.on && k) requestAnimationFrame(() => {
+      const el = $("talkTop").querySelector(`[data-k="${k}"]`), bar = $("talkTop").querySelector(".talk-bar"), box = $("dkPane");
+      if (!el || !bar) return;
+      const top = box.getBoundingClientRect().top + 8, low = bar.getBoundingClientRect().height ? box.getBoundingClientRect().bottom - bar.offsetHeight - 14 : box.getBoundingClientRect().bottom, q = el.getBoundingClientRect();
+      if (q.bottom + 6 > low) box.scrollTop += q.bottom + 6 - low; else if (q.top < top) box.scrollTop -= top - q.top;
+    });
+  });
+  $("btnDkBig").addEventListener("click", (e) => { const on = !$("desk").dataset.big; if (on) $("desk").dataset.big = "1"; else delete $("desk").dataset.big; e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "⤡ ย่อ" : "⤢ ขยาย"; if ($("desk").dataset.work === "nine") requestAnimationFrame(paintFlow); });
+  $("btnDkPlay").addEventListener("click", () => { const v = $("uploadPreviewVideo"); if (evalBusy()) return; if (v.paused) { if (v.ended) v.currentTime = 0; delete $("desk").dataset.big; v.play().catch(() => {}); } else v.pause(); });
+  ["play", "pause", "ended"].forEach(k => $("uploadPreviewVideo").addEventListener(k, paintDesk));
+  $("btnDkAgain").addEventListener("click", startLiveSpeak);
+  $("btnDkOk").addEventListener("click", async () => { const r = sheet.savedId && loadHistory().find(x => x.id === sheet.savedId); if (!r) return; $("btnDkOk").disabled = true; await approveOne(r, true); paintDesk(); });
+  deskWide.addEventListener("change", seatDesk);
+  new MutationObserver(paintDesk).observe($("uploadPanel"), { attributes: true, attributeFilter: ["style"] });
+  setInterval(() => { if (dk.on || deskCan()) seatDesk(); }, 500);
+  seatDesk();
   if (!guide.mode) openWelcome();
   guideTick();
   setInterval(guideTick, 400);
