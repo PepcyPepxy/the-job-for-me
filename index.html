@@ -1502,6 +1502,22 @@
   .info-overlay canvas { width: 100%; height: auto; display: block; }
   .cam-preview-wrap video { max-height: 62vh; object-fit: contain; }
   @media (max-width: 720px) { .info-fields { grid-template-columns: 1fr 1fr; } .info-sec { order: 1; } .info-sid, .info-name { order: 2; grid-column: 1 / -1; } .cam-preview-wrap video { aspect-ratio: auto; } }
+  /* Phone held sideways: the camera fills the screen, controls sit in a strip on the right */
+  .cam-wide-btn, .cam-strip { display: none; }
+  .on-phone .cam-wide-btn { display: block; position: absolute; top: 10px; right: 10px; border: 0; border-radius: 999px; padding: 7px 12px; background: rgba(15,23,42,0.72); color: #fff; font: 700 0.76rem 'IBM Plex Sans Thai', sans-serif; }
+  html.cam-full, html.cam-full body { overflow: hidden; background: #000; }
+  .cam-full .cam-preview-wrap { position: fixed; inset: 0; z-index: 88; margin: 0; border: 0; border-radius: 0; background: #000; }
+  .cam-full .cam-preview-wrap video { position: absolute; left: 0; top: 0; width: calc(100% - 92px); height: 100%; max-height: none; aspect-ratio: auto !important; object-fit: contain; background: #000; }
+  .cam-full .cam-badge, .cam-full .cam-wide-btn, .cam-full .cam-caption-label, .cam-full .cam-caption-text.placeholder { display: none; }
+  .cam-full .cam-caption { left: 0; right: 92px; bottom: 8px; padding: 0 12px; border: 0; background: none; backdrop-filter: none; text-align: center; pointer-events: none; }
+  .cam-full .cam-caption-text { display: inline-block; min-height: 0; max-width: 100%; padding: 3px 10px; border-radius: 8px; background: rgba(15,23,42,0.72); font-size: 0.95rem; line-height: 1.4; }
+  .cam-full .cam-strip { display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: absolute; top: 0; right: 0; bottom: 0; width: 92px; padding: 12px 4px; box-sizing: border-box; color: #fff; text-align: center; }
+  .cam-strip button { border: 0; background: none; color: #fff; font: 700 0.78rem/1.3 'IBM Plex Sans Thai', sans-serif; padding: 6px; }
+  .cam-strip .cam-out { background: rgba(255,255,255,0.16); border-radius: 999px; padding: 8px 13px; }
+  .cam-strip .cam-shoot::before { content: ""; display: block; width: 58px; height: 58px; margin: 0 auto 6px; border-radius: 50%; box-sizing: border-box; border: 4px solid #fff; background: radial-gradient(circle, #E11D48 0 62%, transparent 64%); }
+  .cam-strip.is-on .cam-shoot::before { background: linear-gradient(#E11D48, #E11D48) center / 22px 22px no-repeat; }
+  .cam-strip .cam-time { font: 800 1.05rem 'Plus Jakarta Sans', sans-serif; font-variant-numeric: tabular-nums; border-radius: 8px; padding: 3px 9px; }
+  .cam-strip.is-on .cam-time { background: #BE123C; }
   /* Who gives the score */
   #panel-practice:not(.is-live) .live-only, .is-live .self-only { display: none !important; }
   .uses-folder #btnRenderUpload { display: none; }
@@ -1604,7 +1620,28 @@
   .upload-caption .tk-b { pointer-events: none; } .look-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 700; margin: 8px 0; } .look-row select { padding: 7px 9px; }
   .talk-card .hist-sub { line-height: 1.6; }
   .talk-gram { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.88rem; } .talk-gram .is-on { background: var(--primary); border-color: var(--primary); color: #fff; } .talk-gram .hist-sub { flex-basis: 100%; } .talk-ok { display: inline-flex; gap: 6px; border-left: 2px solid var(--line-strong); padding-left: 8px; } .talk-del { color: #B42318; border-color: #F2B8B5; }
-  .look-row select[data-look] { width: auto; min-width: 0; max-width: 100%; }
+  html:has(.talk-bar:not(:empty)) .guide-fab { opacity: 0; pointer-events: none; }
+  .tk-b.dif .tk-w { border-bottom: 2px dotted #FF9F1C; } .tk-b.plus .tk-w { box-shadow: inset 0 -2px 0 #85B7EB; }
+  .tk-gs { display: inline-block; width: 16px; height: 16px; line-height: 16px; border-radius: 50%; font: 700 11px/16px 'Plus Jakarta Sans', sans-serif; text-align: center; color: #fff; margin-left: 3px; vertical-align: 1px; } .tk-gs.ok { background: #047857; } .tk-gs.bad { background: #BE123C; } .tk-gs.maybe { background: #B45309; } .tk-gs.wait { background: #6D28D9; }
+  .talk-bar { font-size: 0.86rem; line-height: 1.6; } .talk-bar button { font: 600 0.8rem/1.2 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif; min-height: 30px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); cursor: pointer; }
+  .talk-bar button:focus-visible, .talk-bar input:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .talk-bar .blue { background: #2563EB; border-color: #2563EB; color: #fff; } .talk-bar .teal { background: #0F766E; border-color: #0F766E; color: #fff; } .talk-bar .red { background: #FFF1F2; border-color: #FECDD3; color: #BE123C; } .talk-bar .green { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; } .talk-bar .gray { background: #EDEDED; border-color: #C9C9C9; color: #3A3A3A; } .talk-bar .purple { background: #EEEDFE; border-color: #CECBF6; color: #3C3489; } .talk-bar .amber { background: #FFF7E6; border-color: #FFC978; color: #7A4A00; } .talk-bar .pink { background: #FBEAF0; border-color: #ED93B1; color: #72243E; } .talk-bar .brown { background: #FAEEDA; border-color: #EF9F27; color: #633806; } .talk-bar .sky { background: #E6F1FB; border-color: #85B7EB; color: #0C447C; }
+  .talk-bar .is-on { outline: 2px solid currentColor; outline-offset: 1px; } .talk-bar .hot { box-shadow: 0 0 0 4px #BFDBFE; outline: 2px solid #2563EB; }
+  .tk-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 5px 0; } .tk-row + .tk-row, .tk-steps + .tk-row { border-top: 1px solid var(--line); } .tk-l { color: var(--ink-muted); min-width: 50px; font-size: 0.8rem; } .tk-sp { margin-left: auto; }
+  .tk-word { display: flex; flex: 1 1 220px; min-width: 0; align-items: center; gap: 7px; font-weight: 500; } .tk-word > span { max-width: 55%; overflow-wrap: anywhere; } .tk-word input { flex: 1; min-width: 70px; height: 32px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 8px; padding: 0 9px; font-size: 0.95rem; }
+  .tk-script { background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 9px; padding: 6px 9px; margin: 3px 0 5px; color: #134E4A; line-height: 2; } .talk-bar .tk-script [data-sw] { border: 0; background: none; color: inherit; min-height: 0; padding: 2px 3px; font: 500 0.92rem 'Plus Jakarta Sans', sans-serif; } .talk-bar .tk-script [aria-pressed=true] { background: #0F766E; color: #fff; } .tk-script textarea { width: 100%; box-sizing: border-box; border: 1px solid #99F6E4; border-radius: 8px; padding: 7px; font-size: 0.92rem; } .tk-own { font-size: 0.8rem; }
+  .tk-calm { background: #ECFDF5; color: #065F46; border-radius: 8px; padding: 5px 10px; font-weight: 600; } .tk-steps { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; color: var(--ink-muted); padding: 5px 0; } .tk-steps span { display: inline-flex; gap: 5px; align-items: center; } .tk-steps i { font-style: normal; } .tk-steps b { width: 19px; height: 19px; line-height: 19px; text-align: center; border-radius: 50%; background: #E2E8F0; color: #475569; font-size: 0.72rem; } .tk-steps .on { color: #1D4ED8; font-weight: 700; } .tk-steps .on b { background: #2563EB; color: #fff; } .tk-steps .ok b { background: #047857; color: #fff; }
+  .talk-bar.is-done:not(:empty) { border-color: #A7F3D0; background: #ECFDF5; } .tk-told { display: flex; gap: 10px; align-items: center; color: #065F46; font-weight: 600; } .tk-told button { margin-left: auto; flex: none; }
+  .tk-gh { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .tk-gh small { color: var(--ink-muted); } .tk-gst { border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 0.8rem; } .tk-gst.ok { background: #ECFDF5; color: #065F46; } .tk-gst.bad { background: #FFF1F2; color: #BE123C; } .tk-gst.maybe { background: #FFFBEB; color: #92400E; } .tk-gst.wait { background: #F5F3FF; color: #5B21B6; }
+  .tk-map { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 7px 0; font-size: 0.95rem; } .tk-map span { border: 1.5px solid var(--line-strong); border-radius: 8px; padding: 1px 9px; background: var(--surface-soft); } .talk-bar .tk-map .pink { background: #72243E; border-color: #72243E; color: #FBEAF0; } .talk-bar .tk-map .brown { background: #633806; border-color: #633806; color: #FAEEDA; } .talk-bar .tk-map .sky { background: #0C447C; border-color: #0C447C; color: #E6F1FB; }
+  .tk-gwhy { background: var(--surface-soft); border-left: 3px solid #F59E0B; padding: 4px 10px; margin: 6px 0; } .tk-gwhy.ok { border-color: #10B981; } .tk-gwhy.bad { border-color: #F43F5E; } .tk-gwhy.wait { border-color: #7C3AED; } .tk-gwhy b { color: #065F46; }
+  .tk-word { flex-wrap: wrap; } .tk-word input { flex: 1 1 130px; }
+  @media (max-width: 560px) { .talk-bar { max-height: 66vh; overflow: auto; } .tk-l { display: none; } .tk-steps { gap: 5px; font-size: 0.8rem; } .talk-bar button { padding: 4px 9px; font-size: 0.78rem; } .tk-row { gap: 5px; padding: 4px 0; } .tk-word { flex-basis: 100%; } .tk-calm { font-size: 0.8rem; } }
+  @media (pointer: coarse) { .talk-bar button { min-height: 36px; } .talk-bar .tk-script [data-sw] { padding: 6px 4px; } .tk-word input { height: 40px; font-size: 16px; } }
+  .vidset { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; background: #fff; } .vs-t { font-weight: 700; font-size: 0.86rem; margin: 2px 0 6px; } .vs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; margin-bottom: 8px; }
+  .vs-card { text-align: left; border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 8px 11px; background: #fff; color: var(--ink); cursor: pointer; font-family: 'IBM Plex Sans Thai', sans-serif; } .vs-card[aria-checked=true] { border-color: var(--primary); background: var(--primary-soft); } .vs-card b { display: block; font-size: 0.88rem; font-weight: 700; } .vs-card small { font-size: 0.78rem; color: var(--ink-soft); } .vs-card em { font-style: normal; font-size: 0.7rem; background: #ECFDF5; color: #065F46; border-radius: 999px; padding: 1px 7px; margin-left: 6px; font-weight: 600; }
+  .vs-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; margin-bottom: 8px; } .vs-line span { color: var(--ink-soft); min-width: 62px; } .vs-line button { border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 11px; background: #fff; color: var(--ink); cursor: pointer; font: 600 0.8rem 'IBM Plex Sans Thai', sans-serif; } .vs-line button[aria-checked=true] { background: var(--primary); border-color: var(--primary); color: #fff; } [data-vs]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .tk [data-w].now { outline: 2px solid #fff; outline-offset: 2px; border-radius: 5px; } .tk-paper [data-w].now { outline-color: #0F172A; } .tk [data-w].later { visibility: hidden; } .talk-lines .tk-low, .upload-caption.air .tk-low { margin-top: 0.3em; }
   .upload-caption.tk-paper { background: rgba(255,255,255,.95); color: #1E293B; text-shadow: none; }
   /* Results after the talk, report viewer */
   .is-live #srcAppBox, .is-live #srcFreeBox { display: none !important; }
@@ -1635,7 +1672,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.3</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -1978,6 +2015,7 @@
           <div class="live-rec">อัดไว้ด้วยไหม (ไม่จำเป็น)
             <div class="seg-bar" id="liveRecSeg"><button type="button" class="active" data-rec="none" id="recNone">ไม่อัด</button><button type="button" data-rec="audio">🎙 เสียง</button><button type="button" data-rec="video">🎥 วิดีโอ</button></div>
             <label class="listen-row teacher-only" id="keepRow"><input type="checkbox" id="chkKeep" checked><span><strong>เก็บเสียงไว้ฟังซ้ำ</strong> เมื่อเลือก “ฟังสด” (ราว 1 MB ต่อคน เก็บในโฟลเดอร์ ไม่ทำวิดีโอ) ผู้พูดไม่ยินยอมให้เอาติ๊กออก</span></label>
+            <button type="button" class="btn btn-sm" data-camsize style="margin-top:8px;"></button>
             <button type="button" class="btn btn-sm" id="btnLiveUpload" style="margin-top:8px;">📁 อัปโหลดวิดีโอที่มีแล้ว</button>
             <label class="listen-row"><input type="checkbox" data-listen checked><span>ฟังสดเพื่อทำผลตรวจ · เสียงถูกส่งไปถอดคำที่บริการของเบราว์เซอร์ (เช่น Google) ควรแจ้งผู้พูดก่อน</span></label>
           </div>
@@ -2019,12 +2057,15 @@
             <button type="button" class="btn btn-sm" id="btnMirrorCam" style="display:none;">🪞 สลับกระจก</button>
             <button type="button" class="btn btn-sm" id="btnUploadVideo">📁 อัปโหลดวิดีโอ</button>
             <input type="file" id="uploadInput" accept="video/*" style="display:none;">
+            <button type="button" class="btn btn-sm" data-camsize></button>
             <span class="cam-mode-badge" id="camModeBadge">โหมดอัดเสียงอย่างเดียว</span>
           </div>
 
           <div class="cam-preview-wrap" id="cameraPreviewWrap" style="display:none;">
             <video id="camPreviewVideo" class="mirrored" autoplay playsinline muted></video>
             <div class="info-overlay" id="camInfoBar" style="display:none;"></div>
+            <button type="button" class="cam-wide-btn" id="btnCamWide">⛶ เต็มจอแนวนอน</button>
+            <div class="cam-strip" id="camStrip"><button type="button" class="cam-out" id="btnCamOut">✕ ย่อ</button><button type="button" class="cam-shoot" id="btnCamShoot">เริ่มอัด</button><span class="cam-time" id="camTime">00:00</span></div>
             <div class="cam-badge" id="camRecBadge"><span class="cam-dot"></span><span id="camRecBadgeText">PREVIEW</span></div>
             <div class="cam-caption" id="camLiveCaption">
               <div class="cam-caption-label">คำบรรยาย real-time · แก้ได้หลังพูดเสร็จ</div>
@@ -2068,7 +2109,7 @@
               </div>
               <div class="cue-list" id="uploadCueList"></div>
               <button type="button" class="btn" id="btnReanalyze" style="width:100%;margin-bottom:8px;">🔍 วิเคราะห์ซ้ำจาก captions ที่แก้</button>
-              <label class="look-row">แบบของ captions ในวิดีโอ <select class="voice-select" data-look></select></label>
+              <div class="vidset" data-vidset="top"></div>
               <button type="button" class="btn btn-primary" id="btnRenderUpload" style="width:100%;">🎬 สร้างวิดีโอ MP4 พร้อม captions</button>
             </div>
           </div>
@@ -2347,7 +2388,7 @@
         <div class="talk-card" id="talkWatch"></div>
       </div>
       <details class="talk-more" id="watchType"><summary>พิมพ์แก้ captions ทั้งบรรทัด</summary><div class="cue-list watch-cues" id="watchCues"></div></details>
-      <div class="look-row"><label>แบบของ captions ในวิดีโอ <select class="voice-select" data-look></select></label><button type="button" class="btn btn-sm" id="btnWatchLook">⬇ ดาวน์โหลดวิดีโอแบบนี้</button></div>
+      <details class="talk-more"><summary>ดาวน์โหลดวิดีโอแบบอื่น (captions / ความชัด)</summary><div class="vidset" data-vidset="watch"></div><button type="button" class="btn btn-sm" id="btnWatchLook" style="margin-top:8px;">⬇ ดาวน์โหลดวิดีโอแบบนี้</button><div class="hist-sub">แบบที่เลือกจะใช้กับคลิปของคนต่อไปด้วย ไฟล์ที่ทำไว้แล้วไม่เปลี่ยน</div></details>
       <div class="watch-buttons"><button type="button" class="btn" id="btnWatchSave">บันทึก captions แล้วทำคลิปนี้ใหม่</button><button type="button" class="btn" id="btnWatchOk">✅ อนุมัติ</button></div>
     </div>
     <div class="card teacher-only" id="threeCard">
@@ -2995,12 +3036,35 @@ mediabunny/dist/modules/src/index.js:
   const G_PEOPLE = GSET("people persons workers doctors nurses teachers students farmers drivers developers designers accountants auditors agents translators interpreters journalists writers associates specialists engineers tellers lawyers advisors patients customers clients humans men women children kids friends employees staff experts professionals ones those owners users companies tools apps machines robots jobs things programs systems drones chatbots questions tasks places devices sensors skills problems");
   const G_FACT = GSET("fact idea belief news chance hope feeling view opinion evidence sign doubt");
   const G_NOTNOUN = GSET("me us you him them it he she we they i this too also here there everywhere online together well again soon later more less much fast faster hard quickly easily carefully only not so such");
+  const G_SIGNAL = /^(?:who|which|that|whose|where|when|what|why|how)$/i;
   const G_STOPS = GSET("so but because however next then finally thank first also");
   const gThird = (v) => /(?:s|x|z|ch|sh|o)$/.test(v) ? v + "es" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ies" : v + "s";
   const gPast = (v) => G_IRR[v] || (/e$/.test(v) ? v + "d" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ied" : v + "ed");
   const gBase = (w) => { for (const b of [w, w.replace(/s$/, ""), w.replace(/es$/, ""), w.replace(/ies$/, "y")]) if (G_VERB.has(b) || b === "have") return b; return w === "has" ? "have" : ""; };
 
-  function scanGrammar(text) {
+  // Nobody speaks a full stop. One that the recogniser put before who / why / that is looked through
+  // when the words before it are still waiting for a clause. Same length, so every position stays valid
+  const G_OPENS = GSET("explain explains explained explaining know knows understand understands tell describe discuss wonder show");
+  function joinClauses(text) {
+    const soft = new Set(), t = [...text.matchAll(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)].map(m => ({ w: m[0].toLowerCase(), at: m.index, to: m.index + m[0].length })), W = (i) => t[i] ? t[i].w : "";
+    let out = text;
+    for (let i = 1; i + 1 < t.length; i++) {
+      const gap = text.slice(t[i - 1].to, t[i].at), w = t[i].w, p = W(i - 1), pp = W(i - 2), n = W(i + 1);
+      if (!/[.?!;:]/.test(gap) || /\n/.test(gap)) continue;
+      const end = /[.?!]/.exec(text.slice(t[i].at)), asks = end && end[0] === "?";
+      const wh = /^(?:why|how|what|where|when|who)$/.test(w), lone = G_VERB.has(n) || Boolean(gBase(n)) && !G_AUX.has(n);
+      const waits = wh && (G_OPENS.has(p) || /^(?:me|you|us|them|him|her|people|students)$/.test(p) && G_OPENS.has(pp))
+        || w === "that" && !/^(?:is|was|means|will)$/.test(n) && (/^(?:is|was)$/.test(p) && pp === "reason" || /^(?:think|believe|say|says|said)$/.test(p))
+        || p === "that" && !/^(?:is|was|means)$/.test(n) && (/^(?:is|was)$/.test(pp) && W(i - 3) === "reason" || /^(?:think|believe|say|says|said)$/.test(pp))
+        || /^(?:who|which)$/.test(w) && G_PEOPLE.has(p) && (lone || G_AUX.has(n) && !asks);
+      if (!waits) continue;
+      soft.add(t[i].at);
+      out = out.slice(0, t[i - 1].to) + gap.replace(/[.?!;:]/g, " ") + (/^I\b/.test(text.slice(t[i].at)) ? text[t[i].at] : text[t[i].at].toLowerCase()) + out.slice(t[i].at + 1);
+    }
+    return { text: out, soft };
+  }
+  function scanGrammar(given) {
+    const { text, soft } = joinClauses(given);
     const T = [];
     const re = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
     for (let m = re.exec(text), end = 0; m; m = re.exec(text)) {
@@ -3025,9 +3089,29 @@ mediabunny/dist/modules/src/index.js:
     const cut = (i, j) => T[i] && T[j] ? text.slice(T[i].at, T[j].to) : "";
     const phrase = (i) => { let j = i; while (j > 0 && !T[j].brk && i - j < 3 && !T[j].comma) { j--; if (G_AUX.has(W(j))) { j++; break; } if (G_DET.has(W(j))) break; if (G_JOIN.has(W(j)) || G_PREP.has(W(j))) { j++; break; } } return j; };
     const out = { rel: [], wh: [], asked: 0 };
-    const add = (kind, state, i, from, till, hint, say) => {
+    const tidy = (x) => (x || "").replace(/\s{2,}/g, " ").replace(/\s+([.,])/g, "$1").trim();
+    // more: fx = the words that change if the speaker did say it right, hear = [heard right, heard wrong]
+    const swap = (a, b, put) => ({ at: T[a].at, to: T[b].to, put });
+    const add = (kind, state, i, from, till, hint, say, more) => {
       const last = W(i) === "how" && W(i + 1) === "to" && same(i + 1) ? i + 1 : i;
-      out[kind].push({ state, word: cut(i, last), at: T[i].at, to: T[last].to, lead: text.slice(T[from].at, T[i].at), rest: text.slice(T[last].to, T[till].to), hint: hint || "", say: say || "" });
+      out[kind].push({ state, word: cut(i, last), at: T[i].at, to: T[last].to, lead: text.slice(T[from].at, T[i].at), rest: text.slice(T[last].to, T[till].to), hint: hint || "", say: tidy(say), ...(more || {}) });
+    };
+    // "why this change happening": a verb with -ing and no verb to be before it
+    const ingStem = (w) => /ing$/.test(w) && !G_ADJ.has(w) && w.length > 4 && w !== "being" && [w.slice(0, -3), w.slice(0, -3) + "e", w.slice(0, -4)].some(b => G_VERB.has(b) || /^(?:happen|shop|chang|grow)$/.test(b));
+    const ingGap = (a, till) => {
+      for (let j = a + (G_DET.has(W(a)) ? 2 : 1); same(j) && j <= till && j < a + 6; j++) {
+        if (ingStem(W(j))) return same(j + 1) && (G_AUX.has(W(j + 1)) || looksVerb(j + 1) && /s$/.test(W(j + 1))) ? -1 : j;
+        if (looksVerb(j) || /^(?:who|which|that|to|and|or)$/.test(W(j)) || G_PREP.has(W(j))) return -1;
+      }
+      return -1;
+    };
+    const beFor = (j) => { const x = W(j); return x === "i" ? "am" : /^(?:they|we|you|people|men|women|children|staff|these|those)$/.test(x) || /s$/.test(x) && !/ss$/.test(x) && !/^(?:this|news|business)$/.test(x) ? "are" : "is"; };
+    const noBe = (i, a, till, from) => {
+      const j = ingGap(a, till);
+      if (j < 0) return false;
+      const be = beFor(advb(j - 1) ? j - 2 : j - 1), subj = text.slice(T[a].at, T[j - 1].to);
+      add("wh", "bad", i, from, till, `ขาด verb to be ใส่ “${be}” หน้า ${T[j].raw}`, replaced(from, till, j, `${be} ${T[j].raw}`), { fx: swap(j, j, `${be} ${T[j].raw}`), hear: [`${subj} ${be} ${T[j].raw}`, `${subj} ${T[j].raw}`] });
+      return true;
     };
     const agree = (i) => { // who help / who helps
       const p = W(i - 1), v = skipAdv(i + 1), w = W(v);
@@ -3045,8 +3129,9 @@ mediabunny/dist/modules/src/index.js:
     function thatClause(i, p, n, till, lead) {
       if (G_AUX.has(W(n)) || W(n) === "means") return; // "I think that is good": that stands for a thing
       const v = skipAdv(n + 1);
-      if (/^(?:they|we|you|i|he|she|it)$/.test(W(n)) && G_ADJ.has(W(v)) && same(v)) { const be = W(n) === "i" ? "am" : /^(?:he|she|it)$/.test(W(n)) ? "is" : "are"; add("wh", "bad", i, lead(), till, `ขาด verb to be ใส่ “${be}” หลัง ${T[n].raw}`, `${text.slice(T[lead()].at, T[v].at)}${be} ${text.slice(T[v].at, T[till].to)}`); lastThat(); return; }
-      if (/^(?:he|she|it)$/.test(W(n)) && same(v) && G_VERB.has(W(v)) && !["put", "cut", "read", "set", "let"].includes(W(v))) { add("wh", "maybe", i, lead(), till, `เสียง -s ท้ายคำฟังพลาดง่าย ให้คนฟังยืนยัน หลัง ${T[n].raw} ควรเป็น “${gThird(W(v))}”`, replaced(lead(), till, v, gThird(W(v)))); lastThat(); return; }
+      if (/^(?:they|we|you|i|he|she|it)$/.test(W(n)) && G_ADJ.has(W(v)) && same(v)) { const be = W(n) === "i" ? "am" : /^(?:he|she|it)$/.test(W(n)) ? "is" : "are"; add("wh", "bad", i, lead(), till, `ขาด verb to be ใส่ “${be}” หลัง ${T[n].raw}`, `${text.slice(T[lead()].at, T[v].at)}${be} ${text.slice(T[v].at, T[till].to)}`, { fx: swap(v, v, `${be} ${T[v].raw}`), hear: [`${T[n].raw} ${be} ${T[v].raw}`, `${T[n].raw} ${T[v].raw}`] }); lastThat(); return; }
+      if (noBe(i, n, till, lead())) { lastThat(); return; }
+      if (/^(?:he|she|it)$/.test(W(n)) && same(v) && G_VERB.has(W(v)) && !["put", "cut", "read", "set", "let"].includes(W(v))) { add("wh", "maybe", i, lead(), till, `เสียง -s ท้ายคำฟังพลาดง่าย ให้คนฟังยืนยัน หลัง ${T[n].raw} ควรเป็น “${gThird(W(v))}”`, replaced(lead(), till, v, gThird(W(v))), { fx: swap(v, v, gThird(W(v))), hear: [gThird(W(v)), T[v].raw], sure: `หลัง ${T[n].raw} กริยาต้องเป็น “${gThird(W(v))}”` }); lastThat(); return; }
       for (let j = n + 1; same(j) && j <= till && j < n + 8 && !/^(?:who|which|whose|to)$/.test(W(j)); j++) if (looksVerb(j)) { add("wh", "ok", i, lead(), till); lastThat(); return; }
       if (/^(?:is|was)$/.test(W(p)) && W(p - 1) === "reason") { add("wh", till - n >= 3 ? "ok" : "maybe", i, lead(), till, till - n >= 3 ? "" : "ไม่แน่ใจว่ามีกริยาครบไหม ลองฟังซ้ำ"); lastThat(); }
     }
@@ -3056,7 +3141,7 @@ mediabunny/dist/modules/src/index.js:
       const w = t.w, n = i + 1, start = t.brk || i === 0;
       if (!/^(?:who|which|that|whose|where|when|what|why|how)$/.test(w)) return;
       if (!same(n)) return; // nothing follows: not a clause
-      const p = i - 1, till = clauseEnd(i), askBy = !start && (G_ASK.has(W(p)) || /^(?:me|us|you|them|him|her|students|people|customers|patients)$/.test(W(p)) && G_ASK.has(W(p - 1)) || G_DET.has(W(p - 1)) && G_ASK.has(W(p - 2)));
+      const p = i - 1, till = clauseEnd(i), askBy = !start && !(w === "who" && W(p) === "people" && /^(?:know|knows)$/.test(W(p - 1)) && G_VERB.has(W(n))) && (G_ASK.has(W(p)) || /^(?:me|us|you|them|him|her|students|people|customers|patients)$/.test(W(p)) && G_ASK.has(W(p - 1)) || G_DET.has(W(p - 1)) && G_ASK.has(W(p - 2)));
       const lead = () => Math.max(0, start ? i : (() => { let j = i; while (j > 0 && !T[j].brk && i - j < 5 && !G_STOPS.has(W(j - 1)) && !(T[j].comma)) j--; return j; })());
 
       if (w === "that" || w === "who" || w === "which") {
@@ -3083,16 +3168,16 @@ mediabunny/dist/modules/src/index.js:
         const from = phrase(prepWhich ? p - 1 : p), v = skipAdv(n);
         if ((looksVerb(v) || same(v) && /ing$/.test(W(v)) && agree(i)) && !(isSubj(v))) {
           const bad = agree(i);
-          if (bad) add("rel", bad.soft ? "maybe" : "bad", i, from, till, bad.soft ? `เสียง -s ท้ายคำฟังพลาดง่าย ให้คนฟังยืนยัน ถ้าพูด “${T[bad.v].raw}” จริง ควรเป็น “${bad.fix}”` : bad.why, replaced(from, till, bad.v, bad.fix));
-          else if (w === "which" && /^(?:people|person|man|woman|men|women|workers|teachers|doctors|students)$/.test(W(p))) add("rel", "bad", i, from, till, "ขยายคนใช้ who หรือ that ไม่ใช้ which", `${text.slice(T[from].at, t.at)}who${text.slice(t.to, T[till].to)}`);
-          else if (w === "who" && /^(?:tools?|apps?|machines?|robots?|things?|jobs?|programs?|systems?|technology|software|drones?)$/.test(W(p))) add("rel", "bad", i, from, till, "ขยายสิ่งของใช้ which หรือ that ไม่ใช้ who", `${text.slice(T[from].at, t.at)}that${text.slice(t.to, T[till].to)}`);
+          if (bad) add("rel", bad.soft ? "maybe" : "bad", i, from, till, bad.soft ? `เสียง -s ท้ายคำฟังพลาดง่าย ให้คนฟังยืนยัน ถ้าพูด “${T[bad.v].raw}” จริง ควรเป็น “${bad.fix}”` : bad.why, replaced(from, till, bad.v, bad.fix), { fx: swap(bad.v, bad.v, bad.fix), hear: [bad.fix, T[bad.v].raw], sure: bad.why });
+          else if (w === "which" && /^(?:people|person|man|woman|men|women|workers|teachers|doctors|students)$/.test(W(p))) add("rel", "bad", i, from, till, "ขยายคนใช้ who หรือ that ไม่ใช้ which", `${text.slice(T[from].at, t.at)}who${text.slice(t.to, T[till].to)}`, { fx: swap(i, i, "who"), hear: ["who", "which"] });
+          else if (w === "who" && /^(?:tools?|apps?|machines?|robots?|things?|jobs?|programs?|systems?|technology|software|drones?)$/.test(W(p))) add("rel", "bad", i, from, till, "ขยายสิ่งของใช้ which หรือ that ไม่ใช้ who", `${text.slice(T[from].at, t.at)}that${text.slice(t.to, T[till].to)}`, { fx: swap(i, i, "that"), hear: ["that", "who"] });
           else add("rel", "ok", i, from, till);
           return;
         }
         if (isSubj(n) || looksVerb(n + 1) || looksVerb(n + 2)) {
           const sub = /^(?:they|he|she|it)$/.test(W(n)), v2 = skipAdv(n + 1), after = v2 + 1;
           const obj = same(after) && !T[after].comma && (G_DET.has(W(after)) && !/^(?:every|each|this|all)$/.test(W(after)) || G_ADJ.has(W(after)) && !/^(?:best|better|most|hard|late|early|fast)$/.test(W(after)) || G_PEOPLE.has(W(after)) || /^(?:food|money|english|homework|law|news|medicine|goods)$/.test(W(after)));
-          if (sub && G_VERB.has(gBase(W(v2))) && obj) { add("rel", "bad", i, from, till, `มีประธานซ้อน ตัด “${T[n].raw}” ออก`, `${text.slice(T[from].at, T[n].at)}${text.slice(T[n + 1].at, T[till].to)}`); return; }
+          if (sub && G_VERB.has(gBase(W(v2))) && obj) { add("rel", "bad", i, from, till, `มีประธานซ้อน ตัด “${T[n].raw}” ออก`, `${text.slice(T[from].at, T[n].at)}${text.slice(T[n + 1].at, T[till].to)}`, { fx: swap(n, n, ""), hear: [`${t.raw} ${T[v2].raw}`, `${t.raw} ${T[n].raw} ${T[v2].raw}`] }); return; }
           if (looksVerb(v2) || looksVerb(n + 2) || looksVerb(n + 3)) add("rel", "ok", i, from, till);
           else if (w !== "that") add("rel", "maybe", i, from, till, "ไม่แน่ใจว่ามีกริยาครบไหม ลองฟังซ้ำ");
           return;
@@ -3131,8 +3216,8 @@ mediabunny/dist/modules/src/index.js:
       if (W(s) === "to" && same(s + 1)) {
         const v = W(s + 1);
         if (w === "why") add("wh", "maybe", i, lead(), till, "why ไม่ค่อยใช้คู่กับ to ลองใช้ why + ประธาน + กริยา");
-        else if (/ing$|ed$/.test(v) && !G_VERB.has(v)) { const b = gBase(v.replace(/(?:ing|ed)$/, "")) || gBase(v.replace(/(?:ing|ed)$/, "e")); add("wh", "bad", i, lead(), till, "หลัง to ใช้กริยาไม่ผัน", b ? replaced(lead(), till, s + 1, b) : ""); }
-        else if (/s$/.test(v) && !/ss$/.test(v) && !G_VERB.has(v) && gBase(v)) add("wh", "bad", i, lead(), till, "หลัง to ใช้กริยาไม่ผัน", replaced(lead(), till, s + 1, gBase(v)));
+        else if (/ing$|ed$/.test(v) && !G_VERB.has(v)) { const b = gBase(v.replace(/(?:ing|ed)$/, "")) || gBase(v.replace(/(?:ing|ed)$/, "e")); add("wh", "bad", i, lead(), till, "หลัง to ใช้กริยาไม่ผัน", b ? replaced(lead(), till, s + 1, b) : "", b ? { fx: swap(s + 1, s + 1, b), hear: [`to ${b}`, `to ${T[s + 1].raw}`] } : null); }
+        else if (/s$/.test(v) && !/ss$/.test(v) && !G_VERB.has(v) && gBase(v)) add("wh", "bad", i, lead(), till, "หลัง to ใช้กริยาไม่ผัน", replaced(lead(), till, s + 1, gBase(v)), { fx: swap(s + 1, s + 1, gBase(v)), hear: [`to ${gBase(v)}`, `to ${T[s + 1].raw}`] });
         else add("wh", "ok", i, lead(), till);
         return;
       }
@@ -3149,8 +3234,9 @@ mediabunny/dist/modules/src/index.js:
       if (wayHow) { add("wh", "bad", i, Math.max(0, p - 1), till, "ใช้ the way หรือ how อย่างใดอย่างหนึ่ง", text.slice(t.at, T[till].to)); return; }
       if (isSubj(s) || looksVerb(s) || looksVerb(s + 1) || looksVerb(s + 2) || looksVerb(s + 3)) {
         const v = skipAdv(s + 1), one = /^(?:he|she|it)$/.test(W(s)) || /^(?:this|that)$/.test(W(s));
-        if (/^(?:they|we|you|i|he|she|it)$/.test(W(s)) && G_ADJ.has(W(v)) && same(v)) { const be = W(s) === "i" ? "am" : one ? "is" : "are"; add("wh", "bad", i, lead(), till, `ขาด verb to be ใส่ “${be}” หลัง ${T[s].raw}`, `${text.slice(T[lead()].at, T[v].at)}${be} ${text.slice(T[v].at, T[till].to)}`); return; }
-        if (/^(?:he|she|it)$/.test(W(s)) && same(v) && G_VERB.has(W(v)) && !["put", "cut", "read", "set", "let"].includes(W(v))) { add("wh", "maybe", i, lead(), till, `เสียง -s ท้ายคำฟังพลาดง่าย ให้คนฟังยืนยัน หลัง ${T[s].raw} ควรเป็น “${gThird(W(v))}”`, replaced(lead(), till, v, gThird(W(v)))); return; }
+        if (/^(?:they|we|you|i|he|she|it)$/.test(W(s)) && G_ADJ.has(W(v)) && same(v)) { const be = W(s) === "i" ? "am" : one ? "is" : "are"; add("wh", "bad", i, lead(), till, `ขาด verb to be ใส่ “${be}” หลัง ${T[s].raw}`, `${text.slice(T[lead()].at, T[v].at)}${be} ${text.slice(T[v].at, T[till].to)}`, { fx: swap(v, v, `${be} ${T[v].raw}`), hear: [`${T[s].raw} ${be} ${T[v].raw}`, `${T[s].raw} ${T[v].raw}`] }); return; }
+        if (noBe(i, s, till, lead())) return;
+        if (/^(?:he|she|it)$/.test(W(s)) && same(v) && G_VERB.has(W(v)) && !["put", "cut", "read", "set", "let"].includes(W(v))) { add("wh", "maybe", i, lead(), till, `เสียง -s ท้ายคำฟังพลาดง่าย ให้คนฟังยืนยัน หลัง ${T[s].raw} ควรเป็น “${gThird(W(v))}”`, replaced(lead(), till, v, gThird(W(v))), { fx: swap(v, v, gThird(W(v))), hear: [gThird(W(v)), T[v].raw], sure: `หลัง ${T[s].raw} กริยาต้องเป็น “${gThird(W(v))}”` }); return; }
         if (same(s + 1)) add("wh", "ok", i, lead(), till);
       } else if (open) add("wh", "maybe", i, lead(), till, "ไม่แน่ใจว่ามีกริยาครบไหม ลองฟังซ้ำ");
     });
@@ -3167,33 +3253,59 @@ mediabunny/dist/modules/src/index.js:
         }
       }
       const head = text.slice(T[from].at, T[a].at), subj = text.slice(T[s].at, T[e].to), tail = e < till ? text.slice(T[e + 1].at, T[till].to) : "";
-      let say = "", hint = `หลัง ${T[i].raw} ใช้ ประธาน + กริยา ไม่ใช้รูปคำถาม`;
+      let say = "", put = "", upto = e, hint = `หลัง ${T[i].raw} ใช้ ประธาน + กริยา ไม่ใช้รูปคำถาม`;
       if (G_DO.has(aux) && !/n't$/.test(aux)) {
         const v = W(e + 1);
         hint = `ตัด “${aux}” ออก แล้วเรียง ประธาน + กริยา`;
-        if (G_VERB.has(v) || v === "have") say = `${head}${subj} ${aux === "does" ? (v === "have" ? "has" : gThird(v)) : aux === "did" ? gPast(v) : v}${text.slice(T[e + 1].to, T[till].to)}`;
-      } else if (!/n't$/.test(aux)) say = `${head}${subj} ${aux}${tail ? " " + tail : ""}`;
-      add("wh", "bad", i, from, till, hint, say);
+        if (G_VERB.has(v) || v === "have") { put = `${subj} ${aux === "does" ? (v === "have" ? "has" : gThird(v)) : aux === "did" ? gPast(v) : v}`; upto = e + 1; }
+        if (put) say = `${head}${subj} ${aux === "does" ? (v === "have" ? "has" : gThird(v)) : aux === "did" ? gPast(v) : v}${text.slice(T[e + 1].to, T[till].to)}`;
+      } else if (!/n't$/.test(aux)) { put = `${subj} ${aux}`; say = `${head}${subj} ${aux}${tail ? " " + tail : ""}`; }
+      const cutOff = soft.has(T[i].at); // the recogniser heard a new question here, so a person listens
+      add("wh", cutOff ? "maybe" : "bad", i, from, till, cutOff ? `AI ใส่จุดไว้หน้า ${T[i].raw} จึงไม่แน่ใจว่าพูดเรียงแบบไหน ถ้าอยู่กลางประโยคต้องเรียง ประธาน + กริยา` : hint, say, put ? { fx: swap(a, upto, put), hear: [`${T[i].raw} ${put}`, `${T[i].raw} ${cut(a, upto)}`], soft: cutOff, sure: hint } : null);
     }
 
     // "a job they enjoy": who / that left out. Only a person can be sure
     T.forEach((t, i) => {
+      if (/^(?:people|person|persons|workers|professionals|experts|specialists)$/.test(W(i - 1))) return; // looked at below
       if (!/^(?:they|we|you|he|she|i)$/.test(t.w) || t.brk || t.comma || i < 2 || !nounAt(i - 1)) return;
       const d = G_DET.has(W(i - 2)) ? i - 2 : G_DET.has(W(i - 3)) && G_ADJ.has(W(i - 2)) ? i - 3 : /thing$|one$/.test(W(i - 1)) ? i - 1 : -1;
       if (d < 0 || G_PREP.has(W(d - 1)) || T[i - 1].brk && d !== i - 1 || T[i - 1].comma || /^(?:future|time|year|years|day|days|life|world|people)$/.test(W(i - 1))) return;
       const v = G_MODAL.has(W(i + 1)) ? i + 2 : i + 1;
       if (!same(v) || !G_VERB.has(gBase(W(v))) || !(!T[v + 1] || T[v + 1].brk || G_AUX.has(W(v + 1)) || G_PREP.has(W(v + 1)) || /^(?:every|most|best|and|very)$/.test(W(v + 1)))) return;
       const till = Math.min(clauseEnd(i, 4), T.length - 1);
-      out.rel.push({ state: "maybe", word: "", at: T[d].at, to: T[d].at, lead: "", rest: text.slice(T[d].at, T[till].to), hint: "น่าจะเป็น Relative clause ที่ละ who / that ไว้ ให้คนฟังยืนยัน", say: `${text.slice(T[d].at, t.at)}that ${text.slice(t.at, T[till].to)}` });
+      out.rel.push({ state: "maybe", miss: true, fx: swap(i, i, `that ${t.raw}`), hear: [`${T[i - 1].raw} that ${t.raw}`, ""], word: "", at: T[d].at, to: T[d].at, lead: "", rest: text.slice(T[d].at, T[till].to), hint: "น่าจะเป็น Relative clause ที่ละ who / that ไว้ ให้คนฟังยืนยัน", say: `${text.slice(T[d].at, t.at)}that ${text.slice(t.at, T[till].to)}` });
+    });
+    // "They are people help shoppers": who was left out, or was not heard
+    T.forEach((t, i) => {
+      const n = i + 1, person = /^(?:person|someone|worker|professional|expert)$/.test(t.w);
+      if (!person && !/^(?:people|persons|workers|professionals|experts|specialists|men|women)$/.test(t.w) || !same(n) || T[n].comma) return;
+      let b = i - 1; while (b > i - 4 && b >= 0 && !G_BE.has(W(b)) && (G_DET.has(W(b)) || G_ADJ.has(W(b)))) b--;
+      if (b < 0 || !G_BE.has(W(b)) || T[i].brk) return;
+      const pro = /^(?:they|he|she)$/.test(W(n)), v = pro ? n + 1 : n;
+      if (!same(v) || !gBase(W(v)) || G_AUX.has(W(v)) || !pro && !same(v + 1)) return;
+      if (pro && (!same(v + 1) || G_PREP.has(W(v + 1)) || G_AUX.has(W(v + 1)))) return;
+      const from = b + 1, till = Math.min(clauseEnd(n, 6), T.length - 1), put = `who ${T[v].raw}`;
+      out.rel.push({ state: "maybe", miss: true, word: "", at: T[n].at, to: T[n].at, lead: text.slice(T[from].at, T[n].at), rest: text.slice(T[n].at, T[till].to), hint: `หน้า ${T[v].raw} น่าจะมี who ลองฟังว่าพูดหรือเปล่า`, say: tidy(`${text.slice(T[from].at, T[n].at)}${put}${text.slice(T[v].to, T[till].to)}`), fx: swap(n, v, put), hear: [`${t.raw} ${put}`, `${t.raw} ${cut(n, v)}`], sure: `ขาด who หน้า ${T[v].raw}` });
+    });
+    // "I think farmers should...": that may be left out. Asked only when no other noun clause was found
+    if (!out.wh.length) T.some((t, i) => {
+      const n = i + 1;
+      if (!/^(?:think|believe|say|says|said|hope|feel|know)$/.test(t.w) || !i || !/^(?:i|we|they|you|he|she|people)$/.test(W(i - 1)) || !same(n) || T[n].comma || G_SIGNAL.test(W(n))) return false;
+      if (!isSubj(n) && !(/s$/.test(W(n)) || /^(?:people|technology)$/.test(W(n)) || same(n + 1) && /s$/.test(W(n + 1)))) return false;
+      let v = 0; for (let j = n + 1; same(j) && j < n + 5 && !v; j++) { if (G_SIGNAL.test(W(j)) || G_PREP.has(W(j))) return false; if (G_AUX.has(W(j)) || looksVerb(j) && !(G_DET.has(W(j - 1)))) v = j; }
+      if (!v) return false;
+      const till = Math.min(clauseEnd(n), T.length - 1);
+      out.wh.push({ state: "maybe", miss: true, sub: "that", word: "", at: T[n].at, to: T[n].at, lead: text.slice(T[i - 1].at, T[n].at), rest: text.slice(T[n].at, T[till].to), hint: "ละ that ไว้ ซึ่งทำได้ตามหลัก แต่จะนับว่าใช้ That-clause ไหม ให้ผู้สอนตัดสิน", say: tidy(`${text.slice(T[i - 1].at, T[n].at)}that ${text.slice(T[n].at, T[till].to)}`), fx: swap(n, n, `that ${T[n].raw}`), hear: [`${t.raw} that ${T[n].raw}`, ""] });
+      return true;
     });
     out.wh.sort((a, b) => a.at - b.at);
+    out.rel.sort((a, b) => a.at - b.at);
     out.state = { rel: gramState(out.rel), wh: gramState(out.wh) };
     return out;
   }
   function gramState(list) { return list.some(x => x.state === "ok") ? "ok" : list.some(x => x.state === "bad") ? "bad" : list.length ? "maybe" : "none"; }
 
   // The same, with the labels that a person put on words of the captions. A person's label always wins over the app's
-  const G_SIGNAL = /^(?:who|which|that|whose|where|when|what|why|how)$/i;
   function scanTagged(text, cues) {
     const g = scanGrammar(text), said = [], tags = [];
     (cues || []).forEach(c => plainWords(c.text).forEach((w, i) => { if (FILL_RX.test(bareWord(w))) return; const m = c.m && c.m[i]; if (m && m.g) tags.push([said.length, m.g]); said.push(wordKey(w)); }));
@@ -3205,8 +3317,14 @@ mediabunny/dist/modules/src/index.js:
       const a = where[k];
       if (a === undefined) return;
       const b = where[k + (t.n || 1) - 1] === undefined ? Math.min(W.length - 1, a + (t.n || 1) - 1) : where[k + (t.n || 1) - 1];
-      ["rel", "wh"].forEach(x => { g[x] = g[x].filter(h => !(h.at < W[b].to && Math.max(h.to, h.at + 1) > W[a].at)); });
+      const over = (h) => h.at < W[b].to && Math.max(h.to, h.at + 1) > W[a].at, was = [...g.rel, ...g.wh].find(h => over(h) && (h === undefined || (t.k === "rel") === g.rel.includes(h)));
+      ["rel", "wh"].forEach(x => { g[x] = g[x].filter(h => !over(h)); });
       if (t.k === "no") return;
+      if (was && (t.w || t.ok === false)) { // the app's own sentence and reason stay, the verdict is the person's
+        const judged = was.state !== "ok" && !was.by;
+        g[t.k === "rel" ? "rel" : "wh"].push({ ...was, state: t.w ? "maybe" : "bad", wait: Boolean(t.w), by: t.by, hint: judged ? !t.w && was.sure || was.hint : t.w ? "ส่งให้ผู้สอนตัดสิน" : "ผู้ประเมินฟังแล้วเลือกว่ายังใช้ผิด", ...(t.k === "that" ? { sub: "that" } : t.k === "wh" ? { sub: undefined } : {}) });
+        return;
+      }
       let s = a; while (s < b && !G_SIGNAL.test(bareWord(W[s].w))) s++;
       if (!G_SIGNAL.test(bareWord(W[s].w))) s = a;
       const last = /^how$/i.test(W[s].w) && W[s + 1] && /^to$/i.test(bareWord(W[s + 1].w)) ? s + 1 : s, stop = (x) => /[.?!;:]$/.test(W[x].w);
@@ -3214,7 +3332,7 @@ mediabunny/dist/modules/src/index.js:
       if ((t.n || 1) === 1) while (e + 1 < W.length && !stop(e) && e - s < 11) e++;
       while (from > 0 && s - from < 4 && !stop(from - 1)) from--;
       const at = W[s].at + W[s].w.search(/[A-Za-z0-9]/), to = W[last].to - (/[^A-Za-z0-9]*$/.exec(W[last].w)[0].length);
-      g[t.k === "rel" ? "rel" : "wh"].push({ state: t.ok === false ? "bad" : "ok", word: text.slice(at, to), at, to, lead: text.slice(W[from].at, at), rest: text.slice(to, W[e].to).replace(/[.,?!;:]+$/, ""), hint: t.ok === false ? "ผู้ประเมินฟังแล้วเลือกว่ายังใช้ผิด" : "", say: "", by: t.by, ...(t.k === "that" ? { sub: "that" } : {}) });
+      g[t.k === "rel" ? "rel" : "wh"].push({ state: t.w ? "maybe" : t.ok === false ? "bad" : "ok", wait: Boolean(t.w), word: text.slice(at, to), at, to, lead: text.slice(W[from].at, at), rest: text.slice(to, W[e].to).replace(/[.,?!;:]+$/, ""), hint: t.w ? "ส่งให้ผู้สอนตัดสิน" : t.ok === false ? "ผู้ประเมินฟังแล้วเลือกว่ายังใช้ผิด" : "", say: "", by: t.by, ...(t.k === "that" ? { sub: "that" } : {}) });
     });
     ["rel", "wh"].forEach(x => g[x].sort((p, q) => p.at - q.at));
     g.state = { rel: gramState(g.rel), wh: gramState(g.wh) };
@@ -3326,7 +3444,7 @@ mediabunny/dist/modules/src/index.js:
   function gramItems(k, most, full) {
     const list = gramNow[k], rows = list.slice(0, most).map(h => {
       const t = gramTime(h);
-      return `<div class="g-item">${t === null ? "" : `<button type="button" class="speed-pill" data-gplay="${t.toFixed(2)}" title="ฟังตรงนี้">▶ ${formatTime(Math.floor(t))}</button> `}${quoteOf(k, h)}${h.state === "ok" ? "" : ` <span class="g-flag">${h.state === "bad" ? "ควรแก้" : "ให้คนยืนยัน"}</span>`}
+      return `<div class="g-item">${t === null ? "" : `<button type="button" class="speed-pill" data-gplay="${t.toFixed(2)}" title="ฟังตรงนี้">▶ ${formatTime(Math.floor(t))}</button> `}${quoteOf(k, h)}${h.state === "ok" ? "" : ` <span class="g-flag">${h.state === "bad" ? "ควรแก้" : h.wait ? "รอผู้สอนตรวจ" : "ให้คนยืนยัน"}</span>`}
         ${full && h.state !== "ok" ? `<div class="g-fix">${h.hint ? `<span>${esc(h.hint)}</span>` : ""}${h.say ? `<div>ลองพูดว่า: <span class="en">${esc(h.say)}</span> <button type="button" class="speed-pill" data-gsay="${esc(h.say)}">🔊 ฟัง</button></div>` : ""}</div>` : ""}</div>`;
     }).join("");
     return rows + (list.length > most ? `<div class="hist-sub">และอีก ${list.length - most} ประโยค</div>` : "");
@@ -3354,7 +3472,7 @@ mediabunny/dist/modules/src/index.js:
       $("gramChips").innerHTML = old ? `<span class="chk-chip">– ${OLD_TALK}</span>` : KINDS.map(k => REPORT ? `<span class="chk-chip ${chipTone(k)}">${esc(chipText(k))}</span>` : `<button type="button" class="chk-chip ${chipTone(k)}" data-gchip="${k}" aria-expanded="${gramOpen}">${esc(chipText(k))} ${gramOpen ? "▴" : "▾"}</button>`).join("");
       $("gramDetail").innerHTML = old || !gramOpen ? "" : KINDS.map(k => gramNow[k].length ? gramItems(k, 3, true) : "").join("");
       $("flowGramBody").innerHTML = old ? `<p class="hist-sub">${OLD_TALK}</p>` : KINDS.map(k => { const s = gramNow.state[k]; return `<div class="g-kind g-kind-${k}"><div class="g-head"><span class="g-tag g-tag-${k}">${GRAM[k].name}</span> <span class="flow-tag ${{ ok: "pass", bad: "part", maybe: "part", none: "miss" }[s]}">${STATE_WORD[s]}</span>${REPORT ? "" : ` <button type="button" class="g-link" data-lesson-open="${k}">📘 ดูรูปแบบ</button>`}</div>
-        ${gramItems(k, 5, true)}${s === "none" ? `<div class="g-fix">ลองเพิ่มประโยคแบบนี้: <span class="en">${esc(gramSay[k])}</span> <button type="button" class="speed-pill" data-gsay="${esc(gramSay[k])}">🔊 ฟัง</button></div>` : ""}</div>`; }).join("") + (REPORT ? "" : `<div class="hist-sub">Noun clause: <b class="gw gw-wh">Wh</b> หรือ <b class="gw gw-th">that</b> ใช้แบบใดแบบหนึ่งก็นับ · ถ้าพูดละ that เช่น I think farmers should… ระบบไม่นับให้ ติดป้ายเองได้ที่ captions</div>` + `<div class="hist-sub">ระบบดูจากข้อความที่ถอดได้ คำสั้น ๆ อย่าง that อาจตกหล่น ถ้าไม่พบให้ลองฟังซ้ำ แก้ข้อความแล้วระบบจะตรวจใหม่ให้</div>`);
+        ${gramItems(k, 5, true)}${s === "none" ? `<div class="g-fix">ลองเพิ่มประโยคแบบนี้: <span class="en">${esc(gramSay[k])}</span> <button type="button" class="speed-pill" data-gsay="${esc(gramSay[k])}">🔊 ฟัง</button></div>` : ""}</div>`; }).join("") + (REPORT ? "" : `<div class="hist-sub">Noun clause: <b class="gw gw-wh">Wh</b> หรือ <b class="gw gw-th">that</b> ใช้แบบใดแบบหนึ่งก็นับ · ถ้าพูดละ that เช่น I think farmers should… และไม่มีประโยคอื่น ระบบจะขึ้น ? ให้ผู้สอนตัดสิน</div>` + `<div class="hist-sub">ระบบดูจากข้อความที่ถอดได้ คำสั้น ๆ อย่าง that อาจตกหล่น ถ้าไม่พบให้ลองฟังซ้ำ แก้ข้อความแล้วระบบจะตรวจใหม่ให้</div>`);
     }
     paintRate();
   }
@@ -4243,7 +4361,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const set = camTrack && camTrack.getSettings ? camTrack.getSettings() : {};
     const srcW = videoEl.videoWidth || set.width || 1280;
     const srcH = videoEl.videoHeight || set.height || 720;
-    const shrink = Math.min(1, 1280 / Math.max(srcW, srcH));
+    const shrink = Math.min(1, (camTrack && camSize === 1080 ? 1920 : 1280) / Math.max(srcW, srcH));
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(srcW * shrink / 2) * 2;   // H.264 needs even sizes
     canvas.height = Math.round(srcH * shrink / 2) * 2;
@@ -4268,8 +4386,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       lastDraw = now;
       if (textNow) setText(textNow());
       if (videoEl.readyState >= 2 && videoEl.videoWidth) {
-        // cover-fit, so rotating a phone mid-take does not stretch the face
-        const k = Math.max(W / videoEl.videoWidth, H / videoEl.videoHeight);
+        // The file keeps the shape it started with. A phone turned mid-take is fitted in whole, with black around it.
+        const turned = (videoEl.videoWidth > videoEl.videoHeight) !== (W > H);
+        const k = Math[turned ? "min" : "max"](W / videoEl.videoWidth, H / videoEl.videoHeight);
+        if (turned) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); }
         const w = videoEl.videoWidth * k, h = videoEl.videoHeight * k;
         ctx.drawImage(videoEl, (W - w) / 2, (H - h) / 2, w, h);
       } else if (title !== undefined) { // sound-only take: a plain card
@@ -4598,6 +4718,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const txt = $("camRecBadgeText");
     if (!badge || !txt) return;
     badge.classList.toggle("recording", recording);
+    $("camStrip").classList.toggle("is-on", recording);
+    $("camTime").textContent = formatTime(elapsedSec);
+    $("btnCamShoot").textContent = recording ? "หยุดอัด" : "เริ่มอัด";
     txt.textContent = recording ? `REC ${formatTime(elapsedSec)}` : "PREVIEW";
   }
 
@@ -4627,6 +4750,122 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     }
   }
 
+  // --- phone held sideways: camera over the whole screen ---
+  const sideways = () => {
+    const o = screen.orientation && screen.orientation.type;
+    if (o) return o.startsWith("landscape");
+    return typeof window.orientation === "number" ? Math.abs(window.orientation) === 90 : innerWidth > innerHeight;
+  };
+  const wide = { on: false, locked: false, uprightOk: false };
+  function enterWide() {
+    if (!onPhone || !camEnabled || !sideways()) return;
+    wide.on = true;
+    document.documentElement.classList.add("cam-full");
+    const root = document.documentElement;
+    // hides the address bar where the browser allows it (Android); iPhone keeps its own bar
+    if (!document.fullscreenElement && root.requestFullscreen) try { root.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); } catch (e) {}
+    requestAnimationFrame(placeInfoBars);
+  }
+  function leaveWide() {
+    if (wide.locked) { wide.locked = false; try { screen.orientation.unlock(); } catch (e) {} }
+    if (!wide.on) return;
+    wide.on = false;
+    document.documentElement.classList.remove("cam-full");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    requestAnimationFrame(() => { placeInfoBars(); if (camEnabled) $("cameraPreviewWrap").scrollIntoView({ block: "center" }); });
+  }
+  // Turns the screen by itself where the browser can (Android), even when the phone's rotation is locked
+  async function turnWide() {
+    if (sideways()) { enterWide(); return; }
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+      wide.locked = true;
+      await Promise.race([screen.orientation.lock("landscape"), new Promise(res => setTimeout(res, 1500))]);
+      for (let n = 0; n < 10 && !sideways(); n++) await new Promise(res => setTimeout(res, 100));
+      if (!sideways()) throw new Error("STILL_UPRIGHT");
+      enterWide();
+    } catch (e) {
+      leaveWide();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      showToast("พลิกมือถือเป็นแนวนอนได้เลย ถ้าจอไม่หมุน ให้ปิดล็อกการหมุนจอก่อนครับ");
+    }
+  }
+  function onTurn() {
+    if (!onPhone || !camEnabled) return;
+    if (!sideways()) leaveWide();
+    else if (isRecording || !uploadUrl && !finishTake) enterWide();
+  }
+  // Before a take: an upright phone gives an upright file, so ask once
+  function askSideways(go) {
+    if (!onPhone || !camEnabled || sideways() || wide.uprightOk) return false;
+    openSheet("มือถือยังเป็นแนวตั้ง", `<p>ถ้าเริ่มตอนนี้ วิดีโอจะเป็น <strong>แนวตั้ง</strong> ตลอดทั้งคลิป</p><p>ถ้าอยากได้แนวนอนเต็มจอ ให้พลิกมือถือก่อน แล้วกดเริ่มอัด</p>`,
+      [["หมุนเป็นแนวนอน", turnWide, true], ["อัดแนวตั้งต่อ", () => { wide.uprightOk = true; go(); }]]);
+    return true;
+  }
+  async function shoot() {
+    if (isRecording) { if (isLive() && live.phase === "speak") stopLiveSpeak(); else stopRecording(); return; }
+    if (startPending) return;
+    await (isLive() ? startLiveSpeak() : beginRecording());
+    if (isRecording || startPending || !wide.on) return;
+    leaveWide(); // something is still missing on the page behind
+    const need = document.querySelector("#panel-practice .needs-job, #panel-practice .is-missing");
+    if (need) setTimeout(() => need.scrollIntoView({ block: "center" }), 500);
+  }
+  function setUpWide() {
+    document.documentElement.classList.toggle("on-phone", onPhone);
+    if (!onPhone) return;
+    if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", onTurn);
+    else window.addEventListener("orientationchange", () => setTimeout(onTurn, 120));
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && wide.on && !isRecording) leaveWide(); });
+    $("btnCamWide").addEventListener("click", turnWide);
+    $("btnCamOut").addEventListener("click", leaveWide);
+    $("btnCamShoot").addEventListener("click", shoot);
+  }
+
+  // --- camera 720 or 1080: 1080 only after this device has shown that it can keep up ---
+  const CAM_KEY = "unit2_speaking_cam_v1";
+  let camSize = 720;
+  try { if (localStorage.getItem(CAM_KEY) === "1080") camSize = 1080; } catch (e) {}
+  const camWant = (n = camSize) => ({ width: { ideal: n === 1080 ? 1920 : 1280 }, height: { ideal: n === 1080 ? 1080 : 720 }, frameRate: { ideal: 30 } });
+  const paintCamSize = () => document.querySelectorAll("[data-camsize]").forEach(b => { b.textContent = `ความชัดกล้อง: ${camSize}`; });
+  function keepCamSize(n) { camSize = n; try { localStorage.setItem(CAM_KEY, String(n)); } catch (e) {} paintCamSize(); }
+  async function changeCamSize() {
+    if (isRecording || finishTake || startPending || uploadBusy) { showToast("รอให้พูดหรือทำคลิปเสร็จก่อนครับ"); return; }
+    const reopen = async () => { if (camEnabled) { stopCamera(false); await openCamera(); } };
+    if (camSize === 1080) { keepCamSize(720); showToast("กลับไปอัดที่ 720 แล้ว"); await reopen(); return; }
+    openSheet("อัดที่ 1080", `<p>ภาพชัดขึ้น แต่เครื่องทำงานหนักกว่า และไฟล์ใหญ่ขึ้นราว 2 เท่า แอปจะทดสอบเครื่องนี้ก่อน 6 วินาที ถ้าไม่ลื่นจะใช้ 720 ต่อ</p>`, [["ทดสอบเครื่องนี้", () => tryCam1080(reopen), true], ["ใช้ 720 เหมือนเดิม", null]]);
+  }
+  async function tryCam1080(reopen) {
+    let cam = null, burner = null;
+    const v = document.createElement("video"), was = camSize, open = camEnabled;
+    v.muted = true; v.playsInline = true; v.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;";
+    openSheet("กำลังทดสอบ 1080", `<p id="camTry">กำลังเปิดกล้อง</p>`, [["ปิด", null]]);
+    const tell = (t) => { const p = $("camTry"); if (p) p.innerHTML = t; };
+    try {
+      if (open) stopCamera(false);
+      cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", ...camWant(1080) }, audio: true });
+      document.body.appendChild(v); v.srcObject = new MediaStream(cam.getVideoTracks()); await v.play(); await waitVideoInfo(v);
+      if (Math.max(v.videoWidth, v.videoHeight) < 1900) { tell(`กล้องนี้ให้ภาพได้แค่ ${v.videoWidth}×${v.videoHeight} จึงใช้ 720 ต่อ`); return; }
+      camSize = 1080;
+      if (onPhone) burner = createCaptionBurner(v, cam.getVideoTracks()[0]); // the same way as a real recording on this device
+      const rec = new MediaRecorder(new MediaStream([burner ? burner.track : cam.getVideoTracks()[0], ...cam.getAudioTracks()]), { mimeType: pickSupportedMime(VIDEO_MIMES) || undefined, videoBitsPerSecond: 9000000, audioBitsPerSecond: 128000 }), parts = [];
+      rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+      const stopped = new Promise(ok => { rec.onstop = ok; });
+      let seen = 0, from = 0, to = 0; // pictures the camera really gives
+      const count = (now) => { if (!from) from = now; else seen++; to = now; if (rec.state === "recording") v.requestVideoFrameCallback(count); };
+      rec.start(250);
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(count);
+      for (let i = 6; i > 0; i--) { tell(`กำลังอัดทดสอบ เหลือ ${i} วินาที`); await nap(1000); }
+      rec.stop(); await stopped;
+      const t = await clipTimes(new Blob(parts, { type: rec.mimeType })), fps = Math.min(t.frames / Math.max(1, t.videoEnd - t.start), seen > 5 ? seen / ((to - from) / 1000) : 99), good = fps >= 24 && t.gap < 0.15 && t.soundGap < 0.1;
+      if (good) { keepCamSize(1080); vid.size = 1080; try { localStorage.setItem(VID_KEY, JSON.stringify(vid)); } catch (e) {} paintVidSet(); tell(`✅ เครื่องนี้อัด 1080 ได้ลื่น (${fps.toFixed(0)} ภาพต่อวินาที) เปิดใช้แล้ว และวิดีโอที่ดาวน์โหลดจะเป็น 1080 ด้วย`); }
+      else { camSize = was; tell(`เครื่องนี้อัด 1080 ไม่ลื่น (${fps.toFixed(0)} ภาพต่อวินาที ค้างนานสุด ${t.gap.toFixed(2)} วินาที) จึงใช้ 720 ต่อ`); }
+    } catch (e) { console.warn("1080:", e); camSize = was; tell("ทดสอบไม่สำเร็จ จึงใช้ 720 ต่อ"); }
+    finally { if (burner) { burner.stop(); burner.canvas.remove(); } if (cam) cam.getTracks().forEach(x => x.stop()); v.srcObject = null; v.remove(); paintCamSize(); if (open) await openCamera(); }
+  }
+  document.querySelectorAll("[data-camsize]").forEach(b => b.addEventListener("click", changeCamSize));
+  paintCamSize();
+
   async function openCamera() {
     if (isRecording || finishTake || pendingCamOpen) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -4638,7 +4877,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("btnToggleCam").disabled = true;
     try {
       camStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
+        video: { facingMode: "user", ...camWant() },
         audio: false
       });
     } catch (err) {
@@ -4679,6 +4918,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     updateCameraUI();
     updateCamBadge(false);
     updateCamCaption($("transcriptBox").value.trim());
+    enterWide();
     $("recStatusMsg").textContent = "เปิดกล้องเรียบร้อยแล้ว · กด “เริ่มอัดวิดีโอ & จับเวลา” เพื่อบันทึกภาพ เสียง และถอดข้อความ real-time";
   }
 
@@ -4690,6 +4930,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const preview = $("camPreviewVideo");
     if (preview) preview.srcObject = null;
     camEnabled = false;
+    leaveWide();
     updateCameraUI();
     if (autoFromTab) {
       showToast("ปิดกล้องอัตโนมัติเมื่อสลับออกจากหน้าซ้อม");
@@ -4866,7 +5107,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const mimeType = isVideoMode
         ? pickSupportedMime(VIDEO_MIMES)
         : pickSupportedMime(AUDIO_MIMES);
-      const recOpts = isVideoMode ? { videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 } : {};
+      const recOpts = isVideoMode ? { videoBitsPerSecond: camSize === 1080 ? 9000000 : 5000000, audioBitsPerSecond: 128000 } : {};
       if (mimeType) recOpts.mimeType = mimeType;
       const rec = new MediaRecorder(recordStream, recOpts);
       mediaRecorder = rec;
@@ -5051,6 +5292,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("btnRecStop").disabled = true;
     $("recClock").textContent = formatTime(elapsedSec);
     if (wasVideo) updateCamBadge(false);
+    leaveWide();
 
     const closeTake = () => {
       const wasDiscarded = discardNextStop;
@@ -5149,7 +5391,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     rows.forEach((r, i) => ctx.fillText(r, pad, top + titleH + rowH * (i + 0.5), maxW));
     return c;
   }
-  const outputSize = (w, h) => { const k = Math.min(1, 1280 / Math.max(w, h)); return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2]; };
+  // most: 1280 (720p) or 1920 (1080p). A smaller clip is made 720p so that the captions stay sharp; the picture itself gains nothing
+  const outputSize = (w, h, most = 1280) => { const long = Math.max(w, h), k = Math.max(1280, Math.min(most, long)) / long; return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2]; };
 
   // Lays the bar over a <video>, matching the picture itself rather than the black margins around it
   function placeInfoBar(videoId, holderId) {
@@ -5509,6 +5752,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (o.type === "ok") { T[i].s = W[j][1]; T[i].e = W[j][2]; T[i].dot = /[.?!,;:]$/.test(W[j][0]) ? W[j][0].slice(-1) : ""; hit++; i++; j++; }
       else if (o.type === "miss") i++; else j++;
     });
+    L.real = Boolean(W.length && !trk.r && hit / T.length >= 0.5); // word times come from the sound, not from the length of the words
     if (W.length && hit / T.length < 0.35) T.forEach(t => { delete t.s; delete t.e; t.dot = ""; });
     const timed = cues.some(c => c.end > c.start);
     if (timed) for (let a = 0; a < T.length; a++) {
@@ -5603,6 +5847,27 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     return L;
   }
 
+  // Start and end of every word for the frame that follows the voice. A word that reaches into a silence is cut to its voice
+  function wordClock(L) {
+    if (L.clock) return L.clock;
+    const q = (L.trk && L.trk.q || []).filter(x => x[1] >= 0.35);
+    return L.clock = L.T.map(t => {
+      let s = t.s, e = t.e;
+      q.forEach(([a, n]) => { const b = a + n; if (s >= a - 0.02 && s < b && e > b) s = b; else if (s < a && e > a) { if (e > b && a - s < 0.3 && e - b > a - s) s = b; else e = a; } });
+      return { s, e: Math.max(e, s + 0.05) };
+    });
+  }
+  // The word of this line being said at time t (-1 = none). It stays a moment after the word, not through a long silence
+  function wordAt(L, ci, t) {
+    if (!L.real) return -1;
+    const C = wordClock(L);
+    let k = L.T.findIndex(x => x.c === ci), hit = -1;
+    if (k < 0) return -1;
+    for (; k < L.T.length && L.T[k].c === ci && C[k].s <= t + 0.03; k++) hit = k;
+    return hit;
+  }
+  const wordStill = (L, k, t) => { const C = wordClock(L), n = C[k + 1]; return t <= C[k].e + 0.45 || Boolean(n && L.T[k + 1].c === L.T[k].c && n.s - C[k].e < 0.6); };
+
   // Everything that was found, line by line, in plain Thai. The numbers of the overview are counted from these same rows
   function talkRows(L, how) {
     const { T, cues } = L, rows = [], dim = new Set(), say = (a, b) => T.slice(a, b + 1).map((t, i) => dim.has(a + i) ? "unclear" : bareWord(t.w)).join(" "), q = (t) => `“${t}”`;
@@ -5618,6 +5883,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (t.fill) add(k, "um", "p", "เสียงคั่น", `มีเสียง ${bareWord(t.w).toLowerCase()}${T[k + 1] ? ` ก่อนคำว่า ${q(bareWord(T[k + 1].w))}` : ""}`, t.m ? by(t.m) : SYS, t.s);
       const m = t.m;
       if (!m) return;
+      if (m.add && !(k && T[k - 1].m && T[k - 1].m.add && T[k - 1].c === t.c)) { let e = k; while (T[e + 1] && T[e + 1].c === t.c && T[e + 1].m && T[e + 1].m.add) e++; add(k, "add", "b", "ผู้ตรวจเพิ่มคำ", `เพิ่ม ${q(say(k, e))} ที่ AI ไม่ได้จับ`, by(m), t.s); }
       const heard = say(k, k + (m.n || 1) - 1);
       if (m.k === "pron") add(k, "pron", "r", "ออกเสียงไม่ชัด", m.to ? `ได้ยินเป็น ${q(heard)} คำจริงน่าจะเป็น ${q(m.to)}` : `คำว่า ${q(heard)} ยังออกเสียงไม่ชัด`, by(m), t.s, undefined, { to: m.to, heard });
       if (m.k === "word") add(k, "word", "r", "ใช้คำผิด", `พูดว่า ${q(heard)}${m.to ? ` น่าจะเป็น ${q(m.to)}` : ""}`, by(m), t.s, undefined, { to: m.to, heard });
@@ -5684,9 +5950,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   const VIEWS = { all: "ครบทุกอย่าง", plain: "ปกติ", say: "ออกเสียง", flow: "ความคล่อง", gram: "ไวยากรณ์" };
   function gramSpots(T, cues) { // word number → rel | wh | th, and on the side what was found there
     const list = T.map((t, k) => [t.w, k]).filter(x => !T[x[1]].fill), out = new Map(), g = scanTagged(list.map(x => x[0]).join(" "), cues);
-    out.found = new Map();
+    out.found = new Map(); out.miss = new Map();
     let at = 0;
     const starts = list.map(([w, k]) => { const s = [at, k]; at += w.length + 1; return s; });
+    out.span = (a, b) => { const hit = starts.filter(([s, k]) => s < b && s + T[k].w.length > a); return hit.length ? [hit[0][1], hit[hit.length - 1][1]] : null; };
+    ["rel", "wh"].forEach(kind => g[kind].forEach(x => { x.kind = kind; if (!x.word) { const s = starts.find(([s]) => s >= x.at - 1); if (s) out.miss.set(s[1], x); } }));
     ["rel", "wh"].forEach(kind => g[kind].forEach(x => starts.forEach(([s, k]) => { if (s >= x.at - 1 && s < x.to) { out.set(k, gramCls(kind, x)); if (!out.found.has(k)) out.found.set(k, { state: x.state, first: [...out.found.entries()].filter(f => f[1].x === x).map(f => f[1].first)[0] ?? k, x }); } })));
     return out;
   }
@@ -5699,6 +5967,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const t = T[k], m = say && t.m && ["pron", "word", "unclear"].includes(t.m.k) ? t.m : null, u = say && !video && !m ? L.U.find(x => x.k === k && x.top) : null;
       const n = Math.min(m ? m.n || 1 : u ? u.n : 1, T.filter(x => x.c === ci).length - t.i);
       const p = { k, n, text: T.slice(k, k + n).map(x => x.w).join(" "), flu: flow && t.flu, fill: flow && t.fill, rep: flow && t.rep, gram: gram && L.gram.get(k) || "", red: Boolean(m), unclear: Boolean(m && m.k === "unclear"), low: m && m.k !== "unclear" && m.to ? { text: m.to, dot: "g" } : u ? { text: u.alt, dot: "o" } : null, minor: say && !video && !u && !m && L.U.some(x => x.k === k && !x.top), pause: 0, um: false };
+      if (gram) { const f = L.gram.found.get(k), x = f ? f.first === k && f.x : L.gram.miss.get(k); if (x) p.gs = x.wait ? "wait" : x.state; } // drawn on the page only
+      if (view === "all" && L.diff) p.dif = Array.from({ length: n }, (_, d) => L.diff.has(k + d)).some(Boolean);
+      if (view === "all") p.plus = T.slice(k, k + n).some(x => x.m && x.m.add);
       if (p.unclear) p.text = "unclear";
       k += n - 1;
       const stop = flow && L.pauseAt && L.pauseAt.get(k);
@@ -5712,9 +5983,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function partsHtml(parts, opt = {}) {
     return parts.map(p => {
       const cls = ["tk-w", p.flu && "flu", p.fill && "fil", p.rep && "rep", p.gram && `g-${p.gram}`, p.unclear && "unc", p.minor && "min"].filter(Boolean).join(" ");
-      const top = `<span class="tk-top">${p.red ? '<i class="tk-dot r"></i>' : p.low ? '<i class="tk-dot"></i>' : ""}<span class="${cls}">${esc(p.text)}</span></span>`;
+      const top = `<span class="tk-top">${p.red ? '<i class="tk-dot r"></i>' : p.low ? '<i class="tk-dot"></i>' : ""}<span class="${cls}"${opt.tap || opt.words ? ` data-w="${p.k}"` : ""}>${esc(p.text)}</span></span>`;
       const body = p.low ? `<span class="tk-pair">${top}<span class="tk-low"><i class="tk-dot ${p.low.dot}"></i>${esc(p.low.text)}</span></span>` : top;
-      const word = opt.tap ? `<button type="button" class="tk-b" data-k="${p.k}" data-n="${p.n}">${body}</button>` : body;
+      const sign = opt.tap && p.gs ? `<i class="tk-gs ${p.gs}" aria-label="${{ ok: "ใช้ถูก", bad: "ยังไม่ถูก", maybe: "ไม่แน่ใจ", wait: "รอผู้สอนตรวจ" }[p.gs]}">${{ ok: "✓", bad: "✗", maybe: "?", wait: "?" }[p.gs]}</i>` : "";
+      const word = opt.tap ? `<button type="button" class="tk-b${p.dif ? " dif" : ""}${p.plus ? " plus" : ""}" data-k="${p.k}" data-n="${p.n}">${body}${sign}</button>` : body;
       const um = p.um ? opt.tap ? `<button type="button" class="tk-b tk-um" data-um="${p.k}">um ?</button>` : `<span class="tk-um">um ?</span>` : "";
       return word + um + (p.pause ? `<span class="tk-p" ${opt.tap ? `title="${PAUSE_NAMES[p.level]} ${secText(p.len)} วินาที"` : ""}>${PAUSE_ICON.repeat(p.pause)}${opt.sec ? `<small>${p.level === 4 ? "ไม่ได้พูด " : ""}${secText(p.len)} วินาที</small>` : ""}</span>` : "");
     }).join(" ");
@@ -5724,9 +5996,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     dark: { box: "rgba(15, 23, 42, 0.82)", text: "#FFFFFF", flu: "#9FE1CB", fill: "#CECBF6", rep: "#85B7EB", unc: ["#5E5E5E", "#FFFFFF"], rel: ["#72243E", "#FBEAF0"], wh: ["#633806", "#FAEEDA"], th: ["#0C447C", "#E6F1FB"], red: "#F04B4B", green: "#5DCA5A", sec: "#FFC978" },
     paper: { box: "rgba(255, 255, 255, 0.95)", text: "#1E293B", flu: "#0F6E56", fill: "#534AB7", rep: "#185FA5", unc: ["#D3D1C7", "#2C2C2A"], rel: ["#F4C0D1", "#4B1528"], wh: ["#FAC775", "#412402"], th: ["#B5D4F4", "#042C53"], red: "#E24B4A", green: "#4CB944", sec: "#854F0B" }
   };
-  function paintedLine(parts, W, H, look = "dark") {
+  // opt.air: room between a word and the word below it, so that the frame touches neither. opt.bare: letters without the box
+  function paintedLine(parts, W, H, look = "dark", opt = {}) {
     const ink = LOOK_INK[look], secs = look === "paper";
-    const px = Math.round(Math.max(Math.min(W, H) * 0.052, W * 0.03)), face = `"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`, small = Math.round(px * 0.8), sp = Math.round(px * 0.3);
+    const px = Math.round(Math.max(Math.min(W, H) * 0.052, W * 0.03)), face = `"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`, small = Math.round(px * 0.8), sp = Math.round(px * (opt.air ? 0.46 : 0.3));
     const c = document.createElement("canvas"), x = c.getContext("2d"), dot = Math.round(px * 0.44), gap = Math.round(px * 0.2), ico = Math.round(px * 0.56), padX = Math.round(px * 0.6), padY = Math.round(px * 0.4), lineH = Math.round(px * 1.35), lowH = Math.round(small * 1.3);
     const font = (p) => `${p.flu ? "italic " : ""}600 ${p.unclear ? small : px}px ${face}`;
     const tiny = `600 ${Math.round(px * 0.62)}px "IBM Plex Sans Thai", "Leelawadee UI", "Noto Sans Thai", Thonburi, sans-serif`;
@@ -5741,17 +6014,20 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const rows = []; let row = [], w = 0;
     items.forEach(it => { const add = it.w + it.pw + (row.length ? sp : 0); if (row.length && w + add > W * 0.88 - padX * 2) { rows.push({ row, w }); row = []; w = 0; } w += it.w + it.pw + (row.length ? sp : 0); row.push(it); });
     if (row.length) rows.push({ row, w });
-    const tall = rows.map(r => lineH + (r.row.some(i => i.p.low) ? lowH : 0)), boxW = Math.max(...rows.map(r => r.w)) + padX * 2;
+    const air = opt.air ? Math.round(px * 0.24) : 0, cells = [], bands = [];
+    const tall = rows.map(r => lineH + (r.row.some(i => i.p.low) ? lowH + air : 0)), boxW = Math.max(...rows.map(r => r.w)) + padX * 2;
     c.width = Math.ceil(boxW); c.height = tall.reduce((a, b) => a + b, 0) + padY * 2;
-    x.fillStyle = ink.box; x.fillRect(0, 0, c.width, c.height);
+    if (!opt.bare) { x.fillStyle = ink.box; x.fillRect(0, 0, c.width, c.height); }
     x.textBaseline = "middle"; x.textAlign = "left";
     const round = (col, a, b, ww, hh, r) => { x.fillStyle = col; x.beginPath(); if (x.roundRect) x.roundRect(a, b, ww, hh, r); else x.rect(a, b, ww, hh); x.fill(); };
     const spot = (col, a, b) => { x.fillStyle = col; x.beginPath(); x.arc(a + dot / 2, b, dot / 2, 0, 7); x.fill(); };
     let y = padY;
     rows.forEach((r, n) => {
       let at = (c.width - r.w) / 2;
-      const mid = y + lineH / 2;
+      const mid = y + lineH / 2, low = y + lineH + air + lowH * 0.42;
+      bands.push([y, tall[n]]);
       r.row.forEach(({ p, box, tw, d, w: ww, pw, uw, note }) => {
+        cells.push({ k: p.k, n: p.n, row: n, x: at, y: mid - px * 0.6, w: tw + d, h: px * 1.2, to: at + ww + pw });
         if (p.red) spot(ink.red, at, mid);
         const tx = at + d;
         if (p.gram) round(ink[p.gram][0], tx, mid - px * 0.6, tw, px * 1.2, px * 0.2);
@@ -5760,7 +6036,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         x.fillStyle = p.gram ? ink[p.gram][1] : p.unclear ? ink.unc[1] : p.fill ? ink.fill : p.rep ? ink.rep : p.flu ? ink.flu : ink.text;
         x.fillText(p.text, tx + box, mid);
         if (p.rep) { x.fillStyle = ink.rep; for (let u = tx; u < tx + tw - 1; u += px * 0.16) x.fillRect(u, mid + px * 0.52, Math.max(1, px * 0.07), Math.max(1, px * 0.07)); }
-        if (p.low) { spot(p.low.dot === "g" ? ink.green : "#FF9F1C", at, y + lineH + lowH * 0.42); x.font = `600 ${small}px ${face}`; x.fillStyle = ink.text; x.fillText(p.low.text, at + dot + gap, y + lineH + lowH * 0.42); }
+        if (p.low) { spot(p.low.dot === "g" ? ink.green : "#FF9F1C", at, low); x.font = `600 ${small}px ${face}`; x.fillStyle = ink.text; x.fillText(p.low.text, at + dot + gap, low); }
         if (p.um) { const a = at + ww + sp; x.font = tiny; x.strokeStyle = x.fillStyle = ink.sec; x.lineWidth = Math.max(1, px * 0.05); x.setLineDash([px * 0.14, px * 0.1]); x.strokeRect(a, mid - px * 0.42, uw - sp, px * 0.84); x.setLineDash([]); x.fillText("um ?", a + gap, mid); }
         if (note) { x.font = tiny; x.fillStyle = ink.sec; x.fillText(note, at + ww + uw + sp + p.pause * ico * 1.28 - ico * 0.28 + gap, mid); }
         for (let i = 0, a = at + ww + uw + sp; i < p.pause; i++, a += ico * 1.28) { round("#FF9F1C", a, mid - ico / 2, ico, ico, ico * 0.18); x.fillStyle = "#2C2C2C"; x.fillRect(a + ico * 0.27, mid - ico * 0.27, ico * 0.16, ico * 0.54); x.fillRect(a + ico * 0.57, mid - ico * 0.27, ico * 0.16, ico * 0.54); }
@@ -5768,13 +6044,36 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       });
       y += tall[n];
     });
-    return c;
+    return Object.assign(c, { cells, bands, px, ink });
   }
   // rich captions for the video maker: null when the plain look is asked for. "paper" shows everything the report shows
-  function richCaptions(cues, L, look) {
-    if (!look || look === "plain" || !L) return null;
+  // word: "line" whole line at once, "grow" word by word, "frame" whole line with a frame round the word being said
+  function richCaptions(cues, L, look, opt = {}) {
+    if (!look || !L) return null;
+    const word = L.real ? opt.word || "line" : "line", plain = look === "plain", skin = plain ? "dark" : look;
+    if (plain && word === "line") return null; // the simple painter does this
     const made = new Map();
-    return { at: (i, W, H) => { if (!made.has(i)) { const p = lineParts(L, i, "all", look !== "paper"); made.set(i, p.length ? paintedLine(p, W, H, look) : null); } return made.get(i); } };
+    const at = (i, W, H) => { if (!made.has(i)) { const p = lineParts(L, i, plain ? "none" : "all", opt.orange === undefined ? look !== "paper" : !opt.orange); made.set(i, p.length ? paintedLine(p, W, H, skin, { air: word === "frame", bare: word === "grow" }) : null); } return made.get(i); };
+    const draw = (ctx, i, t, W, H) => {
+      const img = at(i, W, H);
+      if (!img) return;
+      const x = Math.round((W - img.width) / 2), y = H - img.height - Math.round(H * 0.05);
+      if (word === "line") { ctx.drawImage(img, x, y); return; }
+      const k = wordAt(L, i, t), now = img.cells.filter(c => c.k <= k).pop();
+      if (word === "grow") {
+        ctx.fillStyle = img.ink.box; ctx.fillRect(x, y, img.width, img.height);
+        if (now) img.bands.forEach(([top, h], n) => { const w = n < now.row ? img.width : n === now.row ? Math.min(img.width, Math.ceil(now.to + 2)) : 0; if (w) ctx.drawImage(img, 0, top, w, h, x, y + top, w, h); });
+        return;
+      }
+      ctx.drawImage(img, x, y);
+      if (!now || !wordStill(L, k, t)) return;
+      const g = img.px * 0.12;
+      ctx.strokeStyle = skin === "paper" ? "#0F172A" : "#FFFFFF"; ctx.lineWidth = Math.max(2, img.px * 0.085);
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x + now.x - g, y + now.y - g * 0.4, now.w + g * 2, now.h + g * 0.8, img.px * 0.26); else ctx.rect(x + now.x - g, y + now.y - g * 0.4, now.w + g * 2, now.h + g * 0.8);
+      ctx.stroke();
+    };
+    return { at, draw, word };
   }
 
   // Same look as the live preview: bar on top, caption near the bottom
@@ -5822,19 +6121,21 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     return { input, video, audio };
   }
 
-  async function renderExact(blob, { cues, rich, bar, title, onProgress = () => {}, pause = async () => {}, alive = () => true }) {
+  async function renderExact(blob, { cues, rich, bar, title, size, onProgress = () => {}, pause = async () => {}, alive = () => true }) {
     const { video, audio } = await readTracks(blob);
     if (!audio || (!video && title === undefined)) throw new Error("tracks");
     if (video && !(await video.canDecode())) throw new Error("decode");
     const length = Math.max(await audio.computeDuration(), video ? await video.computeDuration() : 0);
-    const [W, H] = video ? outputSize(video.displayWidth, video.displayHeight) : [1280, 720];
+    const can = (w, h) => MB.canEncodeVideo("avc", { width: w, height: h, bitrate: Math.round(Math.max(2500000, w * h * 5)) });
+    let [W, H] = video ? outputSize(video.displayWidth, video.displayHeight, size === 1080 ? 1920 : 1280) : [1280, 720];
+    if (Math.max(W, H) > 1280 && !(await can(W, H))) [W, H] = outputSize(video.displayWidth, video.displayHeight);
     const canvas = document.createElement("canvas");
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d", { alpha: false });
     const paint = captionPainter(ctx, W, H, bar);
     const out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: "in-memory" }), target: new MB.BufferTarget() });
     const setup = { codec: "avc", bitrate: Math.round(Math.max(2500000, W * H * 5)), keyFrameInterval: 2, latencyMode: "quality" };
-    if (!(await MB.canEncodeVideo("avc", { width: W, height: H, bitrate: setup.bitrate }))) throw new Error("encode");
+    if (!(await can(W, H))) throw new Error("encode");
     const pictures = new MB.VideoSampleSource(setup);
     out.addVideoTrack(pictures);
     const sound = new MB.EncodedAudioPacketSource(audio.codec);
@@ -5857,8 +6158,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       draw();
       if (rich) {
         paint("");
-        const i = cues.findIndex(x => at >= x.start && at < x.end), img = i >= 0 && rich.at(i, W, H);
-        if (img) ctx.drawImage(img, Math.round((W - img.width) / 2), H - img.height - Math.round(H * 0.05));
+        const i = cues.findIndex(x => at >= x.start && at < x.end);
+        if (i >= 0) rich.draw(ctx, i, at, W, H);
       } else paint(cueAt(cues, at));
       const s = new MB.VideoSample(canvas, { timestamp: at, duration });
       await pictures.add(s);
@@ -5885,7 +6186,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const result = new Blob([out.target.buffer], { type: "video/mp4" });
     const report = await compareClips(blob, result, frames, packets);
     if (report.problem) throw new Error("CHECK " + report.problem);
-    return { blob: result, report };
+    return { blob: result, report: { ...report, W, H } };
   }
 
   // Reads the finished file back and holds it against the original before anyone gets it
@@ -6192,12 +6493,26 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   function showUploadCaption() {
-    const text = cueAt(uploadCues, $("uploadPreviewVideo").currentTime);
-    const box = $("uploadCaption"), i = text && vidLook !== "plain" ? uploadCues.findIndex(c => c.text === text && $("uploadPreviewVideo").currentTime >= c.start && $("uploadPreviewVideo").currentTime < c.end) : -1;
-    box.classList.toggle("tk", i >= 0); box.classList.toggle("tk-dark", i >= 0 && vidLook === "dark"); box.classList.toggle("tk-paper", i >= 0 && vidLook === "paper");
-    if (i >= 0) { const html = partsHtml(lineParts(talkTop.layout(), i, "all", vidLook !== "paper"), { sec: vidLook === "paper" }); if (box.dataset.now !== html) { box.innerHTML = html; box.dataset.now = html; } }
-    else { box.textContent = text; box.dataset.now = ""; }
+    const t = $("uploadPreviewVideo").currentTime, i = uploadCues.findIndex(c => t >= c.start && t < c.end), text = i >= 0 ? uploadCues[i].text : "";
+    const box = $("uploadCaption"), look = lookNow(), L = text ? talkTop.layout() : null, word = L && L.real ? vid.word : "line", marks = Boolean(text) && (look !== "plain" || word !== "line");
+    box.classList.toggle("tk", marks); box.classList.toggle("tk-dark", marks && look !== "paper"); box.classList.toggle("tk-paper", marks && look === "paper"); box.classList.toggle("air", marks && word === "frame");
+    if (marks) {
+      const html = partsHtml(lineParts(L, i, look === "plain" ? "none" : "all"), { sec: look === "paper", words: true });
+      if (box.dataset.now !== html) { box.innerHTML = html; box.dataset.now = html; }
+      if (word !== "line") showWord(box, L, i, t, word);
+    } else if (box.dataset.now !== text || !text) { box.textContent = text; box.dataset.now = text; }
     box.style.display = text ? "" : "none";
+  }
+  // Puts the frame on the word being said, or hides the words still to come
+  function showWord(box, L, i, t, word) {
+    const k = wordAt(L, i, t), all = [...box.querySelectorAll("[data-w]")], now = all.filter(x => Number(x.dataset.w) <= k).pop(), on = word === "frame" && now && wordStill(L, k, t) ? now : null;
+    all.forEach(x => { x.classList.toggle("now", x === on); x.classList.toggle("later", word === "grow" && Number(x.dataset.w) > k); });
+  }
+  // Runs with the picture while a clip plays, so the frame moves with the voice and not four times a second
+  function followPicture(v, fn) {
+    let on = false;
+    const step = () => { if (v.paused || v.ended) { on = false; fn(); return; } fn(); requestAnimationFrame(step); };
+    v.addEventListener("play", () => { if (!on) { on = true; requestAnimationFrame(step); } });
   }
 
   function waitVideoInfo(v) {
@@ -6668,12 +6983,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
           if (next && next.cues) { uploadCues = next.cues; mine.track = next.track; mine.timed = "voice"; roughTimes = false; showCues(); setUploadBusy(true); }
         }
       }
-      const made = await renderExact(mine.file, { cues: uploadCues, rich: videoRich(uploadCues, mine.track, topicTitle()), bar, title: mine.audioOnly ? topicTitle() || "Speaking practice" : undefined, alive: live,
+      const made = await renderExact(mine.file, { cues: uploadCues, size: vid.size, rich: videoRich(uploadCues, mine.track, topicTitle(), withOrange), bar, title: mine.audioOnly ? topicTitle() || "Speaking practice" : undefined, alive: live,
         onProgress: p => { if (live()) uploadStatus(`กำลังสร้างวิดีโอ ${Math.round(p * 100)}%`, p * 100); } });
       if (!live()) return true;
       abortRender = null;
       setUploadBusy(false);
-      uploadStatus(`สร้างวิดีโอเสร็จแล้ว ✓ ตรวจแล้วภาพครบ ${made.report.frames} ภาพ เสียงครบตามต้นฉบับ${made.report.gap > 0.5 ? ` · แต่ต้นฉบับมีภาพค้าง ${made.report.gap.toFixed(1)} วินาที` : ""}${roughTimes ? " · เวลา captions เป็นค่าประมาณ ถ้าไม่ตรงกด “✨ ถอดเสียงใหม่ให้ตรงจังหวะ”" : ""}`);
+      uploadStatus(`สร้างวิดีโอเสร็จแล้ว ✓ ${Math.min(made.report.W, made.report.H)}p · ตรวจแล้วภาพครบ ${made.report.frames} ภาพ เสียงครบตามต้นฉบับ${made.report.gap > 0.5 ? ` · แต่ต้นฉบับมีภาพค้าง ${made.report.gap.toFixed(1)} วินาที` : ""}${roughTimes ? " · เวลา captions เป็นค่าประมาณ ถ้าไม่ตรงกด “✨ ถอดเสียงใหม่ให้ตรงจังหวะ”" : ""}`);
       showVideoResult(made.blob, "video/mp4", fileName || `${uploadName}-captions-${Date.now()}`);
       if (clip) { clip.saved = false; clip.dirty = true; }
       if (barKey !== infoKey()) { retireVideo("ข้อมูลบนแถบ"); return true; }
@@ -6855,10 +7170,12 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     e.target.value = ""; // lets the same file be chosen again
     if (file) handleUpload(file);
   });
-  $("btnRenderUpload").addEventListener("click", renderUpload);
+  let withOrange = false;
+  $("btnRenderUpload").addEventListener("click", () => { if (uploadBusy || !uploadCues.length || !clip) { renderUpload(); return; } askOrange(talkTop.layout(), (x) => { withOrange = x; renderUpload(); }); });
   $("btnSkipTiming").addEventListener("click", () => { skipTiming = true; });
   $("btnCloseUpload").addEventListener("click", () => { if (okToDropClip()) closeUpload(); });
   ["timeupdate", "seeked"].forEach(ev => $("uploadPreviewVideo").addEventListener(ev, showUploadCaption));
+  followPicture($("uploadPreviewVideo"), showUploadCaption);
 
   function tokenize(text) {
     const digits = { "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten" };
@@ -8051,7 +8368,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("camPreviewVideo").classList.toggle("mirrored", camMirrored);
     $("btnMirrorCam").textContent = camMirrored ? "🪞 สลับกระจก" : "↔ ภาพจริง";
   });
-  $("btnRecStart").addEventListener("click", beginRecording);
+  $("btnRecStart").addEventListener("click", () => { if (askSideways(beginRecording)) return; enterWide(); shoot(); });
+  setUpWide();
   $("btnRecStop").addEventListener("click", stopRecording);
   $("btnAnalyzeManual").addEventListener("click", () => {
     runAnalysis(state.lastRecordingSec, state.lastPauseCount);
@@ -8330,6 +8648,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     live.recording = liveRec !== "none" || soundOnly();
     if (live.recording) {
       if (liveRec === "video" && !camEnabled) { await openCamera(); if (!camEnabled) return; }
+      if (liveRec === "video") { if (askSideways(startLiveSpeak)) return; enterWide(); }
       await beginRecording(); // checks the info bar, asks for the microphone
       if (!isRecording) { paintLive(); return; }
     }
@@ -8925,7 +9244,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     }
     queue.step = "ฝัง captions"; queue.pct = 0;
     paintQueue();
-    const made = await renderExact(original, { cues: c.cues, rich: videoRich(c.cues, c.track, (loadHistory().find(x => x.take === c.key) || {}).topic || ""), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, alive: () => !queue.redo.has(c.key), onProgress: p => { queue.step = "ฝัง captions"; queue.pct = p; paintQueue(); } });
+    const made = await renderExact(original, { cues: c.cues, size: vid.size, rich: videoRich(c.cues, c.track, (loadHistory().find(x => x.take === c.key) || {}).topic || ""), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, alive: () => !queue.redo.has(c.key), onProgress: p => { queue.step = "ฝัง captions"; queue.pct = p; paintQueue(); } });
     if (made.report.gap > 0.5) c.note = [c.note, `ต้นฉบับมีภาพค้าง ${made.report.gap.toFixed(1)} วิ`].filter(Boolean).join(" · ");
     queue.step = "บันทึกไฟล์";
     const before = c.dir || (c.everDone ? doneDir(c) : ""), self = room.auto && !c.approved;
@@ -9281,7 +9600,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       await checkOffline();
       add(offlineReady() ? true : null, offlineReady() ? "ใช้แบบไม่มีเน็ตได้" : "ยังไม่ได้เตรียมใช้แบบไม่มีเน็ต กดปุ่ม “📶 เตรียมใช้แบบไม่มีเน็ต”");
       paint("เปิดกล้องและไมค์");
-      try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: true }); } catch (e) { add(false, `เปิดกล้องหรือไมค์ไม่ได้ (${esc(e.name)})`); return; }
+      try { cam = await navigator.mediaDevices.getUserMedia({ video: camWant(), audio: true }); } catch (e) { add(false, `เปิดกล้องหรือไมค์ไม่ได้ (${esc(e.name)})`); return; }
       const rec = new MediaRecorder(cam, { mimeType: pickSupportedMime(VIDEO_MIMES), videoBitsPerSecond: 5000000, audioBitsPerSecond: 128000 }), parts = [];
       rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
       const stopped = new Promise(ok => { rec.onstop = ok; });
@@ -10069,7 +10388,7 @@ ask();})();</${""}script></body></html>`;
     if (disk.state === "ask") { await chooseFolder(); if (disk.state !== "ok") return; }
     if (!on && !confirm(`ยกเลิกการอนุมัติของ ${r.name} ใช่ไหมครับ? ไฟล์ยังอยู่ แค่ย้ายกลับไปที่ ${WAIT_DIR}`)) { paintRoom(); return; }
     const moved = await setApproved(r, on);
-    showToast(!moved ? "บันทึกแล้ว แต่ยังย้ายไฟล์ไม่ได้ ถ้าเปิดวิดีโอในโปรแกรมอื่นอยู่ให้ปิด ระบบจะย้ายให้เอง" : on ? `อนุมัติ ${r.name} แล้ว${r.sum && r.sum.unsure ? ` · ยังมี ${r.sum.unsure} จุดที่ไม่ได้ฟัง${vidLook === "paper" ? "" : " (ไม่ขึ้นในวิดีโอ)"}` : ""}` : "ยกเลิกการอนุมัติแล้ว");
+    showToast(!moved ? "บันทึกแล้ว แต่ยังย้ายไฟล์ไม่ได้ ถ้าเปิดวิดีโอในโปรแกรมอื่นอยู่ให้ปิด ระบบจะย้ายให้เอง" : on ? `อนุมัติ ${r.name} แล้ว${r.sum && r.sum.unsure ? ` · ยังมี ${r.sum.unsure} จุดที่ไม่ได้ฟัง (ไม่ขึ้นในวิดีโอ)` : ""}` : "ยกเลิกการอนุมัติแล้ว");
     wantReport(r.id);
     saveRoomFiles(r.sec);
     renderCompareAll();
@@ -10389,10 +10708,15 @@ ask();})();</${""}script></body></html>`;
 
   // ===== CAPTIONS WITH THEIR MARKS ON THE PAGE: look, listen, decide =====
   const CAPVIEW_KEY = "unit2_speaking_capview_v1";
-  const LOOK_KEY = "unit2_speaking_look_v1", LOOKS = { dark: "แบบที่ 1 พื้นเข้ม", paper: "แบบที่ 2 เหมือนใบรายงาน (มีวินาทีและจุดส้ม)", plain: "ไม่มีเครื่องหมาย" }, LOOK_FILE = { dark: "พื้นเข้ม", paper: "แบบใบรายงาน", plain: "ไม่มีเครื่องหมาย" };
-  let capViewNow = "all", vidLook = "dark";
-  try { const v = localStorage.getItem(LOOK_KEY); if (LOOKS[v]) vidLook = v; else if (localStorage.getItem(CAPVIEW_KEY) === "plain") vidLook = "plain"; } catch (e) {}
-  const videoRich = (cues, trk, topic, look = vidLook) => look === "plain" ? null : richCaptions(cues, look === "paper" ? layTalk(cues, trk, hintsFor(cues.map(c => c.text).join(" "), topic), bookNow()) : layTalk(cues, trk, [], {}), look);
+  // What a finished video looks like: all remarks or only the words, the background, how the words appear, the size
+  const VID_KEY = "unit2_speaking_video_v1", vid = { cap: "all", bg: "dark", word: "frame", size: 720 };
+  const VID_OK = { cap: ["all", "only"], bg: ["dark", "paper"], word: ["frame", "line", "grow"], size: [720, 1080] };
+  let capViewNow = "all";
+  try { const v = JSON.parse(localStorage.getItem(VID_KEY)) || {}; Object.keys(VID_OK).forEach(k => { if (VID_OK[k].includes(v[k])) vid[k] = v[k]; }); if (!localStorage.getItem(VID_KEY) && localStorage.getItem("unit2_speaking_look_v1") === "paper") vid.bg = "paper"; } catch (e) {}
+  const lookNow = () => vid.cap === "only" ? "plain" : vid.bg;
+  const vidFile = () => `${vid.cap === "only" ? "captions" : vid.bg === "paper" ? "พร้อมหมายเหตุ_พื้นขาว" : "พร้อมหมายเหตุ"}${vid.size === 1080 ? "_1080" : ""}`;
+  // orange: also show what nobody has listened to yet. Only when a person asked for it
+  const videoRich = (cues, trk, topic, orange) => richCaptions(cues, orange ? layTalk(cues, trk, hintsFor(cues.map(c => c.text).join(" "), topic), bookNow()) : layTalk(cues, trk, [], {}), lookNow(), { word: vid.word, orange: Boolean(orange) });
   try { const v = localStorage.getItem(CAPVIEW_KEY); if (VIEWS[v]) capViewNow = v; } catch (e) {}
   const longStops = (trk) => trk ? trk.q.filter(q => q[1] >= 1.8).length : null;
   const hintCache = new Map();
@@ -10413,22 +10737,70 @@ ask();})();</${""}script></body></html>`;
   const LEGEND = [["flu", "smart tools", "ตัวเอียงเขียว", "พูดคล่อง"], ["p1", "", "", "เว้นช่วงตามธรรมชาติ"], ["p2", "", "", "หยุด/เว้นช่วง"], ["p3", "", "", "หยุดนาน หรือไม่ได้พูด"], ["fil", "um", "", "เสียงคั่น"], ["rep", "can can", "", "พูดซ้ำหรือพูดติด"], ["red", "คำบน", "", "ผิดหรือออกเสียงไม่ชัด"], ["green", "คำล่าง", "", "คำที่ควรเป็น"], ["orange", "คำล่าง", "", "ยังไม่แน่ใจ ไม่ถือว่าผิด"], ["unc", "unclear", "", "ฟังไม่ออก"], ["g-rel", "who", "", "Relative clause"], ["g-wh", "why", "", "Noun clause: Wh"], ["g-th", "that", "", "Noun clause: that"]];
   const legendHtml = () => LEGEND.map(([k, w, , t]) => `<div><span class="tk-key">${/^p\d/.test(k) ? `<span class="tk-p">${PAUSE_ICON.repeat(Number(k[1]))}</span>` : { red: '<i class="tk-dot r"></i> ', green: '<i class="tk-dot g"></i> ', orange: '<i class="tk-dot o"></i> ' }[k] ? `${{ red: '<i class="tk-dot r"></i> ', green: '<i class="tk-dot g"></i> ', orange: '<i class="tk-dot o"></i> ' }[k]}${w}` : k === "unc" ? '<i class="tk-dot r"></i> <span class="tk-w unc">unclear</span>' : `<span class="tk-w ${k}">${w}</span>`}</span><span>${t}</span></div>`).join("");
 
-  // ctx: { cues, track, topic, video, by, busy, changed }
+  // --- the speaker's own script beside the captions: which script word belongs to which spoken word ---
+  const NUM_WORD = { 0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 20: "twenty" };
+  const fitKey = (w) => { const k = wordKey(w); return NUM_WORD[k] || k; };
+  function fitScript(T, script) {
+    const D = plainWords(script.text).filter(w => wordKey(w)), a = T.map(t => fitKey(t.m && t.m.to && (t.m.k === "pron" || t.m.k === "word") && !/\s/.test(t.m.to) ? t.m.to : t.w)), b = D.map(fitKey), n = a.length, m = b.length;
+    if (!n || !m || n * m > 1e6) return null;
+    const c = Array.from({ length: n + 1 }, () => new Float32Array(m + 1));
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) c[i][j] = !i ? j * 8 : !j ? i * 8 : Math.min(c[i - 1][j] + 8, c[i][j - 1] + 8, c[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 10));
+    const J = Array(n).fill(-1); let i = n, j = m, same = 0;
+    while (i && j) { const eq = a[i - 1] === b[j - 1]; if (c[i][j] === c[i - 1][j - 1] + (eq ? 0 : 10)) { J[--i] = --j; if (eq) same++; } else if (c[i][j] === c[i][j - 1] + 8) j--; else i--; }
+    return { D, J, eq: (k) => J[k] >= 0 && a[k] === b[J[k]], near: same / n >= 0.6 };
+  }
+  // The script words for the chosen words, or for the gap after them
+  function scriptFor(fit, k, n, gap) {
+    const { J, D } = fit, before = (x) => { while (x >= 0 && J[x] < 0) x--; return x < 0 ? 0 : J[x] + 1; }, after = (x) => { while (x < J.length && J[x] < 0) x++; return x < J.length ? J[x] : D.length; }, z = k + n - 1;
+    const from = gap ? before(z) : fit.eq(k) ? J[k] : before(k - 1), to = gap ? after(z + 1) : fit.eq(z) ? J[z] + 1 : after(z + 1), out = [];
+    if (to - from <= 12) for (let i = from; i < to; i++) out.push(i);
+    return out;
+  }
+  const PANEL_KEY = "unit2_speaking_panel_v1";
+  let panelSaw = {};
+  try { panelSaw = JSON.parse(localStorage.getItem(PANEL_KEY)) || {}; } catch (e) {}
+  const panelKeep = (x) => { Object.assign(panelSaw, x); try { localStorage.setItem(PANEL_KEY, JSON.stringify(panelSaw)); } catch (e) {} };
+
+  // --- what a clause is doing in its sentence, in plain Thai ---
+  function gramWhy(x) {
+    const lead = x.lead.replace(/[.?!;:,]/g, " ").trim().split(/\s+/).filter(Boolean), low = lead.map(w => w.toLowerCase()), rest = x.rest.replace(/[.,?!;:]+$/, "").trim().split(/\s+/).filter(Boolean);
+    const tail = rest.slice(0, 9).join(" ") + (rest.length > 9 ? "…" : ""), whole = `${x.word ? x.word + " " : ""}${tail}`;
+    if (x.kind === "rel") {
+      while (lead.length > 1 && (G_SUBJ.has(low[0]) || G_AUX.has(low[0]) || G_PREP.has(low[0]) || G_JOIN.has(low[0]) || Boolean(gBase(low[0])) && !G_DET.has(low[0]))) { lead.shift(); low.shift(); }
+      const head = lead.slice(-3).join(" ") || "คำข้างหน้า", w = x.word || "who";
+      return { head, arrow: "←", tail, mean: x.word ? `${w} ขยายคำว่า “${head}” ที่อยู่ข้างหน้า` : x.hint, ask: `${head} แบบไหน?`, whole: x.word ? whole : x.say };
+    }
+    const that = x.sub === "that", me = /^(?:me|you|us|them|him|her|people|students)$/.test(low[low.length - 1] || ""), v = low[low.length - 1 - (me ? 1 : 0)] || "";
+    if (that && /reason$/.test(low.filter(w => !/^(?:is|was)$/.test(w)).pop() || "")) return { head: lead.slice(-4).join(" "), arrow: "→", tail, mean: "that ไม่ได้ขยายคำไหน แต่ทั้งก้อนบอกว่าเหตุผลคืออะไร", ask: "เหตุผลคืออะไร?", whole };
+    if (that && !lead.length) return { head: "", arrow: "", tail, mean: "That ขึ้นต้นประโยค แปลว่า “การที่…” ทั้งก้อนเป็นประธาน", ask: "", whole };
+    const verb = G_ASK.has(v) || G_SAY.has(v) || G_VERB.has(gBase(v)) ? lead[lead.length - 1 - (me ? 1 : 0)] : "", head = lead.slice(me ? -2 : -1).join(" ");
+    return { head, arrow: head ? "→" : "", tail, mean: !x.word ? x.hint : verb && !/^(?:is|was|are)$/i.test(verb) ? `${x.word} ไม่ได้ขยายคำไหน แต่ทั้งก้อนเป็นสิ่งที่ ${verb}` : `${x.word} ไม่ได้ขยายคำไหน แต่ทั้งก้อนทำหน้าที่เหมือนคำนาม 1 คำ`, ask: verb && !/^(?:is|was|are)$/i.test(verb) ? `${verb} ${that ? "ว่าอะไร" : "อะไร"}?` : "", whole: x.word ? whole : x.say };
+  }
+  const gramOk = (x) => x.by ? "คนตรวจฟังแล้วว่าใช้ถูก" : x.kind === "rel" ? "มีคำนามข้างหน้า และมีกริยาตามหลังครบ" : x.sub === "that" ? "หลัง that มีประธานและกริยาครบ" : / to$/i.test(x.word) ? "how to ตามด้วยกริยาไม่ผัน ถูกแล้ว" : "เรียงเป็น ประธาน + กริยา ถูกแล้ว";
+
+  // ctx: { cues, track, topic, video, by, busy, changed, script, setScript }
   function mountTalk(box, ctx) {
-    let sel = null, lay = null, sig = "", stopAt = 0;
+    let sel = null, lay = null, sig = "", stopAt = 0, told = "";
     const past = [];
     box.innerHTML = `<div class="talk-head"><strong>captions พร้อมเครื่องหมาย</strong><button type="button" class="btn btn-sm" data-undo>↺ ย้อนกลับ</button></div>
       <div class="talk-views" role="group" aria-label="มุมมอง">${Object.entries(VIEWS).map(([k, t]) => `<button type="button" class="speed-pill" data-view="${k}">${t}</button>`).join("")}</div>
-      <div class="hist-sub" data-info></div><div class="tk tk-dark talk-lines en" data-lines></div><div class="talk-bar" data-bar aria-live="polite"></div>
+      <div class="hist-sub" data-info></div><button type="button" class="speed-pill" data-gnext style="display:none;margin-top:6px;"></button><div class="tk tk-dark talk-lines en" data-lines></div><div class="talk-bar" data-bar aria-live="polite"></div>
       <details class="talk-more"><summary>ทุกจุดที่พบ <span data-count></span></summary><div data-rows></div></details>
-      <details class="talk-more"><summary>ความหมายของสัญลักษณ์</summary><div class="tk tk-dark tk-legend">${legendHtml()}</div></details>`;
+      <details class="talk-more"><summary>ความหมายของสัญลักษณ์</summary><div class="tk tk-dark tk-legend">${legendHtml()}<div><span class="tk-key"><span class="tk-b dif"><span class="tk-w flu">there</span></span></span><span>ต่างจากบท</span></div><div><span class="tk-key"><span class="tk-b plus"><span class="tk-w">still</span></span></span><span>ผู้ตรวจเพิ่มคำ</span></div><div><span class="tk-key"><i class="tk-gs ok">✓</i><i class="tk-gs bad">✗</i><i class="tk-gs maybe">?</i></span><span>ไวยากรณ์ใช้ถูก / ยังไม่ถูก / ให้คนฟัง</span></div><div><span class="tk-key"><i class="tk-gs wait">?</i></span><span>รอผู้สอนตรวจ</span></div></div></details>`;
     const q = (n) => box.querySelector(`[data-${n}]`);
     const layout = () => {
       const cues = ctx.cues(), trk = ctx.track(), text = cues.map(c => c.text).join(" ");
       const now = JSON.stringify([cues.map(c => [c.start, c.text, c.m]), trk && [trk.a, trk.z, trk.q.length, trk.w.length, trk.u.length], ctx.topic(), room && room.words]);
       if (now !== sig) { sig = now; lay = layTalk(cues, trk, hintsFor(text, ctx.topic()), bookNow()); }
+      const sc = ctx.script ? ctx.script() : null, key = sc ? sc.text : "";
+      if (lay.fitted !== key) { // words that differ from the script, only while the talk follows it
+        lay.fitted = key; lay.fit = key && lay.T.length ? fitScript(lay.T, sc) : null; lay.scriptName = sc && sc.name; lay.diff = null;
+        if (lay.fit && lay.fit.near) { lay.diff = new Set(); lay.T.forEach((t, k) => { if (!t.fill && !t.rep && !lay.fit.eq(k) && !(t.m && t.m.k !== "none")) lay.diff.add(k); }); }
+      }
       return lay;
     };
+    const gramList = (L) => { if (!L.gram) L.gram = gramSpots(L.T, L.cues); return [...[...L.gram.found].filter(([k, f]) => f.first === k).map(([k, f]) => [k, f.x]), ...L.gram.miss].sort((a, b) => a[0] - b[0]); };
+    const full = () => ctx.by() === "teacher" ? panelSaw.teacher !== 0 : panelSaw.other === 1;
     function paint() {
       const cues = ctx.cues();
       box.style.display = cues.length ? "" : "none";
@@ -10436,8 +10808,9 @@ ask();})();</${""}script></body></html>`;
       const L = layout(), found = talkRows(L, {}), trk = ctx.track();
       box.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("is-on", b.dataset.view === capViewNow));
       q("undo").disabled = !past.length;
-      const left = found.sum.unsure, more = L.U.filter(x => !x.top).length;
-      q("info").textContent = [!trk ? "ยังไม่มีข้อมูลเสียง จึงยังไม่มีการเว้นช่วง" : trk.r ? "ตำแหน่งการเว้นช่วงเป็นค่าประมาณ จะแม่นขึ้นหลังระบบฟังซ้ำ" : "", trk && trk.n ? "เสียงรอบข้างดัง การเว้นช่วงอาจคลาดเคลื่อน" : "", left ? `🟠 ควรฟัง ${left} จุด` : "ไม่มีจุดที่ต้องฟังแล้ว", more ? `จุดเล็ก ${more} จุด (ขีดเส้นจาง)` : "", "แตะคำไหนก็ได้เพื่อฟังและใส่เครื่องหมาย"].filter(Boolean).join(" · ");
+      const left = found.sum.unsure, more = L.U.filter(x => !x.top).length, gl = gramList(L).filter(([, x]) => x.state === "maybe").length;
+      q("info").textContent = [!trk ? "ยังไม่มีข้อมูลเสียง จึงยังไม่มีการเว้นช่วง" : trk.r ? "ตำแหน่งการเว้นช่วงเป็นค่าประมาณ จะแม่นขึ้นหลังระบบฟังซ้ำ" : "", trk && trk.n ? "เสียงรอบข้างดัง การเว้นช่วงอาจคลาดเคลื่อน" : "", left ? `🟠 ควรฟัง ${left} จุด` : "ไม่มีจุดที่ต้องฟังแล้ว", more ? `จุดเล็ก ${more} จุด (ขีดเส้นจาง)` : "", L.diff && L.diff.size ? `ต่างจากบท ${L.diff.size} คำ (เส้นประสีส้ม)` : "", "แตะคำไหนก็ได้เพื่อฟังและแก้"].filter(Boolean).join(" · ");
+      q("gnext").style.display = gl ? "" : "none"; q("gnext").textContent = `ไวยากรณ์ให้คนฟัง ${gl} จุด ▸`;
       q("lines").innerHTML = cues.map((c, i) => `<div class="tk-line" data-line="${i}"><button type="button" class="tk-time" data-go="${c.start}">${clock1(c.start)}</button><div>${partsHtml(lineParts(L, i, capViewNow), { tap: true })}</div></div>`).join("");
       q("count").textContent = `(${found.rows.length})`;
       q("rows").innerHTML = rowsTable(found, cues);
@@ -10446,25 +10819,59 @@ ask();})();</${""}script></body></html>`;
       paintBar(L);
     }
     const rowsTable = (f) => `<table class="data-table talk-table"><thead><tr><th>เวลา</th><th>สิ่งที่พบ</th><th>คำอธิบาย</th></tr></thead><tbody>${f.rows.map(r => `<tr data-row="${r.at ?? ""}" data-word="${r.k}"><td>${r.at === undefined ? "–" : `<button type="button" class="speed-pill" data-go="${r.at}">▶ ${clock1(r.at)}${r.end ? `–${clock1(r.end)}` : ""}</button>`}</td><td><span class="tk-tag ${r.tone}">${r.name}</span></td><td>${esc(r.text)}</td></tr>`).join("")}</tbody></table>${f.minor.length ? `<p class="hist-sub">จุดเล็กที่สองครั้งได้ยินไม่ตรงกัน: ${f.minor.map(m => `<span class="en">${esc(m.heard)} / ${esc(m.alt)}</span> (${clock1(m.at)})`).join(", ")}</p>` : ""}`;
+    const B = (what, text, cls = "") => `<button type="button" class="${cls}" data-do="${what}">${text}</button>`;
+    const RED = '<i class="tk-dot r"></i> ';
+    const scriptStrip = (L) => {
+      if (!sel.open) return "";
+      const own = L.scriptName === "app" ? `<div class="tk-own">นี่คือบทตัวอย่างในแอป ${B("own", "วางบทของผู้พูด")}</div>` : "";
+      if (sel.paste) return `<div class="tk-script"><textarea class="en" data-own rows="3" placeholder="วางบทของผู้พูดตรงนี้">${esc(L.scriptName === "app" ? "" : L.fitted || "")}</textarea><div class="tk-row">${B("ownok", "✓ ใช้บทนี้", "blue")}${B("ownno", "ยกเลิก")}</div></div>`;
+      if (!L.fit) return `<div class="tk-script">ยังไม่มีบทให้เทียบ ${B("own", "วางบทของผู้พูด")}</div>`;
+      const D = L.fit.D, p = sel.pick || [], base = p.length ? p[0] : Math.max(0, L.fit.J[sel.k]); let a = base, z = p.length ? p[p.length - 1] : base;
+      while (a > 0 && !/[.?!]$/.test(D[a - 1])) a--; while (z < D.length - 1 && !/[.?!]$/.test(D[z])) z++;
+      return `<div class="tk-script"><span>บท:</span> <span class="en">${D.slice(a, z + 1).map((w, i) => `<button type="button" data-sw="${a + i}" aria-pressed="${p.includes(a + i)}">${esc(w)}</button>`).join(" ")}</span>${own}</div>`;
+    };
     function paintBar(L) {
       const bar = q("bar");
-      if (!sel) { bar.innerHTML = ""; return; }
-      if (sel.um) { bar.innerHTML = `<div class="talk-say">ตรงนี้มีเสียงที่จับเป็นคำไม่ได้</div><div class="talk-acts"><button type="button" class="btn btn-sm" data-do="play">▶ ฟังตรงนี้</button><button type="button" class="btn btn-sm" data-do="isum">เป็นเสียงคั่น um</button><button type="button" class="btn btn-sm" data-do="noum">ไม่ใช่</button><button type="button" class="btn btn-sm" data-do="close">ปิด</button></div>`; return; }
-      const { T } = L, t = T[sel.k], u = L.U.find(x => x.k === sel.k), words = T.slice(sel.k, sel.k + sel.n).map(x => bareWord(x.w)).join(" ");
-      const want = sel.want !== undefined ? sel.want : t.m && t.m.to || (u ? u.alt : "");
-      bar.innerHTML = `<div class="talk-say">ได้ยินเป็น <strong class="en">“${esc(words)}”</strong>${u ? ` อาจเป็น <strong class="en">“${esc(u.alt)}”</strong>` : ""} <button type="button" class="btn btn-sm" data-do="play">▶ ฟังตรงนี้</button> <button type="button" class="btn btn-sm" data-do="grow">+ คำถัดไป</button> <button type="button" class="btn btn-sm talk-del" data-do="del">🗑 ลบ${sel.n > 1 ? ` ${sel.n} คำ` : "คำนี้"}</button></div>
-        <label class="talk-want">คำที่ควรเป็น <input type="text" class="en" data-want value="${esc(want)}" placeholder="พิมพ์คำที่ถูก" autocomplete="off"></label>
-        <div class="talk-acts"><button type="button" class="btn btn-sm" data-do="ok">พูดชัด AI ฟังผิดเอง</button><button type="button" class="btn btn-sm" data-do="pron"><i class="tk-dot r"></i> ออกเสียงไม่ชัด</button><button type="button" class="btn btn-sm" data-do="word"><i class="tk-dot r"></i> ใช้คำผิด</button><button type="button" class="btn btn-sm" data-do="unclear">ฟังไม่ออก</button><button type="button" class="btn btn-sm" data-do="right">ถูกแล้ว ไม่ต้องแก้</button><button type="button" class="btn btn-sm" data-do="um">+ um ก่อนคำนี้</button>${t.m && t.m.k !== "none" ? `<button type="button" class="btn btn-sm" data-do="clear">เอาเครื่องหมายออก</button>` : ""}<button type="button" class="btn btn-sm" data-do="close">ปิด</button></div>
-        <div class="talk-gram"><strong>ไวยากรณ์</strong> ${[["rel", "Relative clause"], ["wh", "Wh-clause"], ["that", "That-clause"], ["no", "ไม่ใช่"]].map(([k, name]) => `<button type="button" class="btn btn-sm ${gramAt(L).kind === k ? "is-on" : ""}" data-do="g:${k}" aria-pressed="${gramAt(L).kind === k}">${name}</button>`).join("")}
-        ${["rel", "wh", "that"].includes(gramAt(L).kind) ? `<span class="talk-ok">${[["ok", "✓ ใช้ถูก"], ["bad", "◐ ยังใช้ผิด"]].map(([k, name]) => `<button type="button" class="btn btn-sm ${gramAt(L).state === k ? "is-on" : ""}" data-do="gs:${k}" aria-pressed="${gramAt(L).state === k}">${name}</button>`).join("")}</span>` : ""}
-        <div class="hist-sub">${gramAt(L).by ? `ป้ายนี้ติดโดย${gramAt(L).by}` : gramAt(L).kind ? "ระบบตรวจพบเอง เปลี่ยนได้" : "แตะคำขึ้นต้น เช่น who, why, that แล้วเลือกชนิด ไม่ต้องเลือกทั้งประโยค"}</div></div>`;
+      bar.classList.toggle("is-done", !sel && Boolean(told));
+      if (!sel) { bar.innerHTML = told ? `<div class="tk-told"><span>✓ ${esc(told)}</span><button type="button" data-undo>↩ ย้อนกลับ</button></div>` : ""; return; }
+      if (sel.um) { bar.innerHTML = `<div class="talk-say">ตรงนี้มีเสียงที่จับเป็นคำไม่ได้</div><div class="tk-row">${B("play", "▶ ฟังตรงนี้")}${B("isum", "เป็นเสียงคั่น um", "purple")}${B("noum", "ไม่ใช่")}${B("close", "ปิด")}</div>`; return; }
+      if (sel.gram) { paintGram(L, bar); return; }
+      const { T } = L, t = T[sel.k], u = L.U.find(x => x.k === sel.k && x.n === sel.n), words = T.slice(sel.k, sel.k + sel.n).map(x => bareWord(x.w)).join(" ");
+      const want = sel.want !== undefined ? sel.want : !sel.add && t.m && t.m.to || "", all = full(), add = Boolean(sel.add), can = Boolean(L.fit) || ctx.by() !== "self" || Boolean(sel.open);
+      const step = all ? -1 : want ? 2 : sel.heard ? 1 : 0, hot = (n) => step === n ? " hot" : "";
+      const input = `<div class="tk-row tk-main"><label class="tk-word"><span>${add ? `เพิ่มหลัง <b class="en">“${esc(words)}”</b>` : `<b class="en">“${esc(words)}”</b> →`}</span><input type="text" class="en${!can && step === 1 ? " hot" : ""}" data-want value="${esc(want)}" placeholder="${add ? "คำที่ได้ยิน" : "พิมพ์คำที่ถูก"}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${u && !add && !want ? B("alt", `<span class="en">${esc(u.alt)}</span> ?`, "amber") : ""}${can ? B("pull", "📄 ดึงจากบท", `teal${hot(1)}`) : ""}${B("ok", add ? "✓ เพิ่มคำ" : "✓ เปลี่ยนคำ", `blue${hot(2)}`)}</div>${scriptStrip(L)}`;
+      const calm = !all && !panelSaw.calm ? `<div class="tk-calm">ลองกดได้เลย คะแนนไม่เปลี่ยน กดผิดก็ย้อนกลับได้</div>` : "";
+      const steps = all ? "" : `<div class="tk-steps">${["ฟัง", can ? "ดึงจากบท" : "พิมพ์คำที่ได้ยิน", add ? "เพิ่มคำ" : "เปลี่ยนคำ"].map((x, i) => `<span class="${i === step ? "on" : i < step ? "ok" : ""}"><b>${i < step ? "✓" : i + 1}</b>${x}</span>`).join("<i>→</i>")}</div>`;
+      const undo = past.length ? `<button type="button" data-undo>↩ ย้อนกลับ</button>` : "";
+      bar.innerHTML = `${calm}${steps}${input}` + (all ? `
+        <div class="tk-row"><span class="tk-l">คำ</span>${B("play", "▶ ฟัง")}${B("back", "+ คำก่อนหน้า")}${B("grow", "+ คำถัดไป")}${B("add", add ? "กลับไปแก้คำ" : "+ เพิ่มคำที่หายไป")}${B("del", sel.n > 1 ? `🗑 ลบ ${sel.n} คำ` : "🗑 ลบ", "red")}</div>
+        <div class="tk-row"><span class="tk-l">ผลฟัง</span>${B("right", "✓ ถูกแล้ว", "green")}${B("pron", RED + "ออกเสียงไม่ชัด", "red")}${B("word", RED + "ใช้คำผิด", "red")}${B("unclear", "ฟังไม่ออก", "gray")}${B("um", "+ um ก่อนคำนี้", "purple")}${t.m && t.m.k !== "none" ? B("clear", "เอาเครื่องหมายออก") : ""}</div>
+        <div class="tk-row"><span class="tk-l">อื่น ๆ</span>${B("gram", "🏷 ไวยากรณ์", "pink")}<span class="tk-sp"></span>${undo}${B("less", "ย่อปุ่ม ▴")}${B("close", "ปิด")}</div>`
+        : `<div class="tk-row">${B("play", "▶ ฟัง", hot(0).trim())}${B("right", "✓ ถูกแล้ว", "green")}<span class="tk-sp"></span>${undo}${B("more", "ปุ่มเพิ่มเติม ▾")}</div>`);
     }
-    // what the chosen word is labelled as: by a person, or found by the app
+    // what the chosen word is doing in its sentence, and whether it is right
     function gramAt(L) {
       if (!L.gram) L.gram = gramSpots(L.T, L.cues);
-      const f = L.gram.found.get(sel.k), k = f ? f.first : sel.k, m = L.T[k].m, g = m && m.g;
-      if (g) return { k, kind: g.k, state: g.ok === false ? "bad" : "ok", by: MARK_BY[g.by] || "คนตรวจ", n: g.n || 1 };
-      return f ? { k, kind: { rel: "rel", wh: "wh", th: "that" }[L.gram.get(sel.k)], state: f.state } : { k: sel.k, kind: "" };
+      const f = L.gram.found.get(sel.k), x = f ? f.x : L.gram.miss.get(sel.k), k = f ? f.first : sel.k, kind = x ? x.kind === "rel" ? "rel" : x.sub === "that" ? "that" : "wh" : "";
+      const m = L.T[k].m, g = m && m.g;
+      return { k, x, kind, state: x ? x.wait ? "wait" : x.state : "", by: g ? g.by : "", n: g && g.n || 1 };
+    }
+    const KIND_NAME = { rel: "Relative clause", wh: "Wh-clause", that: "That-clause" };
+    function paintGram(L, bar) {
+      const g = gramAt(L), x = g.x, boss = ctx.by() === "teacher", word = bareWord(L.T[g.k].w), foot = `<span class="tk-sp"></span>${B("word1", "✎ แก้คำนี้")}${B("close", "ปิด")}`;
+      const types = (label) => `<div class="tk-row"><span class="tk-l">${label}</span>${[["rel", "Relative", "pink"], ["wh", "Wh", "brown"], ["that", "That", "sky"]].map(([k, name, c]) => `<button type="button" class="${c}${g.kind === k ? " is-on" : ""}" data-do="g:${k}" aria-pressed="${g.kind === k}">${name}</button>`).join("")}${x ? B("g:no", "ไม่ใช่ไวยากรณ์นี้") : ""}</div>`;
+      if (!x) {
+        bar.innerHTML = `<div class="tk-gh"><b class="en">“${esc(word)}”</b> ระบบไม่พบไวยากรณ์ที่ต้องตรวจตรงคำนี้</div>${boss ? types("ติดป้ายเอง") : `<div class="hist-sub">ถ้าคิดว่าใช่ เลือกชนิด แล้วจะขึ้นว่ารอผู้สอนตรวจ</div>${types("คิดว่าเป็น")}`}<div class="tk-row">${B("play", "▶ ฟัง")}${foot}</div>`;
+        return;
+      }
+      const w = gramWhy(x), st = g.state, name = { ok: "✓ ใช้ถูก", bad: "✗ ยังไม่ถูก", maybe: "? ไม่แน่ใจ", wait: "? รอผู้สอนตรวจ" }[st], cls = { rel: "pink", wh: "brown", that: "sky" }[g.kind];
+      const hear = x.hear && x.fx && st !== "ok" && !g.by ? x.hear : null;
+      const ears = hear ? B("hear:ok", `ได้ยิน <span class="en">“${esc(hear[0])}”</span>`, "blue") + (hear[1] && st === "maybe" ? B("hear:bad", `ได้ยิน <span class="en">“${esc(hear[1])}”</span>`, "blue") : "") : "";
+      bar.innerHTML = `<div class="tk-gh"><span class="tk-gst ${st}">${name}</span><strong>${KIND_NAME[g.kind]}</strong>${g.by ? `<small>${st === "wait" ? "ส่งโดย" : ""}${MARK_BY[g.by] || ""}${st === "wait" ? "" : "ยืนยัน"}</small>` : ""}</div>
+        ${x.word ? `<div class="tk-map en">${w.head ? `<span>${esc(w.head)}</span>${w.arrow}` : ""}<span class="${cls}">${esc(x.word)}</span><span>${esc(w.tail)}</span></div>` : ""}
+        <div>${esc(w.mean)}</div>${w.ask && x.word ? `<div>${esc(w.ask)} → <b class="en">${esc(w.whole)}</b></div>` : ""}
+        <div class="tk-gwhy ${st}">${st === "ok" ? gramOk(x) : esc(x.word || st === "wait" || g.by ? x.hint || "ลองฟังซ้ำ" : "ลองฟังตรงนี้อีกครั้ง")}${x.say && st !== "ok" ? `<div>${st === "bad" ? "ลองพูดว่า" : "ถ้าพูดครบจะเป็น"} <b class="en">${esc(x.say)}</b></div>` : ""}</div>
+        <div class="tk-row">${B("play", "▶ ฟัง")}${ears}${boss ? B("gs:ok", "✓ ยืนยันว่าถูก", `green${st === "ok" && g.by ? " is-on" : ""}`) + B("gs:bad", "✗ ยังไม่ถูก", `red${st === "bad" && g.by ? " is-on" : ""}`) : st === "wait" ? "" : B("gs:wait", hear || st === "maybe" ? "ฟังไม่ออก ให้ผู้สอนตรวจ" : "คิดว่าไม่ใช่ ให้ผู้สอนตรวจ")}${boss ? "" : foot}</div>${boss ? types("ชนิด").replace("</div>", foot + "</div>") : ""}`;
     }
     function play(from, to) {
       if (evalBusy() && !(uploadBusy && !isRecording)) { showToast("รอให้พูดจบก่อนครับ"); return; }
@@ -10473,6 +10880,17 @@ ask();})();</${""}script></body></html>`;
       v.currentTime = Math.max(0, from); stopAt = to || 0;
       v.play().catch(() => {});
     }
+    let framed = null;
+    const follow = () => { // in the list on the page the frame always follows the voice
+      const cues = ctx.cues(), t = ctx.video().currentTime, i = cues.length ? cues.findIndex(c => t >= c.start && t < c.end) : -1, line = i >= 0 && box.offsetParent ? box.querySelector(`[data-line="${i}"]`) : null, L = line && layout(), k = L ? wordAt(L, i, t) : -1;
+      const el = k >= 0 && wordStill(L, k, t) ? [...line.querySelectorAll("[data-w]")].filter(x => Number(x.dataset.w) <= k).pop() || null : null;
+      if (el === framed) return;
+      if (framed) framed.classList.remove("now");
+      if (el) el.classList.add("now");
+      framed = el;
+    };
+    followPicture(ctx.video(), follow);
+    ctx.video().addEventListener("seeked", follow);
     ctx.video().addEventListener("timeupdate", () => {
       const v = ctx.video(), t = v.currentTime;
       if (stopAt && t >= stopAt) { stopAt = 0; v.pause(); }
@@ -10494,7 +10912,7 @@ ask();})();</${""}script></body></html>`;
     }
     function act(what) {
       const L = layout();
-      if (what === "close") { sel = null; paint(); return; }
+      if (what === "close") { sel = null; told = ""; paint(); return; }
       if (sel.um) {
         const g = L.G.find(x => x.k === sel.k), t = L.T[sel.k];
         if (what === "play") { play((g ? g.at : t.s) - 0.7, (g ? g.at + g.len : t.e) + 0.7); return; }
@@ -10506,63 +10924,126 @@ ask();})();</${""}script></body></html>`;
         return;
       }
       const t = L.T[sel.k], last = L.T[sel.k + sel.n - 1], cue = ctx.cues()[t.c], want = q("want") ? q("want").value.replace(/\s+/g, " ").trim() : "";
-      if (what === "play") { play((t.s || 0) - 0.5, (last.e || 0) + 0.5); return; }
-      if (what === "grow") { const nx = L.T[sel.k + sel.n]; if (nx && nx.c === t.c) { sel = { ...sel, n: sel.n + 1, want }; paint(); } else showToast("สุดบรรทัดนี้แล้วครับ"); return; }
+      if (what === "play") { const e = sel.gram ? L.T[Math.min(L.T.length - 1, sel.k + 6)] : last; play((t.s || 0) - (sel.gram ? 1.2 : 0.5), (e.e || 0) + 0.5); sel.heard = true; sel.want = q("want") ? want || undefined : sel.want; paintBar(L); return; }
+      if (what === "more" || what === "less") { panelKeep(ctx.by() === "teacher" ? { teacher: what === "more" ? 1 : 0 } : { other: what === "more" ? 1 : 0 }); sel.want = want || undefined; paintBar(L); return; }
+      if (what === "gram") { sel = { ...sel, gram: true }; paint(); return; }
+      if (what === "word1") { sel = { k: sel.k, n: sel.n, heard: sel.heard }; paint(); return; }
+      if (what === "alt") { const u = L.U.find(x => x.k === sel.k && x.n === sel.n); sel.want = u ? u.alt : want; sel.heard = true; paintBar(L); return; }
+      if (what === "add") { sel = { k: sel.k, n: sel.n, heard: sel.heard, add: !sel.add }; paint(); return; }
+      if (what === "pull") {
+        sel.open = true; sel.heard = true;
+        sel.pick = L.fit ? scriptFor(L.fit, sel.k, sel.n, sel.add) : [];
+        sel.want = fromScript(L) || want || undefined;
+        paintBar(L);
+        if (L.fit && !sel.pick.length) showToast(sel.add ? "บทตรงนี้ไม่มีคำที่หายไป แตะคำในบทเองได้" : "หาคำที่ตรงกันไม่เจอ แตะคำในบทเองได้");
+        return;
+      }
+      if (what === "own") { sel.open = sel.paste = true; paintBar(L); q("own").focus(); return; }
+      if (what === "ownno") { sel.paste = false; paintBar(L); return; }
+      if (what === "ownok") { const x = q("own").value.replace(/\s+/g, " ").trim(); if (!x) { showToast("วางบทก่อนครับ"); return; } ctx.setScript(x); sel.paste = false; sel.open = true; paint(); act("pull"); return; }
+      if (what === "grow" || what === "back") { // another word means another answer, so the box starts empty again
+        const nx = L.T[what === "grow" ? sel.k + sel.n : sel.k - 1];
+        if (nx && nx.c === t.c) { sel = { k: what === "grow" ? sel.k : sel.k - 1, n: sel.n + 1, heard: sel.heard }; paint(); } else showToast(what === "grow" ? "สุดบรรทัดนี้แล้วครับ" : "ต้นบรรทัดแล้วครับ");
+        return;
+      }
       const said = L.T.slice(sel.k, sel.k + sel.n).map(x => bareWord(x.w)).join(" "), by = ctx.by(), n = sel.n;
       if (what === "del") { // only this wording goes; the words around it keep their time and their marks
         remember();
         const end = /[.?!]$/.exec(last.w), was = plainWords(cue.text).length;
         rewrite(cue, t.i, n, "");
         if (end && t.i + n === was && cue.text && !/[.?!]$/.test(cue.text)) cue.text = cue.text.replace(/[,;:]$/, "") + end[0];
-        sel = null; ctx.changed(true); paint();
-        showToast(`ลบ “${said}” แล้ว กดย้อนกลับได้`);
+        finish(`ลบ “${said}” แล้ว`, true);
         return;
       }
+      if (what.startsWith("hear:")) { gramHear(L, what === "hear:ok"); return; }
       if (what.startsWith("g")) {
-        const [act1, v] = what.split(":"), now = gramAt(L), T = L.T[now.k], old = cue.m && cue.m[T.i] || {}, span = sel.n > 1 ? { n: sel.n } : now.n > 1 ? { n: now.n } : {};
-        const g = act1 === "gs" ? { k: now.kind, ok: v === "ok", by, ...span } : now.by && now.kind === v ? null : v === "no" ? { k: "no", by, ...span } : { k: v, ok: true, by, ...span };
+        const [act1, v] = what.split(":"), now = gramAt(L), T = L.T[now.k], old = cue.m && cue.m[T.i] || {}, span = sel.n > 1 ? { n: sel.n } : now.n > 1 ? { n: now.n } : {}, boss = by === "teacher";
+        const kind = now.kind || "rel", g = act1 === "gs" ? v === "wait" ? { k: kind, w: 1, by, ...span } : { k: kind, ok: v === "ok", by, ...span } : v === "no" ? boss ? { k: "no", by, ...span } : { k: kind, w: 1, by, ...span } : boss ? { k: v, ok: true, by, ...span } : { k: v, w: 1, by, ...span };
         remember();
-        const m = { ...cue.m, [T.i]: { ...old, k: old.k || "none", g } };
-        if (!g) { delete m[T.i].g; if (m[T.i].k === "none" && !m[T.i].nofill) delete m[T.i]; }
-        cue.m = m;
-        ctx.changed(true); paint();
-        if (g && ctx.rated && g.k !== "no") { const k = g.k === "rel" ? "rel" : "wh", rate = ctx.rated()[k]; if (rate === "none") showToast(`ติดป้ายแล้ว แต่ในคะแนนยังเลือก ${GRAM[k].name} ว่า “ไม่ได้ใช้” อย่าลืมปรับ`); }
+        cue.m = { ...cue.m, [T.i]: { ...old, k: old.k || "none", g } };
+        finish(g.w ? by === "teacher" ? "ตั้งเป็นรอตรวจแล้ว" : "ขึ้นว่ารอผู้สอนตรวจแล้ว จะแสดงในใบรายงานด้วย" : g.k === "no" ? "เอาป้ายไวยากรณ์ออกแล้ว" : `${KIND_NAME[g.k]}: ${g.ok ? "ใช้ถูก" : "ยังไม่ถูก"}`, true);
+        rateHint(g);
         return;
       }
-      if (what === "ok" && (!want || wordKey(want) === wordKey(said))) { showToast("พิมพ์คำที่นักศึกษาพูดจริงก่อน หรือกด “ถูกแล้ว ไม่ต้องแก้”"); q("want").focus(); return; }
+      if (what === "ok" && (!want || !sel.add && wordKey(want) === wordKey(said))) { showToast(sel.add ? "พิมพ์คำที่ได้ยิน หรือกด “ดึงจากบท” ก่อน" : want ? "คำนี้เหมือนเดิม ถ้าถูกแล้วกด “ถูกแล้ว”" : "พิมพ์คำที่ถูก หรือกด “ดึงจากบท” ก่อน"); q("want").focus(); return; }
       remember();
       let words = false;
-      if (what === "ok") {
-        const g = cue.m && cue.m[t.i] && cue.m[t.i].g;
-        words = rewrite(cue, t.i, n, want);
-        cue.m = { ...cue.m, [t.i]: { k: "ok", by, ...(g ? { g } : {}), ...(plainWords(want).length > 1 ? { n: plainWords(want).length } : {}) } };
+      let note = "";
+      if (what === "ok" && sel.add) { // spoken, but not caught by the recogniser: goes in after the chosen words
+        const w = plainWords(cue.text), z = last.i, end = /[.?!,;:]+$/.exec(w[z]), put = plainWords(want);
+        if (end) { w[z] = w[z].slice(0, -end[0].length); cue.text = w.join(" "); put[put.length - 1] = put[put.length - 1].replace(/[.?!,;:]+$/, "") + end[0]; }
+        words = rewrite(cue, z + 1, 0, put.join(" "));
+        put.forEach((_, d) => { cue.m = { ...cue.m, [z + 1 + d]: { k: "ok", by, add: 1 } }; });
+        note = `เพิ่ม “${want}” แล้ว`;
+      } else if (what === "ok") {
+        const g = cue.m && cue.m[t.i] && cue.m[t.i].g, more = cue.m && cue.m[t.i] && cue.m[t.i].add ? { add: 1 } : {};
+        const up = /^[A-Z][a-z]/.test(t.w) && !/^I\b/.test(t.w), fixed = up ? want.charAt(0).toUpperCase() + want.slice(1) : want;
+        words = rewrite(cue, t.i, n, fixed);
+        note = `เปลี่ยน “${said}” เป็น “${want}” แล้ว`;
+        cue.m = { ...cue.m, [t.i]: { k: "ok", by, ...more, ...(g ? { g } : {}), ...(plainWords(want).length > 1 ? { n: plainWords(want).length } : {}) } };
         if (by === "teacher" && !smallOnly(said) && n <= 3) learn(said, want);
-      } else if (what === "um") { words = rewrite(cue, t.i, 0, "um"); cue.m = { ...cue.m, [t.i]: { k: "fill", by } }; }
+      } else if (what === "um") { words = rewrite(cue, t.i, 0, "um"); cue.m = { ...cue.m, [t.i]: { k: "fill", by } }; note = `เพิ่ม um ก่อน “${said}” แล้ว`; }
       else {
         const m = { ...cue.m };
         const g = (i) => cue.m && cue.m[i] && cue.m[i].g;
         for (let d = 0; d < n; d++) { delete m[t.i + d]; if (g(t.i + d)) m[t.i + d] = { k: "none", g: g(t.i + d) }; }
         if (what !== "clear") m[t.i] = { ...(g(t.i) ? { g: g(t.i) } : {}), k: what === "right" ? "ok" : what, by, ...(n > 1 ? { n } : {}), ...(want && wordKey(want) !== wordKey(said) && (what === "pron" || what === "word") ? { to: want } : {}) };
         cue.m = m;
+        note = { right: `คง “${said}” ไว้`, clear: "เอาเครื่องหมายออกแล้ว", unclear: "ใส่ “ฟังไม่ออก” แล้ว", pron: `บันทึก “${said}” ว่าออกเสียงไม่ชัดแล้ว`, word: `บันทึก “${said}” ว่าใช้คำผิดแล้ว` }[what];
         if ((what === "pron" || what === "word") && !want) showToast("ใส่เครื่องหมายแล้ว จะพิมพ์คำที่ควรเป็นเพิ่มก็ได้");
       }
-      const keep = (what === "pron" || what === "word") && !want;
-      if (!keep) sel = null;
-      ctx.changed(words); paint();
-      if (keep && q("want")) q("want").focus();
+      if ((what === "pron" || what === "word") && !want) { sel.heard = true; ctx.changed(words); paint(); if (q("want")) q("want").focus(); return; }
+      finish(note, words);
     }
+    const seen = (L, k, u) => { const f = L.gram.found.get(k), x = f ? f.x : L.gram.miss.get(k); return Boolean(x) && (x.state !== "ok" || !u && !(L.diff && L.diff.has(k))); }; // a clause to look at comes first
+    function finish(note, words) { told = note || ""; sel = null; if (!panelSaw.calm) panelKeep({ calm: 1 }); ctx.changed(words); paint(); }
+    function rateHint(g) { if (!g || !ctx.rated || g.k === "no" || g.w) return; const k = g.k === "rel" ? "rel" : "wh"; if (ctx.rated()[k] === "none") showToast(`ในคะแนนยังเลือก ${GRAM[k].name} ว่า “ไม่ได้ใช้” อย่าลืมปรับ`); }
+    // the words chosen in the script, ready for the box
+    function fromScript(L) {
+      const p = sel.pick || [], D = L.fit && L.fit.D;
+      if (!D || !p.length) return "";
+      const out = p.map((i, n) => { const w = i && /[.?!]$/.test(D[i - 1]) && !/^(?:I\b|[A-Z]{2})/.test(D[i]) ? D[i].charAt(0).toLowerCase() + D[i].slice(1) : D[i]; return n === p.length - 1 ? w.replace(/[.,?!;:]+$/, "") : w; });
+      return out.join(" ");
+    }
+    // The listener only says which wording was heard. The rule then decides
+    function gramHear(L, good) {
+      const now = gramAt(L), x = now.x, by = ctx.by(), at = L.gram.span(x.fx.at, x.fx.to), S = L.T[now.k], cue = ctx.cues()[S.c];
+      let i = S.i, words = true;
+      remember();
+      if (good && at && L.T[at[0]].c === S.c && L.T[at[1]].c === S.c) {
+        const a = L.T[at[0]], n = at[1] - at[0] + 1, put = plainWords(x.fx.put);
+        rewrite(cue, a.i, n, x.fx.put);
+        const m = { ...cue.m };
+        put.forEach((_, d) => { m[a.i + d] = { ...(m[a.i + d] || {}), k: "ok", by }; });
+        cue.m = m;
+        if (!x.word) { const s = put.findIndex(w => G_SIGNAL.test(bareWord(w))); i = a.i + Math.max(0, s); }
+      }
+      if (good && x.soft && i) { // one sentence after all: the full stop and the question mark were the recogniser's
+        const w = plainWords(cue.text); w[i - 1] = w[i - 1].replace(/[.?!;:]+$/, ""); w[i] = w[i].charAt(0).toLowerCase() + w[i].slice(1);
+        const q = w.findIndex((y, n) => n > i && /[.?!]$/.test(y)); if (q > 0) w[q] = w[q].replace(/[?]+$/, ".");
+        cue.text = w.join(" ");
+      }
+      const old = cue.m && cue.m[i] || {}, g = { k: now.kind, ok: good, by };
+      cue.m = { ...cue.m, [i]: { ...old, k: old.k || "none", g } };
+      finish(`${KIND_NAME[now.kind]}: ${good ? "ใช้ถูก" : "ยังไม่ถูก"} ตามที่ฟัง`, words);
+      rateHint(g);
+    }
+    box.addEventListener("input", (e) => { if (e.target.dataset.want !== undefined && sel) { const had = Boolean(sel.want); sel.want = e.target.value; if (!full() && had !== Boolean(sel.want.trim())) { const at = e.target.selectionStart; paintBar(layout()); const i = q("want"); i.focus(); i.setSelectionRange(at, at); } } });
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset.want !== undefined) { e.preventDefault(); if (!ctx.busy()) act("ok"); } });
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       const d = b.dataset;
       if (d.view) { setCapView(d.view); return; }
       if (d.go !== undefined) { play(Number(d.go) + 0.01, 0); return; }
-      if (d.undo !== undefined) { if (!past.length || ctx.busy()) return; ctx.restore(JSON.parse(past.pop())); sel = null; ctx.changed(true); paint(); return; }
-      if (d.do) { if (ctx.busy() && !["play", "close", "grow"].includes(d.do)) { showToast("รอให้งานที่ทำอยู่เสร็จก่อนครับ"); return; } act(d.do); return; }
+      if (d.undo !== undefined) { if (!past.length || ctx.busy()) return; ctx.restore(JSON.parse(past.pop())); sel = null; told = ""; ctx.changed(true); paint(); return; }
+      if (d.sw !== undefined && sel) { const i = Number(d.sw), p = sel.pick || []; sel.pick = p.includes(i) ? p.filter(x => x !== i) : p.concat(i).sort((x, y) => x - y); const L = layout(); sel.want = fromScript(L) || undefined; paintBar(L); return; }
+      if (d.gnext !== undefined) { const L = layout(), list = gramList(L).filter(([, x]) => x.state === "maybe"), from = sel ? sel.k : -1, hit = list.find(([k]) => k > from) || list[0]; if (hit) { sel = { k: hit[0], n: 1, gram: true }; paint(); const el = box.querySelector(`[data-k="${hit[0]}"]`); if (el) el.scrollIntoView({ block: "center" }); } return; }
+      if (d.do) { if (ctx.busy() && !["play", "close", "grow", "back", "more", "less", "gram", "word1", "pull", "add", "alt"].includes(d.do)) { showToast("รอให้งานที่ทำอยู่เสร็จก่อนครับ"); return; } act(d.do); return; }
       if (d.um !== undefined) { sel = { k: Number(d.um), n: 1, um: true }; paint(); return; }
-      if (d.k !== undefined) { const k = Number(d.k), n = Number(d.n), u = layout().U.find(x => x.k === k); sel = { k, n: Math.max(n, u ? u.n : 1) }; paint(); }
+      if (d.k !== undefined) { const k = Number(d.k), n = Number(d.n), u = layout().U.find(x => x.k === k); const L = layout(); told = ""; if (!L.gram) L.gram = gramSpots(L.T, L.cues); sel = { k, n: Math.max(n, u ? u.n : 1), gram: ["all", "gram"].includes(capViewNow) && seen(L, k, u) }; paint(); }
     });
-    return { paint, layout, forget: () => { past.length = 0; sel = null; sig = ""; } };
+    return { paint, layout, forget: () => { past.length = 0; sel = null; told = ""; sig = ""; } };
   }
   // A teacher's correction is kept as a hint for the other talks. It only ever suggests
   function learn(from, to) {
@@ -10575,7 +11056,7 @@ ask();})();</${""}script></body></html>`;
   }
   function openBook() {
     const list = Object.entries(room.words || {}).sort((a, b) => b[1].n - a[1].n);
-    openSheet("📒 สมุดคำที่มักฟังผิด", `<p>เก็บจากคำที่อาจารย์กด “พูดชัด AI ฟังผิดเอง” ถ้าคนอื่นมีคำเดียวกัน จะขึ้นจุดส้มให้ฟัง ไม่แก้ให้เอง</p>${list.length ? `<table class="data-table"><tbody>${list.map(([k, v]) => `<tr><td class="en">${esc(k)} → <strong>${esc(v.to)}</strong></td><td>${v.n} ครั้ง</td><td><button type="button" class="btn btn-sm" data-unlearn="${esc(k)}">ลบ</button></td></tr>`).join("")}</tbody></table>` : "<p>ยังไม่มีคำ</p>"}`, [["ปิด", null, true]]);
+    openSheet("📒 สมุดคำที่มักฟังผิด", `<p>เก็บจากคำที่อาจารย์กด “เปลี่ยนคำ” ถ้าคนอื่นมีคำเดียวกัน จะขึ้นจุดส้มให้ฟัง ไม่แก้ให้เอง</p>${list.length ? `<table class="data-table"><tbody>${list.map(([k, v]) => `<tr><td class="en">${esc(k)} → <strong>${esc(v.to)}</strong></td><td>${v.n} ครั้ง</td><td><button type="button" class="btn btn-sm" data-unlearn="${esc(k)}">ลบ</button></td></tr>`).join("")}</tbody></table>` : "<p>ยังไม่มีคำ</p>"}`, [["ปิด", null, true]]);
     $("sheetBody").querySelectorAll("[data-unlearn]").forEach(b => b.addEventListener("click", () => { delete room.words[b.dataset.unlearn]; saveRoom(); openBook(); talkWatch.paint(); }));
   }
   function setCapView(v) {
@@ -10583,37 +11064,63 @@ ask();})();</${""}script></body></html>`;
     try { localStorage.setItem(CAPVIEW_KEY, v); } catch (e) {}
     talkTop.paint(); talkWatch.paint();
   }
-  function setLook(v) {
-    vidLook = v;
-    try { localStorage.setItem(LOOK_KEY, v); } catch (e) {}
-    document.querySelectorAll("[data-look]").forEach(s => { s.value = v; });
-    if (clip && uploadCues.length && $("videoPlaybackWrap").style.display !== "none") retireVideo("แบบของ captions");
-    showUploadCaption();
-    if (v === "paper") showToast("แบบนี้แสดงจุดส้มที่ยังไม่มีใครฟังยืนยันในวิดีโอด้วย");
+  const vidPills = (name, label, list) => `<div class="vs-line"><span>${label}</span>${list.map(([v, t]) => `<button type="button" role="radio" data-vs="${name}:${v}" aria-checked="${vid[name] === v}">${t}</button>`).join("")}</div>`;
+  function paintVidSet() {
+    const card = (name, v, title, text, std) => `<button type="button" role="radio" class="vs-card" data-vs="${name}:${v}" aria-checked="${vid[name] === v}"><b>${title}${std ? "<em>ค่าเริ่มต้น</em>" : ""}</b><small>${text}</small></button>`;
+    const v = $("uploadPreviewVideo"), long = uploadUrl ? Math.max(v.videoWidth, v.videoHeight) : 0;
+    document.querySelectorAll("[data-vidset]").forEach(box => {
+      const own = box.dataset.vidset === "top" && long;
+      box.innerHTML = `<div class="vs-t">แบบของ captions ในวิดีโอ</div><div class="vs-cards" role="radiogroup" aria-label="แบบของ captions">${card("cap", "all", "Captions พร้อมหมายเหตุทั้งหมด", "สีไวยากรณ์ จุดแดงเขียว การหยุดพูด", true)}${card("cap", "only", "Captions อย่างเดียว", "ตัวหนังสือขาวล้วน ไม่มีหมายเหตุ")}</div>
+        ${vid.cap === "all" ? vidPills("bg", "พื้นหลัง", [["dark", "เข้ม"], ["paper", "ขาว เหมือนใบรายงาน"]]) : ""}${vidPills("word", "คำขึ้นแบบ", [["frame", "กรอบตามคำที่พูด"], ["line", "ทั้งบรรทัด"], ["grow", "ค่อย ๆ ขึ้นทีละคำ"]])}
+        <div class="vs-t">ความชัด</div><div class="vs-cards" role="radiogroup" aria-label="ความชัด">${card("size", 720, "720 (HD)", "ราว 35 MB ต่อนาที", true)}${card("size", 1080, "1080 (Full HD)", own && long < 1900 ? "คลิปนี้ถ่ายมาไม่ถึง 1080 ภาพจะไม่ชัดขึ้น" : "ราว 80 MB ต่อนาที ต้นฉบับต้องถ่ายที่ 1080")}</div>`;
+    });
   }
-  const talkTop = mountTalk($("talkTop"), { cues: () => uploadCues, track: () => clip && clip.track || null, topic: () => topicTitle() || (chosenJob().job ? chosenJob().job.title : chosenJob().otherName) || "", video: () => $("uploadPreviewVideo"), by: () => evalMode, rated: () => state.gr, busy: () => uploadBusy,
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-vs]");
+    if (!b) return;
+    const [k, x] = b.dataset.vs.split(":"), v = k === "size" ? Number(x) : x;
+    if (vid[k] === v) return;
+    if (uploadBusy && b.closest('[data-vidset="top"]')) { showToast("รอให้วิดีโอที่กำลังทำเสร็จก่อนครับ"); return; }
+    vid[k] = v;
+    try { localStorage.setItem(VID_KEY, JSON.stringify(vid)); } catch (x) {}
+    paintVidSet();
+    document.querySelectorAll(`[data-vs="${b.dataset.vs}"]`).forEach(y => { if (y.closest("[data-vidset]").dataset.vidset === (b.closest("[data-vidset]") || {}).dataset?.vidset) y.focus(); });
+    if (clip && uploadCues.length && $("videoPlaybackWrap").style.display !== "none") retireVideo("แบบของวิดีโอ");
+    $("uploadCaption").dataset.now = "";
+    showUploadCaption();
+  });
+  // Points that nobody listened to: a viewer could take them for mistakes, so the choice comes first
+  function askOrange(L, go) {
+    const n = vid.cap === "all" ? talkRows(L, {}).sum.unsure : 0;
+    if (!n) { go(false); return; }
+    openSheet(`ยังมี ${n} จุดที่ไม่มีใครฟังยืนยัน`, `<p>จุดส้มแปลว่ายังไม่แน่ใจ ถ้าอยู่ในวิดีโอ คนดูอาจเข้าใจว่าผู้พูดพูดผิด</p>`, [["ซ่อนจุดส้มแล้วทำวิดีโอ", () => go(false), true], ["ไปฟังก่อน", null], ["แสดงจุดส้มด้วย", () => go(true)]]);
+  }
+  const appScript = (title, ver) => { const j = JOBS.find(x => x.title === title); return j ? { name: "app", text: buildFullText(j, ver) } : null; };
+  const talkTop = mountTalk($("talkTop"), { script: () => { const own = state.practiceSource === "custom" ? $("customScriptInput").value.trim() : ""; return own ? { name: "own", text: own } : appScript(chosenJob().job ? chosenJob().job.title : "", talkVer); },
+    setScript: (x) => { $("customScriptInput").value = x; setPracticeSource("custom"); if (!uploadBusy) analyseCaptions(); }, cues: () => uploadCues, track: () => clip && clip.track || null, topic: () => topicTitle() || (chosenJob().job ? chosenJob().job.title : chosenJob().otherName) || "", video: () => $("uploadPreviewVideo"), by: () => evalMode, rated: () => state.gr, busy: () => uploadBusy,
     restore: (list) => { uploadCues = list; },
     changed: (words) => { renderCueEditor(); captionsChanged(); if (words) analyseCaptions(); else paintLive(); } });
-  const talkWatch = mountTalk($("talkWatch"), { cues: () => watching.cues, track: () => { const c = clips.get(watching.key); return c && c.track || null; }, topic: () => { const r = watched(); return r ? r.topic : ""; }, video: () => $("watchVideo"), by: () => "teacher", rated: () => grOf(watched()), busy: () => false,
+  const talkWatch = mountTalk($("talkWatch"), { script: () => { const r = watched(); return !r ? null : r.source === "custom" && r.script ? { name: "own", text: r.script } : appScript(r.topic, r.bv || 1); },
+    setScript: (x) => { const list = loadHistory(), r = list.find(y => y.id === watching.id); if (!r) return; r.script = x; r.source = "custom"; saveHistoryList(list); wantReport(r.id); }, cues: () => watching.cues, track: () => { const c = clips.get(watching.key); return c && c.track || null; }, topic: () => { const r = watched(); return r ? r.topic : ""; }, video: () => $("watchVideo"), by: () => "teacher", rated: () => grOf(watched()), busy: () => false,
     restore: (list) => { watching.cues = list; },
     changed: () => { watching.touched = true; paintWatchCues(); paintWatch(); } });
   let analyseTimer = null;
   function analyseCaptions() { clearTimeout(analyseTimer); analyseTimer = setTimeout(() => { if (!uploadBusy && clip && uploadCues.length) runAnalysis(); }, 500); }
-  document.querySelectorAll("[data-look]").forEach(s => { s.innerHTML = Object.entries(LOOKS).map(([k, t]) => `<option value="${k}">${t}</option>`).join(""); s.value = vidLook; s.addEventListener("change", () => setLook(s.value)); });
+  paintVidSet();
+  $("uploadPreviewVideo").addEventListener("loadedmetadata", paintVidSet);
   // Same clip, another look, straight to the download folder. The file in the exam folder stays as it is
   async function downloadLook(sure) {
     const r = watched(), c = clips.get(watching.key), b = $("btnWatchLook");
     if (!r || !c || b.disabled) return;
     if (watching.touched) { showToast("บันทึก captions ก่อนครับ แล้วค่อยดาวน์โหลด"); return; }
     if (queue.now || recordingNow() || uploadBusy) { showToast("รอให้คลิปที่กำลังทำเสร็จก่อนครับ"); return; }
-    const left = vidLook === "paper" ? talkRows(talkWatch.layout(), {}).sum.unsure : 0;
-    if (left && sure !== true) { openSheet("ยังมีจุดที่ไม่ได้ฟัง", `<p>คลิปนี้มี <strong>${left} จุด</strong> ที่ยังไม่มีใครฟังยืนยัน แบบที่ 2 จะแสดงเป็นจุดส้มในวิดีโอ ผู้พูดอาจเข้าใจว่าตัวเองพูดผิด</p>`, [["ไปฟังก่อน", null, true], ["ดาวน์โหลดเลย", () => downloadLook(true)]]); return; }
+    if (sure === undefined) { askOrange(talkWatch.layout(), (x) => downloadLook(x)); return; }
     b.disabled = true;
-    const was = b.textContent, view = vidLook;
+    const was = b.textContent, name = vidFile();
     try {
       const file = c.blob || await readFile(`${c.folder}/${RAW_DIR}/${c.base}.${c.ext}`);
-      const made = await renderExact(file, { cues: c.cues, rich: videoRich(c.cues, c.track, r.topic, view), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, onProgress: p => { b.textContent = `กำลังทำ ${Math.round(p * 100)}%`; } });
-      saveAs(made.blob, `${c.base}_${LOOK_FILE[view]}.mp4`);
+      const made = await renderExact(file, { cues: c.cues, size: vid.size, rich: videoRich(c.cues, c.track, r.topic, sure), bar: c.bar, title: c.audioOnly ? c.title || "Speaking" : undefined, pause: letRecordingGoFirst, onProgress: p => { b.textContent = `กำลังทำ ${Math.round(p * 100)}%`; } });
+      saveAs(made.blob, `${c.base}_${name}.mp4`);
       showToast("ดาวน์โหลดแล้ว");
     } catch (e) { console.error(e); showToast("ทำไม่สำเร็จ ลองอีกครั้ง"); }
     b.disabled = false; b.textContent = was;
