@@ -1439,6 +1439,8 @@
   .on-phone #practiceModelPreview { max-height: 118px; overflow: auto; }
   .on-phone #btnRecStop, .on-phone #btnRecStart { scroll-margin-bottom: 84px; min-height: 48px; }
   .on-phone.rec-now .guide-fab { display: none !important; }
+  .on-phone .cam-caption-label { display: none; } .on-phone:not(.cam-full) .cam-caption { padding: 7px 12px; } .on-phone:not(.cam-full) .cam-caption-text { min-height: 0; font-size: 0.86rem; line-height: 1.5; }
+  .on-phone #uploadCueBox { display: flex; flex-direction: column; } .on-phone #uploadCueBox > #talkTop { order: -1; margin-top: 0; } .gap-part { display: inline-block; margin-top: 5px; } .gap-part .speed-pill { min-height: 34px; }
   /* Folding rubric */
   .rubric-fold { border: 1px solid var(--line); border-radius: 14px; padding: 0 12px; margin-bottom: 10px; background: var(--surface-soft); }
   .rubric-fold > summary { cursor: pointer; padding: 13px 2px; font-weight: 700; font-size: 0.92rem; }
@@ -1787,7 +1789,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.9</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.10</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -4933,7 +4935,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       cap.textContent = text;
     } else {
       cap.classList.add("placeholder");
-      cap.textContent = placeholderText || "กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...";
+      cap.textContent = placeholderText || (onPhone ? "กดเริ่มอัดแล้วพูดได้เลย · captions จะทำให้หลังพูดจบ" : "กดเริ่มอัดวิดีโอเพื่อเริ่มถอดข้อความที่พูดแบบ real-time...");
     }
   }
 
@@ -5144,6 +5146,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     updateCamCaption($("transcriptBox").value.trim());
     enterWide();
     $("recStatusMsg").textContent = "เปิดกล้องเรียบร้อยแล้ว · กด “เริ่มอัดวิดีโอ & จับเวลา” เพื่อบันทึกภาพ เสียง และถอดข้อความ real-time";
+    if (onPhone) $("recStatusMsg").textContent = "เปิดกล้องแล้ว · กด “เริ่มอัดวิดีโอ & จับเวลา” แล้วพูดได้เลย captions จะทำให้หลังพูดจบ";
   }
 
   function stopCamera(autoFromTab = false) {
@@ -5245,7 +5248,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
 
   function checkSpeechSupport() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
+    if (onPhone) $("recStatusMsg").textContent = "พร้อมใช้งาน · อัดก่อน แล้วทำ captions จากคลิปหลังพูดจบ ใช้ได้ทั้ง Chrome, Edge และ Safari";
+    else if (!SR) {
       $("recStatusMsg").textContent = "เบราว์เซอร์นี้ไม่รองรับการถอดข้อความอัตโนมัติ (แนะนำ Chrome หรือ Edge) — แต่ยังอัดเสียง จับเวลา วางข้อความเอง และประเมินตนเองได้ตามปกติครับ";
     }
   }
@@ -5428,12 +5432,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const modeWord = isVideoMode ? "วิดีโอ" : "เสียง";
     if (isVideoMode) {
       updateCamBadge(true, 0);
-      updateCamCaption("", "กำลังฟัง... เริ่มพูดภาษาอังกฤษได้เลย");
+      updateCamCaption("", onPhone ? "กำลังอัด พูดได้เลย · captions จะทำให้หลังพูดจบ" : "กำลังฟัง... เริ่มพูดภาษาอังกฤษได้เลย");
     }
 
     // Speech Recognition (identical real-time transcription for both audio and video modes)
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const listening = !isLive() || listenOn;
+    // A phone gives the microphone to one listener at a time and some have no live listener at all, so there the recorder
+    // has it to itself and the words are taken from the clip afterwards
+    const listening = !onPhone && (!isLive() || listenOn);
     if (SR && listening) {
       try {
         recognition = new SR();
@@ -5494,6 +5500,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       } catch (e) {
         $("recStatusMsg").textContent = `กำลังอัด${modeWord} (ระบบถอดข้อความเริ่มไม่สำเร็จ แต่ยังฟัง/ดูย้อนหลังได้ครับ)`;
       }
+    } else if (onPhone) {
+      $("recStatusMsg").textContent = `กำลังอัด${modeWord} พูดได้เลย · captions จะทำให้หลังพูดจบ`;
     } else if (!listening) {
       $("recStatusMsg").textContent = `กำลังอัด${modeWord} (ปิดการฟังสดไว้ ผลจะขึ้นหลังทำ captions)`;
     } else {
@@ -5562,7 +5570,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
 
       if (!wasDiscarded) {
         $("recStatusMsg").textContent = wasVideo
-          ? `อัดวิดีโอเสร็จแล้ว (${formatTime(elapsedSec)}) ${usesFolder() ? "" : " — แก้ captions ด้านบน แล้วกดสร้างวิดีโอ MP4"}${isLive() ? "" : " · ผลวิเคราะห์อยู่ด้านล่าง"}`
+          ? `อัดวิดีโอเสร็จแล้ว (${formatTime(elapsedSec)}) ${usesFolder() ? "" : onPhone ? " — ทำ captions ด้านบน แล้วกดสร้างวิดีโอ MP4" : " — แก้ captions ด้านบน แล้วกดสร้างวิดีโอ MP4"}${isLive() ? "" : " · ผลวิเคราะห์อยู่ด้านล่าง"}`
           : `อัดเสียงเสร็จแล้ว (${formatTime(elapsedSec)}) — แก้ข้อความใน captions แล้ววิเคราะห์ซ้ำได้${isLive() ? "" : " · ผลวิเคราะห์อยู่ด้านล่าง"}`;
         const takeId = currentTake;
         setTimeout(() => { if (takeId === currentTake) runAnalysis(elapsedSec, state.lastPauseCount); }, 350);
@@ -7048,8 +7056,45 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     return cuts;
   }
 
+  // Runs inside the listener on a phone. The model also hands back pictures of its own attention, 430 MB for every half minute, which nothing here uses.
+  // They are struck off the list of results before the model is opened. On any surprise the file is used as it is.
+  function leanModel() {
+    const slim = (u) => {
+      const num = (p) => { let v = 0, m = 1, b; do { b = u[p++]; v += (b & 127) * m; m *= 128; } while (b & 128); return [v, p]; };
+      const walk = (p, to, see) => { while (p < to) { const [tag, a] = num(p), kind = tag & 7; let from = a, end = a + 8; if (kind === 2) { const [n, b] = num(a); from = b; end = b + n; } else if (kind === 5) end = a + 4; else if (kind === 0) end = num(a)[1]; else if (kind !== 1) throw new Error("shape"); see(Math.floor(tag / 8), p, from, end); p = end; } if (p !== to) throw new Error("shape"); };
+      let graph = null; const cut = [];
+      walk(0, u.length, (n, p, from, end) => { if (n === 7) graph = [p, from, end]; });
+      walk(graph[1], graph[2], (n, p, from, end) => { if (n === 12) { const [l, c] = num(from + 1); if (/attentions/.test(new TextDecoder().decode(u.subarray(c, c + l)))) cut.push([p, end]); } });
+      if (!cut.length) return u;
+      const parts = []; let at = graph[1], size = 0;
+      for (const [a, b] of [...cut, [graph[2], graph[2]]]) { parts.push(u.subarray(at, a)); size += a - at; at = b; }
+      const head = [58]; for (let v = size; ; v = Math.floor(v / 128)) { if (v < 128) { head.push(v); break; } head.push(v % 128 + 128); }
+      const all = [u.subarray(0, graph[0]), Uint8Array.from(head), ...parts, u.subarray(graph[2])], out = new Uint8Array(all.reduce((s, x) => s + x.length, 0));
+      let to = 0; for (const x of all) { out.set(x, to); to += x.length; }
+      return out;
+    };
+    const isEncoder = (q) => /encoder_model[a-z_0-9]*\.onnx/.test(String(q && q.url || q)) && !/decoder/.test(String(q && q.url || q).split("/").pop());
+    const slimmed = async (r) => { const u = new Uint8Array(await r.arrayBuffer()); let v = u; try { v = slim(u); } catch (e) {} const headers = new Headers(r.headers); headers.set("content-length", String(v.length)); return new Response(v, { status: 200, headers }); };
+    if (self.Cache) { const match = Cache.prototype.match; Cache.prototype.match = async function (q, ...a) { const r = await match.call(this, q, ...a); return r && isEncoder(q) ? slimmed(r) : r; }; }
+    // The engine asks for room for 4 GB in one piece. An iPhone, and an older Android, may say no; it never needs half a GB
+    const Mem = WebAssembly.Memory;
+    WebAssembly.Memory = function (d) {
+      if (d && d.maximum > 16384) for (const maximum of [16384, 10240]) try { return new Mem({ ...d, maximum }); } catch (e) {}
+      return new Mem(d);
+    };
+    WebAssembly.Memory.prototype = Mem.prototype;
+    // The plain engine: 10 MB less to fetch, and the one the listener comes with never gets going in Safari
+    self.plainEngine = async (env) => {
+      for (const at of ["https://cdn.jsdelivr.net/npm/", "https://unpkg.com/"]) try {
+        const base = `${at}onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded`;
+        if ((await get(`${base}.mjs`)).ok) { env.backends.onnx.wasm.wasmPaths = { mjs: `${base}.mjs`, wasm: `${base}.wasm` }; return; }
+      } catch (e) {} // no internet: the one that was kept on this device does the work
+    };
+    const get = self.fetch; self.fetch = async (q, ...a) => { const r = await get(q, ...a); return r.ok && isEncoder(q) ? slimmed(r) : r; };
+  }
+  const leanAsr = onPhone || (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent));
   function startAsrWorker(onProgress) {
-    const code = `
+    const code = `${leanAsr ? `(${leanModel})();` : ""}
       let pipe;
       const files = {};
       self.onmessage = async ({ data }) => {
@@ -7063,6 +7108,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
             }
             const { pipeline, env } = lib;
             env.allowLocalModels = false;
+            if (self.plainEngine) await self.plainEngine(env);
             pipe = await pipeline("automatic-speech-recognition", ${JSON.stringify(ASR_MODEL)}, {
               device: "wasm", dtype: "q8",
               progress_callback: (p) => {
@@ -7339,6 +7385,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     showUploadCaption();
     captionHint();
     if (gramText) paintGrammar();
+    rescueWords();
   }
 
   // Seconds of voice that have no words yet
@@ -7348,7 +7395,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function paintGap() {
     const t = clip && clip.track, el = $("gapNote"), n = t && t.t || 0, f = t && t.f && !t.fok ? t.f : null, c = clips.get(sheet.take), at = (a, b) => `${formatTime(Math.floor(a))}–${formatTime(Math.ceil(b))}`;
     const soon = c && (c.status === "wait" || c.status === "work") && c.timed !== "voice" && !c.touched;
-    const html = !uploadUrl || !clip ? "" : f ? `<b>ระบบเติม ${f.reduce((s, x) => s + x[2], 0)} คำที่ฟังสดตกไป</b> จากการฟังซ้ำ ${f.slice(0, 3).map(x => `<button type="button" class="speed-pill" data-gapgo="${Math.max(0, x[0] - 0.5)}">▶ ${at(x[0], x[1])}</button>`).join(" ")} คำที่ขีดเส้นสีฟ้า ช่วยฟังอีกครั้ง <button type="button" class="speed-pill" data-gapok>✓ ฟังแล้ว</button>`
+    const html = !uploadUrl || !clip || !uploadCues.length && !usesFolder() && (onPhone || evalMode !== "teacher") ? "" : clip.gaps && !f ? (n >= 3 && clip.gaps.length ? `<b>มีเสียงพูดอีกราว ${n} วินาทีที่ระบบฟังไม่ได้ข้อความ</b> แม้ฟังซ้ำแล้ว ฟังแล้วพิมพ์เติมได้ ${gapButtons()}` : "") : f ? `<b>ระบบเติม ${f.reduce((s, x) => s + x[2], 0)} คำที่ฟังสดตกไป</b> จากการฟังซ้ำ ${f.slice(0, 3).map(x => `<button type="button" class="speed-pill" data-gapgo="${Math.max(0, x[0] - 0.5)}">▶ ${at(x[0], x[1])}</button>`).join(" ")} คำที่ขีดเส้นสีฟ้า ช่วยฟังอีกครั้ง <button type="button" class="speed-pill" data-gapok>✓ ฟังแล้ว</button>`
       : n >= 3 && t && !t.r ? `<b>มีเสียงอีกราว ${n} วินาทีที่ระบบฟังไม่ออก</b> แม้ฟังซ้ำแล้ว ช่วยเปิดคลิปฟัง แล้วพิมพ์คำที่ขาดเอง`
       : n >= 3 ? `<b>มีเสียงพูดอีกราว ${n} วินาทีที่ยังไม่มีข้อความ</b> ${soon ? "ระบบกำลังฟังซ้ำ แล้วจะเติมให้เอง" : `จึงยังบอกไม่ได้ว่าพูดครบไหม <button type="button" class="speed-pill" data-gaphear ${uploadBusy ? "disabled" : ""}>🎧 ฟังซ้ำเพื่อเติมข้อความ</button>`}` : "";
     if (el._v !== html) { el._v = html; el.innerHTML = html; el.style.display = html ? "" : "none"; el.dataset.tone = f ? "fill" : "gap"; }
@@ -7356,6 +7403,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   $("gapNote").addEventListener("click", (e) => {
     const go = e.target.closest("[data-gapgo]"), v = $("uploadPreviewVideo");
     if (go) { v.currentTime = Number(go.dataset.gapgo); v.play().catch(() => {}); }
+    const type = e.target.closest("[data-gaptype]");
+    if (type) typeGap(...type.dataset.gaptype.split(",").map(Number));
     if (e.target.closest("[data-gaphear]")) hearAgain();
     if (e.target.closest("[data-gapok]") && clip && clip.track) { // a person listened: the line under the words goes
       clip.track.fok = 1;
@@ -7410,7 +7459,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       : words.length && usesFolder() ? "อัดเสร็จแล้ว ✓ กำลังทำวิดีโอพร้อม captions ให้ ให้คะแนนต่อได้เลย ถ้าเห็นคำผิดแก้ตรงนี้ก่อนได้"
       : words.length ? "อัดเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่าง แล้วกด “🎬 สร้างวิดีโอ MP4” ใต้คลิป"
       : usesFolder() || !onPhone ? "อัดเสร็จแล้ว แต่ระบบไม่ได้ข้อความจากการพูดสด — กด “✨ ถอดเสียงใหม่” เพื่อสร้าง captions จากคลิปนี้"
-      : `อัดเสร็จแล้ว ✓ แต่ไม่ได้ข้อความจากการฟังสด ${BARE_NEXT}`);
+      : `อัดเสร็จแล้ว ✓ ${BARE_NEXT.replace("คลิปยังใช้ได้", "คลิปพร้อมแล้ว")}`);
+    if (!words.length && onPhone && !usesFolder()) askWords();
   }
 
   // The finished video no longer matches once a caption changes, so it must not stay downloadable
@@ -7419,6 +7469,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     clip.dirty = true;
     clip.cuesTouched = true;
     remakeSoon();
+    if (clip.gaps) countGaps();
+    rescueWords();
     if ($("videoPlaybackWrap").style.display !== "none") {
       $("videoPlaybackWrap").style.display = "none";
       uploadStatus("captions เปลี่ยนแล้ว วิดีโอที่สร้างไว้จึงเป็นตัวเก่า — กด “สร้างวิดีโอ MP4” อีกครั้งเพื่อให้ได้ captions ล่าสุด");
@@ -7591,7 +7643,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   let asrWhy = "";
-  const whyNot = (e) => /quota|storage/i.test(e.message) ? "พื้นที่ว่างในเครื่องไม่พอ" : /memory|alloc|RangeError/i.test(e.message) ? "หน่วยความจำไม่พอ" : /dynamically imported|fetch|network|load failed/i.test(e.message) ? "เน็ตนี้เข้าเซิร์ฟเวอร์ของตัวถอดเสียงไม่ได้" : "";
+  const whyNot = (e) => /stalled/.test(e.message) ? "เน็ตหยุดกลางทาง หรือมือถือเครื่องนี้ทำไม่ไหว" : /quota|storage/i.test(e.message) ? "พื้นที่ว่างในเครื่องไม่พอ" : /memory|alloc|RangeError/i.test(e.message) ? "หน่วยความจำไม่พอ" : /dynamically imported|fetch|network|load failed/i.test(e.message) ? "เน็ตนี้เข้าเซิร์ฟเวอร์ของตัวถอดเสียงไม่ได้" : "";
   async function transcribeClip() {
     const token = uploadToken;
     const live = () => token === uploadToken;
@@ -7600,6 +7652,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     v.pause();
     setUploadBusy(true);
     uploadStatus("กำลังอ่านไฟล์...", 2);
+    makeRoom("ถอดเสียง");
+    stayAwake(true);
+    rescueNote({ tried: 1 });
     try {
       await waitVideoInfo(v);
       if (!live()) return;
@@ -7616,13 +7671,20 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (!rms.some(x => x > 0.004)) throw new Error("SILENT");
 
       uploadStatus("กำลังเตรียมตัวถอดเสียง (ครั้งแรกดาวน์โหลดราว 100 MB ครั้งต่อไปเร็วขึ้น)...", 5);
+      let seen = performance.now();
       const makeWorker = () => asrWorker = startAsrWorker((bytes) => {
-        if (live()) uploadStatus(`กำลังโหลดตัวถอดเสียง ${formatBytes(bytes)} (โหลดครั้งแรกครั้งเดียว)...`, 5 + Math.min(1, bytes / ASR_KINDS[asrKind].size) * 35);
+        seen = performance.now();
+        if (live()) uploadStatus(`กำลังโหลดตัวถอดเสียง ${formatBytes(bytes)}${onPhone ? ` จากราว ${ASR_KINDS[asrKind].mb} MB` : ""} (โหลดครั้งแรกครั้งเดียว)...`, 5 + Math.min(1, bytes / ASR_KINDS[asrKind].size) * 35);
       });
-      try { asrWorker = await loadAsr(makeWorker(), makeWorker); } catch (e) { if (!live()) return; console.error(e); asrWhy = whyNot(e); throw new Error("MODEL"); }
+      const still = (p, ms) => !onPhone ? p : new Promise((ok, no) => { const t = setInterval(() => { if (performance.now() - seen > ms) { clearInterval(t); no(new Error("stalled")); } }, 2000); p.then(x => { clearInterval(t); ok(x); }, e => { clearInterval(t); no(e); }); });
+      try { asrWorker = await still(loadAsr(makeWorker(), makeWorker), 100000); } catch (e) { if (!live()) return; console.error(e); asrWhy = whyNot(e); throw new Error("MODEL"); }
       if (!live()) return;
 
-      const words = await hearWords(asrWorker, audio, rms, live, (i, n) => uploadStatus(`กำลังถอดเสียงพูด... ช่วงที่ ${i + 1} จาก ${n}`, 40 + (i / n) * 58));
+      const t0 = performance.now(), left = (i, n) => i ? ` · เหลือราว ${waitText((performance.now() - t0) / 1000 / i * (n - i))}` : onPhone ? " · เปิดหน้านี้ค้างไว้จนเสร็จ" : "";
+      seen = performance.now();
+      let words = await still(hearWords(asrWorker, audio, rms, live, (i, n) => { seen = performance.now(); uploadStatus(`กำลังถอดเสียงพูด... ช่วงที่ ${i + 1} จาก ${n}${left(i, n)}`, 40 + (i / n) * 58); }), 300000);
+      if (!live()) return;
+      if (!usesFolder() && (onPhone || evalMode !== "teacher")) words = await hearGaps(words, audio, rms, live);
       if (!live()) return;
       stopAsrWorker(); // frees memory before the video is built; the download stays cached
       if (!words.some(w => /[a-z0-9]/i.test(w.text))) throw new Error("SILENT");
@@ -7633,6 +7695,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       uploadCues = buildCues(words, cueWidth());
       heardText = words.map(w => w.text).join(" ");
       $("transcriptBox").value = heardText;
+      countGaps();
       showCues();
       setUploadBusy(false);
       if (again) captionsChanged();
@@ -7653,6 +7716,9 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         return;
       }
       uploadStatus(UPLOAD_ERRORS[e.message] || UPLOAD_ERRORS.ASR);
+    } finally {
+      stayAwake(false);
+      if (live()) rescueNote({ tried: 0 });
     }
   }
 
@@ -7723,6 +7789,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     abortRender = () => { abortRender = null; skipTiming = true; if (worker) worker.terminate(); };
     skipTiming = false;
     let roughTimes = Boolean(mine.typed);
+    stayAwake(true);
     try {
       if (uploadCues.length && mine.kind === "take" && !mine.timed && !mine.cuesShifted) {
         roughTimes = true;
@@ -7759,7 +7826,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       console.warn("exact maker:", e.message);
       setUploadBusy(false);
       return false;
-    } finally { $("btnSkipTiming").style.display = "none"; if (worker) worker.terminate(); if (live()) abortRender = null; }
+    } finally { stayAwake(false); $("btnSkipTiming").style.display = "none"; if (worker) worker.terminate(); if (live()) abortRender = null; }
   }
 
   // The caption lines with the times of the sound, and with the words that live listening had lost
@@ -7809,10 +7876,15 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       uploadStatus("เบราว์เซอร์นี้สร้างไฟล์วิดีโอไม่ได้ — กรุณาใช้ Chrome, Edge หรือ Safari เวอร์ชันล่าสุด");
       return;
     }
+    if (bareClip() && !clip.bareOk && (onPhone || evalMode !== "teacher")) {
+      const mine = clip, here = await modelIsHere();
+      if (clip !== mine || uploadBusy) return;
+      openSheet("คลิปนี้ยังไม่มี captions", "<p>ถ้าสร้างตอนนี้ วิดีโอจะไม่มีข้อความขึ้นเลย</p>", [[`✨ ทำ captions จากคลิปก่อน${here ? "" : " (โหลด 100 MB)"}`, listenUpload, true], ["⌨️ พิมพ์สิ่งที่พูดเอง", typeTalk], ["สร้างวิดีโอแบบไม่มี captions", () => { mine.bareOk = true; renderUpload(); }]]);
+      return;
+    }
     if (askForInfo("infoEdit")) return;
     if (onPhone) {
-      if (camEnabled) { stopCamera(false); $("recStatusMsg").textContent = "ปิดกล้องให้แล้ว เพื่อให้มือถือทำวิดีโอได้ลื่น"; }
-      if (maker) maker.then(m => { if (!reports.now) m.close(); }).catch(() => {});
+      makeRoom("ทำวิดีโอ");
       $("recVideoPlayer").removeAttribute("src"); $("recVideoPlayer").load();
     }
     const bar = barInfo(), barKey = infoKey(), fileName = videoFileName();
@@ -11094,6 +11166,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     showTalk({ source: state.practiceSource, script: $("customScriptInput").value, pauses: null });
     ear.blocked = false;
     ear.noNet = 0;
+    if (!SR && listenOn && onPhone) showToast("เบราว์เซอร์นี้ฟังสดไม่ได้ ถ้าอยากได้ผลตรวจ ให้เลือกอัดเสียงหรือวิดีโอ");
     if (!SR || !listenOn) return;
     ear.parts = [];
     ear.on = true;
@@ -12753,7 +12826,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     const part = new Blob(rescue.parts.splice(0), { type: rescue.type }), key = `cut:${rescue.id}:${String(rescue.n++).padStart(5, "0")}`;
     rescueKv("readwrite", s => s.put(part, key));
   }
-  function rescueClear() { clearInterval(rescue.timer); rescue.on = rescue.held = false; rescue.parts = []; if (rescue.id) { const id = rescue.id; rescueKv("readwrite", s => s.delete(rescueRange(id))); } rescue.id = 0; }
+  function rescueClear() { clearInterval(rescue.timer); rescue.on = rescue.held = rescue.tried = false; rescue.parts = []; if (rescue.id) { const id = rescue.id; rescueKv("readwrite", s => s.delete(rescueRange(id))); } rescue.id = 0; }
   // the copy goes away only when the real file is safe. A phone may throw the whole page out to save memory, so there it
   // stays until the clip was downloaded, shared or closed
   async function rescueDone(key) {
@@ -12767,6 +12840,17 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     if (key && keeping.has(key)) await keeping.get(key);
     rescueClear();
   }
+  function rescueNote(more) {
+    if (!rescue.held || !rescue.id || !clip || clip.kind !== "take") return;
+    const at = `cut:${rescue.id}:info`;
+    rescueKv("readwrite", s => { const q = s.get(at); q.onsuccess = () => { if (q.result && q.result.done) s.put({ ...q.result, done: { ...q.result.done, ...more } }, at); }; return q; });
+  }
+  let noteTimer = null;
+  function rescueWords() { // soon after the last change
+    if (!rescue.held || !clip || clip.kind !== "take" || !uploadCues.length) return;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { if (clip && uploadCues.length) rescueNote(JSON.parse(JSON.stringify({ text: heardText || captionText(), box: $("transcriptBox").value, cues: uploadCues, track: clip.track || null, timed: clip.timed || "", typed: Boolean(clip.typed) }))); }, 600);
+  }
   function rescueLet() { if (rescue.held && !rescue.on) rescueClear(); }
   async function openHeld(id, meta, blob) {
     const d = meta.done;
@@ -12774,7 +12858,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     if (evalMode !== (d.mode === "peer" ? "peer" : "self")) setEvalMode(d.mode === "peer" ? "peer" : "self");
     if (d.job) chooseJobByHand(d.job);
     if (d.job === "other") { $("otherJobInput").value = d.other; setTopic("other"); }
-    Object.assign(rescue, { id, held: true, on: false });
+    Object.assign(rescue, { id, held: true, on: false, tried: Boolean(d.tried) });
     const before = infoKey();
     INFO_FIELDS.forEach(([k]) => { if (!info[k].trim() && d.who && d.who[k]) info[k] = d.who[k]; });
     infoChanged(before);
@@ -12782,7 +12866,13 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     state.lastRecordingSec = d.sec; state.lastPauseCount = 0; $("recClock").textContent = formatTime(d.sec);
     currentTake++;
     await openTake(/mp4/.test(blob.type) ? await toStandardMp4(blob) : blob, blob.type, !meta.video, 0);
-    if (d.text) runAnalysis(d.sec, 0);
+    if (d.cues && d.cues.length && clip) { // as they were left, corrections and all
+      uploadCues = d.cues; if (d.track) clip.track = d.track;
+      clip.timed = d.timed || undefined; clip.typed = d.typed;
+      $("transcriptBox").value = d.box || d.text;
+      countGaps(); showCues();
+    }
+    if (d.text) runAnalysis(d.sec, clip && clip.track ? longStops(clip.track) : 0);
     if (isLive()) uploadHeard();
     $("uploadPanel").scrollIntoView({ block: "start" });
   }
@@ -12957,7 +13047,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   function paintBare() {
     const on = bareClip();
     if ($("btnTypeTalk")._on !== on) { $("btnTypeTalk")._on = on; $("btnTypeTalk").style.display = on ? "" : "none"; }
-    const wait = uploadBusy && asrWorker && clip && clip.kind === "upload" && !uploadCues.length && !usesFolder();
+    const wait = uploadBusy && asrWorker && clip && (clip.kind === "upload" || onPhone) && !uploadCues.length && !usesFolder();
     if ($("btnSkipAsr")._on !== wait) { $("btnSkipAsr")._on = wait; $("btnSkipAsr").style.display = wait ? "" : "none"; }
     const share = Boolean($("btnShareVideo")._can) && $("videoPlaybackWrap").style.display !== "none" && !usesFolder();
     if ($("btnShareVideo")._on !== share) { $("btnShareVideo")._on = share; $("btnShareVideo").style.display = share ? "" : "none"; }
@@ -12978,12 +13068,48 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     paintBare();
     if (message) uploadStatus(message);
   }
+  const waitText = (s) => s < 55 ? `${Math.max(5, Math.ceil(s / 5) * 5)} วินาที` : `${Math.ceil(s / 60)} นาที`;
+  // --- a voice that gave no words ---
+  // The listener sometimes gives up on a stretch. It hears that stretch once more, starting a little earlier
+  async function hearGaps(words, audio, rms, live) {
+    for (const [a, b] of untoldParts(buildCues(words.map(w => ({ ...w })), cueWidth()), rms).slice(0, 4)) {
+      uploadStatus(`มีเสียงพูดช่วง ${formatTime(Math.floor(a))}–${formatTime(Math.ceil(b))} ที่ยังไม่ได้ข้อความ กำลังฟังซ้ำ...`, 98);
+      const from = Math.max(0, Math.round((a - 1.6) * 50)), to = Math.min(rms.length, Math.round((b + 0.4) * 50));
+      const more = (await hearWords(asrWorker, audio.slice(from * 320, to * 320), rms.slice(from, to), live, () => {})).map(w => ({ ...w, start: w.start + from / 50, end: w.end + from / 50 }));
+      if (!live()) return words;
+      const fresh = more.filter(w => !words.some(x => w.start < x.end - 0.05 && w.end > x.start + 0.05));
+      if (fresh.length) words = words.concat(fresh).sort((x, y) => x.start - y.start);
+    }
+    return words;
+  }
+  function countGaps() { // self and friends: the teacher's desk has its own way of saying it
+    if (!clip || !uploadAudio || !clip.track || evalMode === "teacher" && !onPhone || usesFolder()) return;
+    clip.gaps = untoldParts(uploadCues, clip.loud || (clip.loud = loudness(uploadAudio)));
+    const n = Math.round(clip.gaps.reduce((s, x) => s + x[2], 0));
+    clip.track.t = clip.typed && !clip.timed ? 0 : n < 4 ? 0 : n;
+  }
+  const gapButtons = () => clip.gaps.slice(0, 4).map(([a, b]) => { const t = `${formatTime(Math.floor(a))}–${formatTime(Math.ceil(b))}`; return `<span class="gap-part"><button type="button" class="speed-pill" data-gapgo="${Math.max(0, a - 0.5)}">▶ ฟัง ${t}</button> <button type="button" class="speed-pill" data-gaptype="${a},${b}">⌨️ พิมพ์คำที่ขาด</button></span>`; }).join(" ");
+  function typeGap(a, b) {
+    let typed = "";
+    const mine = clip;
+    openSheet(`พิมพ์คำที่ขาด ${formatTime(Math.floor(a))}–${formatTime(Math.ceil(b))}`, `<p>พิมพ์ตามที่พูดจริงเป็นภาษาอังกฤษ ระบบจะแทรกลงช่วงนี้ให้</p><textarea id="typeBox" class="studio-ta en" style="min-height:110px;"></textarea>`, [["แทรกข้อความนี้", () => {
+      if (!typed.trim() || clip !== mine) return;
+      const cues = buildCues(spreadOverVoice(typed, a, b).words, cueWidth());
+      uploadCues = uploadCues.concat(cues).sort((x, y) => x.start - y.start);
+      $("transcriptBox").value = captionText();
+      talkTop.forget(); countGaps(); showCues(); captionsChanged();
+      runAnalysis(state.lastRecordingSec, state.lastPauseCount);
+      showToast("แทรกข้อความแล้ว");
+    }, true], ["ปิด"]]);
+    $("typeBox").addEventListener("input", (e) => { typed = e.target.value; });
+    $("typeBox").focus();
+  }
   // Words that were typed, laid over the parts of the clip where there is a voice
-  function spreadOverVoice(text) {
-    const list = plainWords(text), rms = uploadAudio ? loudness(uploadAudio) : null, v = $("uploadPreviewVideo"), total = rms ? rms.length / 50 : isFinite(v.duration) ? v.duration : list.length * 0.4;
+  function spreadOverVoice(text, a = 0, b = Infinity) {
+    const list = plainWords(text), rms = uploadAudio ? loudness(uploadAudio) : null, v = $("uploadPreviewVideo"), total = Math.min(b, rms ? rms.length / 50 : isFinite(v.duration) ? v.duration : list.length * 0.4);
     const level = rms ? voiceLevel(rms) : 0, on = [];
-    if (rms) for (let i = 0; i < rms.length; i++) if (rms[i] >= level) on.push(i / 50);
-    const place = on.length > 50 ? (f) => on[Math.min(on.length - 1, Math.floor(f * on.length))] : (f) => f * total;
+    if (rms) for (let i = Math.round(a * 50); i < Math.min(rms.length, total * 50); i++) if (rms[i] >= level) on.push(i / 50);
+    const place = on.length > 50 ? (f) => on[Math.min(on.length - 1, Math.floor(f * on.length))] : (f) => a + f * (total - a);
     const size = list.map(w => w.length + 2), all = size.reduce((a, b) => a + b, 0);
     let done = 0;
     const words = list.map((w, i) => { const start = place(done / all); done += size[i]; return { text: w, start, end: Math.max(start + 0.08, Math.min(total, place(done / all))) }; });
@@ -13014,15 +13140,44 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   $("btnTypeTalk").addEventListener("click", typeTalk);
   $("btnSkipAsr").addEventListener("click", () => {
     uploadToken++; // the listening that is under way is no longer wanted
-    stopAsrWorker();
+    stopAsrWorker(); stayAwake(false); rescueNote({ tried: 0 });
     useBare(`ข้ามการถอดเสียงแล้ว ${BARE_NEXT}`).then(uploadHeard);
   });
   // On a phone the listener is a 100 MB download first, so the person decides
-  function askCaptions() {
-    openSheet("คลิปพร้อมแล้ว ใส่ captions แบบไหนดี", `<p>เลือกแบบไหนก็สร้างวิดีโอ MP4 ได้ และเปลี่ยนใจทีหลังได้</p><p class="sheet-note"><strong>ถอดเสียงอัตโนมัติ</strong> ต้องโหลดตัวถอดเสียงราว 100 MB ครั้งแรกครั้งเดียว ควรใช้ Wi-Fi มือถือรุ่นเก่าอาจช้าหรือไม่ไหว</p>`,
-      [["✨ ถอดเสียงอัตโนมัติ (โหลด 100 MB)", listenUpload, true], ["⌨️ พิมพ์สิ่งที่พูดเอง", typeTalk], ["ไม่ใส่ captions"]]);
+  function askCaptions(here) {
+    const take = clip && clip.kind === "take", auto = [`✨ ถอดเสียงอัตโนมัติ${here ? "" : " (โหลด 100 MB)"}`, listenUpload], hand = ["⌨️ พิมพ์สิ่งที่พูดเอง", typeTalk];
+    const note = rescue.tried ? `<p class="sheet-note">รอบก่อนหน้าเว็บปิดไประหว่างถอดเสียง มือถือเครื่องนี้อาจหน่วยความจำไม่พอ แนะนำให้<strong>พิมพ์เอง</strong> หรือเก็บต้นฉบับไปอัปโหลดบนคอม</p>`
+      : here ? "" : `<p class="sheet-note"><strong>ถอดเสียงอัตโนมัติ</strong> ต้องโหลดตัวถอดเสียงราว 100 MB ครั้งแรกครั้งเดียว ควรใช้ Wi-Fi มือถือรุ่นเก่าอาจช้าหรือไม่ไหว</p>`;
+    openSheet(take ? "พูดจบแล้ว ✓ ทำ captions แบบไหนดี" : "คลิปพร้อมแล้ว ใส่ captions แบบไหนดี", `<p>เลือกแบบไหนก็แก้คำได้ ทำวิดีโอ MP4 ได้ และเปลี่ยนใจทีหลังได้</p>${note}`,
+      rescue.tried ? [[...hand, true], auto, ["ไม่ใส่ captions"]] : [[...auto, true], hand, ["ไม่ใส่ captions"]]);
   }
-  async function listenUpload() { if (!clip || uploadBusy) return; await transcribeClip(); uploadHeard(); paintLive(); }
+  // Straight after a talk on a phone. Once the listener is on the device it starts by itself
+  async function askWords() {
+    const token = uploadToken, here = await modelIsHere();
+    if (token !== uploadToken || uploadBusy || uploadCues.length) return;
+    $("uploadPanel").scrollIntoView({ block: "start" });
+    if (here && !rescue.tried) listenUpload(); else askCaptions(here);
+  }
+  async function listenUpload() {
+    if (!clip || uploadBusy) return;
+    const token = uploadToken;
+    await transcribeClip();
+    if (token !== uploadToken || !clip) return;
+    if (clip.kind === "upload") uploadHeard();
+    paintLive(); paintAfter();
+  }
+  // The screen must not go dark while a phone is working: the work would stop with it
+  let awake = null;
+  async function stayAwake(on) {
+    if (!on) { if (awake) { awake.release().catch(() => {}); awake = null; } return; }
+    if (onPhone && navigator.wakeLock && !awake) try { awake = await navigator.wakeLock.request("screen"); awake.addEventListener("release", () => { awake = null; }); } catch (e) {}
+  }
+  // The camera and the report copy are let go before heavy work on a phone
+  function makeRoom(why) {
+    if (!onPhone) return;
+    if (camEnabled) { stopCamera(false); $("recStatusMsg").textContent = `ปิดกล้องให้แล้ว เพื่อให้มือถือ${why}ได้ลื่น`; }
+    if (maker) maker.then(m => { if (!reports.now) m.close(); }).catch(() => {});
+  }
   // The clip is opened first, so nothing has to be downloaded before it can be used
   async function openBare() {
     const token = uploadToken, v = $("uploadPreviewVideo");
@@ -13196,7 +13351,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
       { id: "start", ph: 1, at: "#btnRecStart", tag: "กดเพื่อเริ่ม", title: "พร้อมแล้วกดเริ่มอัด", text: "ถ้าเบราว์เซอร์ถามเรื่องไมโครโฟนให้กด “อนุญาต” พูดผิดไม่เป็นไร แก้คำทีหลังหรืออัดใหม่ได้", need: "กด “เริ่มอัด” หรืออัปโหลดคลิปก่อน แล้วขั้นต่อไปจะเปิดเองครับ" },
       { id: "speak", ph: 1, auto: true, quiet: true, at: "#btnRecStop", tag: "พูดจบแล้วกด", title: "กำลังอัด พูดได้เลย", text: "พูดจบแล้วกด “หยุดอัด” เป้าหมายราว 1 นาที" },
       { id: "wait", ph: 1, auto: true, quiet: true, at: "#uploadStatus", tag: "กำลังทำงาน", title: "รอสักครู่ ระบบกำลังเตรียมคำพูด",
-        text: () => clip && clip.kind === "upload" ? "กำลังถอดเสียงจากคลิป ครั้งแรกต้องโหลดตัวช่วยราว 100 MB จึงนานหน่อย เปิดหน้านี้ค้างไว้" : "ใช้เวลาไม่นาน ไม่ต้องกดอะไร" },
+        text: () => clip && (clip.kind === "upload" || onPhone) ? "กำลังถอดเสียงจากคลิป ครั้งแรกต้องโหลดตัวช่วยราว 100 MB จึงนานหน่อย เปิดหน้านี้ค้างไว้" : "ใช้เวลาไม่นาน ไม่ต้องกดอะไร" },
       { id: "captions", ph: 2, at: "#uploadCueBox", tag: "แตะแล้วแก้ได้", title: "ตรวจชื่อ และแก้ captions", text: "ดูแถบข้อมูลด้านบนว่าถูกไหม แตะบรรทัดที่ผิดแล้วพิมพ์แก้ แก้เสร็จกด “วิเคราะห์ซ้ำ” แล้วกดถัดไป", ready: () => shown($("uploadCueBox")), good: "คลิปพร้อมแล้ว เก่งมาก" },
       { id: "render", ph: 2, at: "#btnRenderUpload", tag: "กดสร้างวิดีโอ", ready: () => shown($("uploadCueBox")),
         title: () => abortRender ? "กำลังสร้างวิดีโอ รอแป๊บนะครับ" : "สร้างวิดีโอพร้อมชื่อและ captions",
