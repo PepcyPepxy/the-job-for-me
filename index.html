@@ -1789,7 +1789,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.10</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.11</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -5342,6 +5342,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const rec = new MediaRecorder(recordStream, recOpts);
       mediaRecorder = rec;
       const chunksRef = []; // belongs to this take only
+      takeTap = null;
       rescueStart(isVideoMode);
       rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) { chunksRef.push(e.data); rescueAdd(e.data, rec.mimeType); } };
       rec.onstop = async () => {
@@ -5393,6 +5394,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 512;
       src.connect(analyser);
+      if (mediaRecorder) tapTake(audioCtx, src, takeStartedAt);
       const data = new Uint8Array(analyser.frequencyBinCount);
       const tickMeter = () => {
         if (!isRecording || !analyser) { if (stopMeter) { stopMeter(); stopMeter = null; } return; }
@@ -6958,6 +6960,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   function uploadStatus(text, pct) {
+    if (work.on && pct !== undefined && $("workSay")) { $("workSay").textContent = text; $("workBar").style.width = `${Math.max(3, Math.min(100, pct))}%`; }
     $("uploadStatus").textContent = text;
     $("uploadProgressWrap").style.display = pct === undefined ? "none" : "";
     if (pct !== undefined) $("uploadProgress").style.width = `${Math.max(0, Math.min(100, pct))}%`;
@@ -6998,15 +7001,67 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     await out.finalize();
     return new Blob([out.target.buffer], { type: "audio/mp4" });
   }
-  async function decodeTo16k(file) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AC();
+  // ===== THE SOUND OF A CLIP, WHATEVER THE BROWSER CAN OPEN =====
+  // Some phone browsers cannot open the sound of a clip they recorded themselves, although they play it. So a phone keeps
+  // the plain sound too while recording, and without that the clip is played through once, silently, and caught on the way
+  const TAP = `registerProcessor("tap", class extends AudioWorkletProcessor {
+    constructor() { super(); this.part = new Int16Array(2048); this.n = 0; this.t = -1; }
+    process(inputs) {
+      const c = inputs[0], a = c && c[0], b = c && c[1]; if (!a) return true;
+      if (this.t < 0) this.t = currentTime;
+      for (let i = 0; i < a.length; i++) {
+        this.part[this.n++] = Math.max(-1, Math.min(1, b ? (a[i] + b[i]) / 2 : a[i])) * 32767;
+        if (this.n === 2048) { this.port.postMessage([this.t, this.part]); this.part = new Int16Array(2048); this.n = 0; this.t = currentTime + (i + 1) / sampleRate; }
+      }
+      return true;
+    }
+  });`;
+  async function tapSound(ctx, node) {
+    const url = URL.createObjectURL(new Blob([TAP], { type: "text/javascript" }));
+    try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
+    const w = new AudioWorkletNode(ctx, "tap"), parts = [];
+    w.port.onmessage = (e) => parts.push(e.data);
+    node.connect(w); w.connect(ctx.destination); // nothing is written to the output, so nothing is heard
+    return { parts, rate: ctx.sampleRate };
+  }
+  async function to16k(data, rate) {
+    if (rate === 16000) return data;
+    const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(data.length / rate * 16000)), 16000), b = off.createBuffer(1, data.length, rate), s = off.createBufferSource();
+    b.copyToChannel(data, 0); s.buffer = b; s.connect(off.destination); s.start();
+    return (await off.startRendering()).getChannelData(0);
+  }
+  // Caught pieces laid out on the clip's own time: place(t) says where a moment of the sound clock belongs (null = nowhere)
+  function layOut(tap, sec, place) {
+    const all = new Float32Array(Math.max(1, Math.round(sec * tap.rate)));
+    for (const [t, p] of tap.parts) {
+      const to = place(t); if (to === null) continue;
+      const at = Math.round(to * tap.rate);
+      for (let i = Math.max(0, -at); i < p.length && at + i < all.length; i++) all[at + i] = p[i] / 32768;
+    }
+    return to16k(all, tap.rate);
+  }
+  let takeTap = null; // the plain sound of the talk being recorded on a phone
+  async function tapTake(ctx, node, startedAt) {
+    takeTap = null;
+    if (!onPhone || usesFolder()) return;
+    const zero = ctx.currentTime - (performance.now() - startedAt) / 1000; // when the recorder started, on the sound clock
     try {
-      const bytes = await (onPhone && file.size > 12e6 ? await soundTrack(file).catch(e => { console.warn("sound only:", e.message); return file; }) : file).arrayBuffer();
-      const decoded = await new Promise((ok, no) => {
+      const t = await tapSound(ctx, node);
+      takeTap = () => { const last = t.parts[t.parts.length - 1]; if (!last) throw new Error("nothing kept"); return layOut(t, last[0] + last[1].length / t.rate - zero, x => x - zero); };
+    } catch (e) { console.warn("plain sound:", e.message); }
+  }
+  async function openSound(file) {
+    const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+    const open = async (f) => {
+      const bytes = await f.arrayBuffer();
+      return new Promise((ok, no) => {
         const p = ctx.decodeAudioData(bytes, ok, no); // callback form also covers older Safari
         if (p && p.catch) p.catch(no);
       });
+    };
+    try {
+      const small = onPhone && file.size > 12e6 ? await soundTrack(file).catch(e => { console.warn("sound only:", e.message); return null; }) : null;
+      const decoded = small ? await open(small).catch(() => open(file)) : await open(file);
       const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * 16000)), 16000);
       const src = off.createBufferSource();
       src.buffer = decoded;
@@ -7016,6 +7071,99 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     } finally {
       try { ctx.close(); } catch (e) {}
     }
+  }
+  // The same sound through the device's own decoder, piece by piece
+  async function codecSound(file) {
+    if (typeof AudioDecoder === "undefined") throw new Error("no decoder");
+    const { audio } = await readTracks(file), config = audio && await audio.getDecoderConfig();
+    if (!config || !(await AudioDecoder.isConfigSupported(config)).supported) throw new Error("not supported");
+    const parts = []; let bad = null, rate = config.sampleRate, end = 0;
+    const d = new AudioDecoder({ error: (e) => { bad = e; }, output: (a) => {
+      const n = a.numberOfFrames, x = new Float32Array(n), one = new Float32Array(n);
+      for (let c = 0; c < a.numberOfChannels; c++) { a.copyTo(one, { planeIndex: c, format: "f32-planar" }); for (let i = 0; i < n; i++) x[i] += one[i] / a.numberOfChannels; }
+      rate = a.sampleRate; end = Math.max(end, a.timestamp / 1e6 + n / rate); parts.push([a.timestamp / 1e6, x]); a.close();
+    } });
+    d.configure(config);
+    for await (const p of new MB.EncodedPacketSink(audio).packets()) {
+      if (bad) throw bad;
+      d.decode(p.toEncodedAudioChunk());
+      while (d.decodeQueueSize > 60 && !bad) await nap(5);
+    }
+    await d.flush(); d.close();
+    if (bad) throw bad;
+    const all = new Float32Array(Math.max(1, Math.round(end * rate)));
+    for (const [t, x] of parts) { const at = Math.round(t * rate); if (at >= 0) all.set(x.subarray(0, all.length - at), at); else if (-at < x.length) all.set(x.subarray(-at)); }
+    return to16k(all, rate);
+  }
+  // Last way: the clip is played once from start to end without being heard. Takes as long as the clip
+  async function playSound(file, tell, live) {
+    const AC = window.AudioContext || window.webkitAudioContext, el = new Audio(), url = URL.createObjectURL(file), marks = [];
+    let ctx, timer = null;
+    try { ctx = new AC({ sampleRate: 16000 }); } catch (e) { ctx = new AC(); }
+    const back = () => { if (!document.hidden && el.paused && !el.ended) { ctx.resume().catch(() => {}); el.play().catch(() => {}); } };
+    try {
+      el.preload = "auto"; el.src = url;
+      ctx.resume().catch(() => {});
+      const src = ctx.createMediaElementSource(el), going = el.play();
+      going.catch(() => {});
+      const tap = await tapSound(ctx, src);
+      await going;
+      document.addEventListener("visibilitychange", back);
+      const t0 = performance.now(); let moved = t0, was = 0;
+      await new Promise((ok, no) => {
+        el.addEventListener("ended", () => setTimeout(ok, 400), { once: true });
+        el.addEventListener("error", () => no(new Error("play " + (el.error && el.error.code))), { once: true });
+        timer = setInterval(() => {
+          if (!live()) return ok();
+          if (!el.paused && el.currentTime > was) { was = el.currentTime; moved = performance.now(); marks.push([ctx.currentTime, was]); tell(was, isFinite(el.duration) ? el.duration : 0); }
+          else if (document.hidden) moved = performance.now();
+          else if (performance.now() - moved > 12000) no(new Error("play stopped"));
+        }, 100);
+      });
+      if (!marks.length) throw new Error("play nothing");
+      // a pause (another app in front) moves the two clocks apart: each stretch between pauses gets its own distance
+      const runs = [];
+      for (const [c, m] of marks) { const last = runs[runs.length - 1], d = c - m; if (last && Math.abs(d - last.d[last.d.length - 1]) < 0.3) { last.d.push(d); last.to = c; } else runs.push({ from: c, to: c, d: [d] }); }
+      runs.forEach(r => { r.gap = [...r.d].sort((a, b) => a - b)[r.d.length >> 1]; });
+      const sec = marks[marks.length - 1][1] + 0.5;
+      return await layOut(tap, sec, (t) => { const r = runs.find((r, i) => t < (runs[i + 1] ? r.to + 0.1 : Infinity) && t >= (i ? r.from - 0.1 : -Infinity)); return r ? t - r.gap : null; });
+    } finally {
+      clearInterval(timer); document.removeEventListener("visibilitychange", back);
+      el.pause(); el.removeAttribute("src"); el.load(); URL.revokeObjectURL(url);
+      try { ctx.close(); } catch (e) {}
+    }
+  }
+  // The sound that was kept starts about a tenth of a second before the clip does, a little different on every phone. The
+  // first seconds of the clip are played, unheard, next to it to find out exactly, so the captions sit on the voice
+  async function fitKept(kept, file, live) {
+    const rms = loudness(kept), level = voiceLevel(rms); let voiced = 0, i = 0, at = 0;
+    while (i < rms.length && voiced < 150) if (rms[i++] >= level) voiced++;
+    const stop = Math.min(20, i / 50 + 0.7), heard = await playSound(file, (s) => { at = s; }, () => live() && at < stop);
+    const from = Math.max(8000, Math.round((stop - 6) * 16000)), n = Math.min(heard.length - 8000, kept.length - 9600) - from;
+    if (n < 16000) return kept;
+    const score = (lag, step) => { let a = 0, b = 0, c = 0; for (let i = 0; i < n; i += step) { const x = heard[from + i], y = kept[from + i + lag] || 0; a += x * y; b += x * x; c += y * y; } return a / Math.sqrt(b * c || 1); };
+    let best = [0, 0];
+    for (let lag = -8000; lag <= 9600; lag += 6) { const s = score(lag, 11); if (s > best[0]) best = [s, lag]; }
+    for (let lag = best[1] - 6, mid = lag + 12; lag <= mid; lag++) { const s = score(lag, 3); if (s > best[0]) best = [s, lag]; }
+    if (best[0] < 0.35) return kept;
+    const lag = best[1], out = new Float32Array(Math.max(1, kept.length - lag));
+    if (lag >= 0) out.set(kept.subarray(lag)); else out.set(kept, -lag);
+    return out;
+  }
+  const noLater = (p, ms) => !onPhone ? p : new Promise((ok, no) => { const t = setTimeout(() => no(new Error("too slow")), ms); p.then(x => { clearTimeout(t); ok(x); }, e => { clearTimeout(t); no(e); }); });
+  async function decodeTo16k(file, kept) {
+    const why = []; let quiet = null;
+    for (const [name, way] of [["A", () => openSound(file)], ["B", () => codecSound(file)], ["C", kept]]) {
+      if (!way) continue;
+      try {
+        const x = await noLater(Promise.resolve().then(way), 40000);
+        if (name === "C") x.kept = true;
+        if (!onPhone || x.some(v => v > 0.004 || v < -0.004)) return x;
+        quiet = quiet || x; why.push(`${name} quiet`);
+      } catch (e) { why.push(`${name} ${e && (e.name && e.name !== "Error" ? e.name : e.message) || e}`); }
+    }
+    if (quiet) return quiet;
+    throw Object.assign(new Error("no sound: " + why.join(", ")), { why: why.join(" · ") });
   }
 
   // Loudness every 20 ms, used to cut at quiet spots and to count long pauses the same way live mode does
@@ -7420,7 +7568,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     closeUpload();
     const token = uploadToken;
     const live = () => token === uploadToken;
-    clip = { file, kind: "take", audioOnly, saved: false, dirty: false };
+    clip = { file, kind: "take", audioOnly, saved: false, dirty: false, kept: takeTap };
+    takeTap = null;
     told = "";
     const ext = type.toLowerCase().includes("mp4") ? (audioOnly ? "m4a" : "mp4") : "webm";
     uploadName = "speaking-practice";
@@ -7441,7 +7590,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     try {
       await waitVideoInfo(v);
       if (!live()) return;
-      uploadAudio = await decodeTo16k(file);
+      uploadAudio = await decodeTo16k(file, clip.kept);
       rms = loudness(uploadAudio);
       duration = uploadAudio.length / 16000;
     } catch (e) { console.error(e); }
@@ -7642,7 +7791,31 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     paintLive();
   }
 
-  let asrWhy = "";
+  // Small print under the clip is easy to miss on a phone, so there the work has a window: what is going on, then what came of it
+  const work = { on: false };
+  function workOpen() {
+    if (!onPhone || usesFolder()) return;
+    work.on = true;
+    const hide = () => { work.on = false; };
+    openSheet("กำลังทำ captions", `<p id="workSay" role="status" style="min-height:3.2em;font-weight:600;"></p><div class="meter-bar" style="height:12px;margin:0 0 12px;"><div class="meter-fill" id="workBar"></div></div><p class="sheet-note">เปิดหน้านี้ค้างไว้ อย่าสลับแอปหรือปิดจอ คลิปเก็บไว้แล้ว ไม่หาย</p>`,
+      [["ซ่อนหน้าต่างนี้", hide], ["ไม่รอ ใช้คลิปนี้เลย", skipListening]], hide);
+  }
+  function workDone() {
+    if (!onPhone || usesFolder()) return;
+    const seen = work.on && $("workSay") && shown($("guideSheet"));
+    work.on = false;
+    if (!seen) { showToast("ได้ captions แล้ว ✓"); return; }
+    const n = uploadCues.reduce((s, c) => s + c.text.split(/\s+/).filter(Boolean).length, 0), gap = clip && clip.gaps && clip.gaps.length;
+    openSheet("ได้ captions แล้ว ✓", `<p><strong>${n} คำ ${uploadCues.length} บรรทัด</strong> กดเล่นคลิปเพื่อดู แล้วแตะแก้คำที่ระบบฟังผิด ก่อนสร้างวิดีโอ</p>${gap ? `<p class="sheet-note">มีบางช่วงที่ยังไม่ได้ข้อความ ดูปุ่มใต้คลิปเพื่อฟังและพิมพ์เพิ่ม</p>` : ""}`,
+      [["ดูและแก้ captions", () => $("uploadPanel").scrollIntoView({ block: "start" }), true], ["🎬 สร้างวิดีโอ MP4 เลย", () => $("btnMakeVideo").click()]]);
+  }
+  function workFailed(why, code, useless) {
+    if (!onPhone || usesFolder()) return;
+    work.on = false;
+    openSheet(useless ? "ใช้คลิปนี้ไม่ได้" : "ทำ captions อัตโนมัติไม่สำเร็จ", `<p><strong>${esc(why)}</strong></p>${useless ? "" : `<p>คลิปไม่หาย ลองอีกครั้ง หรือพิมพ์เองก็ได้ captions เหมือนกัน</p>`}${code ? `<p style="font-size:0.78rem;color:var(--ink-muted);overflow-wrap:anywhere;">รหัสสำหรับแจ้งปัญหา: ${esc($("appVersion").textContent)} · ${esc(code)}</p>` : ""}`,
+      useless ? [["ปิด", null, true]] : [["ลองอีกครั้ง", listenUpload, true], ["⌨️ พิมพ์สิ่งที่พูดเอง", typeTalk], ["ไม่ใส่ captions"]]);
+  }
+  let asrWhy = "", asrRaw = "", soundWhy = "";
   const whyNot = (e) => /stalled/.test(e.message) ? "เน็ตหยุดกลางทาง หรือมือถือเครื่องนี้ทำไม่ไหว" : /quota|storage/i.test(e.message) ? "พื้นที่ว่างในเครื่องไม่พอ" : /memory|alloc|RangeError/i.test(e.message) ? "หน่วยความจำไม่พอ" : /dynamically imported|fetch|network|load failed/i.test(e.message) ? "เน็ตนี้เข้าเซิร์ฟเวอร์ของตัวถอดเสียงไม่ได้" : "";
   async function transcribeClip() {
     const token = uploadToken;
@@ -7651,7 +7824,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const file = clip.file;
     v.pause();
     setUploadBusy(true);
-    uploadStatus("กำลังอ่านไฟล์...", 2);
+    workOpen();
+    uploadStatus("กำลังอ่านเสียงจากคลิป...", 2);
     makeRoom("ถอดเสียง");
     stayAwake(true);
     rescueNote({ tried: 1 });
@@ -7662,22 +7836,31 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (isFinite(v.duration) && v.duration > UPLOAD_MAX_SEC) throw new Error("LONG");
 
       let audio;
-      try { audio = await decodeTo16k(file); } catch (e) { throw new Error("AUDIO"); }
+      try { audio = onPhone && uploadAudio || await decodeTo16k(file, clip.kept); }
+      catch (e) {
+        soundWhy = e.why || e.message;
+        if (!live()) return;
+        if (!onPhone) throw new Error("AUDIO");
+        try { audio = await playSound(file, (s, all) => { if (live()) uploadStatus(`กำลังฟังคลิปตั้งแต่ต้นจนจบ ${Math.floor(s)}${all ? ` จาก ${Math.ceil(all)}` : ""} วินาที (ไม่มีเสียงออกลำโพง)`, 3 + (all ? s / all : 0.5) * 20); }, live); }
+        catch (x) { console.error(x); soundWhy += ` · D ${x.name && x.name !== "Error" ? x.name : x.message}`; throw new Error("AUDIO"); }
+      }
       if (!live()) return;
       const duration = audio.length / 16000;
       uploadAudio = audio;
       if (duration > UPLOAD_MAX_SEC + 5) throw new Error("LONG");
-      const rms = loudness(audio);
+      let rms = loudness(audio);
       if (!rms.some(x => x > 0.004)) throw new Error("SILENT");
 
+      const fit = audio.kept ? fitKept(audio, file, live).catch(e => { console.warn("fit", e.message); return audio; }) : null;
       uploadStatus("กำลังเตรียมตัวถอดเสียง (ครั้งแรกดาวน์โหลดราว 100 MB ครั้งต่อไปเร็วขึ้น)...", 5);
       let seen = performance.now();
       const makeWorker = () => asrWorker = startAsrWorker((bytes) => {
         seen = performance.now();
         if (live()) uploadStatus(`กำลังโหลดตัวถอดเสียง ${formatBytes(bytes)}${onPhone ? ` จากราว ${ASR_KINDS[asrKind].mb} MB` : ""} (โหลดครั้งแรกครั้งเดียว)...`, 5 + Math.min(1, bytes / ASR_KINDS[asrKind].size) * 35);
       });
-      const still = (p, ms) => !onPhone ? p : new Promise((ok, no) => { const t = setInterval(() => { if (performance.now() - seen > ms) { clearInterval(t); no(new Error("stalled")); } }, 2000); p.then(x => { clearInterval(t); ok(x); }, e => { clearInterval(t); no(e); }); });
-      try { asrWorker = await still(loadAsr(makeWorker(), makeWorker), 100000); } catch (e) { if (!live()) return; console.error(e); asrWhy = whyNot(e); throw new Error("MODEL"); }
+      const still = (p, ms) => !onPhone ? p : new Promise((ok, no) => { let tick = performance.now(); const t = setInterval(() => { const now = performance.now(); if (document.hidden || now - tick > 6000) seen = now; tick = now; if (now - seen > ms) { clearInterval(t); no(new Error("stalled")); } }, 2000); p.then(x => { clearInterval(t); ok(x); }, e => { clearInterval(t); no(e); }); });
+      try { asrWorker = await still(loadAsr(makeWorker(), makeWorker), 100000); } catch (e) { if (!live()) return; console.error(e); asrWhy = whyNot(e); asrRaw = e.message; throw new Error("MODEL"); }
+      if (fit) { uploadAudio = audio = await fit; rms = loudness(audio); }
       if (!live()) return;
 
       const t0 = performance.now(), left = (i, n) => i ? ` · เหลือราว ${waitText((performance.now() - t0) / 1000 / i * (n - i))}` : onPhone ? " · เปิดหน้านี้ค้างไว้จนเสร็จ" : "";
@@ -7705,6 +7888,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       state.lastPauseCount = longStops(clip.track);
       $("recClock").textContent = formatTime(state.lastRecordingSec);
       runAnalysis(state.lastRecordingSec, state.lastPauseCount);
+      workDone();
     } catch (e) {
       if (!live()) return;
       stopAsrWorker();
@@ -7712,10 +7896,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (e.message === "VIDEO") { $("uploadStage").style.display = "none"; clip = null; }
       if (!UPLOAD_ERRORS[e.message]) console.error(e);
       if (clip && !usesFolder() && !["VIDEO", "LONG"].includes(e.message)) { // the clip itself is fine
-        await useBare(`${{ MODEL: `โหลดตัวถอดเสียงไม่สำเร็จ (${navigator.onLine ? asrWhy || "เซิร์ฟเวอร์ไม่ตอบ" : "ไม่มีเน็ต"})`, SILENT: "ไม่ได้ยินเสียงพูดในคลิปนี้", AUDIO: "อ่านเสียงจากคลิปนี้ไม่ได้" }[e.message] || "ถอดเสียงไม่สำเร็จ หน่วยความจำอาจไม่พอ"} แต่${BARE_NEXT}`);
+        const said = { MODEL: `โหลดตัวถอดเสียงไม่สำเร็จ (${navigator.onLine ? asrWhy || "เซิร์ฟเวอร์ไม่ตอบ" : "ไม่มีเน็ต"})`, SILENT: "ไม่ได้ยินเสียงพูดในคลิปนี้", AUDIO: "เบราว์เซอร์นี้อ่านเสียงจากคลิปไม่ได้" }[e.message] || "ถอดเสียงไม่สำเร็จ หน่วยความจำอาจไม่พอ";
+        await useBare(`${said} แต่${BARE_NEXT}`);
+        workFailed(said, e.message === "AUDIO" ? soundWhy : e.message === "MODEL" ? asrRaw : e.message === "SILENT" ? "" : String(e.message).slice(0, 160));
         return;
       }
       uploadStatus(UPLOAD_ERRORS[e.message] || UPLOAD_ERRORS.ASR);
+      workFailed(UPLOAD_ERRORS[e.message] || UPLOAD_ERRORS.ASR, "", true);
     } finally {
       stayAwake(false);
       if (live()) rescueNote({ tried: 0 });
@@ -13059,7 +13246,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   async function useBare(message) {
     const token = uploadToken, v = $("uploadPreviewVideo");
     if (!clip) return;
-    if (!uploadAudio) try { uploadAudio = await decodeTo16k(clip.file); } catch (e) { console.warn("sound", e.message); }
+    if (!uploadAudio) try { uploadAudio = await decodeTo16k(clip.file, clip.kept); } catch (e) { console.warn("sound", e.message); }
     if (token !== uploadToken || !clip) return;
     const sec = uploadAudio ? uploadAudio.length / 16000 : isFinite(v.duration) ? v.duration : 0;
     if (sec) { state.lastRecordingSec = Math.max(1, Math.round(sec)); state.lastPauseCount = 0; $("recClock").textContent = formatTime(state.lastRecordingSec); }
@@ -13138,11 +13325,13 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     $("typeBox").focus();
   }
   $("btnTypeTalk").addEventListener("click", typeTalk);
-  $("btnSkipAsr").addEventListener("click", () => {
+  function skipListening() {
+    work.on = false;
     uploadToken++; // the listening that is under way is no longer wanted
     stopAsrWorker(); stayAwake(false); rescueNote({ tried: 0 });
     useBare(`ข้ามการถอดเสียงแล้ว ${BARE_NEXT}`).then(uploadHeard);
-  });
+  }
+  $("btnSkipAsr").addEventListener("click", skipListening);
   // On a phone the listener is a 100 MB download first, so the person decides
   function askCaptions(here) {
     const take = clip && clip.kind === "take", auto = [`✨ ถอดเสียงอัตโนมัติ${here ? "" : " (โหลด 100 MB)"}`, listenUpload], hand = ["⌨️ พิมพ์สิ่งที่พูดเอง", typeTalk];
@@ -13167,8 +13356,10 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     paintLive(); paintAfter();
   }
   // The screen must not go dark while a phone is working: the work would stop with it
-  let awake = null;
+  let awake = null, awakeFor = false;
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && awakeFor) stayAwake(true); });
   async function stayAwake(on) {
+    awakeFor = on;
     if (!on) { if (awake) { awake.release().catch(() => {}); awake = null; } return; }
     if (onPhone && navigator.wakeLock && !awake) try { awake = await navigator.wakeLock.request("screen"); awake.addEventListener("release", () => { awake = null; }); } catch (e) {}
   }
