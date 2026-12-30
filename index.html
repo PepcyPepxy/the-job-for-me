@@ -6,7 +6,7 @@
 <title>Unit 2 Speaking Quiz Studio — Student Practice Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" onerror="this.dataset.off=1">
 <style>
   :root {
     --bg: #F4F6FB;
@@ -1388,6 +1388,8 @@
     z-index: 90;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
+  .toast[data-big] { left: 50%; right: auto; bottom: auto; top: 22px; transform: translate(-50%, -10px); background: #047857; font-size: 1.08rem; padding: 14px 24px; max-width: 92vw; } .toast[data-big=warn] { background: #B45309; } .toast[data-big].show { transform: translate(-50%, 0); }
+  .desk:has(#dkOver:not([hidden])) ~ .toast:not([data-big]), body:has(#dkOver:not([hidden])) .toast:not([data-big]) { bottom: 118px; }
 
   /* Responsive */
   @media (max-width: 1120px) {
@@ -1420,6 +1422,23 @@
     .card { padding: 15px; }
     .cam-preview-wrap video { aspect-ratio: 4 / 3; }
   }
+  .app-bar { background: #FEF3C7; border: 2px solid #F59E0B; border-radius: 16px; padding: 13px 15px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; color: #78350F; }
+  .app-bar b { font-size: 1.05rem; } .app-bar p { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.5; } .app-bar > div:first-child { flex: 1 1 240px; }
+  .app-bar-btns { display: flex; gap: 8px; flex-wrap: wrap; } .app-bar-btns .btn { min-height: 44px; }
+  .gate-row { display: block; font-size: 0.84rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 9px; }
+  .gate-row select, .gate-row input { display: block; width: 100%; min-width: 0; margin-top: 3px; padding: 10px 11px; font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); background: #fff; border: 1.5px solid var(--line-strong); border-radius: 11px; }
+  .gate-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; } .gate-info .g-name, .gate-info .g-sid { grid-column: 1 / -1; } .gate-info .g-sec { order: 1; } .gate-info .g-sid, .gate-info .g-name { order: 2; }
+  .gate-skip { display: flex; gap: 8px; align-items: center; min-height: 34px; font-size: 0.86rem; margin-bottom: 6px; cursor: pointer; }
+  .gate-warn { background: #FEF3C7; border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 7px 10px; align-items: center; justify-content: space-between; line-height: 1.5; font-size: 0.9rem; } .gate-warn span { flex: 1 1 170px; } .gate-warn .btn { min-height: 38px; }
+  .gate-warn.soft { background: var(--surface-soft); border: 1px solid var(--line); }
+  .gate-left { font-weight: 700; font-size: 0.9rem; line-height: 1.45; margin: 0 0 10px; } .gate-left[data-tone=warn] { color: #B45309; } .gate-left[data-tone=ok] { color: var(--ok); }
+  .sheet-buttons .btn:disabled { opacity: 0.45; }
+  .sheet-box.gate { padding-bottom: 0; } .gate .sheet-buttons { flex-direction: row-reverse; position: sticky; bottom: 0; background: #fff; margin-top: 6px; padding: 8px 0 16px; } .gate .sheet-buttons .btn { flex: 1 1 0; } .gate .sheet-buttons .btn-primary { flex-grow: 1.7; }
+  /* Phones: on the speaking page the start button comes up, and nothing lies over the stop button */
+  .on-phone.tab-talk .hero > div:first-child > p, .on-phone.tab-talk .hero-stats { display: none; }
+  .on-phone #practiceModelPreview { max-height: 118px; overflow: auto; }
+  .on-phone #btnRecStop, .on-phone #btnRecStart { scroll-margin-bottom: 84px; min-height: 48px; }
+  .on-phone.rec-now .guide-fab { display: none !important; }
   /* Folding rubric */
   .rubric-fold { border: 1px solid var(--line); border-radius: 14px; padding: 0 12px; margin-bottom: 10px; background: var(--surface-soft); }
   .rubric-fold > summary { cursor: pointer; padding: 13px 2px; font-weight: 700; font-size: 0.92rem; }
@@ -1469,6 +1488,7 @@
   .guide-sheet { position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 16px; }
   .guide-sheet.open { display: flex; }
   .sheet-box { background: #fff; border-radius: 20px; width: 100%; max-width: 480px; max-height: 88vh; overflow: auto; padding: 22px; font-size: 0.93rem; line-height: 1.65; }
+  .sheet-box.wide { max-width: 1040px; display: flex; flex-direction: column; } .wide #sheetBody { flex: 1 1 auto; min-height: 260px; display: flex; flex-direction: column; } .wide .q-wrap { flex: 1 1 auto; min-height: 120px; } .wide .sheet-buttons { display: grid; grid-template-columns: 1fr 200px; gap: 8px; } .wide .sheet-buttons .btn { margin: 0; } .q-top { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 9px; } .q-top span { flex: 1 1 260px; } .q-top .btn { margin: 0; } .q-wrap { overflow: auto; border: 1px solid var(--line-strong); border-radius: 12px; } .q-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; } .q-table th { position: sticky; top: 0; z-index: 1; background: #0F172A; color: #fff; text-align: left; padding: 7px 8px; white-space: nowrap; } .q-table td { padding: 4px 8px; border-top: 1px solid var(--line); white-space: nowrap; } .q-table input, .q-table select { font: inherit; border: 1px solid transparent; border-radius: 7px; padding: 5px 6px; background: transparent; color: var(--ink); width: 100%; min-width: 0; } .q-table input:hover, .q-table select { border-color: var(--line-strong); background: #fff; } .q-table input:focus, .q-table select:focus { outline: 2px solid var(--primary); background: #fff; } .q-table [data-f=pos], .q-table [data-f=no] { width: 52px; text-align: center; } .q-table [data-f=pos] { font-weight: 800; border-color: var(--line-strong); background: #fff; } .q-table [data-f=sid] { width: 130px; border-color: var(--line-strong); } .q-table [data-f=name] { min-width: 190px; } .q-table [data-f=st] { width: 108px; } .q-table [data-f=why] { width: 150px; border-color: var(--line); } .q-table [data-f=date] { width: 138px; margin-left: 5px; border-color: var(--line); } .q-table .q-done td { color: var(--ink-muted); background: var(--surface-soft); } .q-table .q-done span { color: #047857; font-weight: 700; } .q-table .q-skip td { background: #FFFBEB; } .q-table .q-later td { background: #EFF6FF; } .q-table .q-away td { background: #FEF2F2; } .q-table .is-now td:first-child { box-shadow: inset 4px 0 0 var(--primary); } .q-act button { border: 1px solid var(--line); background: #fff; border-radius: 7px; width: 30px; height: 30px; cursor: pointer; margin-right: 3px; font-size: 0.8rem; } .q-act button:hover { border-color: var(--primary); } .q-warn { color: #92400E; font-weight: 600; min-height: 1.3em; margin-top: 5px; }
   .sheet-box h2 { margin: 0 0 8px; font-size: 1.2rem; outline: none; }
   .sheet-box p { margin: 0 0 9px; }
   .sheet-box ol { margin: 0 0 11px; padding-left: 22px; }
@@ -1600,7 +1620,11 @@
   .dk-cards .draw-cards { margin: 0; } .dk-cards .draw-card { box-shadow: 0 10px 30px rgba(15,23,42,.4); }
   .desk[data-draw=chosen] .dk-cards { top: auto; transform: none; bottom: 12px; } .desk[data-draw=chosen] .dk-cards .draw-card { padding: 7px 10px; } .desk[data-draw=chosen] .dk-cards .dc-icon, .desk[data-draw=chosen] .dk-cards .dc-th { display: none; }
   .dk-row { display: flex; gap: 7px; align-items: center; min-width: 0; } .dk-row + .dk-row { margin-top: 7px; } .dk-row .btn { padding: 7px 11px; font-size: 0.83rem; white-space: nowrap; margin: 0 !important; } .dk-row #liveSelect { flex: 1 1 120px; min-width: 0; height: 36px; padding: 0 8px; font-size: 0.86rem; }
-  .dk-over { position: absolute; inset: 0; z-index: 20; background: rgba(15,23,42,.5); display: flex; justify-content: flex-end; } .dk-drawer { width: min(1080px, 94%); height: 100%; overflow: auto; background: #fff; padding: 14px 20px 20px; } .dk-drawhead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; position: sticky; top: -14px; background: #fff; padding: 10px 0; z-index: 4; } .dk-drawhead b { font-size: 1.15rem; } .dk-drawhead .btn { margin-left: auto; }
+  .dk-over { position: absolute; inset: 0; z-index: 20; background: rgba(15,23,42,.5); display: flex; justify-content: flex-end; } .dk-drawer { width: min(600px, 94%); height: 100%; background: #fff; display: flex; flex-direction: column; } .dk-drawer:has(#dkThree[open], #dkHist[open]) { width: min(1080px, 94%); } .dk-drawhead { display: flex; align-items: center; gap: 10px; padding: 14px 22px 10px; } .dk-setbody { flex: 1; min-height: 0; overflow: auto; padding: 0 22px 16px; } .dk-setfoot { padding: 10px 22px 16px; border-top: 1px solid var(--line); } .dk-setfoot .btn { width: 100%; justify-content: center; font-size: 1.08rem; padding: 13px; margin: 0; } #dkUnsaved { color: #B45309; font-weight: 600; font-size: 0.86rem; } #dkUnsaved:not(:empty) { margin-bottom: 7px; }
+  .dk-ready { border-radius: 14px; padding: 13px 18px; color: #fff; font-size: 1.2rem; font-weight: 700; background: #047857; margin-bottom: 11px; } .dk-ready[data-tone=warn] { background: #B45309; }
+  .dk-set { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; } .dk-set > summary { list-style: none; display: flex; align-items: center; gap: 13px; padding: 9px 14px; cursor: pointer; } .dk-set > summary::-webkit-details-marker { display: none; } .dk-set > summary i { font-style: normal; font-size: 1.2rem; width: 26px; text-align: center; } .dk-set > summary span { flex: 1; min-width: 0; line-height: 1.35; } .dk-set > summary small { display: block; font-size: 0.8rem; color: var(--ink-soft); } .dk-set > summary b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dk-set > summary em { font-style: normal; margin: 0; min-width: 84px; justify-content: center; } .dk-set.miss { border: 2px solid #F59E0B; background: #FFFBEB; } .dk-set.miss > summary b { color: #B45309; } .dk-set.first > summary em { background: var(--primary); border-color: var(--primary); color: #fff; min-width: 130px; } .dk-set .dk-col { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: #fff; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+  .dk-way:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; } .dk-more-set { border-top: 1px solid var(--line); } .dk-more-set > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); padding: 11px 6px; } .dk-more-set > summary span { font-size: 0.82rem; font-weight: 400; color: var(--ink-muted); margin-left: 6px; } .dk-more-set > .dk-col { margin-bottom: 10px; } .dk-more-set > .dk-fold { margin: 0 0 10px; }
+  .dk-drawhead b { font-size: 1.15rem; } .dk-drawhead .btn { margin-left: auto; }
   .dk-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .dk-col { border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; align-items: stretch; min-width: 0; } .dk-col h4 { margin: 0; font-size: 0.92rem; } .dk-col h4:not(:first-child) { margin-top: 7px; } .dk-col .btn { justify-content: flex-start; margin: 0 !important; text-align: left; white-space: normal; } .dk-col .listen-row, .dk-col .look-row { margin: 0; } .dk-col .room-where, .dk-col .room-line { margin: 0; }
   .dk-col .evaluator-row { margin: 0; display: block; } .dk-col .evaluator-row span { display: none; } .dk-col .evaluator-row input { width: 100%; }
   .dk-way { border: 2px solid var(--line-strong); border-radius: 11px; background: #fff; font: inherit; text-align: left; padding: 7px 11px; cursor: pointer; color: var(--ink); } .dk-way[aria-pressed=true] { border-color: var(--primary); background: var(--primary-soft); } .dk-way b { display: block; } .dk-way span { font-size: 0.79rem; color: var(--ink-soft); }
@@ -1613,7 +1637,7 @@
   .dk-left { position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; height: calc(100vh - 72px - var(--dk-low, 0px)); max-height: min(860px, calc((min(100vw, 1590px) - 40px) * 0.297 + 292px)); min-height: 430px; }
   .dk-head { flex: none; display: flex; align-items: center; gap: 7px; position: relative; } .dk-head .dk-who { flex: 1 1 auto; overflow: hidden; } .dk-head .dk-who span { display: block; overflow: hidden; text-overflow: ellipsis; } .dk-head .btn { flex: none; margin: 0; padding: 7px 10px; }
   .dk-pickbox { position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; width: min(400px, 100%); background: #fff; border: 1px solid var(--line-strong); border-radius: 13px; padding: 9px; box-shadow: 0 12px 34px rgba(15,23,42,.28); } .dk-pickbox input { width: 100%; border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 11px; font: inherit; } #dkPickList { max-height: 46vh; overflow: auto; margin-top: 7px; position: relative; } #dkPickList button { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; text-align: left; border: 0; background: none; border-radius: 9px; padding: 7px 8px; font: inherit; cursor: pointer; color: var(--ink); } #dkPickList button:hover, #dkPickList button:focus-visible { background: var(--primary-soft); } #dkPickList .is-now { outline: 2px solid var(--primary); outline-offset: -2px; } #dkPickList small { color: var(--ink-soft); margin-left: 7px; } #dkPickList i { font-style: normal; font-size: 0.79rem; color: #065F46; font-weight: 700; }
-  .dk-more { position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; background: #fff; border: 1px solid var(--line-strong); border-radius: 13px; padding: 9px; display: grid; gap: 6px; box-shadow: 0 12px 34px rgba(15,23,42,.28); min-width: 210px; } .dk-more .btn { justify-content: flex-start; }
+  .dk-more { position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; background: #fff; border: 1px solid var(--line-strong); border-radius: 13px; padding: 9px; display: grid; gap: 6px; box-shadow: 0 12px 34px rgba(15,23,42,.28); min-width: 210px; } .dk-more .btn { justify-content: flex-start; } .dk-more #btnCopyResult { background: #fff !important; color: var(--ink) !important; border-color: var(--line-strong) !important; }
   .dk-topic { flex: none; display: flex; gap: 7px; align-items: center; min-height: 38px; } .dk-topic .btn { margin: 0 !important; padding: 7px 12px; font-size: 0.85rem; white-space: nowrap; } .dk-topic #liveSelect { flex: 1 1 140px; min-width: 0; height: 38px; padding: 0 9px; font-size: 0.9rem; font-weight: 600; } .dk-chip { border-radius: 99px; padding: 3px 12px; font-size: 0.82rem; font-weight: 700; background: #E8EDF4; color: #334155; } .dk-chip.ok { background: #D1FAE5; color: #065F46; } #dkJob { background: var(--primary-soft); color: var(--primary-dark); font-size: 0.92rem; padding: 5px 14px; }
   .desk[data-phase=idle] #dkJob, .desk:not([data-phase=idle]) .dk-topic > :not(#dkJob) { display: none; }
   .dk-stage { position: relative; flex: 1 1 0; min-height: 120px; background: #0F172A; border-radius: 14px; overflow: hidden; }
@@ -1754,6 +1778,8 @@
 </head>
 <body>
 <div class="app-shell">
+  <div class="app-bar" id="inAppBar" style="display:none;" role="alert"><div><b></b><p>อัดเสียง อัดวิดีโอ และเก็บไฟล์ในนี้มักไม่ได้ เปิดในเบราว์เซอร์ก่อนเริ่มทำ</p></div>
+    <div class="app-bar-btns"><button type="button" class="btn btn-primary" id="btnOutside"></button><button type="button" class="btn" id="btnCopyLink">คัดลอกลิงก์</button></div></div>
 
   <!-- HEADER -->
   <header class="hero">
@@ -1761,7 +1787,7 @@
       <div class="hero-badges">
         <span class="pill-meta pill-course en">ENGLISH 2 · LI101002</span>
         <span class="pill-meta pill-exam">15 อาชีพ · เตรียม 30 วิ · พูด 1 นาที</span>
-        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.7</span>
+        <span class="pill-meta" id="appVersion" style="background:var(--surface-soft);color:var(--ink-muted);border:1px solid var(--line);">v24.9</span>
         <button type="button" class="btn btn-sm" id="btnHowTo">❓ วิธีใช้</button>
         <button type="button" class="btn btn-sm" id="btnOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
       </div>
@@ -2033,7 +2059,7 @@
       <div class="room-tools">
         <select id="roomSelect" class="voice-select" aria-label="เลือก Section"></select>
         <button type="button" class="btn" id="btnRoomLists">📋 ใส่รายชื่อ</button>
-        <button type="button" class="btn" id="btnRoomEdit">✏️ แก้รายชื่อห้องนี้</button>
+        <button type="button" class="btn" id="btnRoomEdit">✏️ คิวและรายชื่อห้องนี้</button>
         <button type="button" class="btn" id="btnRoomFolder">📁 เลือกโฟลเดอร์</button>
         <button type="button" class="btn" id="btnRoomTest">🧪 ทดสอบเครื่อง</button>
         <button type="button" class="btn" id="btnRoomOffline">📶 เตรียมใช้แบบไม่มีเน็ต</button>
@@ -2183,7 +2209,10 @@
             <div class="meter-bar" id="uploadProgressWrap" style="display:none;"><div class="meter-fill" id="uploadProgress"></div></div>
             <div class="status-note" id="uploadStatus" role="status"></div>
             <button type="button" class="btn btn-sm" id="btnSkipTiming" style="display:none;margin-top:6px;">ข้ามการจับเวลา ใช้เวลาโดยประมาณ</button>
+            <button type="button" class="btn btn-sm" id="btnSkipAsr" style="display:none;margin-top:6px;">ไม่รอ ใช้คลิปนี้เลย</button>
             <button type="button" class="btn btn-primary make-video" id="btnMakeVideo" style="display:none;">🎬 สร้างวิดีโอ MP4 พร้อม captions</button>
+            <button type="button" class="btn make-video" id="btnShareVideo" style="display:none;">📤 แชร์ หรือบันทึกลงเครื่อง</button>
+            <button type="button" class="btn make-video" id="btnTypeTalk" style="display:none;">⌨️ พิมพ์สิ่งที่พูด</button>
             <div class="gap-note" id="gapNote" style="display:none;" role="status"></div>
             <div id="uploadCueBox" style="display:none;margin-top:10px;">
               <div class="info-edit" id="infoEdit">
@@ -2512,7 +2541,7 @@
               <button type="button" class="btn btn-sm" id="btnDkPrev" aria-label="คนก่อนหน้า">◀</button><button type="button" class="btn btn-sm" id="btnDkNext" aria-label="คนถัดไป">▶</button>
               <button type="button" class="btn btn-sm" id="btnDkMore" aria-expanded="false" aria-label="ปุ่มเพิ่มเติม">⋯</button>
               <div class="dk-pickbox" id="dkPick" hidden><input type="search" id="dkSearch" placeholder="พิมพ์ชื่อ รหัส หรือเลขที่" autocomplete="off" aria-label="ค้นหาในห้อง"><div id="dkPickList"></div></div>
-              <div class="dk-more" id="dkMore" hidden><button type="button" class="btn" id="btnDkHow">🎥 เปลี่ยนวิธีอัด</button><button type="button" class="btn" id="btnDkAway">🚫 ขาดสอบ</button></div>
+              <div class="dk-more" id="dkMore" hidden><button type="button" class="btn" id="btnDkHow">🎥 เปลี่ยนวิธีอัด</button><button type="button" class="btn" id="btnDkSkip">⏭ ข้ามคิว</button><button type="button" class="btn" id="btnDkAway">🚫 ขาดสอบ</button></div>
             </div>
             <div class="dk-topic" id="dkTopic"><span class="dk-chip" id="dkJob"></span></div>
             <div class="dk-stage" id="dkStage"><div class="dk-blank" id="dkBlank"></div><div class="dk-how" id="dkHow"></div><div class="dk-cards" id="dkCards"></div></div>
@@ -2549,14 +2578,20 @@
       <div id="dkWatch"></div>
       </div>
       <div class="dk-over" id="dkOver" hidden><div class="dk-drawer" id="dkDrawer" role="dialog" aria-label="ห้องสอบ">
-        <div class="dk-drawhead"><b>⚙ ห้องสอบ</b><span class="hist-sub">ตั้งครั้งเดียวก่อนเริ่มสอบ แล้วปิดได้เลย</span><button type="button" class="btn btn-primary" id="btnDkClose">✕ ปิด</button></div>
-        <div class="dk-cols">
-          <div class="dk-col" id="dkCol1"><h4>ก่อนสอบ</h4></div>
-          <div class="dk-col" id="dkCol2"><h4>ชื่อผู้ประเมิน</h4><div class="hist-sub" id="dkByNote">จำไว้ในเบราว์เซอร์นี้ ครั้งหน้าไม่ต้องพิมพ์</div><h4>หลังพูดจบ ให้ระบบ</h4><button type="button" class="dk-way" data-dkway="0"><b>ทำวิดีโอให้เลย แต่รอฉันอนุมัติ</b><span>วิดีโออยู่ใน 2_รออนุมัติ จนกว่าจะกด</span></button><button type="button" class="dk-way" data-dkway="1"><b>ทำให้เสร็จเลย ไม่ต้องอนุมัติ</b><span>ให้คะแนนแล้ว วิดีโอเข้า 2_อนุมัติแล้ว เอง</span></button><h4 id="dkAccHead">ความแม่นของ captions</h4></div>
-          <div class="dk-col" id="dkCol3"><h4>หลังสอบทั้งห้อง</h4></div>
+        <div class="dk-drawhead"><b>⚙ ห้องสอบ</b><button type="button" class="btn" id="btnDkClose" aria-label="ปิด">✕</button></div>
+        <div class="dk-setbody" id="dkSetBody">
+          <div class="dk-ready" id="dkReady" role="status"></div>
+          <details class="dk-set" data-dkset="list"><summary><i aria-hidden="true">📋</i><span><small>รายชื่อ</small><b id="dkV_list"></b></span><em class="btn" id="dkB_list">เปลี่ยน</em></summary><div class="dk-col" id="dkCol1"></div></details>
+          <details class="dk-set" data-dkset="disk"><summary><i aria-hidden="true">📂</i><span><small>เก็บไฟล์ไว้ที่</small><b id="dkV_disk"></b></span><em class="btn" id="dkB_disk">เปลี่ยน</em></summary><div class="dk-col" id="dkColDisk"></div></details>
+          <details class="dk-set" data-dkset="by"><summary><i aria-hidden="true">👤</i><span><small>ผู้ประเมิน</small><b id="dkV_by"></b></span><em class="btn" id="dkB_by">เปลี่ยน</em></summary><div class="dk-col"><div class="hist-sub" id="dkByNote">จำไว้ในเบราว์เซอร์นี้ ครั้งหน้าไม่ต้องพิมพ์</div></div></details>
+          <details class="dk-set" data-dkset="way"><summary><i aria-hidden="true">🎬</i><span><small>หลังพูดจบ</small><b id="dkV_way"></b></span><em class="btn" id="dkB_way">เปลี่ยน</em></summary><div class="dk-col" id="dkCol2"><button type="button" class="dk-way" data-dkway="0"><b>ทำวิดีโอให้เลย แต่รอฉันอนุมัติ</b><span>วิดีโออยู่ใน 2_รออนุมัติ จนกว่าจะกด</span></button><button type="button" class="dk-way" data-dkway="1"><b>ทำให้เสร็จเลย ไม่ต้องอนุมัติ</b><span>ให้คะแนนแล้ว วิดีโอเข้า 2_อนุมัติแล้ว เอง</span></button></div></details>
+          <details class="dk-more-set" id="dkMoreSet"><summary>ตั้งค่าเพิ่มเติม <span>ไม่ต้องแตะก็สอบได้</span></summary><div class="dk-col" id="dkColSet"></div></details>
+          <details class="dk-more-set" id="dkAfterSet"><summary>หลังสอบทั้งห้อง <span>ใช้ตอนสอบครบแล้ว</span></summary><div class="dk-col" id="dkCol3"></div>
+            <details class="dk-fold" id="dkThree"><summary>👥 เทียบผลประเมิน 3 แบบ</summary></details>
+            <details class="dk-fold" id="dkHist"><summary>🗂 ผลที่บันทึกในเครื่องนี้ และส่งออก</summary></details>
+          </details>
         </div>
-        <details class="dk-fold" id="dkThree"><summary>👥 เทียบผลประเมิน 3 แบบ</summary></details>
-        <details class="dk-fold" id="dkHist"><summary>🗂 ผลที่บันทึกในเครื่องนี้ และส่งออก</summary></details>
+        <div class="dk-setfoot"><div id="dkUnsaved" role="status"></div><button type="button" class="btn btn-primary" id="btnDkSave">💾 บันทึกและกลับไปสอบ</button></div>
       </div></div>
     </div>
   </section>
@@ -2645,7 +2680,16 @@ mediabunny/dist/modules/src/index.js:
 (() => {
   "use strict";
   const REPORT = window.name === "report-maker";
-  const PAGE = REPORT ? "" : "<!DOCTYPE html>" + document.documentElement.outerHTML.replace(/<script data-lib(="")?>[\s\S]*?<\/script>/, "");
+  const PAGE = REPORT ? "" : "<!DOCTYPE html>" + document.documentElement.outerHTML.replace(/<script data-lib(="")?>[\s\S]*?<\/script>/, "").replace(/ media="all"(?= onload)/, ' media="print"').replace(/ data-off="[1]"/, "");
+  // The letters may arrive late or never. Whatever measures text waits for this, and the page itself does not
+  const fontSheet = new Promise(ok => {
+    const l = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis"]');
+    if (!l || l.dataset.off) { ok(); return; }
+    const use = () => { l.media = "all"; void document.documentElement.offsetHeight; ok(); }; // in force from here on, not at the next drawing
+    if (l.sheet) { use(); return; }
+    const t = setTimeout(ok, 5000), then = (f) => () => { clearTimeout(t); f(); };
+    l.addEventListener("load", then(use), { once: true }); l.addEventListener("error", then(ok), { once: true });
+  });
   const shelf = (kind) => {
     const none = { getItem: () => null, setItem() { if (!REPORT) throw new Error("no storage"); }, removeItem() {} };
     if (REPORT) return none; // the report maker must never touch what is stored
@@ -3084,12 +3128,13 @@ mediabunny/dist/modules/src/index.js:
     return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
   };
 
-  function showToast(msg) {
+  function showToast(msg, big) {
     const el = $("toast");
     el.textContent = msg;
+    if (big) el.dataset.big = big; else delete el.dataset.big;
     el.classList.add("show");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    showToast._t = setTimeout(() => el.classList.remove("show"), big ? 4000 : 2300);
   }
 
   let talkVer = 2; // which script the talk on the page belongs to: 1 = before v22
@@ -3690,6 +3735,7 @@ mediabunny/dist/modules/src/index.js:
   // ===== TAB SWITCHING =====
   function switchTab(tab) {
     state.tab = tab;
+    document.documentElement.classList.toggle("tab-talk", tab === "practice");
     document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
     document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tab}`));
     const showShared = (tab === "study" || tab === "cloze");
@@ -4876,6 +4922,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     if (ext !== "mp4") $("recStatusMsg").textContent = "เบราว์เซอร์นี้บันทึกเป็น MP4 ไม่ได้ จึงได้ไฟล์ WEBM แทน — หากต้องการ MP4 กรุณาใช้ Chrome หรือ Edge เวอร์ชันล่าสุด";
     $("videoPlaybackWrap").style.display = "";
     $("audioPlaybackWrap").style.display = "none";
+    videoReady(blob, $("btnDownloadVideo").download);
   }
 
   function updateCamCaption(text, placeholderText) {
@@ -5091,7 +5138,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
 
     pendingCamOpen = false;
     $("btnToggleCam").disabled = false;
-    camEnabled = true;
+    camEnabled = true; gate.wasVideo = true; gate.soundOk = false;
     updateCameraUI();
     updateCamBadge(false);
     updateCamCaption($("transcriptBox").value.trim());
@@ -5207,7 +5254,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   // recorder and a second speech recogniser on top of the first, which mixes two takes into one file.
   async function beginRecording() {
     if (startPending || isRecording || finishTake || uploadBusy) return;
-    if (askForJob() || (camEnabled && askForInfo("infoStep")) || !okToDropClip()) return;
+    if (evalMode === "self" ? openGate("rec", recGo) : askForJob() || (camEnabled && askForInfo("infoStep"))) return;
+    if (!okToDropClip()) return;
     if (uploadUrl) closeUpload();
     startPending = true;
     $("btnUploadVideo").disabled = true;
@@ -5215,6 +5263,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("btnToggleCam").disabled = true;
     try {
       await startRecording();
+      if (onPhone && isRecording && !wide.on && !isLive()) $("btnRecStop").scrollIntoView({ block: "end", behavior: "smooth" });
     } finally {
       startPending = false;
       if (!isRecording) {
@@ -5691,7 +5740,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     ["loadedmetadata", "resize", "emptied"].forEach(ev => $(id).addEventListener(ev, placeInfoBars));
     if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(placeInfoBars)).observe($(id));
   });
-  if (document.fonts && document.fonts.load) Promise.all(["500 20px", "700 20px"].map(f => document.fonts.load(`${f} "IBM Plex Sans Thai"`, "กA"))).then(placeInfoBars).catch(() => {});
+  if (document.fonts && document.fonts.load) fontSheet.then(() => Promise.all(["500 20px", "700 20px"].map(f => document.fonts.load(`${f} "IBM Plex Sans Thai"`, "กA")))).then(placeInfoBars).catch(() => {});
 
   // ===== CAPTION TIMES TAKEN FROM THE VOICE ITSELF =====
   // Live recognition gives good words but only a rough idea of when they were said. The on-device model listens to the
@@ -6314,7 +6363,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     };
     if (trk && timed) trk.q.forEach(([at, len]) => {
       let k = -1, best = Infinity;
-      for (let n = 0; n < T.length; n++) { const d = Math.abs(at - T[n].e) + (n + 1 < T.length ? Math.abs(at + len - T[n + 1].s) : 0.5) + (at + len / 2 < T[n].s ? 9 : 0) + (edge(n) ? 0 : 0.6); if (d < best) { best = d; k = n; } }
+      for (let n = 0; n < T.length; n++) { const d = Math.abs(at - T[n].e) + (n + 1 < T.length ? Math.abs(at + len - T[n + 1].s) : 0.5) + (at + len / 2 < T[n].s ? 9 : 0) + (edge(n) ? 0 : trk.ty ? 9 : 0.6); if (d < best) { best = d; k = n; } }
       if (at + len / 2 < T[0].s || k < 0) return;
       const end = edge(k), level = len >= 5 ? 4 : len >= 3 ? 3 : end ? (len >= 1.8 ? 2 : 1) : 2;
       const twin = L.P.find(p => p.k === k);
@@ -6755,6 +6804,22 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     return { input, video, audio };
   }
 
+  function partsTarget() {
+    const HEAD = 4 << 20, PART = 2 << 20, t = new MB.BufferTarget(), head = new Uint8Array(HEAD), done = [];
+    let end = 0, wait = [], size = 0;
+    const pack = () => { if (size) done.push(new Blob(wait)); wait = []; size = 0; };
+    t._write = (u, pos) => { // the start is written again when the file is closed; after it everything comes in order
+      if (pos < HEAD) { const n = Math.min(u.length, HEAD - pos); head.set(u.subarray(0, n), pos); end = Math.max(end, pos + n); if (n === u.length) return; u = u.subarray(n); pos += n; }
+      if (pos !== end) throw new Error("order");
+      wait.push(u.slice()); size += u.length; end += u.length;
+      if (size >= PART) pack();
+    };
+    t._finalize = async () => { pack(); };
+    t._buffer = t._bytes = null;
+    t.file = () => new Blob([head.subarray(0, Math.min(HEAD, end)), ...done], { type: "video/mp4" });
+    return t;
+  }
+
   async function renderExact(blob, { cues, rich, bar, title, size, onProgress = () => {}, pause = async () => {}, alive = () => true }) {
     const { video, audio } = await readTracks(blob);
     if (!audio || (!video && title === undefined)) throw new Error("tracks");
@@ -6767,13 +6832,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d", { alpha: false });
     const paint = captionPainter(ctx, W, H, bar);
-    const out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: "in-memory" }), target: new MB.BufferTarget() });
+    const lean = onPhone, count = lean ? await clipTimes(blob) : null, most = (n) => lean ? { maximumPacketCount: n + 30 } : {};
+    const out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: lean ? "reserve" : "in-memory" }), target: lean ? partsTarget() : new MB.BufferTarget() });
     const setup = { codec: "avc", bitrate: Math.round(Math.max(2500000, W * H * 5)), keyFrameInterval: 2, latencyMode: "quality" };
     if (!(await can(W, H))) throw new Error("encode");
     const pictures = new MB.VideoSampleSource(setup);
-    out.addVideoTrack(pictures);
+    out.addVideoTrack(pictures, most(lean ? count.v.length || Math.ceil(length * 15) : 0));
     const sound = new MB.EncodedAudioPacketSource(audio.codec);
-    out.addAudioTrack(sound);
+    out.addAudioTrack(sound, most(lean ? count.a.length : 0));
     await out.start();
     const soundConfig = await audio.getDecoderConfig();
     let packets = 0, frames = 0, soundDone = false;
@@ -6817,7 +6883,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       await soundUpTo(Infinity);
       await out.finalize();
     } catch (e) { try { await out.cancel(); } catch (x) {} throw e; }
-    const result = new Blob([out.target.buffer], { type: "video/mp4" });
+    const result = lean ? out.target.file() : new Blob([out.target.buffer], { type: "video/mp4" });
     const report = await compareClips(blob, result, frames, packets);
     if (report.problem) throw new Error("CHECK " + report.problem);
     return { blob: result, report: { ...report, W, H } };
@@ -6853,6 +6919,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   // Browsers' live speech recognition cannot read a file on iPhone/iPad/Android, so uploaded clips are
   // transcribed by a small Whisper model that runs inside the browser. The clip itself never leaves the device.
   const ASR_LIB = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js";
+  const ASR_SPARE = "https://unpkg.com/@huggingface/transformers@3.8.1/dist/transformers.min.js";
   const ASR_KEY = "unit2_speaking_asr_v1", ASR_KINDS = { base: { id: "onnx-community/whisper-base_timestamped", size: 81e6, mb: 81 }, small: { id: "onnx-community/whisper-small.en_timestamped", size: 253e6, mb: 253 } };
   let asrKind = "base";
   try { if (localStorage.getItem(ASR_KEY) === "small") asrKind = "small"; } catch (e) {}
@@ -6912,11 +6979,22 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     captionHint();
   }
 
+  async function soundTrack(file) {
+    const { audio } = await readTracks(file), out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: "in-memory" }), target: new MB.BufferTarget() });
+    if (!audio) throw new Error("no sound");
+    const to = new MB.EncodedAudioPacketSource(audio.codec), decoderConfig = await audio.getDecoderConfig();
+    out.addAudioTrack(to);
+    await out.start();
+    for await (const p of new MB.EncodedPacketSink(audio).packets()) if (p.timestamp + p.duration > 0) await to.add(p.timestamp < 0 ? p.clone({ timestamp: 0 }) : p, { decoderConfig });
+    to.close();
+    await out.finalize();
+    return new Blob([out.target.buffer], { type: "audio/mp4" });
+  }
   async function decodeTo16k(file) {
     const AC = window.AudioContext || window.webkitAudioContext;
     const ctx = new AC();
     try {
-      const bytes = await file.arrayBuffer();
+      const bytes = await (onPhone && file.size > 12e6 ? await soundTrack(file).catch(e => { console.warn("sound only:", e.message); return file; }) : file).arrayBuffer();
       const decoded = await new Promise((ok, no) => {
         const p = ctx.decodeAudioData(bytes, ok, no); // callback form also covers older Safari
         if (p && p.catch) p.catch(no);
@@ -6977,7 +7055,13 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       self.onmessage = async ({ data }) => {
         try {
           if (data.type === "load") {
-            const { pipeline, env } = await import(${JSON.stringify(ASR_LIB)});
+            let lib;
+            try { lib = await import(${JSON.stringify(ASR_LIB)}); }
+            catch (first) {
+              try { lib = await import(${JSON.stringify(ASR_SPARE)}); lib.env.backends.onnx.wasm.wasmPaths = ${JSON.stringify(ASR_SPARE.replace(/[^/]+$/, ""))}; }
+              catch (second) { throw first; }
+            }
+            const { pipeline, env } = lib;
             env.allowLocalModels = false;
             pipe = await pipeline("automatic-speech-recognition", ${JSON.stringify(ASR_MODEL)}, {
               device: "wasm", dtype: "q8",
@@ -7325,7 +7409,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       ? `อัดเสร็จแล้ว แต่ภาพค้างช่วงหนึ่งราว ${Math.round(stalledMs / 1000)} วินาที (เช่น ล็อกหน้าจอ สลับแอป หรือกล้องถูกแอปอื่นใช้) — ลองเล่นดูก่อน ถ้าขาดมากควรอัดใหม่`
       : words.length && usesFolder() ? "อัดเสร็จแล้ว ✓ กำลังทำวิดีโอพร้อม captions ให้ ให้คะแนนต่อได้เลย ถ้าเห็นคำผิดแก้ตรงนี้ก่อนได้"
       : words.length ? "อัดเสร็จแล้ว ✓ กดเล่นเพื่อดู captions แก้คำที่ผิดด้านล่าง แล้วกด “🎬 สร้างวิดีโอ MP4” ใต้คลิป"
-      : "อัดเสร็จแล้ว แต่ระบบไม่ได้ข้อความจากการพูดสด — กด “✨ ถอดเสียงใหม่” เพื่อสร้าง captions จากคลิปนี้");
+      : usesFolder() || !onPhone ? "อัดเสร็จแล้ว แต่ระบบไม่ได้ข้อความจากการพูดสด — กด “✨ ถอดเสียงใหม่” เพื่อสร้าง captions จากคลิปนี้"
+      : `อัดเสร็จแล้ว ✓ แต่ไม่ได้ข้อความจากการฟังสด ${BARE_NEXT}`);
   }
 
   // The finished video no longer matches once a caption changes, so it must not stay downloadable
@@ -7343,7 +7428,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   function captionHint() {
-    const open = Boolean(clip && uploadCues.length);
+    const open = Boolean(clip && (uploadCues.length || bareClip()));
     const box = $("transcriptBox").value;
     const differ = open && !sameWords(captionText(), box);
     $("btnUseAsCaptions").style.display = open && box.trim() && differ ? "" : "none";
@@ -7356,6 +7441,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function useTextAsCaptions() {
     const text = $("transcriptBox").value.trim();
     if (!clip || uploadBusy || !text) return;
+    if (bareClip()) { useTyped(text); return; }
     const old = uploadCues.flatMap(c => {
       const w = plainWords(c.text);
       return w.map((t, i) => ({ text: t, start: c.start + (c.end - c.start) * i / w.length, end: c.start + (c.end - c.start) * (i + 1) / w.length }));
@@ -7467,6 +7553,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   async function handleUpload(file) {
     if (isRecording || finishTake || startPending || uploadBusy) return;
     closeUpload();
+    rescueLet();
     if (file.size > UPLOAD_MAX_MB * 1048576) {
       $("uploadPanel").style.display = "";
       $("uploadStage").style.display = "none";
@@ -7495,11 +7582,16 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     v.style.height = "";
     uploadUrl = URL.createObjectURL(file);
     v.src = uploadUrl;
-    await transcribeClip();
+    const token = uploadToken;
+    if (onPhone && !usesFolder() && !(await modelIsHere())) { if (token === uploadToken) await openBare(); }
+    else await transcribeClip();
+    if (token !== uploadToken) return;
     uploadHeard();
     paintLive();
   }
 
+  let asrWhy = "";
+  const whyNot = (e) => /quota|storage/i.test(e.message) ? "พื้นที่ว่างในเครื่องไม่พอ" : /memory|alloc|RangeError/i.test(e.message) ? "หน่วยความจำไม่พอ" : /dynamically imported|fetch|network|load failed/i.test(e.message) ? "เน็ตนี้เข้าเซิร์ฟเวอร์ของตัวถอดเสียงไม่ได้" : "";
   async function transcribeClip() {
     const token = uploadToken;
     const live = () => token === uploadToken;
@@ -7527,7 +7619,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const makeWorker = () => asrWorker = startAsrWorker((bytes) => {
         if (live()) uploadStatus(`กำลังโหลดตัวถอดเสียง ${formatBytes(bytes)} (โหลดครั้งแรกครั้งเดียว)...`, 5 + Math.min(1, bytes / ASR_KINDS[asrKind].size) * 35);
       });
-      try { asrWorker = await loadAsr(makeWorker(), makeWorker); } catch (e) { if (!live()) return; console.error(e); throw new Error("MODEL"); }
+      try { asrWorker = await loadAsr(makeWorker(), makeWorker); } catch (e) { if (!live()) return; console.error(e); asrWhy = whyNot(e); throw new Error("MODEL"); }
       if (!live()) return;
 
       const words = await hearWords(asrWorker, audio, rms, live, (i, n) => uploadStatus(`กำลังถอดเสียงพูด... ช่วงที่ ${i + 1} จาก ${n}`, 40 + (i / n) * 58));
@@ -7535,7 +7627,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       stopAsrWorker(); // frees memory before the video is built; the download stays cached
       if (!words.some(w => /[a-z0-9]/i.test(w.text))) throw new Error("SILENT");
 
-      if (clip) { clip.timed = "voice"; clip.cuesShifted = false; clip.track = makeTrack(words, rms, null, false); }
+      if (clip) { clip.timed = "voice"; clip.typed = false; clip.cuesShifted = false; clip.track = makeTrack(words, rms, null, false); }
       talkTop.forget();
       const again = uploadCues.length > 0;
       uploadCues = buildCues(words, cueWidth());
@@ -7556,6 +7648,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       setUploadBusy(false);
       if (e.message === "VIDEO") { $("uploadStage").style.display = "none"; clip = null; }
       if (!UPLOAD_ERRORS[e.message]) console.error(e);
+      if (clip && !usesFolder() && !["VIDEO", "LONG"].includes(e.message)) { // the clip itself is fine
+        await useBare(`${{ MODEL: `โหลดตัวถอดเสียงไม่สำเร็จ (${navigator.onLine ? asrWhy || "เซิร์ฟเวอร์ไม่ตอบ" : "ไม่มีเน็ต"})`, SILENT: "ไม่ได้ยินเสียงพูดในคลิปนี้", AUDIO: "อ่านเสียงจากคลิปนี้ไม่ได้" }[e.message] || "ถอดเสียงไม่สำเร็จ หน่วยความจำอาจไม่พอ"} แต่${BARE_NEXT}`);
+        return;
+      }
       uploadStatus(UPLOAD_ERRORS[e.message] || UPLOAD_ERRORS.ASR);
     }
   }
@@ -7626,7 +7722,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("videoPlaybackWrap").style.display = "none";
     abortRender = () => { abortRender = null; skipTiming = true; if (worker) worker.terminate(); };
     skipTiming = false;
-    let roughTimes = false;
+    let roughTimes = Boolean(mine.typed);
     try {
       if (uploadCues.length && mine.kind === "take" && !mine.timed && !mine.cuesShifted) {
         roughTimes = true;
@@ -7714,6 +7810,11 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       return;
     }
     if (askForInfo("infoEdit")) return;
+    if (onPhone) {
+      if (camEnabled) { stopCamera(false); $("recStatusMsg").textContent = "ปิดกล้องให้แล้ว เพื่อให้มือถือทำวิดีโอได้ลื่น"; }
+      if (maker) maker.then(m => { if (!reports.now) m.close(); }).catch(() => {});
+      $("recVideoPlayer").removeAttribute("src"); $("recVideoPlayer").load();
+    }
     const bar = barInfo(), barKey = infoKey(), fileName = videoFileName();
     if (exactReady() && await makeExact(bar, barKey, fileName)) return;
     if (uploadBusy || !uploadUrl) return;
@@ -7846,7 +7947,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     }
   }
 
-  $("btnUploadVideo").addEventListener("click", () => { if (!askForJob() && okToDropClip()) $("uploadInput").click(); });
+  $("btnUploadVideo").addEventListener("click", () => { const go = () => { if (okToDropClip()) $("uploadInput").click(); }; if (!openGate("upload", go)) go(); });
   $("uploadInput").addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = ""; // lets the same file be chosen again
@@ -7854,7 +7955,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   });
   $("btnRenderUpload").addEventListener("click", () => { if (uploadBusy || !uploadCues.length || !clip) { renderUpload(); return; } renderUpload(); });
   $("btnSkipTiming").addEventListener("click", () => { skipTiming = true; });
-  $("btnCloseUpload").addEventListener("click", () => { if (okToDropClip()) closeUpload(); });
+  $("btnCloseUpload").addEventListener("click", () => { if (okToDropClip()) { closeUpload(); rescueLet(); } });
   ["timeupdate", "seeked"].forEach(ev => $("uploadPreviewVideo").addEventListener(ev, showUploadCaption));
   followPicture($("uploadPreviewVideo"), showUploadCaption);
 
@@ -9323,7 +9424,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   $("btnToggleCam").addEventListener("click", () => {
-    if (camEnabled) stopCamera(false);
+    if (camEnabled) { stopCamera(false); gate.wasVideo = false; }
     else openCamera();
   });
   $("btnMirrorCam").addEventListener("click", () => {
@@ -9331,7 +9432,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("camPreviewVideo").classList.toggle("mirrored", camMirrored);
     $("btnMirrorCam").textContent = camMirrored ? "🪞 สลับกระจก" : "↔ ภาพจริง";
   });
-  $("btnRecStart").addEventListener("click", () => { if (askSideways(beginRecording)) return; enterWide(); shoot(); });
+  $("btnRecStart").addEventListener("click", () => { if (evalMode === "self" ? openGate("rec", recGo) : askSideways(beginRecording)) return; recGo(); });
   setUpWide();
   $("btnRecStop").addEventListener("click", stopRecording);
   $("btnAnalyzeManual").addEventListener("click", () => {
@@ -9344,6 +9445,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     stopRecording();
     currentTake++; // drop any file still being prepared
     closeUpload();
+    rescueLet();
     state.lastRecordingSec = 0; state.lastPauseCount = 0; state.lastTake = null;
     $("recClock").textContent = "00:00";
     $("transcriptBox").value = "";
@@ -9616,6 +9718,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   async function startLiveSpeak() {
     if (evalBusy()) return;
     $("watchVideo").pause(); // its sound must not reach the microphone
+    if (evalMode === "peer" && liveRec !== "none" && openGate("peer", startLiveSpeak)) return;
     if (!info.topic) { showToast("สุ่มหรือเลือกหัวข้อก่อนครับ"); $("liveCard").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (!navigator.onLine && listenOn && liveRec === "none") showToast("ไม่มีเน็ต ถ้าอยากได้ผลตรวจ ให้เลือกอัดเสียงหรือวิดีโอ");
     if (sheet.spoke && !confirm("เริ่มพูดใหม่ เวลาของรอบก่อนจะถูกแทนที่ คะแนนที่ให้ไว้ยังอยู่ ทำต่อไหมครับ?")) return;
@@ -9764,7 +9867,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (!leaveSheet()) return;
       writeForm(blankForm({ sec: room.section }));
       paintRoom();
-      openSheet("สอบครบทั้งห้องแล้ว 🎉", `<p>Section ${esc(room.section)} · ${esc($("roomCount").textContent)}</p><p class="sheet-note">รอป้าย “✅ บันทึกครบ พับจอได้” ก่อนพับจอ ถ้ายังเหลือ captions เปิดเครื่องทิ้งไว้ หรือกลับมาเปิดเว็บนี้ใหม่ ระบบจะทำต่อให้</p>`, [["เข้าใจแล้ว", null, true]]);
+      const put = roomList(room.section).filter(x => standOf(x) === "later" && !resultOf(x, room.section));
+      openSheet(put.length ? "สอบครบทุกคนที่มาแล้ว 🎉" : "สอบครบทั้งห้องแล้ว 🎉", `<p>Section ${esc(room.section)} · ${esc($("roomCount").textContent)}</p>${put.length ? `<p><strong>เลื่อนสอบ ${put.length} คน:</strong> ${put.map(x => esc(x.name) + (whyOf(x) ? ` (${esc(whyOf(x))})` : "")).join(", ")}</p>` : ""}<p class="sheet-note">รอป้าย “✅ บันทึกครบ พับจอได้” ก่อนพับจอ ถ้ายังเหลือ captions เปิดเครื่องทิ้งไว้ หรือกลับมาเปิดเว็บนี้ใหม่ ระบบจะทำต่อให้</p>`, [["เข้าใจแล้ว", null, true]]);
       return;
     }
     if (sheetUnsaved()) { if (!saveRecord()) return; }
@@ -9965,7 +10069,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   // ===== EXAM ROOM (teacher, on a computer): name lists, a folder on this computer, and clips finished in the background =====
   const ROOM_KEY = "unit2_speaking_rooms_v1", SYS_FILE = "ข้อมูลระบบ_ห้ามลบ.json", RAW_DIR = "1_ต้นฉบับ", DONE_DIR = "2_อนุมัติแล้ว", OLD_DONE_DIR = "2_พร้อม_captions";
   const doneDir = (c) => c.dir || c.done || OLD_DONE_DIR;
-  const room = { lists: {}, absent: {}, section: "" };
+  const room = { lists: {}, absent: {}, section: "", order: {}, marks: {} };
   try { Object.assign(room, JSON.parse(localStorage.getItem(ROOM_KEY) || "{}")); } catch (e) {}
   const saveRoom = () => { try { localStorage.setItem(ROOM_KEY, JSON.stringify(room)); return true; } catch (e) { return false; } };
   const disk = { root: null, state: "none", busy: 0, late: new Map(), chain: Promise.resolve() }; // state: none | ask | ok | unsupported
@@ -10044,7 +10148,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         const mine = loadHistory(), ids = new Set(mine.map(r => r.id)), more = (old.results || []).filter(r => !ids.has(r.id));
         const lists = Object.keys(old.lists || {}).filter(s => !room.lists[s]);
         if ((more.length || lists.length) && confirm(`พบข้อมูลสอบเดิมในโฟลเดอร์นี้: ผล ${more.length} รายการ และรายชื่อ ${lists.length} ห้อง ที่ยังไม่มีในเครื่องนี้ โหลดเข้ามาไหมครับ?`)) {
-          lists.forEach(s => { room.lists[s] = old.lists[s]; });
+          lists.forEach(s => { room.lists[s] = old.lists[s]; if ((old.order || {})[s]) room.order[s] = old.order[s]; if ((old.marks || {})[s]) room.marks[s] = old.marks[s]; });
           room.absent = { ...(old.absent || {}), ...room.absent };
           (old.clips || []).forEach(c => { if (!clips.has(c.key)) keepClip(c); });
           saveRoom();
@@ -10100,8 +10204,8 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const results = roomResults(sec), seen = new Set(), rows = [];
     const line = (p, r, nth) => {
       const pt = (k) => r && r.rubric && !r.offTopic ? r.rubric[k] ?? "" : "", c = r && clips.get(r.take);
-      rows.push([p.no, p.sid, p.name, sec, r ? "สอบแล้ว" : room.absent[p.sid] ? "ขาดสอบ" : "ยังไม่สอบ", r ? nth : "", r && r.topic, r && r.seconds, pt("fluency"), pt("accuracy"), pt("pronunciation"), pt("content"), r && r.score, r && r.offTopic ? "ใช่" : "",
-        r && tickNames(r, true), r && tickNames(r, false), r && r.note, r && r.evaluator, r && r.date, c ? `${c.base}.mp4` : "", c ? VIDEO_WORDS[c.status] : "", !r ? "" : isApproved(r) ? "อนุมัติแล้ว" : "รออนุมัติ", ...sumCells(r), ...grCells(r), ...timeCells(r), ...howCells(r)]);
+      rows.push([p.no, p.sid, p.name, sec, r ? "สอบแล้ว" : STAND[standOf(p, sec)], r ? nth : "", r && r.topic, r && r.seconds, pt("fluency"), pt("accuracy"), pt("pronunciation"), pt("content"), r && r.score, r && r.offTopic ? "ใช่" : "",
+        r && tickNames(r, true), r && tickNames(r, false), r && r.note, r && r.evaluator, r && r.date, c ? `${c.base}.mp4` : "", c ? VIDEO_WORDS[c.status] : "", !r ? "" : isApproved(r) ? "อนุมัติแล้ว" : "รออนุมัติ", ...sumCells(r), ...grCells(r), ...timeCells(r), ...howCells(r), turnOf(p, sec) || "", whyOf(p, sec)]);
     };
     const same = (r, p) => p.sid ? r.sid === p.sid : r.name === p.name;
     roomList(sec).forEach(p => {
@@ -10110,17 +10214,17 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       if (!mine.length) line(p, null);
     });
     results.filter(r => !seen.has(r)).forEach(r => line(r, r, 1)); // scored without being on the list
-    const head = ["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "สถานะ", "ครั้งที่", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "หมายเหตุ", "ผู้สอน", "วันที่", "ไฟล์วิดีโอ", "สถานะวิดีโอ", "การอนุมัติ", ...SUM_HEAD, ...GR_HEAD, ...TIME_HEAD, ...HOW_HEAD];
+    const head = ["เลขที่", "รหัส นศ.", "ชื่อ-สกุล", "Section", "สถานะ", "ครั้งที่", "หัวข้อ", "เวลาพูด (วินาที)", "Fluency (3)", "Accuracy (3)", "Pronunciation (2)", "Content (2)", "คะแนนรวม (10)", "นอกเรื่อง", "องค์ประกอบที่พบ", "ที่สังเกตได้", "หมายเหตุ", "ผู้สอน", "วันที่", "ไฟล์วิดีโอ", "สถานะวิดีโอ", "การอนุมัติ", ...SUM_HEAD, ...GR_HEAD, ...TIME_HEAD, ...HOW_HEAD, "คิว", "หมายเหตุคิว"];
     return "\uFEFF" + [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
   }
   function saveRoomFiles(sec) {
     if (disk.state !== "ok") { paintRoom(); return; }
-    if (sec && (roomResults(sec).length || Object.keys(room.absent).some(id => roomList(sec).some(p => p.sid === id)))) {
+    if (sec && (roomResults(sec).length || Object.keys(room.absent).some(id => roomList(sec).some(p => p.sid === id)) || room.order[sec] || room.marks[sec])) {
       const folder = roomFolder(sec);
       writeTable(`${folder}/คะแนน_Sec${cleanName(sec)}.csv`, () => roomCsv(sec));
     }
     if (Object.keys(room.lists).length || loadHistory().some(r => r.mode === "teacher"))
-      writeTable(SYS_FILE, () => JSON.stringify({ v: 1, saved: new Date().toISOString(), lists: room.lists, absent: room.absent, results: loadHistory().filter(r => r.mode === "teacher"), clips: [...clips.values()].map(({ blob, ...c }) => c) }));
+      writeTable(SYS_FILE, () => JSON.stringify({ v: 1, saved: new Date().toISOString(), lists: room.lists, absent: room.absent, order: room.order, marks: room.marks, results: loadHistory().filter(r => r.mode === "teacher"), clips: [...clips.values()].map(({ blob, ...c }) => c) }));
   }
 
   // --- a finished recording ---
@@ -10210,6 +10314,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   function scoreSaved(rec) {
     if (rec.mode !== "teacher") return;
     delete room.absent[rec.sid];
+    setMark(rec, rec.sec, null);
     if (!roomList(room.section).length) room.section = String(rec.sec || "");
     saveRoom();
     beginClip();
@@ -10397,16 +10502,139 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     $("liveCard").scrollIntoView({ behavior: "smooth", block: "start" });
     showToast(`ถึงคิว เลขที่ ${p.no} ${p.name}`);
   }
+  // ===== EXAM QUEUE: the order of the day, kept apart from the numbers on the list =====
+  // room.order[sec] = [key, ...] (only when a queue was given) · room.marks[sec][key] = { st: "skip" | "later" | "", why, date, at }. Absentees stay in room.absent
+  const keyOf = (p) => p.sid || p.name;
+  const markOf = (p, sec = room.section) => (room.marks[sec] || {})[keyOf(p)] || {};
+  const STAND = { wait: "ยังไม่สอบ", skip: "ข้ามคิว", later: "เลื่อนสอบ", away: "ขาดสอบ" };
+  function standOf(p, sec = room.section) { // a postponed student waits again from the day that was set
+    if (room.absent[keyOf(p)]) return "away";
+    const m = markOf(p, sec);
+    return m.st === "skip" ? "skip" : m.st === "later" && !(m.date && m.date <= today()) ? "later" : "wait";
+  }
+  function setMark(p, sec, m) {
+    const box = room.marks[sec] = room.marks[sec] || {};
+    if (m && (m.st || m.why)) box[keyOf(p)] = m; else delete box[keyOf(p)];
+    if (!Object.keys(box).length) delete room.marks[sec];
+  }
+  const dateWord = (d) => d ? new Date(`${d}T12:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" }) : "";
+  const whyOf = (p, sec = room.section) => { const m = markOf(p, sec); return [m.why, m.st === "later" && m.date && `นัด ${dateWord(m.date)}`].filter(Boolean).join(" · "); };
+  function queueOf(sec) { // the list in the order of the queue; anyone added later comes last
+    const list = roomList(sec), order = room.order[sec];
+    if (!order) return list;
+    const at = new Map(order.map((k, i) => [k, i]));
+    return list.map((p, i) => [p, at.has(keyOf(p)) ? at.get(keyOf(p)) : 1e6 + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  }
+  const turnOf = (p, sec = room.section) => room.order[sec] ? queueOf(sec).findIndex(x => x === p || keyOf(x) === keyOf(p)) + 1 : 0;
+  function nextOf(list, sec) { // first whoever is waiting, then those who were skipped, the longest ago first
+    const done = roomResults(sec), open = list.filter(p => ["wait", "skip"].includes(standOf(p, sec)) && !done.some(r => p.sid ? r.sid === p.sid : r.name === p.name));
+    return open.find(p => standOf(p, sec) === "wait") || open.sort((a, b) => (markOf(a, sec).at || 0) - (markOf(b, sec).at || 0))[0] || null;
+  }
+  function skipPerson(p) {
+    room.absent[keyOf(p)] && delete room.absent[keyOf(p)];
+    setMark(p, room.section, { ...markOf(p), st: "skip", date: "", at: Date.now() });
+    saveRoom(); saveRoomFiles(room.section);
+    const n = nextOnList();
+    if (n && samePerson(p) && !hasScore() && !sheet.take) writeForm(blankForm({ ...n, sec: room.section }));
+    paintRoom();
+    showToast(n ? `ข้ามคิว ${p.name} แล้ว จะเรียกอีกครั้งเมื่อไม่มีคนรอ` : "ไม่มีคนอื่นรอแล้ว จึงยังเป็นคนนี้");
+  }
+  // Nothing has been done with the person on the page yet
+  const seatClean = () => evalMode === "teacher" && !evalBusy() && live.phase === "idle" && !hasScore() && !sheet.spoke && !sheet.take && !sheet.savedId && !sheet.draw.length && !info.topic && !uploadUrl;
+  function reseat(wasListed) { // after the list or the queue changed
+    if (!roomList(room.section).length) return;
+    const p = info.name.trim() && roomList(room.section).find(samePerson);
+    if (info.name.trim() ? seatClean() && (p ? resultOf(p, room.section) || standOf(p) !== "wait" || room.order[room.section] && !roomResults(room.section).length : wasListed) : !hasScore() && !uploadUrl) chooseSection(room.section);
+  }
+
+  // --- the table of the queue ---
+  const WHY = ["ป่วย", "ลากิจ", "ติดเรียนวิชาอื่น", "มาสาย"];
+  function openQueue(sec, draft) {
+    if (!roomList(sec).length && !draft) { openLists(""); return; }
+    const wasListed = roomList(sec).some(samePerson);
+    const rows = draft || queueOf(sec).map(p => { const r = resultOf(p, sec), left = !r && sec === room.section && leftOf(p), m = markOf(p, sec), st = standOf(p, sec); return { no: p.no, sid: p.sid, name: p.name, was: keyOf(p), done: r ? `✓ สอบแล้ว ${r.score}/10` : left ? "อัดแล้ว รอให้คะแนน" : "", st, st0: st, why: m.why || (m.st === "later" && st === "wait" ? `นัดไว้ ${dateWord(m.date)}` : ""), date: st === "later" ? m.date || "" : "", at: m.at || 0, here: samePerson(p) }; });
+    const first = draft ? "" : JSON.stringify(rows);
+    let saved = false;
+    const dirty = () => !saved && JSON.stringify(rows) !== first;
+    const again = () => openQueue(sec, rows);
+    openSheet(`คิวและรายชื่อ Section ${sec}`, `<div class="q-top"><span id="qSum"></span><button type="button" class="btn btn-sm" data-q="add">＋ เพิ่มคน</button><button type="button" class="btn btn-sm" data-q="sort">เรียงตามเลขที่</button><button type="button" class="btn btn-sm" data-q="paste">📋 วางรายชื่อจาก Excel</button></div>
+      <div class="q-wrap" id="qWrap"><table class="q-table"><thead><tr><th>คิว</th><th>เลขที่</th><th>รหัส นศ.</th><th>ชื่อ-สกุล</th><th>สถานะ</th><th>หมายเหตุ</th><th></th></tr></thead><tbody id="qBody"></tbody></table></div>
+      <datalist id="qWhy">${WHY.map(w => `<option value="${w}">`).join("")}</datalist><div class="q-warn" id="qWarn" role="status"></div>
+      <p class="sheet-note">พิมพ์เลขคิวใหม่แล้วกด Enter คนนั้นจะย้ายไปตำแหน่งนั้น · <b>ข้ามคิว</b> เรียกอีกครั้งเมื่อไม่มีคนรอ · <b>เลื่อนสอบ</b> ไม่เรียกจนกว่าจะถึงวันนัดหรือเปลี่ยนกลับ</p>`,
+      [["💾 บันทึกคิวและรายชื่อ", () => { saved = true; saveQueue(sec, rows, wasListed, again); }, true], ["ยกเลิก", () => { saved = true; }]],
+      () => { if (dirty() && confirm("แก้คิวหรือรายชื่อไว้ แต่ยังไม่ได้บันทึก กลับไปบันทึกไหมครับ?")) again(); });
+    $("sheetBox").classList.add("wide");
+    const body = $("qBody"), live1 = () => rows.filter(r => !r.del);
+    const count = () => {
+      const l = live1(), n = (st) => l.filter(r => !r.done && r.st === st).length, ids = l.map(r => r.sid.trim()).filter(Boolean), twice = ids.filter((x, i) => ids.indexOf(x) !== i);
+      $("qSum").innerHTML = `<b>${l.length} คน</b> · สอบแล้ว ${l.filter(r => r.done).length} · รอสอบ ${n("wait")}${n("skip") ? ` · ข้ามคิว ${n("skip")}` : ""}${n("later") ? ` · เลื่อนสอบ ${n("later")}` : ""}${n("away") ? ` · ขาดสอบ ${n("away")}` : ""}`;
+      $("qWarn").textContent = twice.length ? `⚠️ รหัสซ้ำ: ${[...new Set(twice)].join(", ")}` : "";
+      $("sheetButtons").querySelector("button").disabled = !l.some(r => r.sid.trim() || r.name.trim());
+    };
+    const draw = (focus) => {
+      const top = $("qWrap").scrollTop;
+      let n = 0;
+      body.innerHTML = rows.map((r, i) => r.del ? "" : `<tr data-i="${i}" class="q-${r.done ? "done" : r.st}${r.here ? " is-now" : ""}"><td><input data-f="pos" inputmode="numeric" maxlength="4" value="${++n}" aria-label="คิวของ ${esc(r.name)}"></td><td><input data-f="no" maxlength="6" value="${esc(r.no)}" aria-label="เลขที่"></td><td>${r.was && r.sid ? esc(r.sid) : `<input data-f="sid" maxlength="20" value="${esc(r.sid)}" aria-label="รหัส นศ."${r.done ? " disabled" : ""}>`}</td><td><input data-f="name" maxlength="90" value="${esc(r.name)}" aria-label="ชื่อ-สกุล"${r.done && !r.sid ? " disabled" : ""}></td>
+        <td>${r.done ? `<span>${esc(r.done)}</span>` : `<select data-f="st" aria-label="สถานะ">${[["wait", "รอสอบ"], ["skip", "ข้ามคิว"], ["later", "เลื่อนสอบ"], ["away", "ขาดสอบ"]].map(([v, t]) => `<option value="${v}"${v === r.st ? " selected" : ""}>${t}</option>`).join("")}</select>`}</td>
+        <td>${r.done ? "" : `<input data-f="why" list="qWhy" maxlength="80" value="${esc(r.why)}" placeholder="${r.st === "wait" ? "" : "เหตุผล"}" aria-label="หมายเหตุ">${r.st === "later" ? `<input type="date" data-f="date" value="${esc(r.date)}" aria-label="นัดสอบวันที่" title="นัดสอบวันที่ (ไม่ใส่ก็ได้)">` : ""}`}</td>
+        <td class="q-act"><button type="button" data-q="up" aria-label="เลื่อนขึ้น">▲</button><button type="button" data-q="down" aria-label="เลื่อนลง">▼</button><button type="button" data-q="del" aria-label="เอาออกจากรายชื่อ">🗑</button></td></tr>`).join("");
+      $("qWrap").scrollTop = top;
+      if (focus) { const el = body.querySelector(focus); if (el) { el.focus(); el.scrollIntoView({ block: "nearest" }); } }
+      count();
+    };
+    const moveTo = (r, pos) => { const l = live1(), at = l.indexOf(r), to = Math.max(0, Math.min(l.length - 1, pos)); if (to === at) return; const before = l[to]; rows.splice(rows.indexOf(r), 1); rows.splice(rows.indexOf(before) + (to > at ? 1 : 0), 0, r); };
+    const rowOf = (el) => rows[Number(el.closest("tr").dataset.i)];
+    body.addEventListener("input", (e) => { const f = e.target.dataset.f; if (["no", "sid", "name", "why", "date"].includes(f)) { rowOf(e.target)[f] = e.target.value; count(); } });
+    body.addEventListener("change", (e) => {
+      const f = e.target.dataset.f, r = rowOf(e.target);
+      if (f === "st") { r.st = e.target.value; if (r.st === "wait") { r.why = ""; r.date = ""; } draw(`tr[data-i="${rows.indexOf(r)}"] select`); }
+      if (f === "pos") { const n = parseInt(e.target.value, 10); if (n) moveTo(r, n - 1); draw(`tr[data-i="${rows.indexOf(r)}"] [data-f="pos"]`); }
+    });
+    $("sheetBody").onclick = (e) => {
+      const b = e.target.closest("[data-q]"); if (!b) return;
+      const q = b.dataset.q, r = b.closest("tr") && rowOf(b);
+      if (q === "up" || q === "down") { moveTo(r, live1().indexOf(r) + (q === "up" ? -1 : 1)); draw(`tr[data-i="${rows.indexOf(r)}"] [data-q="${q}"]`); }
+      if (q === "del") { if (r.done && !confirm(`${r.name} สอบแล้ว เอาออกจากรายชื่อไหมครับ? คะแนนและคลิปยังอยู่ แต่จะขึ้นเป็นนอกรายชื่อ`)) return; if (r.was) r.del = 1; else rows.splice(rows.indexOf(r), 1); draw(); }
+      if (q === "add") { const nos = live1().map(x => Number(x.no)).filter(Boolean); rows.push({ no: String(nos.length ? Math.max(...nos) + 1 : live1().length + 1), sid: "", name: "", was: "", done: "", st: "wait", st0: "", why: "", date: "", at: 0 }); draw(`tr[data-i="${rows.length - 1}"] [data-f="sid"]`); }
+      if (q === "sort") { rows.sort((a, z) => (Number(a.no) || 1e6) - (Number(z.no) || 1e6)); draw(); }
+      if (q === "paste") { if (dirty() && !confirm("ที่แก้ไว้ในตารางนี้ยังไม่ได้บันทึก วางรายชื่อใหม่แทนเลยไหมครับ?")) return; saved = true; openLists(sec); }
+    };
+    draw();
+  }
+  function saveQueue(sec, rows, wasListed, again) {
+    const keep = rows.filter(r => !r.del && (r.sid.trim() || r.name.trim())), old = roomList(sec), byWas = new Map(keep.filter(r => r.was).map(r => [r.was, r]));
+    const tidy = (r) => ({ no: String(r.no).trim(), sid: r.sid.replace(/\s+/g, ""), name: r.name.replace(/\s+/g, " ").trim() });
+    const made = new Map(keep.map(r => [r, tidy(r)]));
+    let list = old.map(p => byWas.get(keyOf(p))).filter((r, i, a) => r && a.indexOf(r) === i).concat(keep.filter(r => !r.was)).map(r => made.get(r));
+    list.forEach((p, i) => { if (!p.no) p.no = String(i + 1); });
+    const num = (p) => Number(p.no), rising = old.every((p, i) => num(p) > 0 && (!i || num(old[i - 1]) <= num(p)));
+    if (rising && list.every(p => num(p) > 0)) list = list.map((p, i) => [p, i]).sort((a, b) => num(a[0]) - num(b[0]) || a[1] - b[1]).map(x => x[0]);
+    const order = keep.map(r => keyOf(made.get(r))), had = room.order[sec], was = JSON.stringify([room.lists, room.order, room.marks, room.absent]);
+    room.lists[sec] = list;
+    if (had || order.join("\n") !== list.map(keyOf).join("\n")) room.order[sec] = order;
+    rows.filter(r => r.was).forEach(r => { if (r.del || keyOf(made.get(r) || {}) !== r.was) { setMark({ sid: r.was }, sec, null); if (!r.del && !r.done) delete room.absent[r.was]; } });
+    keep.forEach((r, i) => {
+      if (r.done) return;
+      const p = made.get(r), k = keyOf(p);
+      if (r.st === "away") room.absent[k] = room.absent[k] || today(); else delete room.absent[k];
+      setMark(p, sec, { st: r.st === "skip" || r.st === "later" ? r.st : "", why: r.why.trim(), date: r.st === "later" ? r.date : "", at: r.st === "skip" ? r.st0 === "skip" ? r.at : Date.now() + i : 0 });
+    });
+    if (!list.length) delete room.lists[sec];
+    if (!saveRoom()) { [room.lists, room.order, room.marks, room.absent] = JSON.parse(was); alert("บันทึกไม่สำเร็จ ที่เก็บข้อมูลของเบราว์เซอร์อาจเต็ม"); again(); return; }
+    reseat(wasListed);
+    saveRoomFiles(sec); paintRoom();
+    const l = roomResults(sec); if (l.length && roomFinished(sec)) wantReport(l[l.length - 1].id);
+    showToast(`บันทึกแล้ว ${list.length} คน${room.order[sec] ? " เรียกตามคิว" : ""}`);
+  }
   function nextOnList() {
-    const list = roomList(room.section), at = list.findIndex(samePerson);
-    const open = (p) => !room.absent[p.sid] && !resultOf(p, room.section);
-    return list.slice(at + 1).find(open) || list.slice(0, Math.max(0, at)).find(open) || null;
+    const list = queueOf(room.section), at = list.findIndex(samePerson);
+    return nextOf([...list.slice(at + 1), ...list.slice(0, Math.max(0, at))], room.section);
   }
   function chooseSection(sec) {
     if (!leaveSheet()) { $("roomSelect").value = room.section; return; }
     room.section = sec;
     saveRoom();
-    const p = roomList(sec).find(x => !room.absent[x.sid] && !resultOf(x, sec));
+    const p = nextOf(queueOf(sec), sec);
     writeForm(blankForm(p ? { ...p, sec } : { sec }));
     saveRoomFiles(sec);
     paintRoom();
@@ -10420,6 +10648,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
   function markAbsent(p, on) {
     if (on) room.absent[p.sid || p.name] = today(); else delete room.absent[p.sid || p.name];
+    setMark(p, room.section, null);
     saveRoom();
     saveRoomFiles(room.section);
     if (on && samePerson(p) && !hasScore() && !sheet.take) { const n = nextOnList(); writeForm(blankForm(n ? { ...n, sec: room.section } : { sec: room.section })); }
@@ -10536,6 +10765,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     return out;
   }
   function splitText(text) { // pasted from Excel (tabs) or a CSV file
+    if (!/[\t,;]/.test(text)) { // copied from a page or a chat: only spaces between the columns
+      const rows = text.split(/\r?\n/).map(l => l.trim().match(/^((?:\d{1,3}[.)]?\s+){0,2})(\d[\d-]{6,}\d|[A-Za-z]{0,3}\d{7,}(?:-\d)?)\s+(.+?)(?:\s+((?:sec(?:tion)?\.?\s*)?\d{1,3}))?$/i)).filter(Boolean).map(m => [...m[1].split(/\s+/).filter(Boolean).map(x => x.replace(/[.)]$/, "")), m[2], m[3], m[4] || ""]);
+      if (rows.length) return rows;
+    }
     const sep = text.includes("\t") ? "\t" : text.includes(";") && !text.includes(",") ? ";" : ",";
     const rows = [[]];
     let cur = "", quoted = false;
@@ -10552,7 +10785,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
   const secOf = (s) => { const m = String(s || "").match(/(?:sec(?:tion)?|กลุ่ม(?:เรียน)?|ห้อง|ตอน(?:เรียน)?)\s*[.:_-]?\s*([A-Za-z]?\d+[A-Za-z]?)/i) || String(s || "").match(/^\s*(\d+)(?:\.0+)?\s*$/); return m ? m[1].replace(/^0+(?=\d)/, "") : ""; };
   function readPeople(rows, sheetSec) { // → [{ no, sid, name, sec }]
-    const kinds = { sid: /รหัส|student\s*(id|no|code)|^id$/i, no: /^(เลขที่|ลำดับ(ที่)?|ที่|no\.?|#)$/i, last: /^(นาม)?สกุล|^(last|sur|family)\s*name/i, title: /คำนำหน้า|^title$/i, name: /ชื่อ|name/i, sec: /sec|กลุ่ม|ตอนเรียน|^ห้อง/i };
+    const kinds = { q: /^(ลำดับ|เลข|ที่)?\s*คิว(ที่|สอบ)?$|^ลำดับสอบ$|^(queue|q)(\s*(no\.?|number))?$/i, sid: /รหัส|student\s*(id|no|code)|^id$/i, no: /^(เลขที่|ลำดับ(ที่)?|ที่|no\.?|#)$/i, last: /^(นาม)?สกุล|^(last|sur|family)\s*name/i, title: /คำนำหน้า|^title$/i, name: /ชื่อ|name/i, sec: /sec|กลุ่ม|ตอนเรียน|^ห้อง/i };
     const isId = (x) => /^\d[\d\s-]{6,}\d$|^[A-Za-z]{0,3}\d{7,}(-\d)?$/.test(x);
     let head = null, from = 0;
     rows.slice(0, 20).some((r, i) => {
@@ -10565,10 +10798,10 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const out = [];
     rows.slice(from).forEach(r => {
       if (!r.some(Boolean)) return;
-      let no = "", sid = "", name = "", sec = "";
+      let q = "", no = "", sid = "", name = "", sec = "";
       const got = (k) => head[k] === undefined ? "" : r[head[k]] || "";
       if (head) {
-        [no, sid, sec] = [got("no"), got("sid"), got("sec")];
+        [q, no, sid, sec] = [got("q"), got("no"), got("sid"), got("sec")];
         name = head.last !== undefined ? `${got("title")}${got("name")} ${got("last")}` : `${got("title")}${got("name")}`;
       } else {
         const id = r.findIndex(isId);
@@ -10577,13 +10810,14 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
         const words = r.map((x, i) => [x, i]).filter(([x, i]) => i !== id && x && !/^\d+(\.0)?$/.test(x) && !/^sec/i.test(x));
         name = words.map(w => w[0]).slice(0, 3).join(" ");
         const small = r.map((x, i) => [x, i]).filter(([x, i]) => i !== id && /^\d{1,3}(\.0)?$/.test(x));
-        const before = small.find(w => w[1] < id), after = small.filter(w => w[1] > id).pop();
+        const front = small.filter(w => w[1] < id), before = front[front.length - 1], after = small.filter(w => w[1] > id).pop();
+        if (front.length > 1) q = front[0][0]; // two numbers before the ID: the queue, then the number on the list
         no = before ? before[0] : ""; sec = after ? after[0] : (r.find(x => /^sec/i.test(x)) || "");
       }
       name = name.replace(/\s+/g, " ").trim();
       if (!name && !sid) return;
       if (head && !isId(sid) && !(/^\d{1,3}(\.0+)?$/.test(no) && name)) return; // totals and remarks under the table
-      out.push({ no: no.replace(/\.0+$/, ""), sid: sid.replace(/\s+/g, ""), name, sec: secOf(sec) || sec.trim() || sheetSec || "" });
+      out.push({ no: no.replace(/\.0+$/, ""), sid: sid.replace(/\s+/g, ""), name, sec: secOf(sec) || sec.trim() || sheetSec || "", ...(parseInt(q, 10) ? { q: parseInt(q, 10) } : {}) });
     });
     return out;
   }
@@ -10598,15 +10832,18 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const noId = people.filter(p => !p.sid).length, noName = people.filter(p => !p.name).length;
     if (noId) warn.push(`ไม่มีรหัส ${noId} คน`);
     if (noName) warn.push(`ไม่มีชื่อ ${noName} คน`);
+    const turns = people.filter(p => p.q).map(p => `${p.sec}|${p.q}`), sameTurn = new Set(turns.filter((x, i) => turns.indexOf(x) !== i)).size;
+    if (sameTurn) warn.push(`เลขคิวซ้ำ ${sameTurn} เลข เช่น คิว ${turns.find((x, i) => turns.indexOf(x) !== i).split("|")[1]} คนที่อยู่บรรทัดบนได้สอบก่อน`);
+    if (turns.length && turns.length < people.length) warn.push(`ไม่มีเลขคิว ${people.length - turns.length} คน จะอยู่ท้ายแถว`);
     return { warn, count };
   }
   function openLists(editSec) {
     let found = [];
-    const start = editSec ? "เลขที่\tรหัส นศ.\tชื่อ-สกุล\tSection\n" + roomList(editSec).map(p => [p.no, p.sid, p.name, editSec].join("\t")).join("\n") : "";
+    const withQ = editSec && room.order[editSec], start = editSec ? (withQ ? "คิว\t" : "") + "เลขที่\tรหัส นศ.\tชื่อ-สกุล\tSection\n" + queueOf(editSec).map((p, i) => [...(withQ ? [i + 1] : []), p.no, p.sid, p.name, editSec].join("\t")).join("\n") : "";
     openSheet(editSec ? `แก้รายชื่อ Section ${editSec}` : "ใส่รายชื่อทุก Section", `
-      ${editSec ? "<p>แก้ เพิ่ม หรือลบบรรทัดได้ คะแนนที่ให้แล้วไม่หาย เพราะจำจากรหัส นศ.</p>" : `<p>เลือกไฟล์ Excel (.xlsx) หรือ CSV ได้หลายไฟล์พร้อมกัน หรือคัดลอกตารางจาก Excel มาวาง ถ้าแยกแผ่นงานตามห้อง ตั้งชื่อแผ่นเช่น Sec5 ระบบจะรู้เอง</p>
+      ${editSec ? "<p>วางรายชื่อใหม่ทับได้เลย หรือแก้ เพิ่ม ลบบรรทัด คะแนนที่ให้แล้วไม่หาย เพราะจำจากรหัส นศ. ถ้ามีคอลัมน์ <strong>คิว</strong> ไว้หน้าเลขที่ ระบบจะเรียกตามคิว ถ้าไม่มี เรียกตามลำดับบรรทัด</p>" : `<p>เลือกไฟล์ Excel (.xlsx) หรือ CSV ได้หลายไฟล์พร้อมกัน หรือคัดลอกตารางจาก Excel มาวาง ถ้าแยกแผ่นงานตามห้อง ตั้งชื่อแผ่นเช่น Sec5 ระบบจะรู้เอง · ถ้ามีคอลัมน์ <strong>คิว</strong> ไว้หน้าเลขที่ ระบบจะเรียกตามคิว</p>
       <button type="button" class="btn btn-primary" id="listPick">📄 เลือกไฟล์ Excel</button><input type="file" id="listFile" accept=".xlsx,.csv,.txt" multiple style="display:none;">`}
-      <textarea id="listText" class="studio-ta" style="min-height:120px;margin-top:10px;white-space:pre;" placeholder="เลขที่  รหัส นศ.  ชื่อ-สกุล  Section"></textarea>
+      <textarea id="listText" class="studio-ta" style="min-height:120px;margin-top:10px;white-space:pre;" placeholder="คิว  เลขที่  รหัส นศ.  ชื่อ-สกุล  Section   (ไม่มีคิวก็ได้)"></textarea>
       <label style="display:block;font-size:0.84rem;margin-top:6px;">ถ้าในตารางไม่มี Section ให้ใช้: <input type="text" id="listSec" maxlength="10" style="width:80px;padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;" value="${esc(editSec || "")}"></label>
       <div id="listResult" class="status-note" role="status">ยังไม่มีรายชื่อ</div>`, [["บันทึกรายชื่อ", () => saveLists(found, editSec), true], ["ยกเลิก"]]);
     const okBtn = $("sheetButtons").querySelector("button");
@@ -10618,7 +10855,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       const none = found.filter(p => !p.sec).length;
       okBtn.disabled = !found.length || none > 0;
       $("listResult").innerHTML = !found.length ? (sheets.length || typed.trim() ? "ยังอ่านรายชื่อไม่ได้ ต้องมีหัวตาราง เช่น เลขที่ รหัส นศ. ชื่อ-สกุล" : "ยังไม่มีรายชื่อ")
-        : `<strong>พบ ${found.length} คน</strong> · ${Object.entries(count).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).map(([s, n]) => `${s === "?" ? "ไม่รู้ห้อง" : `Sec ${esc(s)}`}: ${n}`).join(" · ")}<br>คนแรก: ${esc([found[0].no, found[0].sid, found[0].name].filter(Boolean).join(" · "))}
+        : `<strong>พบ ${found.length} คน</strong> · ${Object.entries(count).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).map(([s, n]) => `${s === "?" ? "ไม่รู้ห้อง" : `Sec ${esc(s)}`}: ${n}`).join(" · ")}<br>คนแรก: ${esc([found[0].no, found[0].sid, found[0].name].filter(Boolean).join(" · "))}${found.some(p => p.q) ? `<br>🔢 <strong>เรียกตามคิว</strong> คนแรก: ${esc((x => `คิว ${x.q} · เลขที่ ${x.no || "?"} · ${x.name}`)(found.filter(p => p.q).sort((a, b) => a.q - b.q)[0]))}` : ""}
           ${none ? `<br><strong style="color:var(--miss);">ใส่ Section ในช่องด้านบนก่อน</strong>` : ""}${warn.map(w => `<br>⚠️ ${esc(w)}`).join("")}`;
     };
     $("listText").value = start;
@@ -10642,17 +10879,27 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
   function saveLists(people, editSec) {
     const by = {};
-    people.forEach(p => (by[p.sec] = by[p.sec] || []).push({ no: p.no, sid: p.sid, name: p.name }));
+    people.forEach(p => (by[p.sec] = by[p.sec] || []).push({ no: p.no, sid: p.sid, name: p.name, q: p.q }));
     const over = Object.keys(by).filter(s => roomList(s).length && s !== editSec);
     if (over.length && !confirm(`Section ${over.join(", ")} มีรายชื่ออยู่แล้ว แทนที่ด้วยรายชื่อใหม่ไหมครับ? คะแนนที่ให้แล้วไม่หาย`)) return;
-    if (editSec) delete room.lists[editSec];
-    Object.entries(by).forEach(([s, l]) => { room.lists[s] = l.map((p, i) => ({ ...p, no: p.no || String(i + 1) })); });
+    const gone = [...new Set([...Object.keys(by), ...(editSec ? [editSec] : [])])].flatMap(s => roomList(s).filter(p => (resultOf(p, s) || s === room.section && leftOf(p)) && !(by[s] || []).some(x => keyOf(x) === keyOf(p))));
+    if (gone.length && !confirm(`${gone.length} คนที่สอบแล้วไม่มีในรายชื่อใหม่ เช่น ${gone[0].name} ใช้รายชื่อใหม่เลยไหมครับ? คะแนนและคลิปยังอยู่ แต่จะขึ้นเป็นนอกรายชื่อ`)) { const keep = $("listText") ? $("listText").value : ""; openLists(editSec); if (keep) { $("listText").value = keep; $("listText").dispatchEvent(new Event("input")); } return; }
+    const wasListed = roomList(room.section).some(samePerson);
+    if (editSec) { delete room.lists[editSec]; delete room.order[editSec]; }
+    Object.entries(by).forEach(([s, l]) => {
+      const list = l.map(({ q, ...p }, i) => ({ ...p, no: p.no || String(i + 1), q, i }));
+      if (list.some(p => p.q)) {
+        room.order[s] = [...list].sort((a, b) => (a.q || 1e6) - (b.q || 1e6) || a.i - b.i).map(keyOf);
+        if (list.every(p => Number(p.no) > 0)) list.sort((a, b) => a.no - b.no || a.i - b.i); // the status table keeps the numbers of the list
+      } else delete room.order[s];
+      room.lists[s] = list.map(({ q, i, ...p }) => p);
+    });
     if (!saveRoom()) alert("บันทึกรายชื่อไม่สำเร็จ ที่เก็บข้อมูลของเบราว์เซอร์อาจเต็ม");
     if (!room.lists[room.section]) { room.section = roomNames()[0] || ""; saveRoom(); }
-    if (!info.name.trim() && !hasScore() && room.section) chooseSection(room.section);
+    if (room.section) reseat(wasListed);
     saveRoomFiles(room.section);
     paintRoom();
-    showToast(`บันทึกรายชื่อ ${people.length} คน ใน ${Object.keys(by).length} ห้องแล้ว`);
+    showToast(`บันทึกรายชื่อ ${people.length} คน ใน ${Object.keys(by).length} ห้องแล้ว${people.some(p => p.q) ? " เรียกตามคิว" : ""}`);
   }
 
   // --- try everything once before the exam ---
@@ -10742,7 +10989,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
     const done = list.filter(p => latest(p).length).length, away = list.filter(p => !latest(p).length && room.absent[p.sid || p.name]).length;
     const made = results.filter(r => clips.get(r.take)), ready = made.filter(r => clips.get(r.take).status === "done").length;
     const okd = results.filter(isApproved).length, inList = new Set(list.flatMap(p => latest(p))), outside = list.length ? results.filter(r => !inList.has(r)).length : 0;
-    $("roomCount").textContent = list.length || results.length ? `สอบแล้ว ${list.length ? `${done} / ${list.length}` : results.length} คน${outside ? ` + นอกรายชื่อ ${outside} คน` : ""} · อนุมัติแล้ว ${okd}${away ? ` · ขาดสอบ ${away}` : ""}${made.length ? ` · วิดีโอเสร็จ ${ready}/${made.length}` : ""}` : "";
+    $("roomCount").textContent = list.length || results.length ? `สอบแล้ว ${list.length ? `${done} / ${list.length}` : results.length} คน${outside ? ` + นอกรายชื่อ ${outside} คน` : ""} · อนุมัติแล้ว ${okd}${away ? ` · ขาดสอบ ${away}` : ""}${["later", "skip"].map(k => { const n = list.filter(p => !latest(p).length && standOf(p, sec) === k).length; return n ? ` · ${STAND[k]} ${n}` : ""; }).join("")}${made.length ? ` · วิดีโอเสร็จ ${ready}/${made.length}` : ""}` : "";
     $("btnApproveAll").textContent = `✅ อนุมัติทั้งหมด${results.length - okd ? ` (${results.length - okd})` : ""}`;
     const top = $("roomTable").firstElementChild ? $("roomTable").firstElementChild.scrollTop : 0;
     const extra = results.filter(r => !list.some(p => p.sid ? r.sid === p.sid : r.name === p.name));
@@ -10754,7 +11001,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
       return `<tr class="${here || (r && r.id === watching.id) ? "is-now" : ""}${r ? " has-res" : missing ? " is-away" : ""}"><td>${esc(p.no)}</td><td>${esc(p.name)}<br><span class="hist-sub">${esc(p.sid)}</span></td>
         <td>${r ? topicNo(r) ? `<strong>${topicNo(r)}</strong> <br><span class="hist-sub">${esc(r.topic)}</span>` : esc(r.topic) : ""}</td><td>${r && r.seconds ? formatTime(r.seconds) : ""}</td>
         <td class="when">${!r ? "" : r.from ? `${dayText(r.from)} <br>${clockText(r.from)}-${clockText(r.to)}` : r.up ? `${stampText(r.up)} <br><span class="hist-sub">อัปโหลดคลิป</span>` : `– <br><span class="hist-sub">บันทึกผล ${esc(r.date)}</span>`}</td>
-        <td>${r ? `<strong>${esc(r.score)}</strong>${rs.length > 1 ? `<br><span class="hist-sub">ครั้งที่ ${rs.length}</span>` : ""}` : missing ? "ขาดสอบ" : "–"}</td>
+        <td>${r ? `<strong>${esc(r.score)}</strong>${rs.length > 1 ? `<br><span class="hist-sub">ครั้งที่ ${rs.length}</span>` : ""}` : missing || !here && !left && standOf(p, sec) !== "wait" ? `${STAND[standOf(p, sec)]}${whyOf(p, sec) ? `<br><span class="hist-sub">${esc(whyOf(p, sec))}</span>` : ""}` : "–"}</td>
         <td><span data-clip="${c ? c.key : ""}" title="${esc(c && c.note || "")}">${video}</span>${r && r.sum && r.sum.unsure ? `<br><span class="hist-sub">🟠 ควรฟัง ${r.sum.unsure} จุด</span>` : ""}</td>
         <td class="room-act">${r ? `<button type="button" class="btn btn-sm" data-act="report" data-id="${id}">📄 รายงาน</button>${c ? `<button type="button" class="btn btn-sm" data-act="watch" data-id="${id}">▶ ดู</button>` : ""}<button type="button" class="btn btn-sm ${isApproved(r) ? "is-ok" : "btn-primary"}" data-act="${isApproved(r) ? "unapprove" : "approve"}" data-id="${id}">${isApproved(r) ? "✓ อนุมัติแล้ว" : "✓ อนุมัติ"}</button>
           ${isApproved(r) ? `<div class="ok-at">${esc(okText(r))}</div>` : ""}<div class="room-more">${c ? `${c.sound ? `<button type="button" data-act="makevideo" data-id="${id}">🎬 ทำวิดีโอ</button>` : c.status === "done" ? `<button type="button" data-act="getvideo" data-id="${id}">⬇ วิดีโอ</button>` : ""}<button type="button" data-act="getraw" data-id="${id}">⬇ ต้นฉบับ</button>` : ""}<button type="button" data-act="edit" data-id="${id}">แก้คะแนน/captions</button><button type="button" data-act="again" data-who="${key}">สอบซ้ำ</button>${list.length ? `<button type="button" data-act="move" data-id="${id}">ย้ายไปให้คนอื่น</button>` : ""}</div>`
@@ -10783,7 +11030,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   });
   $("roomSelect").addEventListener("change", (e) => chooseSection(e.target.value));
   $("btnRoomLists").addEventListener("click", () => openLists(""));
-  $("btnRoomEdit").addEventListener("click", () => openLists(room.section));
+  $("btnRoomEdit").addEventListener("click", () => openQueue(room.section));
   $("btnRoomFolder").addEventListener("click", () => disk.state === "ok" ? showFiles() : chooseFolder());
   $("btnRoomTest").addEventListener("click", testRoom);
   setInterval(() => { if (evalMode === "teacher") paintSafe(); }, 700);
@@ -10934,7 +11181,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   // ===== REPORT SHEETS =====
-  const REPORT_DIR = "3_ผลรายบุคคล", REPORT_V = 11;
+  const REPORT_DIR = "3_ผลรายบุคคล", REPORT_V = 12;
   const sourceName = { app: "บทตัวอย่างในแอป", custom: "บทที่เตรียมมา", free: "ประโยคที่ระบบแนะนำ" };
   const sourceOf = (r) => r.source || (r.how === "บทแอป" ? "app" : r.how === "บทของฉัน" ? "custom" : "free");
 
@@ -11123,7 +11370,7 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
           <div class="rp-dots">${[...T.filter(t => t.fill).map(t => dotAt(t.s, "#7F77DD")), ...L.repeats.map(x => dotAt(T[x.from].s, "#378ADD")), ...T.filter(t => t.m && (["pron", "word", "unclear"].includes(t.m.k) || t.m.why === "pron")).map(t => dotAt(t.s, "#E24B4A")), ...L.U.filter(u => !u.minor).map(u => dotAt(T[u.k].s, "#FF9F1C")), ...L.M.filter(u => !u.minor).map(u => dotAt(u.at, "#FF9F1C"))].join("")}</div>
           <div class="rp-axis">${[0, 1, 2, 3, 4].map(i => `<span>${clock1(len * i / 4)}</span>`).join("")}</div>
           <div class="rp-key">${[["#5DCAA5", "พูดคล่อง"], ["#C9E9DC", "พูดทั่วไป"], ["#FAC775", "ตามธรรมชาติ"], ["#EF9F27", "หยุด/เว้นช่วง"], ["#BA7517", "นาน"], ["#5F5E5A", "ไม่ได้พูด"]].map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}${[["#7F77DD", "เสียงคั่น"], ["#378ADD", "พูดซ้ำ"], ["#E24B4A", "ไม่ชัดหรือผิด"], ["#FF9F1C", "ฟังได้ไม่ตรง"]].map(([c, t]) => `<span><i class="c" style="background:${c}"></i>${t}</span>`).join("")}</div></div>` : ""}
-        <div><h2>captions ทั้งคลิป</h2><div class="tk tk-paper rp-caps en">${cues.map((c, i) => `<div class="tk-line">${timed ? `<time>${clock1(c.start)}</time>` : ""}<div>${partsHtml(lineParts(L, i, "all"), { sec: true })}</div></div>`).join("")}</div></div>
+        <div><h2>captions ทั้งคลิป</h2><div class="tk tk-paper rp-caps en">${cues.map((c, i) => `<div class="tk-line${timed ? "" : " no-time"}">${timed ? `<time>${clock1(c.start)}</time>` : ""}<div>${partsHtml(lineParts(L, i, "all"), { sec: true })}</div></div>`).join("")}</div></div>
         <div><h2>ความหมายของสัญลักษณ์</h2><div class="tk tk-paper tk-legend">${legendHtml()}</div></div>${extra}`, foot(4), { min, max: 1.3 });
       for (const min of [0.9, 0.84, 0.78, 0.7]) { // the smallest print is used only when a talk really needs it
         const two = [structure(false, byRank(more), min), structure(true, byRank(more), min)].sort((x, y) => x.left.length - y.left.length || zoomOf(y) - zoomOf(x))[0];
@@ -11136,20 +11383,46 @@ Finally, I think [A] (ชื่ออาชีพเดิม) should learn how 
   }
 
   const REPORT_FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap";
-  const reportCss = () => document.querySelector("style").textContent + REPORT_CSS;
+  const reportCss = () => document.querySelector("style").textContent + REPORT_CSS + " .rep-body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } .rep-body .tk-line.no-time { display: block; }";
+  // The report is a sheet of A4 whatever it is looked at on, so the rules for narrow screens are settled
+  // here, for the width of the hidden copy in which the pages were measured
+  const DESK_W = 1100;
+  function atPaperWidth(css) {
+    let out = "", i = 0;
+    for (;;) {
+      const a = css.indexOf("@media", i);
+      if (a < 0) return out + css.slice(i);
+      const b = css.indexOf("{", a), rule = css.slice(a, b);
+      let e = b + 1;
+      for (let deep = 1; deep && e < css.length; e++) { if (css[e] === "{") deep++; else if (css[e] === "}") deep--; }
+      out += css.slice(i, a);
+      if (/print/.test(rule)) out += css.slice(a, e);
+      else if (!/pointer|height|hover|prefers/.test(rule) && [...rule.matchAll(/(min|max)-width:\s*(\d+)px/g)].every(m => m[1] === "min" ? DESK_W >= m[2] : DESK_W <= m[2])) out += css.slice(b + 1, e - 1);
+      i = e;
+    }
+  }
   // The page that opens in its own tab. It asks this app for the PDF, so opening it is immediate
-  function reportTab(title, pages, key, waiting) {
+  function reportTab(title, pages, key, waiting, file) {
+    // Everything the PDF needs goes into the tab, so it can finish on its own when the app's tab was closed or loaded again
+    const kit = `const PAGE_W=${PAGE_W},PAGE_H=${PAGE_H},PDF_SCALE=${PDF_SCALE},pictures=new Map(),GLYPHLESS="${GLYPHLESS}",REPORT_FONTS=${JSON.stringify(REPORT_FONTS)},breathe=${breathe},hash=${hash},b64=${b64},inTime=${inTime},canPack=${canPack},reportCss=()=>document.querySelector("style").textContent,deflate=${deflate},slowFonts=${slowFonts};let fontCss=null;${pdfFonts}\n${pagePicture}\n${plainZlib}\n${pagesToPdf}\nlet PAGES=${JSON.stringify(pages.map(p => ({ html: p.html, runs: p.runs })))};`.replace(/<\/(script)/gi, "<\\/$1").replace(/<!-{2}/g, "<\\!--");
     return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
-<link crossorigin="anonymous" href="${REPORT_FONTS}" rel="stylesheet"><style>${reportCss()}</style></head>
+<link crossorigin="anonymous" href="${REPORT_FONTS}" rel="stylesheet" media="print" onload="this.media='all'"><style>${atPaperWidth(reportCss())}</style></head>
 <body class="rep-body"><div class="rep-bar-top"><strong>${esc(title)}</strong><button type="button" id="get" disabled>⏳ กำลังเตรียม PDF...</button><button type="button" class="plain" id="prt">🖨 พิมพ์</button></div>
 <div id="pages">${pages.map(p => p.html).join("\n")}</div>
-<script>(function(){var b=document.getElementById("get"),url="",name="";
-function size(){var w=document.documentElement.clientWidth;document.getElementById("pages").style.zoom=w<820?(w-8)/794:"";}size();addEventListener("resize",size);
-document.getElementById("prt").onclick=function(){document.getElementById("pages").style.zoom="";print();size();};
-b.onclick=function(){if(!url)return ask();var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();};
-function ask(){var o=window.opener||(parent!==window?parent:null);try{if(!o||!o.unit2ReportPdf)throw 0;}catch(e){b.disabled=false;b.textContent="เปิดใหม่จากแอปเพื่อดาวน์โหลด PDF";return;}
-b.disabled=true;o.unit2ReportPdf("${key}",function(n,all){b.textContent="⏳ กำลังเตรียม PDF "+n+"/"+all;}).then(function(x){url=URL.createObjectURL(new Blob([x.data],{type:"application/pdf"}));name=x.name;b.disabled=false;b.textContent="⬇ ดาวน์โหลด PDF";},function(){b.disabled=false;b.textContent="ทำ PDF ไม่สำเร็จ กดลองใหม่";});}
-ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==window?parent:null);try{if(!o||!o.unit2ReportFresh)throw 0;}catch(e){clearInterval(w);return;}o.unit2ReportFresh("${key}").then(function(h){if(!h)return;clearInterval(w);document.getElementById("pages").innerHTML=h;url="";ask();},function(){});},4000);` : ""}})();</${""}script></body></html>`;
+<script>(function(){${kit}
+var b=document.getElementById("get"),url="",name="",LIFE=${JSON.stringify(window.unit2Life)};
+function size(){var w=document.documentElement.clientWidth,e=document.getElementById("pages"),k=(w-8)/794;e.style.cssText="";if(w>=820)return;e.style.width="794px";document.body.style.overflowX="hidden";var h=e.offsetHeight;e.style.cssText="width:794px;transform-origin:0 0;transform:scale("+k+");margin:0 0 "+(k-1)*h+"px 4px;";}size();addEventListener("resize",size);
+document.getElementById("prt").onclick=function(){document.getElementById("pages").style.cssText="";print();size();};
+b.onclick=function(){if(!url)return ask();if(parent!==window&&parent.unit2Give)return fetch(url).then(function(r){return r.arrayBuffer();}).then(function(d){parent.unit2Give(d,name);});var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();};
+function app(){var o=window.opener||(parent!==window?parent:null);try{return o&&o.unit2ReportPdf&&o.unit2Life===LIFE?o:null;}catch(e){return null;}}
+function step(n,all){b.textContent="⏳ กำลังเตรียม PDF "+n+"/"+all;}
+function ready(data,n){url=URL.createObjectURL(new Blob([data],{type:"application/pdf"}));name=n;b.disabled=false;b.textContent="⬇ ดาวน์โหลด PDF";}
+function own(){b.disabled=true;pagesToPdf(PAGES,${JSON.stringify(title).replace(/</g, "\\u003c")},step).then(function(x){ready(x,${JSON.stringify(`${file}.pdf`).replace(/</g, "\\u003c")});},function(e){console.error(e);b.disabled=false;b.textContent="ทำ PDF ไม่สำเร็จ กดลองใหม่";});}
+function ask(){var o=app(),over=false,w;b.disabled=true;if(!o)return own();
+function end(f){return function(x){if(over)return;over=true;clearInterval(w);f(x);};}
+w=setInterval(function(){if(!app())end(own)();},700);
+o.unit2ReportPdf("${key}",step).then(end(function(x){ready(x.data,x.name);}),end(own));}
+ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==window?parent:null);try{if(!o||!o.unit2ReportFresh)throw 0;}catch(e){clearInterval(w);return;}o.unit2ReportFresh("${key}").then(function(p){if(!p)return;clearInterval(w);PAGES=JSON.parse(JSON.stringify(p));document.getElementById("pages").innerHTML=PAGES.map(function(x){return x.html;}).join("\\n");size();url="";ask();},function(){});},4000);` : ""}})();</${""}script></body></html>`;
   }
 
   // ===== PDF WITHOUT A PRINT WINDOW =====
@@ -11157,22 +11430,37 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   // the words are laid over it invisibly, so the file can be searched and copied from.
   let fontCss = null;
   const b64 = async (blob) => { const u = new Uint8Array(await blob.arrayBuffer()); let s = ""; for (let i = 0; i < u.length; i += 30000) s += String.fromCharCode(...u.subarray(i, i + 30000)); return btoa(s); };
+  const inTime = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
   async function pdfFonts() {
     if (fontCss !== null) return fontCss;
     try {
-      const css = await (await fetch(REPORT_FONTS.replace(/&amp;/g, "&"), { mode: "cors", credentials: "omit" })).text();
+      const css = await (await inTime(fetch(REPORT_FONTS.replace(/&amp;/g, "&"), { mode: "cors", credentials: "omit" }), 8000)).text();
       const faces = css.split("@font-face").slice(1).map(x => "@font-face" + x.slice(0, x.indexOf("}") + 1)).filter(x => { const u = (/unicode-range:([^;}]+)/.exec(x) || ["", "U+0000-00FF"])[1]; return /U\+0E01|U\+0000-00FF|U\+200[CD]|U\+20[1-9A-F]/i.test(u) && !/U\+(?:0400|0301|0460|0100-02|0102)/i.test(u); });
       const files = new Map();
-      fontCss = (await Promise.all(faces.map(async f => {
+      fontCss = (await inTime(Promise.all(faces.map(async f => {
         const url = (/url\(["']?(https:[^)"']+)/.exec(f) || [])[1];
         if (!url) return "";
         if (!files.has(url)) files.set(url, fetch(url, { mode: "cors", credentials: "omit" }).then(r => { if (!r.ok) throw new Error("font"); return r.blob(); }).then(b64));
         return f.replace(/url\([^)]+\)/, `url(data:font/woff2;base64,${await files.get(url)})`);
-      }))).join("\n");
+      })), 20000)).join("\n");
     } catch (e) { console.warn("report fonts", e.message); return ""; } // the system font, and another try next time
     return fontCss;
   }
   const PDF_SCALE = 2;
+  function plainZlib(u) { // the same container, with nothing made smaller
+    const n = Math.max(1, Math.ceil(u.length / 65535)), out = new Uint8Array(u.length + n * 5 + 6);
+    let at = 2, a = 1, b = 0;
+    out[0] = 0x78; out[1] = 0x01;
+    for (let i = 0; i < n; i++) {
+      const part = u.subarray(i * 65535, (i + 1) * 65535), l = part.length;
+      out[at++] = i === n - 1 ? 1 : 0; out[at++] = l & 255; out[at++] = l >> 8; out[at++] = ~l & 255; out[at++] = ~l >> 8 & 255;
+      out.set(part, at); at += l;
+    }
+    for (let i = 0; i < u.length;) { const end = Math.min(u.length, i + 3800); for (; i < end; i++) { a += u[i]; b += a; } a %= 65521; b %= 65521; }
+    out[at++] = b >> 8; out[at++] = b & 255; out[at++] = a >> 8; out[at++] = a & 255;
+    return out;
+  }
+  const slowFonts = () => /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent);
   async function pagePicture(html, css) {
     const holder = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
     const xml = new XMLSerializer().serializeToString(holder).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
@@ -11183,6 +11471,8 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     const c = document.createElement("canvas"), W = c.width = PAGE_W * PDF_SCALE, H = c.height = PAGE_H * PDF_SCALE, x = c.getContext("2d", { alpha: false });
     x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
     x.drawImage(im, 0, 0, W, H);
+    if (slowFonts()) for (let n = 0; n < 2; n++) { await new Promise(ok => setTimeout(ok, 160)); x.fillRect(0, 0, W, H); x.drawImage(im, 0, 0, W, H); } // Safari has the letters only from the second drawing on
+    if (!canPack()) { const jpg = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.9)); return { W, H, parts: [new Uint8Array(await new Response(jpg).arrayBuffer())], dict: "/ColorSpace /DeviceRGB /Filter /DCTDecode" }; }
     // A report has few colours: 256 of them keep it sharp at a fifth of the size
     const px = x.getImageData(0, 0, W, H).data, n = W * H, bins = new Map(), at = (i) => (px[i] >> 2) << 12 | (px[i + 1] >> 2) << 6 | px[i + 2] >> 2;
     let last = -1, bin = null;
@@ -11195,7 +11485,8 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     for (let i = 0, k = 0, v = 0; i < n; i++) { k = at(i * 4); if (k !== last) { last = k; v = bins.get(k)[4]; } rows[i] = v; }
     return { W, H, parts: [await deflate(rows)], dict: `/ColorSpace [/Indexed /DeviceRGB ${pal.length - 1} <${pal.map(c => c.map(v => v.toString(16).padStart(2, "0")).join("")).join("")}>] /Filter /FlateDecode` };
   }
-  const deflate = async (u) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
+  const canPack = () => typeof CompressionStream !== "undefined";
+  const deflate = async (u) => !canPack() ? plainZlib(u) : new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
   const GLYPHLESS = "AAEAAAAKAIAAAwAgT1MvMlbeyJQAAAEoAAAAYGNtYXAACgA0AAABkAAAAB5nbHlmFSJBJAAAAbgAAAAYaGVhZAt48WUAAACsAAAANmhoZWEMAgQCAAAA5AAAACRobXR4BAAAAAAAAYgAAAAIbG9jYQAMAAAAAAGwAAAABm1heHAABAAFAAABCAAAACBuYW1l8usW2gAAAdAAAABLcG9zdAABAAEAAAIcAAAAIAABAAAAAQAAsJRxEF8PPPUEBwgAAAAAAM+a/G4AAAAA1MOn8gAAAAAEAAgAAAAAEAACAAAAAAAAAAEAAAgA//8AAAQAAAAAAAQAAAEAAAAAAAAAAAAAAAAAAAACAAEAAAACAAQAAQAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAwAAAZAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAR09PRwBAAAAAAAAB//8AAAABAAGAAAAAAAAAAAAAAAAAAAABAAAAAAAABAAAAAAAAAIAAQAAAAAAFAADAAAAAAAUAAYACgAAAAAAAAAAAAAAAAAMAAAAAQAAAAAEAAgAAAMAADEhESEEAPwACAAAAAADACoAAAADAAAABQAWAAAAAQAAAAAABQALABYAAwABBAkABQAWAAAAVgBlAHIAcwBpAG8AbgAgADEALgAwVmVyc2lvbiAxLjAAAAEAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA="; // a font with one empty glyph (from Tesseract, Apache 2.0)
   const pictures = new Map();
   async function pagesToPdf(pages, title, step) {
@@ -11244,7 +11535,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     maker = new Promise((ok, no) => {
       const f = document.createElement("iframe");
       f.name = "report-maker"; f.title = ""; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
-      f.style.cssText = "position:fixed;left:-3000px;top:0;width:1100px;height:900px;border:0;visibility:hidden;";
+      f.style.cssText = `position:fixed;left:-3000px;top:0;width:${DESK_W}px;height:900px;border:0;visibility:hidden;`;
       f.srcdoc = PAGE;
       document.body.appendChild(f);
       const t0 = Date.now(), wait = setInterval(() => {
@@ -11280,7 +11571,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     for (const size of [50, 36, 28, 22]) { pages = make(size); if (pages.every(p => zoomOf(p) >= 0.88)) break; } // as few pages as stay readable
     return pages;
   }
-  const roomFinished = (sec) => { const list = roomList(sec), done = roomResults(sec); return list.length > 0 && list.every(p => room.absent[p.sid || p.name] || done.some(r => p.sid ? r.sid === p.sid : r.name === p.name)); };
+  const roomFinished = (sec) => { const list = roomList(sec), done = roomResults(sec); return list.length > 0 && list.every(p => ["away", "later"].includes(standOf(p, sec)) || done.some(r => p.sid ? r.sid === p.sid : r.name === p.name)); };
   async function manyReports(records, title, people, step) { // resolves to pages: contents, then the first and the last page of everyone // people: the name list, so absentees are in the contents too
     const all = loadHistory(), bodies = [], lines = [];
     let done = 0;
@@ -11297,7 +11588,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     for (const p of people || []) {
       const mine = records.filter(r => p.sid ? r.sid === p.sid : r.name === p.name);
       for (const r of mine) { left.delete(r); await add(r); }
-      if (!mine.length) lines.push(`<tr class="none"><td>${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.sid)}</td><td colspan="9">${room.absent[p.sid || p.name] ? "ขาดสอบ" : "ยังไม่สอบ"}</td></tr>`);
+      if (!mine.length) lines.push(`<tr class="none"><td>${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.sid)}</td><td colspan="9">${STAND[standOf(p, records[0] ? records[0].sec : room.section)]}</td></tr>`);
     }
     for (const r of [...left]) await add(r);
     const scores = records.map(r => Number(r.score)).filter((x, i) => records[i].score !== "");
@@ -11360,6 +11651,8 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   // --- every report opens in its own tab; that tab asks here for its PDF ---
   let reportUrl = "", pageTitle = "";
   const reportJobs = new Map(); // key → { pages, title, file, save, pdf }
+  window.unit2Give = (data, name) => giveFile(new Blob([data], { type: "application/pdf" }), name);
+  window.unit2Life = `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`; // a new one each time the app is opened
   window.unit2ReportPdf = async (key, step) => {
     const j = reportJobs.get(key);
     if (!j) throw new Error("gone");
@@ -11371,6 +11664,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   };
   function newTab() { // straight from the click, or the browser blocks it
     let w = null;
+    if (onPhone || inApp) { openSheet("กำลังทำใบรายงาน", `<p id="repStep">รอสักครู่...</p>`, []); return null; }
     try { w = window.open("", "_blank"); if (w) w.document.write('<title>กำลังทำใบรายงาน</title><p style="font:18px sans-serif;padding:40px;color:#334155">กำลังทำใบรายงาน...</p>'); } catch (e) { w = null; }
     return w;
   }
@@ -11380,14 +11674,35 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     if (!r || stillHearing(r) || recordingNow() || ear.on) return null;
     const made = await buildReport(r);
     j.pages = made.pages; j.pdf = null; j.id = null;
-    return made.pages.map(p => p.html).join("\n");
+    return made.pages.map(p => ({ html: p.html, runs: p.runs }));
   };
   function openReport(tab, pages, file, title, save, early) {
     const key = `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
     reportJobs.set(key, { pages, title, file, save, id: early && early.id });
     if (reportJobs.size > 12) reportJobs.delete(reportJobs.keys().next().value);
-    const url = URL.createObjectURL(new Blob([reportTab(title, pages, key, Boolean(early))], { type: "text/html;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob([reportTab(title, pages, key, Boolean(early), file)], { type: "text/html;charset=utf-8" }));
     if (tab && !tab.closed) { tab.location.replace(url); return; }
+    if (onPhone || inApp) { phoneReport(url, key, title, file); return; }
+    lookAtReport(url, title);
+  }
+  // One window that ends in a file: make it, then keep it, share it or look at it
+  async function phoneReport(url, key, title, file) {
+    const token = phoneReport.now = {}, mine = () => phoneReport.now === token, look = ["👁 ดูใบรายงาน", () => lookAtReport(url, title)];
+    const stop = () => { if (mine()) phoneReport.now = null; };
+    openSheet("กำลังทำ PDF", `<p id="repStep">รอสักครู่...</p>`, [], stop);
+    try {
+      const x = await window.unit2ReportPdf(key, (n, all) => { const p = $("repStep"); if (mine() && p) p.textContent = `ทำแล้ว ${n} จาก ${all} หน้า`; });
+      if (maker) maker.then(m => { if (!reports.now) m.close(); }).catch(() => {}); // a second copy of the page is a lot for a phone
+      if (!mine()) return;
+      const pdf = new Blob([x.data], { type: "application/pdf" }), done = () => showToast("ส่งไฟล์ให้แล้ว ดูในรายการดาวน์โหลดหรือแอปที่เลือก"), can = shareFile(pdf, x.name);
+      openSheet("ใบรายงาน PDF พร้อมแล้ว ✓", `<p><strong>${esc(x.name)}</strong> · ${formatBytes(pdf.size)}</p>${inApp && !can ? `<p class="sheet-note">${inAppName} เก็บไฟล์ลงเครื่องไม่ได้ เปิดดูได้ที่นี่ หรือเปิดเว็บใน ${outName} เพื่อเก็บไฟล์</p>` : ""}`,
+        [...(inApp ? [] : [["⬇ ดาวน์โหลด PDF", () => { saveAs(pdf, x.name); done(); }, true]]), ...(can ? [["📤 แชร์ หรือบันทึกลงเครื่อง", () => shareIt(pdf, x.name), inApp]] : []), look, ["ปิด"]], stop);
+    } catch (e) {
+      console.error(e);
+      if (mine()) openSheet("ทำ PDF ไม่สำเร็จ", `<p>ผลยังอยู่ครบ ลองอีกครั้ง หรือเปิดดูใบรายงานบนหน้านี้ก่อน</p>`, [["ลองใหม่", () => phoneReport(url, key, title, file), true], look, ["ปิด"]], stop);
+    }
+  }
+  function lookAtReport(url, title) {
     closeReportView(); // new tabs are blocked here: show it on this page instead
     reportUrl = url;
     $("reportTitle").textContent = title;
@@ -11407,7 +11722,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     try {
       const list = loadHistory(), made = await buildReport(r, list), title = `ผลการพูด Unit 2 · ${[r.no, r.name || r.topic].filter(Boolean).join(". ")}`;
       openReport(tab, made.pages, reportBase(r, nthOf(r, list)) || "report", title, "", r.id && stillHearing(r) ? r : null);
-    } catch (e) { console.error(e); if (tab) tab.close(); showToast("เปิดรายงานไม่สำเร็จ ลองอีกครั้ง"); }
+    } catch (e) { console.error(e); if (tab) tab.close(); else closeSheet(); showToast("เปิดรายงานไม่สำเร็จ ลองอีกครั้ง"); }
   }
   async function showMany(records, title, people, file, save) {
     if (!records.length) { showToast("ยังไม่มีผลให้ทำรายงานครับ"); return; }
@@ -11424,6 +11739,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && reportUrl) closeReportView(); });
   $("btnReport").addEventListener("click", () => {
     if (evalBusy()) { showToast("รอให้ผลเสร็จก่อนครับ"); return; }
+    if (!hasScore() && !spokenText() && bareClip()) { openSheet("ใบรายงานต้องมีข้อความก่อน", "<p>คลิปนี้ยังไม่มีข้อความ ระบบจึงยังตรวจให้ไม่ได้ พิมพ์สิ่งที่พูดในคลิป แล้วกดใบรายงานอีกครั้ง</p>", [["⌨️ พิมพ์สิ่งที่พูด", typeTalk, true], ["ปิด"]]); return; }
     if (!hasScore() && !spokenText()) { showToast("ให้คะแนนหรือพูดก่อน แล้วค่อยเปิดรายงานครับ"); return; }
     const r = makeRecord();
     if (sheet.savedId) { const old = loadHistory().find(x => x.id === sheet.savedId); if (old) Object.assign(r, { id: old.id, date: old.date }); } else delete r.id;
@@ -12437,9 +12753,39 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     const part = new Blob(rescue.parts.splice(0), { type: rescue.type }), key = `cut:${rescue.id}:${String(rescue.n++).padStart(5, "0")}`;
     rescueKv("readwrite", s => s.put(part, key));
   }
-  function rescueClear() { clearInterval(rescue.timer); rescue.on = false; rescue.parts = []; if (rescue.id) { const id = rescue.id; rescueKv("readwrite", s => s.delete(rescueRange(id))); } rescue.id = 0; }
-  // the copy goes away only when the real file is safe
-  async function rescueDone(key) { clearInterval(rescue.timer); rescueSave(); rescue.on = false; if (key && keeping.has(key)) await keeping.get(key); rescueClear(); }
+  function rescueClear() { clearInterval(rescue.timer); rescue.on = rescue.held = false; rescue.parts = []; if (rescue.id) { const id = rescue.id; rescueKv("readwrite", s => s.delete(rescueRange(id))); } rescue.id = 0; }
+  // the copy goes away only when the real file is safe. A phone may throw the whole page out to save memory, so there it
+  // stays until the clip was downloaded, shared or closed
+  async function rescueDone(key) {
+    clearInterval(rescue.timer); rescueSave(); rescue.on = false;
+    if (onPhone && !usesFolder() && rescue.id) {
+      const at = `cut:${rescue.id}:info`, done = { text: heardText || "", seen: liveSeen.map(to2), job: $("practiceJobSelect").value, other: $("otherJobInput").value, sec: state.lastRecordingSec, mode: evalMode, who: Object.fromEntries(INFO_FIELDS.map(([k]) => [k, info[k]])) };
+      rescue.held = true;
+      rescueKv("readwrite", s => { const q = s.get(at); q.onsuccess = () => { if (q.result) s.put({ ...q.result, done }, at); }; return q; });
+      return;
+    }
+    if (key && keeping.has(key)) await keeping.get(key);
+    rescueClear();
+  }
+  function rescueLet() { if (rescue.held && !rescue.on) rescueClear(); }
+  async function openHeld(id, meta, blob) {
+    const d = meta.done;
+    switchTab("practice");
+    if (evalMode !== (d.mode === "peer" ? "peer" : "self")) setEvalMode(d.mode === "peer" ? "peer" : "self");
+    if (d.job) chooseJobByHand(d.job);
+    if (d.job === "other") { $("otherJobInput").value = d.other; setTopic("other"); }
+    Object.assign(rescue, { id, held: true, on: false });
+    const before = infoKey();
+    INFO_FIELDS.forEach(([k]) => { if (!info[k].trim() && d.who && d.who[k]) info[k] = d.who[k]; });
+    infoChanged(before);
+    $("transcriptBox").value = heardText = d.text; liveSeen = d.seen || [];
+    state.lastRecordingSec = d.sec; state.lastPauseCount = 0; $("recClock").textContent = formatTime(d.sec);
+    currentTake++;
+    await openTake(/mp4/.test(blob.type) ? await toStandardMp4(blob) : blob, blob.type, !meta.video, 0);
+    if (d.text) runAnalysis(d.sec, 0);
+    if (isLive()) uploadHeard();
+    $("uploadPanel").scrollIntoView({ block: "start" });
+  }
   async function rescueLook() {
     if (isRecording) return;
     const keys = await rescueKv("readonly", s => s.getAllKeys(rescueRange())) || [], id = keys.length && keys[0].split(":")[1];
@@ -12450,8 +12796,14 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     const blob = new Blob(parts, { type: parts[0] && parts[0].type || "" });
     if (!meta || blob.size < 8000) { drop(); return; }
     const ext = /mp4/.test(blob.type) ? meta.video ? "mp4" : "m4a" : "webm", name = `${meta.base || "การพูด"}_กู้คืน_${new Date(meta.at).toTimeString().slice(0, 5).replace(":", "")}.${ext}`;
+    if (meta.done) {
+      const job = Number(meta.done.job) ? getJob(Number(meta.done.job)) : null;
+      openSheet("มีคลิปที่ยังไม่ได้ดาวน์โหลด", `<p><strong>${esc(job ? job.title : meta.done.other || "คลิปล่าสุด")}</strong> · ${formatTime(meta.done.sec || 0)} · ${esc(new Date(meta.at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }))} · ${sizeText(blob.size)}</p><p>หน้าเว็บถูกปิดหรือโหลดใหม่ก่อนดาวน์โหลด คลิปยังอยู่ครบในเครื่องนี้</p>`,
+        [["เปิดคลิปต่อ", () => openHeld(Number(id), meta, blob), true], ["⬇ เก็บต้นฉบับอย่างเดียว", async () => giveFile(/mp4/.test(blob.type) ? await toStandardMp4(blob) : blob, name.replace("_กู้คืน_", "_ต้นฉบับ_"), drop)], ["ทิ้งคลิปนี้", drop]]);
+      return;
+    }
     openSheet("พบการพูดที่ถูกตัดกลางคัน", `<p><strong>${esc(meta.name || "ไม่ระบุชื่อ")}</strong> · ${esc(new Date(meta.at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }))} · ${sizeText(blob.size)}</p><p>เครื่องหรือเบราว์เซอร์ปิดก่อนพูดจบ เก็บไว้ได้ถึงราว 3 วินาทีสุดท้ายก่อนปิด</p>`, [["เก็บไฟล์นี้", async () => {
-      try { if (meta.folder && disk.state === "ok") { await writeFile(`${meta.folder}/${RAW_DIR}/${name}`, blob); showToast(`เก็บลง ${RAW_DIR} แล้ว`); } else { saveAs(blob, name); showToast("ดาวน์โหลดแล้ว"); } drop(); }
+      try { if (meta.folder && disk.state === "ok") { await writeFile(`${meta.folder}/${RAW_DIR}/${name}`, blob); showToast(`เก็บลง ${RAW_DIR} แล้ว`); } else { giveFile(blob, name, () => { showToast("ส่งไฟล์ให้แล้ว"); drop(); }); return; } drop(); }
       catch (e) { console.error(e); showToast("เก็บไม่สำเร็จ เปิดหน้านี้ใหม่เพื่อลองอีกครั้ง"); }
     }, true], ["ทิ้ง", drop]]);
   }
@@ -12490,6 +12842,206 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     showToast("ดาวน์โหลดตารางเทียบแล้ว");
   });
   renderCompareAll();
+
+  // ===== PHONES: chat-app browsers, files that can be kept, and a clip that survives a reload =====
+  const UA = navigator.userAgent;
+  const inApp = navigator.standalone !== true && (/\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|musical_ly|BytedanceWebview|TikTok|MicroMessenger|KAKAOTALK|; wv\)/i.test(UA) || /iPhone|iPad|iPod/.test(UA) && !/Safari\//.test(UA));
+  const inAppName = /\bLine\//i.test(UA) ? "LINE" : /Instagram/i.test(UA) ? "Instagram" : /Messenger/i.test(UA) ? "Messenger" : /FBAN|FBAV|FB_IAB/i.test(UA) ? "Facebook" : /TikTok|musical_ly|Bytedance/i.test(UA) ? "TikTok" : "แอปแชต", outName = /iPhone|iPad|iPod/.test(UA) ? "Safari" : "Chrome";
+  const pageLink = () => location.origin + location.pathname;
+  async function copyLink() {
+    let ok = false;
+    try { await navigator.clipboard.writeText(pageLink()); ok = true; } catch (e) {
+      const t = document.createElement("textarea"); t.value = pageLink(); t.style.cssText = "position:fixed;top:0;left:0;opacity:0;"; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch (x) {} t.remove();
+    }
+    openSheet(ok ? "คัดลอกลิงก์แล้ว" : "คัดลอกลิงก์นี้", `<p>เปิดแอป <strong>${outName}</strong> แล้ววางลิงก์ในช่องที่อยู่เว็บ</p><p><input readonly value="${esc(pageLink())}" style="width:100%;font:inherit;padding:10px;border:1px solid var(--line-strong);border-radius:10px;" onfocus="this.select()"></p>`, [["เข้าใจแล้ว", null, true]]);
+  }
+  function openOutside() { // LINE and Android have an address for it, the others only their own menu
+    if (inAppName === "LINE") { location.href = `${pageLink()}?openExternalBrowser=1`; return; }
+    if (/Android/.test(UA)) { location.href = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(pageLink())};end`; return; }
+    openSheet("เปิดใน Safari", `<p>แตะเมนู <strong>⋯</strong> หรือรูปแชร์ของแอปนี้ แล้วเลือก <strong>“เปิดในเบราว์เซอร์”</strong> หรือ “เปิดใน Safari”</p>`, [["คัดลอกลิงก์แทน", copyLink, true], ["ปิด"]]);
+  }
+  if (inApp) {
+    $("inAppBar").style.display = "";
+    $("inAppBar").querySelector("b").textContent = `คุณเปิดเว็บนี้ใน ${inAppName}`;
+    $("btnOutside").textContent = `เปิดใน ${outName}`;
+    $("btnOutside").addEventListener("click", openOutside);
+    $("btnCopyLink").addEventListener("click", copyLink);
+  }
+
+  // --- giving a file to the person: download, or the phone's own share window ---
+  const shareFile = (blob, name) => { try { const f = new File([blob], name, { type: blob.type }); return navigator.canShare && navigator.canShare({ files: [f] }) ? f : null; } catch (e) { return null; } };
+  async function shareIt(blob, name, done) {
+    const f = shareFile(blob, name);
+    if (!f) { giveFile(blob, name, done); return; }
+    try { await navigator.share({ files: [f] }); if (done) done(); } catch (e) { if (e && e.name !== "AbortError") { console.warn("share", e.message); if (!inApp) { saveAs(blob, name); if (done) done(); } else noFilesHere(); } }
+  }
+  function noFilesHere() {
+    openSheet(`${inAppName} ดาวน์โหลดไฟล์ไม่ได้`, `<p>คลิปและผลยังอยู่ในหน้านี้ <strong>อย่าเพิ่งปิด</strong></p><p>เว็บที่เปิดในแอปแชตมักเก็บไฟล์ลงเครื่องไม่ได้ ถ้าต้องส่งไฟล์ ให้เปิดเว็บใน <strong>${outName}</strong> แล้วอัดใหม่ในนั้น</p>`, [[`เปิดใน ${outName}`, openOutside, true], ["คัดลอกลิงก์", copyLink], ["อยู่หน้านี้ต่อ"]]);
+  }
+  function giveFile(blob, name, done) {
+    if (inApp) { if (shareFile(blob, name)) shareIt(blob, name, done); else noFilesHere(); return; }
+    saveAs(blob, name);
+    if (done) done();
+  }
+  // In a chat app a tap on a download link would leave the page, and the clip with it
+  if (inApp) ["btnDownloadVideo", "btnDownloadClean", "btnDownloadAudio"].forEach(id => $(id).addEventListener("click", async (e) => {
+    const a = e.currentTarget;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { giveFile(await (await fetch(a.href)).blob(), a.download, clipKept); } catch (x) { console.error(x); noFilesHere(); }
+  }, true));
+  let lastVideo = null;
+  function videoReady(blob, name) {
+    lastVideo = { blob, name };
+    $("btnShareVideo")._can = onPhone && Boolean(shareFile(blob, name));
+    paintBare();
+  }
+  $("btnShareVideo").addEventListener("click", () => { if (lastVideo) shareIt(lastVideo.blob, lastVideo.name, clipKept); });
+  function clipKept() { if (clip) { clip.saved = true; clip.dirty = false; } rescueLet(); }
+  ["btnDownloadVideo", "btnDownloadClean"].forEach(id => $(id).addEventListener("click", rescueLet));
+
+  // ===== BEFORE A RECORDING: everything that is still missing, in one window =====
+  const gate = { inAppOk: false, soundOk: false, wasVideo: false };
+  const gateJob = (kind) => { if (kind === "peer") return Boolean(info.topic); const { value } = chosenJob(); return Boolean(value) && (value !== "other" || Boolean($("otherJobInput").value.trim())); };
+  function gateNeeds(kind) { // rec: speaking on one's own, peer: a friend films, upload: a clip from the phone
+    const film = kind === "peer" ? liveRec === "video" : kind === "rec" && camEnabled;
+    return {
+      app: inApp && !gate.inAppOk && kind !== "upload",
+      job: !gateJob(kind),
+      info: film && info.on ? INFO_FIELDS.filter(([k]) => !info[k].trim()) : [],
+      upright: onPhone && film && !sideways() && !wide.uprightOk,
+      sound: kind === "rec" && !camEnabled && gate.wasVideo && !gate.soundOk
+    };
+  }
+  function openGate(kind, go) { // true: something is missing, and the window that asks for it is open
+    const need = gateNeeds(kind);
+    if (!need.app && !need.job && !need.info.length && !need.upright && !need.sound) return false;
+    const film = kind === "peer" ? liveRec === "video" : camEnabled, jobs = kind === "peer" ? $("liveSelect") : $("practiceJobSelect");
+    openSheet(kind === "upload" ? "ก่อนอัปโหลด" : "ก่อนเริ่มอัด", `<div class="gate-left" id="gateLeft" role="status"></div>${need.app ? `<div class="gate-warn"><span><strong>คุณเปิดเว็บนี้ใน ${inAppName}</strong> อัดได้ แต่มักเก็บไฟล์ลงเครื่องไม่ได้</span><button type="button" class="btn btn-sm" data-gate="out">เปิดใน ${outName}</button></div>` : ""}
+      ${need.sound ? `<div class="gate-warn"><span><strong>กล้องปิดอยู่</strong> ถ้าเริ่มตอนนี้จะได้แต่เสียง</span><button type="button" class="btn btn-sm" data-gate="cam">📷 เปิดกล้อง</button></div>` : ""}
+      ${need.job ? `<label class="gate-row">อาชีพที่จะพูด<select id="gateJob">${jobs.innerHTML}</select></label><label class="gate-row" id="gateOtherRow" style="display:none;">ชื่ออาชีพ (ภาษาอังกฤษ)<input type="text" id="gateOther" class="en" maxlength="40" placeholder="เช่น chefs" autocomplete="off"></label>` : ""}
+      ${need.info.length ? `<div class="gate-info" id="gateInfo">${need.info.map(([k, label, eg, max]) => `<label class="gate-row g-${k}">${label}<input type="text" data-info="${k}" maxlength="${max}" placeholder="${eg}" autocomplete="off" value="${esc(info[k])}"></label>`).join("")}</div><label class="gate-skip"><input type="checkbox" id="gateSkip"> ไม่ต้องขึ้นชื่อบนวิดีโอ</label>` : ""}
+      ${need.upright ? `<div class="gate-warn soft"><span>📱 มือถือเป็นแนวตั้ง คลิปจะเป็นแนวตั้ง</span><button type="button" class="btn btn-sm" data-gate="turn">หมุนเป็นแนวนอน</button></div>` : ""}`,
+      [[kind === "upload" ? "📁 เลือกวิดีโอ" : film ? "🎥 เริ่มอัด" : "🎙 เริ่มอัด", () => { if (need.app) gate.inAppOk = true; if (need.sound) gate.soundOk = true; if (need.upright) wide.uprightOk = true; go(); }, true], [kind === "upload" ? "ปิด" : "ยังไม่อัด"]]);
+    $("sheetBox").classList.add("gate");
+    const start = $("sheetButtons").querySelector("button"), left = () => {
+      const l = [need.job && !gateJob(kind) && "อาชีพ", ...(info.on ? need.info.filter(([k]) => !info[k].trim()).map(x => x[1]) : [])].filter(Boolean);
+      start.disabled = l.length > 0;
+      $("gateLeft").textContent = l.length ? `ยังขาด: ${l.join(", ")}` : "✓ ครบแล้ว กดปุ่มด้านล่างได้เลย";
+      $("gateLeft").dataset.tone = l.length ? "warn" : "ok";
+    };
+    if (need.job) {
+      const pick = $("gateJob"), other = () => { $("gateOtherRow").style.display = pick.value === "other" ? "" : "none"; };
+      pick.value = jobs.value;
+      other();
+      pick.addEventListener("change", () => { jobs.value = pick.value; jobs.dispatchEvent(new Event("change", { bubbles: true })); other(); left(); });
+      $("gateOther").addEventListener("input", (e) => { $("otherJobInput").value = e.target.value; $("otherJobInput").dispatchEvent(new Event("input", { bubbles: true })); left(); });
+    }
+    if (need.info.length) {
+      $("gateInfo").addEventListener("input", () => setTimeout(left, 0)); // the page's own listener stores the value first
+      $("gateSkip").addEventListener("change", (e) => { const before = infoKey(); info.on = !e.target.checked; infoChanged(before); $("gateInfo").style.display = info.on ? "" : "none"; left(); });
+    }
+    $("sheetBody").onclick = (e) => {
+      const b = e.target.closest("[data-gate]"); if (!b) return;
+      closeSheet();
+      ({ out: openOutside, turn: turnWide, cam: openCamera })[b.dataset.gate]();
+    };
+    left();
+    return true;
+  }
+  const recGo = () => { enterWide(); shoot(); };
+
+  // ===== A CLIP WITHOUT WORDS IS STILL A CLIP: type them, listen again, or make the video as it is =====
+  const bareClip = () => Boolean(clip && uploadUrl && !uploadCues.length && !uploadBusy && $("uploadCueBox").style.display !== "none" && !usesFolder());
+  const BARE_NEXT = "คลิปยังใช้ได้ กด “⌨️ พิมพ์สิ่งที่พูด” เพื่อทำ captions เอง หรือกด “🎬 สร้างวิดีโอ MP4” ได้เลย";
+  function paintBare() {
+    const on = bareClip();
+    if ($("btnTypeTalk")._on !== on) { $("btnTypeTalk")._on = on; $("btnTypeTalk").style.display = on ? "" : "none"; }
+    const wait = uploadBusy && asrWorker && clip && clip.kind === "upload" && !uploadCues.length && !usesFolder();
+    if ($("btnSkipAsr")._on !== wait) { $("btnSkipAsr")._on = wait; $("btnSkipAsr").style.display = wait ? "" : "none"; }
+    const share = Boolean($("btnShareVideo")._can) && $("videoPlaybackWrap").style.display !== "none" && !usesFolder();
+    if ($("btnShareVideo")._on !== share) { $("btnShareVideo")._on = share; $("btnShareVideo").style.display = share ? "" : "none"; }
+    if (rootEl.classList.contains("rec-now") !== isRecording) rootEl.classList.toggle("rec-now", isRecording);
+  }
+  const rootEl = document.documentElement;
+  if (!REPORT) setInterval(paintBare, 400);
+  // Opens the editor for a clip that has no words (yet)
+  async function useBare(message) {
+    const token = uploadToken, v = $("uploadPreviewVideo");
+    if (!clip) return;
+    if (!uploadAudio) try { uploadAudio = await decodeTo16k(clip.file); } catch (e) { console.warn("sound", e.message); }
+    if (token !== uploadToken || !clip) return;
+    const sec = uploadAudio ? uploadAudio.length / 16000 : isFinite(v.duration) ? v.duration : 0;
+    if (sec) { state.lastRecordingSec = Math.max(1, Math.round(sec)); state.lastPauseCount = 0; $("recClock").textContent = formatTime(state.lastRecordingSec); }
+    setUploadBusy(false);
+    showCues();
+    paintBare();
+    if (message) uploadStatus(message);
+  }
+  // Words that were typed, laid over the parts of the clip where there is a voice
+  function spreadOverVoice(text) {
+    const list = plainWords(text), rms = uploadAudio ? loudness(uploadAudio) : null, v = $("uploadPreviewVideo"), total = rms ? rms.length / 50 : isFinite(v.duration) ? v.duration : list.length * 0.4;
+    const level = rms ? voiceLevel(rms) : 0, on = [];
+    if (rms) for (let i = 0; i < rms.length; i++) if (rms[i] >= level) on.push(i / 50);
+    const place = on.length > 50 ? (f) => on[Math.min(on.length - 1, Math.floor(f * on.length))] : (f) => f * total;
+    const size = list.map(w => w.length + 2), all = size.reduce((a, b) => a + b, 0);
+    let done = 0;
+    const words = list.map((w, i) => { const start = place(done / all); done += size[i]; return { text: w, start, end: Math.max(start + 0.08, Math.min(total, place(done / all))) }; });
+    for (let i = 1; i < words.length; i++) if (words[i - 1].end > words[i].start) words[i - 1].end = Math.max(words[i - 1].start + 0.05, words[i].start);
+    return { words, rms };
+  }
+  function useTyped(text) {
+    if (!clip || !text.trim()) return;
+    $("transcriptBox").value = text.trim();
+    const { words, rms } = spreadOverVoice(text);
+    uploadCues = buildCues(words, cueWidth());
+    if (rms) { clip.track = makeTrack(words, rms, null, true); clip.track.t = 0; clip.track.ty = 1; }
+    clip.typed = true;
+    talkTop.forget();
+    showCues();
+    captionsChanged();
+    runAnalysis(state.lastRecordingSec, state.lastPauseCount);
+    if (clip.kind === "upload") uploadHeard();
+    uploadStatus("ใส่ข้อความเป็น captions แล้ว ✓ เวลาเป็นค่าประมาณ กดเล่นเพื่อดู แล้วกด “🎬 สร้างวิดีโอ MP4” ใต้คลิป");
+  }
+  function typeTalk() {
+    openSheet("พิมพ์สิ่งที่พูดในคลิป", `<p>พิมพ์หรือวางตามที่พูดจริงเป็นภาษาอังกฤษ ระบบจะวาง captions ตามจังหวะเสียงให้ และใช้ข้อความนี้ทำผลตรวจ</p><textarea id="typeBox" class="studio-ta en" style="min-height:150px;" placeholder="First, I want to talk about ...">${esc($("transcriptBox").value)}</textarea>`,
+      [["ใช้ข้อความนี้", () => useTyped(typed), true], ["ยังไม่พิมพ์"]]);
+    let typed = $("typeBox").value;
+    $("typeBox").addEventListener("input", (e) => { typed = e.target.value; });
+    $("typeBox").focus();
+  }
+  $("btnTypeTalk").addEventListener("click", typeTalk);
+  $("btnSkipAsr").addEventListener("click", () => {
+    uploadToken++; // the listening that is under way is no longer wanted
+    stopAsrWorker();
+    useBare(`ข้ามการถอดเสียงแล้ว ${BARE_NEXT}`).then(uploadHeard);
+  });
+  // On a phone the listener is a 100 MB download first, so the person decides
+  function askCaptions() {
+    openSheet("คลิปพร้อมแล้ว ใส่ captions แบบไหนดี", `<p>เลือกแบบไหนก็สร้างวิดีโอ MP4 ได้ และเปลี่ยนใจทีหลังได้</p><p class="sheet-note"><strong>ถอดเสียงอัตโนมัติ</strong> ต้องโหลดตัวถอดเสียงราว 100 MB ครั้งแรกครั้งเดียว ควรใช้ Wi-Fi มือถือรุ่นเก่าอาจช้าหรือไม่ไหว</p>`,
+      [["✨ ถอดเสียงอัตโนมัติ (โหลด 100 MB)", listenUpload, true], ["⌨️ พิมพ์สิ่งที่พูดเอง", typeTalk], ["ไม่ใส่ captions"]]);
+  }
+  async function listenUpload() { if (!clip || uploadBusy) return; await transcribeClip(); uploadHeard(); paintLive(); }
+  // The clip is opened first, so nothing has to be downloaded before it can be used
+  async function openBare() {
+    const token = uploadToken, v = $("uploadPreviewVideo");
+    setUploadBusy(true);
+    uploadStatus("กำลังอ่านไฟล์...", 2);
+    try {
+      await waitVideoInfo(v);
+      if (token !== uploadToken) return;
+      if (!v.videoWidth) throw new Error("VIDEO");
+      if (isFinite(v.duration) && v.duration > UPLOAD_MAX_SEC) throw new Error("LONG");
+      await useBare(BARE_NEXT.replace("คลิปยังใช้ได้", "คลิปพร้อมแล้ว"));
+      if (token === uploadToken) askCaptions();
+    } catch (e) {
+      if (token !== uploadToken) return;
+      setUploadBusy(false);
+      if (e.message === "VIDEO") { $("uploadStage").style.display = "none"; clip = null; }
+      uploadStatus(UPLOAD_ERRORS[e.message] || UPLOAD_ERRORS.VIDEO);
+    }
+  }
 
   // ===== WITHOUT THE INTERNET =====
   // sw.js keeps the page itself, the listening tools and the fonts on this device; the voice model keeps itself.
@@ -12607,7 +13159,6 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   try { const g = JSON.parse(localStorage.getItem(GUIDE_KEY) || "{}"); guide.mode = g.mode || ""; guide.small = Boolean(g.small); guide.seen = g.seen || {}; } catch (e) {}
   const guideSave = () => { try { localStorage.setItem(GUIDE_KEY, JSON.stringify({ mode: guide.mode, small: guide.small, seen: guide.seen })); } catch (e) {} };
   const shown = (el) => Boolean(el && el.getClientRects().length);
-  const inApp = /\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
   const PHASES = ["เตรียม", "พูด", "Captions", "ดูผล"];
 
   const GUIDE = {
@@ -12671,7 +13222,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
       { id: "next", at: ".total-bar", tag: "เสร็จแล้ว", title: "ส่งผลให้เพื่อน", text: "กด “คัดลอกผลประเมิน” แล้ววางใน LINE ให้เพื่อน เสร็จแล้วสลับกันหรือประเมินคนใหม่", press: "#btnNextPerson", nextLabel: "ประเมินคนใหม่ ▶" }
     ],
     teacher: [
-      { id: "room", at: () => dk.on ? "#btnDkRoom" : "#roomCard", tag: "ทำครั้งเดียว", title: "เตรียมห้องสอบก่อน", text: () => (dk.on ? "กดปุ่ม “⚙ ห้องสอบ” มุมขวาบน แล้ว" : "") + "กด “ใส่รายชื่อ” ให้ครบทุก section แล้วกด “เลือกโฟลเดอร์” ทำครั้งเดียว วันต่อไปเลือกแค่ section ก่อนสอบจริงกด “ทดสอบเครื่อง” และ “เตรียมใช้แบบไม่มีเน็ต” ด้วย", done: () => disk.state === "ok" && roomNames().length > 0, good: "พร้อมสอบแล้ว" },
+      { id: "room", at: () => dk.on ? "#btnDkRoom" : "#roomCard", tag: "ทำครั้งเดียว", title: "เตรียมห้องสอบก่อน", text: () => dk.on ? "กดปุ่ม “⚙ ห้องสอบ” มุมขวาบน ทำแถวที่เป็นสีส้มจนแถบบนเป็นสีเขียว แล้วกด “บันทึกและกลับไปสอบ” ก่อนสอบจริงเปิด “ตั้งค่าเพิ่มเติม” กด “ทดสอบเครื่อง” และ “เตรียมใช้แบบไม่มีเน็ต” ด้วย" : "กด “ใส่รายชื่อ” ให้ครบทุก section แล้วกด “เลือกโฟลเดอร์” ทำครั้งเดียว วันต่อไปเลือกแค่ section ก่อนสอบจริงกด “ทดสอบเครื่อง” และ “เตรียมใช้แบบไม่มีเน็ต” ด้วย", done: () => disk.state === "ok" && roomNames().length > 0, good: "พร้อมสอบแล้ว" },
       { id: "people", at: () => dk.on ? "#dkNo" : "#infoStep", tag: "กรอกชื่อ", title: "ใส่ข้อมูลผู้พูดและชื่อผู้สอน", text: "ชื่อผู้สอนและ Section ใส่ครั้งเดียว คนถัดไประบบจำให้ และเลขที่จะบวกเพิ่มให้เอง", done: () => !liveMissing().length && !$("infoStep").contains(document.activeElement), good: "ครบแล้ว" },
       { id: "topic", at: () => dk.on ? "#dkBar" : "#liveCard", tag: "สุ่มหรือเลือก", title: () => sheet.draw.length ? "แตะเลือก 1 หัวข้อ" : "สุ่ม 2 หัวข้อ แล้วเลือก 1", text: "กดสุ่มแล้วเวลาเตรียม 30 วินาทีจะเริ่มนับทันที ถ้ามีหัวข้ออยู่แล้วเลือกเองจากรายการได้", done: () => Boolean(info.topic), need: "สุ่มหรือเลือกหัวข้อก่อนครับ", good: "ได้หัวข้อแล้ว" },
       { id: "speak", at: () => dk.on ? "#dkBar" : "#liveClock", tag: "กดเริ่มพูด", quiet: true, title: () => live.phase === "prep" ? "กำลังเตรียม" : "เริ่มพูด", text: "ผู้พูดพร้อมแล้วกด “เริ่มพูด” ถ้าอยากเก็บคลิป เลือก “เสียง” หรือ “วิดีโอ” ก่อนกด", done: () => live.phase === "speak", good: "เริ่มแล้ว" },
@@ -12719,6 +13270,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     if (!shown($("guideSheet"))) sheetReturn = document.activeElement;
     sheetOnClose = onClose || null;
     $("sheetTitle").textContent = title;
+    $("sheetBox").classList.remove("wide", "gate"); $("sheetBody").onclick = null;
     $("sheetBody").innerHTML = html;
     $("sheetButtons").innerHTML = "";
     buttons.forEach(([label, fn, main]) => {
@@ -12742,7 +13294,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   $("guideSheet").addEventListener("click", (e) => { if (e.target === $("guideSheet")) dismissSheet(); });
   document.addEventListener("keydown", (e) => {
     if (!shown($("guideSheet"))) { if (e.key === "Escape" && guide.dim) { guide.dim = false; placeSpot(); } return; }
-    if (e.key === "Escape") dismissSheet();
+    if (e.key === "Escape") { e.stopImmediatePropagation(); dismissSheet(); return; } // only the window on top
     if (e.key === "Tab") {
       const f = [...$("sheetBox").querySelectorAll("button, input, select, textarea, video")].filter(x => shown(x) && !x.disabled);
       const i = f.indexOf(document.activeElement);
@@ -13018,7 +13570,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
   setTimeout(drawConnectors, 120);
   if (REPORT) {
     window.makeReportBody = makeReportBody; window.makeIndexPages = makeIndexPages;
-    Promise.all(["400", "500", "600", "700"].flatMap(w => [`${w} 12px "IBM Plex Sans Thai"`, `${w} 12px "Plus Jakarta Sans"`]).map(f => document.fonts.load(f, "กA"))).catch(() => {}).then(() => { window.reportReady = true; });
+    fontSheet.then(() => Promise.all(["400", "500", "600", "700"].flatMap(w => [`${w} 12px "IBM Plex Sans Thai"`, `${w} 12px "Plus Jakarta Sans"`]).map(f => document.fonts.load(f, "กA")))).catch(() => {}).then(() => { window.reportReady = true; });
     return;
   }
   paintEval();
@@ -13037,8 +13589,8 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     ["foldRubric", "dkScore"], ["gramRate", "dkScore"], ["qcCard", "dkScore"], ["noteBox", "dkScore"], ["totalScore", "dkFoot"], ["btnReport", "dkFoot"], ["btnSaveHistory", "dkMore"], ["btnCopyResult", "dkMore"], ["btnResetRubric", "dkMore"],
     ["btnCloseUpload", "dkClipTop"], ["uploadFileName", "dkFile"], ["uploadProgressWrap", "dkNotes"], ["uploadStatus", "dkNotes"], ["btnSkipTiming", "dkNotes"], ["recStatusMsg", "dkNotes"], ["gapNote", "dkNotes"], ["audioPlaybackWrap", "dkNotes"], ["videoPlaybackWrap", "dkNotes"],
     ["uploadCueBox", "dkPane"], ["afterTalk", "dkAna"], ["flowCard", "dkNine"], ["btnRoomRedo", "dkListBtns"], ["btnApproveAll", "dkListBtns"], ["btnRoomCsv", "dkListBtns"], ["btnRoomReport", "dkListBtns"], ["roomCountRow", "dkHand", 2], ["roomTable", "dkHand", 2], ["infoStep", "dkHand"],
-    ["btnRoomLists", "dkCol1"], ["btnRoomEdit", "dkCol1"], ["btnRoomFolder", "dkCol1"], ["btnRoomTest", "dkCol1"], ["btnRoomOffline", "dkCol1"], ["roomWhere", "dkCol1"], ["roomNoteRow", "dkCol1"], ["btnLiveCam", "dkCol1"], ["roomListen", "dkCol1"], ["infoSwitch", "dkCol1"], ["keepRow", "dkCol1"],
-    ["evalRow", "dkByNote", 2], ["laterRow", "dkAccHead", 2], ["asrRow", "dkCol2"], ["signsRow", "dkCol2"], ["btnBook", "dkCol2"], ["btnSpots", "dkCol3"], ["btnRoomZip", "dkCol3"], ["threeCard", "dkThree"], ["histBox", "dkHist"], ["watchCard", "dkWatch"]]
+    ["btnRoomEdit", "dkCol1"], ["btnRoomLists", "dkCol1"], ["roomWhere", "dkColDisk"], ["btnRoomFolder", "dkColDisk"], ["roomNoteRow", "dkColDisk"], ["btnRoomTest", "dkColSet"], ["btnRoomOffline", "dkColSet"], ["btnLiveCam", "dkColSet"], ["roomListen", "dkColSet"], ["keepRow", "dkColSet"], ["infoSwitch", "dkColSet"],
+    ["evalRow", "dkByNote", 2], ["laterRow", "dkColSet"], ["asrRow", "dkColSet"], ["signsRow", "dkColSet"], ["btnBook", "dkColSet"], ["btnSpots", "dkCol3"], ["btnRoomZip", "dkCol3"], ["threeCard", "dkThree"], ["histBox", "dkHist"], ["watchCard", "dkWatch"]]
     .map(([id, spot, first]) => { const el = $(id), mark = document.createComment(id); el.before(mark); return { el, mark, spot, first }; });
   function seatDesk() {
     if (!dk.ready) return;
@@ -13088,11 +13640,11 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     if (document.activeElement !== $("dkNo") && $("dkNo").value !== info.no) $("dkNo").value = info.no;
     $("dkNo").disabled = busy; $("btnDkRoom").disabled = busy; $("dkBy").disabled = busy; $("btnDkMenu").disabled = busy;
     if ($("roomSelect").options.length > 1 || roomNames().length) $("roomSelect").disabled = busy;
-    const list = roomList(room.section), at = list.findIndex(samePerson);
+    const list = queueOf(room.section), at = list.findIndex(samePerson);
     ["btnDkPick", "btnDkPrev", "btnDkNext"].forEach(id => { $(id).disabled = busy || !list.length; }); if (!busy) { $("btnDkPrev").disabled = at < 1; $("btnDkNext").disabled = !list.length || at === list.length - 1; }
-    $("btnDkMore").disabled = busy; $("btnDkAway").disabled = at < 0 || phase !== "idle"; $("btnDkHow").disabled = phase !== "idle";
+    $("btnDkMore").disabled = busy; $("btnDkAway").disabled = $("btnDkSkip").disabled = at < 0 || phase !== "idle"; $("btnDkHow").disabled = phase !== "idle";
     text("dkJob", `${topicTitle() || "ยังไม่ได้เลือกหัวข้อ"}`);
-    if (!dk.typing) { $("dkWho").dataset.tone = ""; html("dkWho", now ? `<strong>${esc(info.name)}</strong><span>${esc([info.sid, info.sec && `Section ${info.sec}`].filter(Boolean).join(" · "))}${sheet.savedId ? " · บันทึกคะแนนแล้ว" : ""}</span>` : `<strong>ยังไม่ได้เลือกผู้พูด</strong><span>พิมพ์เลขที่ หรือกด 🔍 เลือกคน</span>`); }
+    if (!dk.typing) { $("dkWho").dataset.tone = ""; html("dkWho", now ? `<strong>${esc(info.name)}</strong><span>${esc([at >= 0 && turnOf(list[at]) && `คิว ${turnOf(list[at])}`, info.sid, info.sec && `Section ${info.sec}`].filter(Boolean).join(" · "))}${sheet.savedId ? " · บันทึกคะแนนแล้ว" : ""}</span>` : `<strong>ยังไม่ได้เลือกผู้พูด</strong><span>พิมพ์เลขที่ หรือกด 🔍 เลือกคน</span>`); }
     const by = evaluators.teacher.trim();
     html("dkBy", `ผู้ประเมิน<b>${by ? esc(by) : "ยังไม่ได้ใส่ชื่อ"}</b>`); $("dkBy").classList.toggle("is-none", !by);
     if (phase !== "speak") { const a = $("recNone"), b = a.textContent.replace("🎧 ฟังสด + เก็บเสียง", "🎧 เก็บแค่เสียง").replace("🎧 ฟังสด ไม่เก็บเสียง", "🎧 ฟังสด"); if (a.textContent !== b) a.textContent = b; }
@@ -13128,20 +13680,20 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     const next = roomList(room.section).length ? nextOnList() : null;
     html("btnNextPerson", `${away || !sheet.savedId && phase === "done" ? "💾 บันทึก &amp; คนถัดไป" : "คนถัดไป ▶"}<small>${sheet.savedId && !away ? "บันทึกแล้ว ✓" : state.offTopic ? "นอกเรื่อง 1 / 10" : `ให้คะแนนแล้ว ${n} / 4`}</small>`);
     html("btnDkMini", $("btnNextPerson").innerHTML); $("btnDkMini").hidden = !(phase === "done" && dk.far);
-    html("dkUpNext", phase === "done" ? (next ? `คนถัดไป: <b>${esc(next.no)}. ${esc(next.name)}</b>` : list.length ? "คนนี้คือคนสุดท้ายที่ยังไม่ได้สอบ" : "") : phase === "speak" ? "🎧 กำลังฟัง รายการที่ได้ยินขึ้นด้านขวาเอง" : info.topic ? "พร้อมแล้ว กด “เริ่มพูด” หรือกด Space" : "สุ่มหรือเลือกหัวข้อก่อน");
+    html("dkUpNext", phase === "done" ? (next ? `คนถัดไป: <b>${turnOf(next) ? `คิว ${turnOf(next)} · เลขที่ ` : ""}${esc(next.no)}. ${esc(next.name)}</b>${standOf(next) === "skip" ? " (เคยข้ามคิว)" : ""}` : list.length ? "คนนี้คือคนสุดท้ายที่ยังไม่ได้สอบ" : "") : phase === "speak" ? "🎧 กำลังฟัง รายการที่ได้ยินขึ้นด้านขวาเอง" : info.topic ? "พร้อมแล้ว กด “เริ่มพูด” หรือกด Space" : "สุ่มหรือเลือกหัวข้อก่อน");
     html("dkWait", phase === "done" ? "" : "ผลวิเคราะห์ captions และวิดีโอ จะขึ้นตรงนี้หลังกด “พูดจบ”");
     text("btnDownloadClean", "⬇ ต้นฉบับ");
     paintMake();
     $("btnDkPlay").disabled = !clipOn || uploadBusy; text("btnDkPlay", v.paused ? "▶ ฟังอีกครั้ง" : "⏸ หยุดเล่น");
     $("btnDkAgain").disabled = busy;
-    document.querySelectorAll("[data-dkway]").forEach(b => { const on = (b.dataset.dkway === "1") === Boolean(room.auto); if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", on); });
+    paintRoomSet();
     const low = `${$("guideBar").style.display === "none" ? 0 : $("guideBar").offsetHeight}px`;
     if (D.style.getPropertyValue("--dk-low") !== low) D.style.setProperty("--dk-low", low);
   }
   // Opens the part of the desk that holds this element, so that a warning never points at something hidden
   function deskShow(el) {
     if (!dk.on || !el) return;
-    if ($("dkDrawer").contains(el)) $("dkOver").hidden = false; else $("dkOver").hidden = true;
+    if ($("dkDrawer").contains(el)) openRoomSet(""); else $("dkOver").hidden = true;
     if ($("dkMore").contains(el)) $("dkMore").hidden = false;
     if ($("infoEdit").contains(el) && $("desk").dataset.open !== "bar") deskOpen("bar");
     for (let p = el; p && p !== $("desk"); p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
@@ -13182,16 +13734,17 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     if (r) reopen(r); else callPerson(p); // someone already examined opens with the saved result
   }
   function deskPick() {
-    const v = $("dkSearch").value.trim().toLowerCase(), list = roomList(room.section).filter(p => !v || String(p.no) === v || `${p.name} ${p.sid}`.toLowerCase().includes(v));
-    $("dkPickList").innerHTML = list.length ? list.map(p => { const r = resultOf(p, room.section); return `<button type="button" data-dkp="${esc(p.sid || p.name)}" class="${samePerson(p) ? "is-now" : ""}"><b>${esc(p.no)}</b><span>${esc(p.name)}<small>${esc(p.sid)}</small></span><i>${r ? `✓ ${esc(r.score)}/10` : leftOf(p) ? "รอคะแนน" : room.absent[p.sid || p.name] ? "ขาด" : ""}</i></button>`; }).join("") : `<div class="hist-sub" style="padding:10px;">ไม่พบในห้องนี้</div>`;
+    const v = $("dkSearch").value.trim().toLowerCase(), list = queueOf(room.section).filter(p => !v || String(p.no) === v || `${p.name} ${p.sid}`.toLowerCase().includes(v));
+    $("dkPickList").innerHTML = list.length ? list.map(p => { const r = resultOf(p, room.section); return `<button type="button" data-dkp="${esc(p.sid || p.name)}" class="${samePerson(p) ? "is-now" : ""}"><b>${esc(p.no)}</b><span>${esc(p.name)}<small>${turnOf(p) ? `คิว ${turnOf(p)} · ` : ""}${esc(p.sid)}</small></span><i>${r ? `✓ ${esc(r.score)}/10` : leftOf(p) ? "รอคะแนน" : { away: "ขาด", skip: "ข้ามคิว", later: "เลื่อน" }[standOf(p)] || ""}</i></button>`; }).join("") : `<div class="hist-sub" style="padding:10px;">ไม่พบในห้องนี้</div>`;
   }
-  $("btnDkPick").addEventListener("click", (e) => { e.stopPropagation(); const on = $("dkPick").hidden; $("dkPick").hidden = !on; e.currentTarget.setAttribute("aria-expanded", on); if (on) { $("dkSearch").value = ""; deskPick(); $("dkSearch").focus(); const now = $("dkPickList").querySelector(".is-now"); if (now) $("dkPickList").scrollTop = now.offsetTop - 60; } });
+  $("btnDkPick").addEventListener("click", (e) => { e.stopPropagation(); const on = $("dkPick").hidden; $("dkMore").hidden = true; $("dkPick").hidden = !on; e.currentTarget.setAttribute("aria-expanded", on); if (on) { $("dkSearch").value = ""; deskPick(); $("dkSearch").focus(); const now = $("dkPickList").querySelector(".is-now"); if (now) $("dkPickList").scrollTop = now.offsetTop - 60; } });
   $("dkSearch").addEventListener("input", deskPick);
   $("dkSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") { const b = $("dkPickList").querySelector("[data-dkp]"); if (b) b.click(); } });
   $("dkPick").addEventListener("click", (e) => { e.stopPropagation(); const b = e.target.closest("[data-dkp]"); if (b) deskGo(roomList(room.section).find(p => (p.sid || p.name) === b.dataset.dkp)); });
-  const deskStep = (n) => { const l = roomList(room.section), at = l.findIndex(samePerson); deskGo(l[at < 0 ? 0 : at + n]); };
+  const deskStep = (n) => { const l = queueOf(room.section), at = l.findIndex(samePerson); deskGo(l[at < 0 ? 0 : at + n]); };
   $("btnDkPrev").addEventListener("click", () => deskStep(-1)); $("btnDkNext").addEventListener("click", () => deskStep(1));
   $("btnDkHow").addEventListener("click", () => { dk.how = !dk.how; paintDesk(); });
+  $("btnDkSkip").addEventListener("click", () => { const p = roomList(room.section).find(samePerson); if (p) skipPerson(p); });
   $("btnDkAway").addEventListener("click", () => { const p = roomList(room.section).find(samePerson); if (p && confirm(`${p.name} ขาดสอบใช่ไหมครับ?`)) markAbsent(p, true); });
   const deskOpen = (k) => { const D = $("desk"); if (k && D.dataset.open !== k) D.dataset.open = k; else delete D.dataset.open; $("dkOpens").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.dkopen === D.dataset.open)); };
   $("dkOpens").addEventListener("click", (e) => { const b = e.target.closest("[data-dkopen]"); if (b) deskOpen(b.dataset.dkopen); });
@@ -13205,22 +13758,89 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
     if (!b || b.disabled) return;
     e.preventDefault(); b.click();
   });
+  // ===== THE ROOM DRAWER: one coloured line says whether the room is ready, one button saves and goes back =====
+  const setNow = () => ({ by: $("evaluatorInput").value.trim(), way: dk.way === undefined ? Boolean(room.auto) : dk.way, later: $("chkLater").checked, listen: $("roomListen").querySelector("input").checked, keep: $("chkKeep").checked, bar: $("infoSwitch").querySelector("input").checked, asr: $("asrPick").value, signs: $("signsOn").checked });
+  const SET_NAMES = { by: "ผู้ประเมิน", way: "หลังพูดจบ", later: "ทำงานหนักหลังสอบ", listen: "ฟังสด", keep: "เก็บเสียง", bar: "แถบข้อมูลบนวิดีโอ", asr: "ตัวฟังซ้ำ", signs: "จุดและจุลภาค" };
+  const setDiff = () => { if (!dk.snap) return []; const n = setNow(); return Object.keys(n).filter(k => n[k] !== dk.snap[k]); };
+  const roomNeeds = () => [["list", roomList(room.section).length > 0], ["disk", disk.state === "ok"], ["by", Boolean($("evaluatorInput").value.trim())]].filter(x => !x[1]).map(x => x[0]);
+  const NEED = { list: "รายชื่อ", disk: "ที่เก็บไฟล์", by: "ชื่อผู้ประเมิน" };
+  function paintRoomSet() {
+    if ($("dkOver").hidden) return;
+    const html = (id, v) => { if ($(id)._v !== v) { $(id)._v = v; $(id).innerHTML = v; } }, need = roomNeeds(), n = roomList(room.section).length, now = setNow();
+    $("dkReady").dataset.tone = need.length ? "warn" : "ok";
+    html("dkReady", need.length ? `เหลืออีก ${need.length} อย่าง` : "✓ พร้อมสอบแล้ว");
+    const row = (k, value, button) => {
+      const at = need.indexOf(k), el = document.querySelector(`[data-dkset="${k}"]`);
+      el.classList.toggle("miss", at >= 0); el.classList.toggle("first", at === 0);
+      html(`dkV_${k}`, esc(value)); html(`dkB_${k}`, at >= 0 ? button : el.open ? "ย่อ" : "เปลี่ยน");
+    };
+    row("list", n ? `Section ${room.section} · ${n} คน${room.order[room.section] ? " · เรียกตามคิว" : ""}` : "ยังไม่มีรายชื่อ", "ใส่รายชื่อ");
+    row("disk", disk.state === "ok" ? `${disk.root.name} › ${roomFolder(room.section || info.sec.trim())}` : disk.state === "ask" ? "ต้องอนุญาตอีกครั้ง" : canUseFolder ? "ยังไม่ได้เลือก" : "เบราว์เซอร์นี้เก็บลงโฟลเดอร์ไม่ได้", disk.state === "ask" ? "อนุญาต" : canUseFolder ? "เลือกโฟลเดอร์" : "ดูวิธี");
+    row("by", now.by || "ยังไม่ได้ใส่ชื่อ", "ใส่ชื่อ");
+    row("way", now.way ? "ทำให้เสร็จเลย ไม่ต้องอนุมัติ" : "ทำวิดีโอให้เลย แต่รอฉันอนุมัติ", "");
+    const d = setDiff();
+    html("dkUnsaved", d.length ? `● แก้แล้ว ยังไม่ได้บันทึก: ${d.map(k => SET_NAMES[k]).join(", ")}` : "");
+    $("btnDkSave").classList.toggle("btn-primary", !need.length || d.length > 0);
+    document.querySelectorAll("[data-dkway]").forEach(b => { const on = (b.dataset.dkway === "1") === now.way; if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", on); });
+  }
+  const setWay = () => { if (dk.way !== undefined && dk.way !== Boolean(room.auto)) $("chkAuto").click(); dk.way = undefined; };
+  function saveRoomSet() {
+    const n = setDiff().length, need = roomNeeds();
+    setWay(); dk.snap = null; $("dkOver").hidden = true; paintDesk();
+    showToast(need.length ? `✅ บันทึกแล้ว แต่ยังไม่มี${need.map(k => NEED[k]).join(" และ")}` : `✅ บันทึกแล้ว พร้อมสอบ Section ${room.section} · ${roomList(room.section).length} คน`, n || !need.length ? "ok" : "warn");
+  }
+  function undoRoomSet() {
+    const was = dk.snap, put = (el, k, prop, type) => { if (el[prop] !== was[k]) { el[prop] = was[k]; el.dispatchEvent(new Event(type, { bubbles: true })); } };
+    dk.way = undefined;
+    if (was) {
+      if ($("evaluatorInput").value.trim() !== was.by) put($("evaluatorInput"), "by", "value", "input");
+      put($("chkLater"), "later", "checked", "change"); put($("roomListen").querySelector("input"), "listen", "checked", "change"); put($("chkKeep"), "keep", "checked", "change");
+      put($("infoSwitch").querySelector("input"), "bar", "checked", "change"); put($("asrPick"), "asr", "value", "change"); put($("signsOn"), "signs", "checked", "change");
+    }
+    dk.snap = null; $("dkOver").hidden = true; paintDesk();
+    showToast("ไม่ได้บันทึก ใช้ค่าเดิมต่อ");
+  }
+  function leaveRoomSet() { // ✕, a click outside, or Esc
+    const d = setDiff();
+    if (!d.length) { dk.snap = null; $("dkOver").hidden = true; paintDesk(); return; }
+    openSheet("ยังไม่ได้บันทึก", `<p>แก้ไว้ ${d.length} อย่าง: <strong>${d.map(k => SET_NAMES[k]).join(", ")}</strong></p>`, [["💾 บันทึกและกลับไปสอบ", saveRoomSet, true], ["ไม่บันทึก", undoRoomSet], ["กลับไปแก้"]]);
+  }
+  function openRoomSet(k) {
+    $("dkOver").hidden = false;
+    document.querySelectorAll("#dkDrawer details").forEach(x => { x.open = x.dataset.dkset === k; });
+    $("dkSetBody").scrollTop = 0;
+    if (!dk.snap) dk.snap = setNow();
+    paintRoomSet();
+    if (k === "by") $("evaluatorInput").focus(); else if (k === "way") { const b = document.querySelector(`[data-dkway="${room.auto ? 1 : 0}"]`); if (b) b.focus(); } else $("btnDkSave").focus({ preventScroll: true });
+  }
+  // however the drawer opens or closes, the values to go back to are those from the moment it opened
+  new MutationObserver(() => { if ($("dkOver").hidden) { if (dk.on || dk.way !== undefined) setWay(); dk.snap = null; } else { if (!dk.snap) dk.snap = setNow(); paintRoomSet(); } }).observe($("dkOver"), { attributes: true, attributeFilter: ["hidden"] });
+  document.querySelectorAll("[data-dkset]").forEach(el => {
+    el.querySelector("summary").addEventListener("click", (e) => {
+      const k = el.dataset.dkset;
+      if (el.classList.contains("miss") && k !== "by") { e.preventDefault(); if (k === "list") openLists(""); else chooseFolder().then(paintRoomSet); }
+    });
+    el.addEventListener("toggle", () => { if (el.open) document.querySelectorAll("[data-dkset]").forEach(x => { if (x !== el) x.open = false; }); paintRoomSet(); if (el.open) requestAnimationFrame(() => el.scrollIntoView({ block: "nearest" })); if (el.open && el.dataset.dkset === "by" && !document.activeElement.closest("#sheetBox")) $("evaluatorInput").focus(); });
+  });
+  $("dkDrawer").addEventListener("input", paintRoomSet); $("dkDrawer").addEventListener("change", paintRoomSet);
+  $("btnDkSave").addEventListener("click", saveRoomSet);
+  $("evaluatorInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && dk.on && !$("dkOver").hidden) { e.preventDefault(); $("btnDkSave").focus(); } });
   // --- buttons of the frame ---
   $("btnDkMenu").addEventListener("click", (e) => { e.stopPropagation(); $("dkMenu").hidden = !$("dkMenu").hidden; e.currentTarget.setAttribute("aria-expanded", !$("dkMenu").hidden); });
-  $("btnDkMore").addEventListener("click", (e) => { e.stopPropagation(); $("dkMore").hidden = !$("dkMore").hidden; e.currentTarget.setAttribute("aria-expanded", !$("dkMore").hidden); });
+  $("btnDkMore").addEventListener("click", (e) => { e.stopPropagation(); $("dkPick").hidden = true; $("dkMore").hidden = !$("dkMore").hidden; e.currentTarget.setAttribute("aria-expanded", !$("dkMore").hidden); });
   document.addEventListener("click", (e) => { ["dkMenu", "dkMore", "dkPick"].forEach(id => { const el = $(id); if (!el.hidden && !(id === "dkMore" && e.target.closest("#dkMore") && !e.target.closest(".btn"))) el.hidden = true; }); });
   $("dkMenu").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.dkgo) document.querySelector(`.nav-tab[data-tab="${b.dataset.dkgo}"]`).click(); if (b.dataset.dkmode) setEvalMode(b.dataset.dkmode); });
   $("btnDkHelp").addEventListener("click", () => $("guideFab").click());
   const deskWay = (old) => { if (evalBusy()) { showToast("รอให้พูดจบก่อนครับ"); return; } dk.old = old; try { localStorage.setItem(DESK_KEY, old ? "old" : "new"); } catch (e) {} seatDesk(); window.scrollTo(0, 0); };
   $("btnDkOld").addEventListener("click", () => { deskWay(true); showToast("กลับไปหน้าจอแบบเดิมแล้ว ข้อมูลอยู่ครบ"); });
   $("btnDeskBack").addEventListener("click", () => deskWay(false));
-  $("btnDkRoom").addEventListener("click", () => { $("dkOver").hidden = false; $("btnDkClose").focus({ preventScroll: true }); });
-  $("btnDkMode").addEventListener("click", () => { $("dkOver").hidden = false; const b = document.querySelector(`[data-dkway="${room.auto ? 1 : 0}"]`); if (b) b.focus(); });
-  $("dkBy").addEventListener("click", () => { $("dkOver").hidden = false; $("evaluatorInput").focus(); });
-  $("btnDkClose").addEventListener("click", () => { $("dkOver").hidden = true; paintDesk(); });
-  $("dkOver").addEventListener("click", (e) => { if (e.target === $("dkOver")) $("dkOver").hidden = true; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dk.on && !shown($("guideSheet"))) { $("dkOver").hidden = true; $("dkMenu").hidden = $("dkMore").hidden = $("dkPick").hidden = true; } });
-  document.querySelectorAll("[data-dkway]").forEach(b => b.addEventListener("click", () => { const on = b.dataset.dkway === "1"; if ($("chkAuto").checked !== on) $("chkAuto").click(); paintDesk(); }));
+  $("btnDkRoom").addEventListener("click", () => openRoomSet(""));
+  $("btnDkMode").addEventListener("click", () => openRoomSet("way"));
+  $("dkBy").addEventListener("click", () => openRoomSet("by"));
+  $("btnDkClose").addEventListener("click", leaveRoomSet);
+  $("dkOver").addEventListener("click", (e) => { if (e.target === $("dkOver")) leaveRoomSet(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dk.on && !shown($("guideSheet"))) { if (!$("dkOver").hidden) leaveRoomSet(); $("dkMenu").hidden = $("dkMore").hidden = $("dkPick").hidden = true; } });
+  document.querySelectorAll("[data-dkway]").forEach(b => b.addEventListener("click", () => { dk.way = b.dataset.dkway === "1"; paintRoomSet(); }));
   // Editing a word: its line stays in sight above the panel
   $("talkTop").addEventListener("click", (e) => {
     const w = e.target.closest("[data-k]"), k = w && w.dataset.k;
@@ -13253,7 +13873,7 @@ ask();${waiting ? `var w=setInterval(function(){var o=window.opener||(parent!==w
       const run = uploadBusy && /กำลังสร้างวิดีโอ (\d+)%/.exec($("uploadStatus").textContent);
       if (made) { t = "⬇ ดาวน์โหลดวิดีโอ MP4"; go = "save"; }
       else if (run) { t = `⚙️ กำลังสร้างวิดีโอ ${run[1]}%`; off = true; }
-      else { if (!desk) t += " พร้อม captions"; off = uploadBusy; }
+      else { if (!desk) t += bareClip() ? " (ไม่มี captions)" : " พร้อม captions"; off = uploadBusy; }
     }
     b.style.display = on ? "" : "none";
     if (b._v !== t) { b._v = t; b.textContent = t; }
